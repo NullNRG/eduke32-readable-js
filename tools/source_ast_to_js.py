@@ -381,7 +381,7 @@ def recover_trivial_aggregate_records(ast, static_storage=False, source_root=Non
             # names are views of one pointer slot, not independent properties.
             # Only recognize the exact Clang nested-union AST and trivial ABI.
             unnamed=[f for f in fields if not f.get('name')]
-            if unnamed and static_storage and len(unnamed)==1:
+            if unnamed and len(unnamed)==1:
                 union_nodes=[child for child in kids(n)
                              if kind(child)=='CXXRecordDecl' and child.get('tagUsed')=='union'
                              and child.get('completeDefinition')]
@@ -1867,6 +1867,8 @@ class Emit:
                     schema=aggregate_type_schema(storage_type,self.aggregate_records,self.type_aliases,self.record_layouts,enum_types=self.enum_types)
                     if schema is None:
                         schema=aggregate_type_schema(storage_type,self.global_storage_records,self.type_aliases,self.record_layouts,allow_pointer_storage=True,enum_types=self.enum_types)
+                    if schema and schema.get('pointerAliases'):
+                        schema=self.pointer_union_copy_schema(storage_type) or schema
                     if not receiver or receiver!=argument or schema is None:
                         raise Unsupported('trivial assignment requires matching Clang-proven pointer-free storage: '+str(key))
                     destination,source_value=self.expr(a[1]),self.expr(a[2])
@@ -2197,6 +2199,8 @@ class Emit:
                     raise Unsupported('record copy/move requires Clang-proven trivial semantics: '+str(name),
                         required_records=(n.get('type',{}).get('desugaredQualType') or qual(n),))
                 schema=aggregate_type_schema(qual(n),self.aggregate_records,self.type_aliases,self.record_layouts,enum_types=self.enum_types)
+                if schema is None and record.get('pointer_aliases'):
+                    schema=self.pointer_union_copy_schema(qual(n))
                 if schema is None:
                     raise Unsupported('aggregate copy requires verified pointer-free field shape: '+str(name))
                 self.storage_constructor_nodes=getattr(self,'storage_constructor_nodes',set())|{id(n)}
@@ -2610,6 +2614,44 @@ class Emit:
             initializers.append('['+json.dumps(field)+']: '+self.expr(value))
         return 'Object.assign('+self.zero_aggregate(schema)+', {'+', '.join(initializers)+'})'
 
+    def pointer_union_copy_schema(self,typ):
+        """Join the shared pointer-slot shape to its own native record layout."""
+        name=normalized_record_name(typ,self.type_aliases)
+        record=self.aggregate_records.get(name,{})
+        aliases=record.get('pointer_aliases',[])
+        native=getattr(self,'native_copy_records',{}).get(name,{}).get('byte_schema')
+        if (len(aliases)!=1 or not record.get('copyable') or not native
+                or native.get('projection') or native.get('prototype') or native.get('union')):
+            return None
+        schema=aggregate_type_schema(typ,self.aggregate_records,self.type_aliases,self.record_layouts,
+                                    allow_pointer_storage=True,enum_types=self.enum_types)
+        if not schema or not schema.get('pointerAliases'):
+            return None
+        group=set(aliases[0])
+        placements={}
+        for field,native_field in native['fields'].items():
+            if child:=native_field.get('byteRecord'):
+                if (not child['union'] or child['size']!=8 or child.get('prototype')
+                        or set(child['fields'])!=group
+                        or any(not member.get('pointer') or member['size']!=8 or member['offset']!=0
+                               for member in child['fields'].values())):
+                    return None
+                placements.update((alias,[field,alias]) for alias in aliases[0])
+                continue
+            expected=schema['record'].get(field,{})
+            info=scalar_info(expected.get('scalar',''))
+            if expected.get('pointer') and native_field.get('pointer') and native_field['size']==8:
+                placements[field]=[field]
+            elif (info and native_field.get('native') and native_field['size']==info[1]
+                  and not ({'length','bitfield','nativeArray'} & native_field.keys())):
+                placements[field]=[field]
+            else:
+                return None
+        if set(placements)!=set(schema['record']):
+            return None
+        schema['pointerUnionBytes']={'record':native,'placements':placements}
+        return schema
+
     def byte_record_initializer(self,schema,node):
         static_relocations=not self.current_function or getattr(self,'static_byte_relocations',False)
         """Materialize the original selected union member into shared bytes."""
@@ -2629,6 +2671,11 @@ class Emit:
                     # installing the nested Clang-proven byte member views.
                     storage='cCopyAggregate('+source+', '+json.dumps({'bytes':record['size']})+')'
                     return 'cInitByteRecord('+json.dumps(record,sort_keys=True)+', {}, '+storage+', '+self.byte_record_prototypes(schema)+')'
+                if evidence.get('pointer_aliases'):
+                    projection=self.pointer_union_copy_schema(qual(node))
+                    if not projection or projection['pointerUnionBytes']['record']!=record:
+                        raise Unsupported('pointer union copy requires matching original native layout')
+                    return 'cEncodePointerUnionRecord('+source+', '+json.dumps(projection,sort_keys=True)+')'
                 return 'cCopyAggregate('+source+', '+json.dumps(schema,sort_keys=True)+')'
         if kind(node)!='InitListExpr':
             raise Unsupported('byte aggregate requires Clang-selected initializer')
@@ -6098,6 +6145,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em.standard_heap_operators=heap_operators;em.heap_classes=set(addressable_classes)|set(lifetime_classes)
         em.verified_scoped_trivial_records=verified_scoped_trivial_records
         em.ambiguous_source_names=collision;em.trivial_destructors=trivial_destructors;em.aggregate_records=aggregate_records;em.pointer_span_records=pointer_span_records;em.enum_types=enum_types;em.member_operators=member_operators;em.member_conversions=member_conversions;em.member_conversion_names=member_conversion_names;em.copy_classes=copy_classes;em.constructor_factories=constructor_factories
+        em.native_copy_records=byte_records
         # Keep dependency identities as original declarations while lowering
         # external lvalues through an explicitly owned storage binding. Local
         # variables with the same spelling are excluded by Clang identity.
@@ -7800,7 +7848,7 @@ const cStackAlloc = amount => {
                       +'const cStaticReference = resolve => ({ __cReference:true, __cDeferredReference:true, resolve, get value() { return resolve().value; }, set value(value) { resolve().value=value; } });\n'
                       +emit_primitive_references()) if any(helper in body for helper in ('cRef(', 'cArrayRef(', 'cRecordObject(', 'cObjectFieldRef(', 'cStaticReference(')) else ''
     span_helpers=(HERE/'tools/source_pointer_span_runtime.mjs').read_text(encoding='utf-8')+'\n' if 'cxxPointerSpan(' in body else ''
-    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cNativeArray(', 'cRecordArrayByteAddress(')) else ''
+    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cEncodePointerUnionRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cNativeArray(', 'cRecordArrayByteAddress(')) else ''
     # Embedded helpers have dependencies too: record references call
     # cPointerElementRef, and aggregate record views call cPointer. Selecting
     # helpers from original function bodies alone stranded those bindings.

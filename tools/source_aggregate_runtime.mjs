@@ -473,7 +473,25 @@ const cRecordPointer = (source,schema,prototypes={}) => {
   return {...pointer,__cRecordPointer:true,recordSchema:schema,recordPrototypes:prototypes};
 };
 
-// Readable JS representation of Clang-proven pointer-free C/C++ POD copies.
+// Copy the authored pointer union through the same LP64 slot used by its
+// native nested record. Each union has one write even though it has aliases.
+const cEncodePointerUnionRecord = (value, schema) => {
+  const {record,placements}=schema.pointerUnionBytes;
+  if(cByteRecordStorage.get(value))return cCopyAggregate(value,{byteRecord:record});
+  const original=cCopyAggregate(value,schema);
+  const result=cInitByteRecord(record);
+  const names=new Set(Object.keys(schema.record));
+  for(const aliases of schema.pointerAliases)
+    for(const alias of aliases.slice(1))names.delete(alias);
+  for(const name of names){
+    const [field,member]=placements[name];
+    if(member===undefined)result[field]=original[name];
+    else result[field][member]=original[name];
+  }
+  return result;
+};
+
+// Readable JS representation of Clang-proven C/C++ POD copies.
 // Fail closed if external storage has not been materialized in the agreed type.
 const cCopyAggregate = (value, schema) => {
   if(schema.byteRecord?.projection || schema.recordArray?.projection)
@@ -511,6 +529,13 @@ const cCopyAggregate = (value, schema) => {
   }
   if (Object.hasOwn(schema, 'record')) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('C aggregate requires a record');
+    const native=cByteRecordStorage.get(value);
+    if(native && schema.pointerUnionBytes){
+      const {record,placements}=schema.pointerUnionBytes;
+      if(native.schema!==JSON.stringify(record))throw new TypeError('Pointer union copy requires its original native layout');
+      value=Object.fromEntries(Object.entries(placements).map(([name,[field,member]])=>
+        [name,member===undefined?value[field]:value[field][member]]));
+    }
     const result = schema.pointerAliases ? cZeroAggregate(schema) : cMarkAggregate(Object.create(Object.getPrototypeOf(value)));
     const fields = Object.keys(schema.record);
     if (Object.keys(value).length !== fields.length || fields.some(k => !Object.hasOwn(value,k)))

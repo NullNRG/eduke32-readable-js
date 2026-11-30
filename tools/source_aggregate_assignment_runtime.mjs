@@ -26,7 +26,10 @@ const cAssignAggregate = (destination, source, schema, assignmentProof=null) => 
   const snapshot = cCopyAggregate(source, schema);
   cCopyAggregate(destination, schema);
   const commit = (target, value, shape) => {
-    if (Object.hasOwn(shape, 'byteRecord')) {
+    if (shape.pointerUnionBytes && cByteRecordStorage.get(target)) {
+      const original = cEncodePointerUnionRecord(value, shape);
+      cByteRecordStorage.get(target).bytes.set(cByteRecordStorage.get(original).bytes);
+    } else if (Object.hasOwn(shape, 'byteRecord')) {
       cByteRecordStorage.get(target).bytes.set(cByteRecordStorage.get(value).bytes);
     } else if (Object.hasOwn(shape,'pointerArray')) {
       target[Symbol.for('source-first.clang-byte-record-array/1')].set(value[Symbol.for('source-first.clang-byte-record-array/1')]);
