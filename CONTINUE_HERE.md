@@ -31,7 +31,7 @@ The latest November 25 CON probe is `reports/nov25-con-current-writer-frontier.j
 
 Run `python work/verify_original_con_script_resize.py --report reports/nov25-con-script-writers-runtime.json` to check original heap relocation, script words and bitmaps, and decimal/hex literal parsing against the active module. The latest requested exit functions lowered but remain unlinked. Read `reports/nov25-original-exit-current.json` for their missing providers.
 
-Run `python work/verify_original_joystick.py` for original joystick parity and combined keyboard, mouse, and joystick checks. `reports/nov25-vm-event-after-union.json` identifies the current VM event blocker. Preserve the same shared pointer slot when lowering the nested event state snapshot, then verify original VM event dispatch.
+Run `python work/verify_original_joystick.py` for original joystick parity and combined keyboard, mouse, and joystick checks. `reports/nov30-original-vm-event-frontier.json` identifies the current event blockers after the shared pointer-slot snapshot fix. Re-run with `python work/recover_boot_reachable.py source/duke3d/src/gameexec.cpp VM_ExecuteEventWithValue,VM_ExecuteEvent --query-limit 36 --probe-only`. The event dispatch remains unlinked.
 
 ## November 24 storage and sector follow-up
 

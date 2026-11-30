@@ -1,6 +1,12 @@
-# Current EDuke32 JavaScript port status — November 25, 2026
+# Current EDuke32 JavaScript port status — November 30, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
+
+## November 30 VM event snapshots
+
+The compiler now copies a trivially copyable pointer-union record into nested native-layout storage and restores it to the original shared pointer slot. The save-and-restore fixture and the original union initializer fixture match native C++ in Node and Chromium. Seven focused compiler regressions passed across snapshot, union, and authored-copy cases. [Snapshot regressions](reports/nov30-vm-snapshot-regressions.json) · [Copy safety regressions](reports/nov30-copy-safety-regressions.json)
+
+The original VM event body now lowers through its snapshot. The bounded probe still rejects three imports involving actor storage and vector factories. It also reports unresolved dependencies for actor deletion, the original Loguru error-context type and formatter, and the VM interpreter. The original Build startup passed again in Chromium. The strict release gate remains closed. [Original VM event probe](reports/nov30-original-vm-event-frontier.json) · [Engine startup](reports/nov30-engine-after-vm-copy.json) · [Release checks](reports/nov30-vm-copy-release-acceptance.json)
 
 ## November 25 VM state and original input
 
