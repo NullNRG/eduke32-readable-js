@@ -232,7 +232,7 @@ function cCopyTrivialClass(value, C, fields) {
 
 // Bounded source-language pointer aliases over native JS typed buffers/arrays.
 // Embedded in generated ES modules; never a CPU, ISA or opcode interpreter.
-const cPointer = (source,addressOnly=false) => {
+function cPointer(source,addressOnly=false) {
   if(source?.__cFunctionAddress===true)throw new TypeError('Function address has no readable data storage');
   if(typeof source==='number'||typeof source==='bigint')return cPointer(cSourceAddresses.decode(source));
   if (source?.__cDeferredPointer === true) return cPointer(addressOnly&&source.resolveAddress?source.resolveAddress():source.resolve(),addressOnly);
@@ -258,7 +258,7 @@ const cPointer = (source,addressOnly=false) => {
   globalThis[Symbol.for('source-lp64-addresses/2')]?.assert(source.buffer,source.byteOffset,source.byteLength);
   return { __cPointer:true, buffer:source.buffer, lower:source.byteOffset,
     upper:source.byteOffset+source.byteLength, offset:source.byteOffset, array:false };
-};
+}
 // A static C array address is a link-time relocation. Resolve its proven
 // source owner on use, after module initialization; do not read an ESM binding
 // early while merely constructing a forward/static pointer initializer.
@@ -324,7 +324,7 @@ const cTypedPointer = (source, Type) => {
   }
   return pointer;
 };
-const cPointerOffset = (source, delta, stride=1, addressOnly=false) => {
+function cPointerOffset(source, delta, stride=1, addressOnly=false) {
   if(source?.__cDeferredReference===true)source=source.resolve();
   if(source?.__cReference===true&&source.__cPointer!==true&&
       !source.value?.[Symbol.for('source-first.original-byte-record-storage/1')]){
@@ -349,8 +349,8 @@ const cPointerOffset = (source, delta, stride=1, addressOnly=false) => {
   }
   const result={...p,offset:next,__cAddressOnly:outside};
   return result;
-};
-const cDeref = (source, Type) => {
+}
+function cDeref(source, Type) {
   if (source && !ArrayBuffer.isView(source) && source.__cPointer !== true &&
       typeof source==='object' && 'value' in source) return source;
   const p=cPointer(source);
@@ -375,7 +375,7 @@ const cDeref = (source, Type) => {
   const view=new DataView(p.buffer,p.offset,width);
   return {get value(){return view[access[0]](0,true);},
           set value(next){view[access[1]](0,next,true);}};
-};
+}
 // An address-reinterpreted scalar has one native byte allocation. Reads via
 // its source identifier and all typed/byte aliases share the same DataView.
 // A host I/O boundary can marshal an explicitly typed scalar lvalue while
@@ -1011,7 +1011,7 @@ const cCopyAggregate = (value, schema) => {
 
 // C++ value-initialization for verified pointer-free standard-layout aggregates.
 // The schema is made from Clang declarations, not inferred at JS runtime.
-const cZeroAggregate = (schema, prototypes={}) => {
+function cZeroAggregate(schema, prototypes={}) {
   if(schema.recordArray)return cByteRecordNDArray(schema.recordArray,schema.dims,prototypes);
   if(Object.hasOwn(schema,'pointerArray')){if(schema.stride!==8)throw new TypeError('Pointer array differs from LP64 ABI');return cPointerArray(schema.pointerArray);}
   if (Object.hasOwn(schema,'byteRecord')) return cInitByteRecord(schema.byteRecord,{},null,prototypes);
@@ -1063,7 +1063,7 @@ const cZeroAggregate = (schema, prototypes={}) => {
   }
   // Arbitrarily choosing the active member of a union would be wrong.
   throw new TypeError('C zero aggregate requires nonoverlapping proven field layout');
-};
+}
 
 // Implicit trivial C++ assignment changes destination storage in place. Existing
 // references to its fields, arrays and overlapping union views retain identity.

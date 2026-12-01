@@ -592,7 +592,7 @@ const cCopyAggregate = (value, schema) => {
 
 // C++ value-initialization for verified pointer-free standard-layout aggregates.
 // The schema is made from Clang declarations, not inferred at JS runtime.
-const cZeroAggregate = (schema, prototypes={}) => {
+function cZeroAggregate(schema, prototypes={}) {
   if(schema.recordArray)return cByteRecordNDArray(schema.recordArray,schema.dims,prototypes);
   if(Object.hasOwn(schema,'pointerArray')){if(schema.stride!==8)throw new TypeError('Pointer array differs from LP64 ABI');return cPointerArray(schema.pointerArray);}
   if (Object.hasOwn(schema,'byteRecord')) return cInitByteRecord(schema.byteRecord,{},null,prototypes);
@@ -644,4 +644,4 @@ const cZeroAggregate = (schema, prototypes={}) => {
   }
   // Arbitrarily choosing the active member of a union would be wrong.
   throw new TypeError('C zero aggregate requires nonoverlapping proven field layout');
-};
+}
