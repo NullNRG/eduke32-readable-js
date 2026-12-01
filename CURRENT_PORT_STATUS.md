@@ -6,11 +6,13 @@ The original Build engine renders a raw E1L1 scene in Chromium through readable 
 
 The original VM recompile accepts the actor array import. It continues to reject two header factories because the installed original `vec2<int>` and `vec3<int>` providers lack or differ from the method instantiations required by this translation unit. The event body also references original actor deletion and the Loguru error-context type and formatter. Both event entry points remain unlinked. [Original VM probe](reports/dec01-original-vm-event-frontier.json)
 
-The original Build startup passed again in Chromium with no page errors. [Current engine startup](reports/dec01-browser-engine-after-actor-deletion-probe.json)
+The original Build startup passed again in Chromium with no page errors. [Current engine startup](reports/dec01-browser-engine-after-player-lookup.json)
 
 The compiler now attaches a consumer's original methods to a typed view of the owner's array bytes, with Clang dimensions, type, and nested layout checked before linking. Six targeted compiler regressions passed. The original 16,384-element actor array also passed a live check of its overlapping vector fields, original compiled addition, and pointer identity. [Compiler regressions](reports/dec01-shared-array-regressions.json) · [Original actor check](reports/dec01-original-actor-method-view.json) · [Release checks](reports/dec01-release-acceptance.json)
 
-The original sprite deletion probe installed its event-presence check, shared deletion guard, and tracer class. Runtime checks covered all 164 event slots. `A_DeleteSprite` still needs `A_FindPlayer`, `S_StopEnvSound`, and `VM_ExecuteEvent`. [Sprite deletion dependencies](reports/dec01-original-actor-deletion-frontier.json)
+The original sprite deletion probe installed its event-presence check, shared deletion guard, and tracer class. Runtime checks covered all 164 event slots. The probe originally needed `A_FindPlayer`, `S_StopEnvSound`, and `VM_ExecuteEvent`. [Sprite deletion dependencies](reports/dec01-original-actor-deletion-frontier.json)
+
+The original `A_FindPlayer` now links from the sector translation unit. Its single-player path passed 256 distance cases and accepted a null output pointer. The remaining known sprite deletion dependencies are `S_StopEnvSound` and `VM_ExecuteEvent`. [Player lookup linkage](reports/dec01-original-player-lookup-frontier.json) · [Runtime checks](reports/dec01-original-player-lookup-runtime.json)
 
 ## November 30 VM event snapshots
 

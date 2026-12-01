@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sector.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 5,
-  "emitted": 5,
+  "found": 8,
+  "emitted": 8,
   "blocked": 0,
   "definitions": [
     {
@@ -255,6 +255,150 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "A_FP_ManhattanDist",
+      "source_name": "A_FP_ManhattanDist",
+      "kind": "FunctionDecl",
+      "line": 221,
+      "original_type": "int32_t (const DukePlayer_t *, const spritetype *)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/sector.cpp",
+        "preprocessor_sha256": "22ebb6b1bc3820b23f5383e0e7bc4e68f11007017d4cd1ebc8a3cd772bf2f10c",
+        "mangled_name": "_ZL18A_FP_ManhattanDistPK12DukePlayer_tPK12spritetypev7",
+        "original_type": "int32_t (const DukePlayer_t *, const spritetype *)",
+        "source_name": "A_FP_ManhattanDist",
+        "source_offset": 6050,
+        "body_sha256": "ee9001b1789a073a8d94d970a8fa1033a825b3364dc636f6c77b8e65bfe52cca"
+      },
+      "physical_source": "source/duke3d/src/sector.cpp",
+      "source_references": [
+        "klabs__header_b336c2b67e92"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "A_FindPlayer",
+      "source_name": "A_FindPlayer",
+      "kind": "FunctionDecl",
+      "line": 228,
+      "original_type": "int (const spritetype *, int32_t *)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sector.cpp",
+      "source_references": [
+        "A_FP_ManhattanDist",
+        "connectpoint2",
+        "g_netServer",
+        "g_player",
+        "myconnectindex",
+        "sprite",
+        "ud"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_netServer",
+          "binding": "__cxx_global_cell_3107730442a78d066f9d60b4",
+          "abi": "source-global-cell/2",
+          "original_type": "ENetHost *"
+        },
+        {
+          "name": "myconnectindex",
+          "binding": "__cxx_global_cell_04adffdeab684b9c52206917",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sprite",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        },
+        {
+          "name": "ud",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 1,
+            "accesses": [
+              {
+                "clang_reference_id": "0x140b463eb78",
+                "fields": [
+                  {
+                    "id": "0x1655daa9588",
+                    "name": "multimode"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "connectpoint2",
+        "g_netServer",
+        "g_player",
+        "myconnectindex",
+        "sprite",
+        "ud"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "klabs__header_b336c2b67e92",
+      "source_name": "klabs",
+      "kind": "FunctionDecl",
+      "line": 321,
+      "original_type": "int32_t (const int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/sector.cpp",
+        "preprocessor_sha256": "22ebb6b1bc3820b23f5383e0e7bc4e68f11007017d4cd1ebc8a3cd772bf2f10c",
+        "mangled_name": "_ZL5klabsi",
+        "original_type": "int32_t (const int32_t)",
+        "source_name": "klabs",
+        "source_offset": 10206,
+        "body_sha256": "8cb737f355ae0b3163fb66cbb4657aae72e78d3bfaecdc48e17ba08f51dc5ffc",
+        "original_definition": {
+          "source_header": "source/build/include/pragmas.h",
+          "source_offset": 10206,
+          "source_line": 321,
+          "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/pragmas.h",
+        "source_offset": 10206,
+        "source_line": 321,
+        "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec"
+      },
+      "physical_source": "source/build/include/pragmas.h",
+      "source_references": [
+        "abs"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "abs"
+      ],
       "unresolved_references": []
     }
   ],
@@ -459,6 +603,93 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "1ecb10c2dbd3438bd28aa5a3ada8a694d121e3f3093a9302d1d9eafa53078e80"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sector_cpp_db4dd0b4541c.mjs",
+      "sha256": "db4dd0b4541c6d590098ffd978c085ef26b3b7cf3c9769d52c0f298fe6080b88",
+      "original_source": "source/duke3d/src/sector.cpp",
+      "exports": [
+        "A_FP_ManhattanDist",
+        "A_FindPlayer",
+        "klabs__header_b336c2b67e92"
+      ],
+      "reexports": [
+        "A_FP_ManhattanDist",
+        "A_FindPlayer",
+        "klabs__header_b336c2b67e92"
+      ],
+      "imports": [
+        {
+          "name": "abs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "connectpoint2",
+          "from": "source/build/src/mmulti.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_netServer",
+          "from": "source/duke3d/src/network.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_3107730442a78d066f9d60b4",
+          "abi": "source-global-cell/2",
+          "original_type": "ENetHost *"
+        },
+        {
+          "name": "g_player",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "myconnectindex",
+          "from": "source/build/src/mmulti.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_04adffdeab684b9c52206917",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sprite",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        },
+        {
+          "name": "ud",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 1,
+            "accesses": [
+              {
+                "clang_reference_id": "0x140b463eb78",
+                "fields": [
+                  {
+                    "id": "0x1655daa9588",
+                    "name": "multimode"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "86cb39ef52b585a379af55be895fd035da8098ab20316eea619418ee56a7025c"
     }
   ]
 }
