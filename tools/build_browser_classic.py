@@ -53,11 +53,12 @@ def main():
         'boot_component_manifest':(build/'component-manifest.json').relative_to(ROOT).as_posix(),
         'source_root':source.relative_to(ROOT).as_posix(),'gameplay_verified':False})
     from source_first_file_audit import report as inventory_report
-    audit=inventory_report(commands_path=commands)
+    audit=inventory_report(commands_path=commands, generated_root=source)
     write(build/'all-files-audit.json',audit)
     write(build/'reports/source-files-current.json',audit)
     if audit['extraction_and_selection_errors']:
-        raise SystemExit('Original archive coverage audit failed; see all-files-audit.json')
+        errors = json.dumps(audit['extraction_and_selection_errors'][:10], indent=2)
+        raise SystemExit('Original archive coverage audit failed; see all-files-audit.json\n' + errors)
     if a.stop_after=='prepare':
         print('DIAGNOSTIC: browser source preparation only; no engine/gameplay verification.')
         return 0

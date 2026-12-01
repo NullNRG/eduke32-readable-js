@@ -193,6 +193,9 @@ def main():
     if 'source/build/src/smmalloc_generic.cpp' not in rows:raise ValueError('Original generic allocator missing from browser selection')
     if set(profile.get('source_defines',{}))-rows.keys():raise ValueError('Source-specific option names an unselected unit')
     captured={r['file'] for r in json.loads((ROOT/'factory-output/compile_commands.json').read_text())}
+    from source_first_generated import recover
+    generated_units = [name for name in rows if name.startswith('obj/') and name.endswith('.glsl.cpp')]
+    recover(overlay, generated_units)
     payload=(json.dumps(list(rows.values()),indent=2)+'\n').encode()
     (folder/'compile_commands.json').write_bytes(payload)
     report={'format':'browser-classic-source-preparation/1','source_root':str(overlay),

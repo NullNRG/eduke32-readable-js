@@ -119,7 +119,7 @@ def resolve_local_includes(files,lexical,compile_commands):
             'unresolved_quoted_includes':unresolved,
             'include_paths':sorted(include_paths)}
 
-def report(root=ROOT, source_archive=None, second_archive=None, commands_path=None, verify_extracted=True):
+def report(root=ROOT, source_archive=None, second_archive=None, commands_path=None, verify_extracted=True, generated_root=None):
     root=Path(root).resolve()
     primary=source_archive or root/'input-source'/MAIN
     secondary=second_archive or root/'input-source'/SECONDARY
@@ -141,7 +141,8 @@ def report(root=ROOT, source_archive=None, second_archive=None, commands_path=No
     unknown=generated-allowed_generated
     for name in sorted(unknown):errors.append({'path':name,'error':'selected source absent from archive and lacks verified original Make generation rule'})
     for name in sorted(allowed_generated):
-        p=source_root/name if source_root else None
+        generated_tree = Path(generated_root) if generated_root is not None else source_root
+        p=generated_tree/name if generated_tree else None
         if p is None or not p.is_file():errors.append({'path':name,'error':'Make-generated source unavailable in extracted build tree'})
     selected_rows=[r for r in eduke if r['build_status']=='make-selected']
     exclusions=[r for r in eduke if r['build_status']=='not-selected-by-captured-make']
