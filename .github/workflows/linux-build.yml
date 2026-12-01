@@ -24,7 +24,11 @@ jobs:
       - name: Prepare and parse original Make-selected source
         run: |
           source work/dependencies/linux-env.sh
-          npm run compile:game -- --stop-after semantic --max-units 1
+          npm run compile:game -- --stop-after prepare
+          root=factory-output/browser-classic
+          "$PYTHON" -c 'import json, sys; rows=json.load(open(sys.argv[1])); print(json.dumps([next(row for row in rows if row["file"] == "source/build/src/lz4.c")]))' "$root/compile_commands.json" > "$RUNNER_TEMP/linux-smoke-commands.json"
+          "$PYTHON" tools/source_semantic_index.py --root "$root/source-tree/eduke32-master" \
+            --commands "$RUNNER_TEMP/linux-smoke-commands.json" --out "$RUNNER_TEMP/linux-semantic.sqlite"
       - name: Lower an original C function
         run: |
           source work/dependencies/linux-env.sh
