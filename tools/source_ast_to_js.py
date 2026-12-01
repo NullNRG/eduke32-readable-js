@@ -5444,8 +5444,9 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         # exact referenced owners; a full selected-TU build inventories all.
         owners={identity:node for node in header_globals
                 for identity in header_global_proofs[id(node)]['redeclaration_chain']}
+        candidate_ids={id(node) for node in candidates}
         wanted={id(node) for node in header_globals
-                if any(value in node.get('name','') for value in filters.split(','))}
+                if id(node) in candidate_ids or any(value in node.get('name','') for value in filters.split(','))}
         # When dependency closure invokes Clang again, each independent AST
         # has fresh pointer-based declaration IDs. An original FunctionDecl
         # can therefore reference the same header-defined global by a *different*
@@ -5483,7 +5484,8 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         header_globals=[node for node in header_globals if id(node) in wanted]
     header_global_internal={id(node) for node in header_globals
         if header_global_proofs[id(node)]['linkage']=='internal'}
-    candidates.extend(header_globals)
+    candidate_ids={id(node) for node in candidates}
+    candidates.extend(node for node in header_globals if id(node) not in candidate_ids)
     def byte_method_sources():
         source_path=Path(source).resolve()
         pairs=original_header_source_bytes(str(Path(source_root).resolve()))
