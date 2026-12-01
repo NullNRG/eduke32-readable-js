@@ -1,0 +1,47 @@
+{
+  "source": "source/audiolib/src/multivoc.cpp",
+  "requested": [
+    "MV_Lock",
+    "MV_Unlock"
+  ],
+  "requested_resolved": {
+    "MV_Lock": false,
+    "MV_Unlock": false
+  },
+  "requested_lowered": {
+    "MV_Lock": true,
+    "MV_Unlock": true
+  },
+  "requested_compiled": {
+    "MV_Lock": false,
+    "MV_Unlock": false
+  },
+  "requested_still_unlinked": [
+    "MV_Lock",
+    "MV_Unlock"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_audiolib_src_multivoc.cpp/reachable-085c0d54bf48276d/source/audiolib/src/multivoc.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MV_Lock",
+      "reason": "unlinked identifiers: SoundDriver_PCM_Lock",
+      "dependencies": [
+        "SoundDriver_PCM_Lock"
+      ]
+    },
+    {
+      "name": "MV_Unlock",
+      "reason": "unlinked identifiers: SoundDriver_PCM_Unlock",
+      "dependencies": [
+        "SoundDriver_PCM_Unlock"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "33e76ba399366c80714b55baab09eb763c3ff8a7da12cae5a022447d439d2a76",
+  "provider_index_sha256": "32076ffe114ce0d0f57599867c8436ab534463ff1b91bd98178909acbe094df1",
+  "query_limit": 4,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

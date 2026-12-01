@@ -2899,7 +2899,13 @@ class Emit:
             if len(executable)!=1 or any(kind(attr) not in ('LikelyAttr','UnlikelyAttr','FallThroughAttr') for attr in attrs):
                 raise Unsupported('attributed statement has nontrivial semantics')
             return self.statements(executable[0],level)
-        if k=='DeclStmt':return '\n'.join(self.statements(ch,level) for ch in a)
+        if k=='DeclStmt':
+            # Block-scope extern prototypes affect Clang name lookup but
+            # execute no code. Calls still need the selected source binding.
+            return '\n'.join(self.statements(ch,level) for ch in a
+                if not (kind(ch)=='FunctionDecl' and ch.get('storageClass')=='extern'
+                        and all(kind(child)=='ParmVarDecl' and not child.get('init')
+                                for child in kids(ch))))
         if k in ('StaticAssertDecl','UsingDirectiveDecl','UsingDecl','EmptyDecl','EnumDecl',
                  'RecordDecl','CXXRecordDecl','TypedefDecl','TypeAliasDecl'):
             # Clang already validated these compile-time declarations.

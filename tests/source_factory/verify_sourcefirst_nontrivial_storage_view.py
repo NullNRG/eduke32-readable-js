@@ -28,10 +28,13 @@ typedef enum State : signed char { Idle=-7, Active=13 } State;
 struct Outer {Counter counter;unsigned flags;short samples[3];Pending<Node> pending;State state;};
 ''')
     (root/'unit.cpp').write_text('''#include "state.hpp"
-extern "C" int modify(Outer*p,int n){
+int scale(int n){return n*3;}
+int scale(short n){return n*7;}
+int modify(Outer*p,int n){
+ extern int scale(int);
  p->counter.value+=n;p->flags^=(unsigned)(n*37);
  p->samples[n%3]=(short)(p->samples[n%3]+n*11);
- p->pending.stamp+=n*3;
+ p->pending.stamp+=scale(n);
  int oldState=p->state;
  p->state=(n%2)?Active:Idle;
  return p->counter.value+(int)p->flags+p->samples[0]+p->samples[1]+p->samples[2]+p->pending.stamp+oldState;
@@ -43,7 +46,7 @@ extern "C" int method(Outer*p){return p->counter.get();}
     (root/'native.cpp').write_text('''#include "state.hpp"
 #include <cstdio>
 #include <cstring>
-extern "C" int modify(Outer*,int);
+int modify(Outer*,int);
 void bytes(const Outer&x){const unsigned char*p=(const unsigned char*)&x;
  for(unsigned i=0;i<sizeof(x);i++)printf("%02x",p[i]);}
 int main(){for(int n=0;n<256;n++){
