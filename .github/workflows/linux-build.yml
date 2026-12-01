@@ -34,7 +34,7 @@ jobs:
           source work/dependencies/linux-env.sh
           root=factory-output/browser-classic
           "$PYTHON" tools/source_ast_to_js.py --root "$root/source-tree/eduke32-master" \
-            --compile-commands "$root/compile_commands.json" --source source/build/src/lz4.c \
+            --compile-commands "$RUNNER_TEMP/linux-smoke-commands.json" --source source/build/src/lz4.c \
             --exact-filter --filter LZ4_versionNumber --out-dir "$RUNNER_TEMP/linux-source-smoke"
           module="$RUNNER_TEMP/linux-source-smoke/source/build/src/lz4.c.mjs"
           node --check "$module"
