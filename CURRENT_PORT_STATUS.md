@@ -1,6 +1,12 @@
-# Current EDuke32 JavaScript port status — November 30, 2026
+# Current EDuke32 JavaScript port status — December 1, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
+
+## December 1 original actor storage
+
+The original VM recompile accepts the actor array import. It continues to reject two header factories because the installed original `vec2<int>` and `vec3<int>` providers lack or differ from the method instantiations required by this translation unit. The event body also references original actor deletion and the Loguru error-context type and formatter. Both event entry points remain unlinked. [Original VM probe](reports/dec01-original-vm-event-frontier.json)
+
+The compiler now attaches a consumer's original methods to a typed view of the owner's array bytes, with Clang dimensions, type, and nested layout checked before linking. Six targeted compiler regressions passed. The original 16,384-element actor array also passed a live check of its overlapping vector fields, original compiled addition, and pointer identity. [Compiler regressions](reports/dec01-shared-array-regressions.json) · [Original actor check](reports/dec01-original-actor-method-view.json) · [Release checks](reports/dec01-release-acceptance.json)
 
 ## November 30 VM event snapshots
 

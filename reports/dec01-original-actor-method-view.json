@@ -1,0 +1,19 @@
+{
+  "format": "original-actor-method-view-check/1",
+  "command": "node work/verify_original_actor_method_view.mjs",
+  "node_run_passed": true,
+  "actor_elements": 16384,
+  "checks": [
+    "original Build vec2<int>::operator+ produced (21, 30)",
+    "a write through the new view reached the owner and the original overlapping union member",
+    "the owner and consumer vector views encoded to the same LP64 address"
+  ],
+  "original_vm_execution_verified": false,
+  "gameplay_verified": false,
+  "inputs": {
+    "work/verify_original_actor_method_view.mjs": "c1bfffc8232659b1423137ba49f88756a0eb0c109004a63df64bf79e506e3a9d",
+    "tools/source_aggregate_runtime.mjs": "297a42f46c206028a6ee24d038356216262ab0e0e89b03d8339c5836a2cbb0a7",
+    "factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/global.cpp.mjs": "48eeaebe32fe8ed466673e923772fa06cce1a8ca393cb136fd97405bd68afed6",
+    "factory-output/source-first/browser-classic/browser-modules/source/build/src/clip.cpp.mjs": "1cb49d4be0c94aa23e4461c429f1e738a198cf8876037dc6feea64bdce8a0766"
+  }
+}
