@@ -1,0 +1,102 @@
+{
+  "source": "source/audiolib/src/multivoc.cpp",
+  "requested": [
+    "MV_Kill"
+  ],
+  "requested_resolved": {
+    "MV_Kill": false
+  },
+  "requested_lowered": {
+    "MV_Kill": true
+  },
+  "requested_compiled": {
+    "MV_Kill": false
+  },
+  "requested_still_unlinked": [
+    "MV_Kill"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_audiolib_src_multivoc.cpp/reachable-798cb2d9865582bd/source/audiolib/src/multivoc.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MV_FreeHandle",
+      "reason": "record field requires verified native storage: VoiceNode::wavetype",
+      "dependencies": []
+    },
+    {
+      "name": "MV_CleanupVoice",
+      "reason": "record field requires verified native storage: VoiceNode::wavetype",
+      "dependencies": []
+    },
+    {
+      "name": "MV_StopVoice",
+      "reason": "unlinked identifiers: MV_CleanupVoice, MV_FreeHandle, MV_Lock__header_c3dae5dcc5ac, MV_Unlock__header_986abf5bea9a",
+      "dependencies": [
+        "MV_CleanupVoice",
+        "MV_FreeHandle",
+        "MV_Lock__header_c3dae5dcc5ac",
+        "MV_Unlock__header_986abf5bea9a"
+      ]
+    },
+    {
+      "name": "MV_BeginService",
+      "reason": "unlinked identifiers: MV_Lock__header_c3dae5dcc5ac, __source_byte_method_ready_2e454084fce88ec4e1a9, __source_byte_method_valid_39f653a3f12082e702cf, __source_byte_method_wait_31c44055ca47b5cef93f",
+      "dependencies": [
+        "MV_Lock__header_c3dae5dcc5ac",
+        "__source_byte_method_ready_2e454084fce88ec4e1a9",
+        "__source_byte_method_valid_39f653a3f12082e702cf",
+        "__source_byte_method_wait_31c44055ca47b5cef93f"
+      ]
+    },
+    {
+      "name": "MV_EndService",
+      "reason": "unlinked identifiers: MV_Unlock__header_986abf5bea9a",
+      "dependencies": [
+        "MV_Unlock__header_986abf5bea9a"
+      ]
+    },
+    {
+      "name": "MV_Kill",
+      "reason": "unlinked identifiers: MV_BeginService, MV_EndService, MV_StopVoice",
+      "dependencies": [
+        "MV_BeginService",
+        "MV_EndService",
+        "MV_StopVoice"
+      ]
+    },
+    {
+      "name": "__source_byte_method_valid_39f653a3f12082e702cf",
+      "reason": "C++ operator needs proven by-value operand ABI: const ref_count_ptr<async::detail::task_base> &",
+      "dependencies": []
+    },
+    {
+      "name": "__source_byte_method_ready_2e454084fce88ec4e1a9",
+      "reason": "record pointer member requires original byte layout: async::detail::task_base",
+      "dependencies": []
+    },
+    {
+      "name": "__source_byte_method_wait_31c44055ca47b5cef93f",
+      "reason": "record pointer member requires original byte layout: async::detail::task_base",
+      "dependencies": []
+    },
+    {
+      "name": "MV_Lock__header_c3dae5dcc5ac",
+      "reason": "statement FunctionDecl",
+      "dependencies": []
+    },
+    {
+      "name": "MV_Unlock__header_986abf5bea9a",
+      "reason": "statement FunctionDecl",
+      "dependencies": []
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "2d9b4a682727ebef756dac36f6f6ce3b16dc39630c4b28b103cb7eada6b9ab5a",
+  "provider_index_sha256": "32076ffe114ce0d0f57599867c8436ab534463ff1b91bd98178909acbe094df1",
+  "query_limit": 12,
+  "dependency_budget_exhausted": true,
+  "unqueried_references": [
+    "MV_Lock__header_c3dae5dcc5ac",
+    "MV_Unlock__header_986abf5bea9a"
+  ],
+  "probe_only": false
+}

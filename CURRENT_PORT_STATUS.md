@@ -2,6 +2,12 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+## December 1 sound-first startup
+
+Chromium still executes original Build startup without page errors. The sound-first import now constructs the original save state before the menu module has evaluated. The original save constructor and reset, four compiler regressions, and ten runtime tests passed. [Chromium startup](reports/dec01-browser-engine-after-menu-save-cycle.json) [Compiler regressions](reports/dec01-menu-save-cycle-regressions.json)
+
+The original mixer stop path still requires verified VoiceNode layout and async task ownership, plus its lock wrappers. Sound cleanup also requires the original C++ atomic counter. The strict release check continues to fail before a playable browser build exists. [Mixer dependencies](reports/dec01-original-mixer-kill-frontier.json) [Release checks](reports/dec01-release-after-save-cycle.json)
+
 ## December 1 original actor storage
 
 The original VM recompile accepts the actor array import. It continues to reject two header factories because the installed original `vec2<int>` and `vec3<int>` providers lack or differ from the method instantiations required by this translation unit. The event body also references original actor deletion and the Loguru error-context type and formatter. Both event entry points remain unlinked. [Original VM probe](reports/dec01-original-vm-event-frontier.json)
