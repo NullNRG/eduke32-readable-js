@@ -11,7 +11,35 @@ are recorded in each generated source manifest. The compiler executable,
 sysroot contents, original source/header files and runtime/compiler helpers
 participate in build checkpoint fingerprints.
 
-On Linux, install Clang and the development headers for the captured target.
+### Linux (x86-64 Ubuntu 24.04)
+
+Install Node.js 24 and run these commands from the repository root:
+
+```bash
+bash tools/bootstrap_linux.sh --install-system
+source work/dependencies/linux-env.sh
+npm run compile:game -- --stop-after prepare
+npm run build:services
+npm run compile:game
+```
+
+The setup installs GNU Make, GCC and the native C/C++ headers, SDL2 development
+headers, and Clang 18 to match the Python libclang package. It installs the
+pinned Python dependencies in a virtual environment and activates Emscripten
+6.0.13 for the browser service build. It stores its tools under
+`work/dependencies`. Omit `--install-system` if the system packages are already
+available. Set `EDUKE32_EMSDK` before setup to reuse an existing SDK checkout.
+
+The preparation command verifies the Make-selected source inventory. The SDL
+service command builds the platform and audio backend. The full build still runs
+the strict game release gate, which currently fails on unresolved game code.
+
+For browser tests, run `"$PYTHON" -m playwright install --with-deps chromium`
+once. The Linux environment uses the system headers and does not need a downloaded
+Windows cross-compilation sysroot.
+
+### Windows
+
 On Windows, install a Windows-host Clang distribution such as LLVM-Mingw and
 provide a Linux header sysroot. `tools/bootstrap_linux_sysroot.py` reconstructs
 the Debian bookworm sysroot from package-index-verified packages. This sysroot

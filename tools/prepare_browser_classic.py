@@ -151,7 +151,7 @@ def main():
     if not (original/'GNUmakefile').is_file():
         restore_source_archive(ROOT/'input-source/eduke32-master.zip',original.parent,
             '495b988eb88a5f95256e30fe26c91d4fcbed2def5dd60a391512f05bce9dd097')
-    make=a.make or shutil.which('make') or shutil.which('mingw32-make')
+    make=(shutil.which(a.make) or a.make) if a.make else (shutil.which('make') or shutil.which('mingw32-make'))
     native=ROOT/'reports/native-engine-build.json'
     if not make and native.is_file():make=json.loads(native.read_text())['command']['executable']
     if not make or not Path(make).is_file():raise SystemExit('Provide GNU Make with --make')

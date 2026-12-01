@@ -7,7 +7,7 @@ SOURCE=ROOT/'runtime/native_services/sdl_services.c'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--emsdk',type=Path,default=ROOT/'work/dependencies/emsdk')
+    parser.add_argument('--emsdk',type=Path,default=os.environ.get('EDUKE32_EMSDK') or ROOT/'work/dependencies/emsdk')
     parser.add_argument('--out',type=Path,default=ROOT/'factory-output/browser-services')
     args=parser.parse_args();sdk=args.emsdk.resolve();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     compiler=sdk/'upstream/emscripten/emcc.py'

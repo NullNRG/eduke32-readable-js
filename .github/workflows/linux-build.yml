@@ -1,0 +1,41 @@
+name: Linux build smoke test
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/linux-build.yml'
+      - 'tools/**'
+      - 'dev-requirements.txt'
+      - 'package*.json'
+permissions:
+  contents: read
+jobs:
+  linux-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install the Linux toolchain
+        run: bash tools/bootstrap_linux.sh --install-system
+      - name: Prepare and parse original Make-selected source
+        run: |
+          source work/dependencies/linux-env.sh
+          npm run compile:game -- --stop-after semantic --max-units 1
+      - name: Lower an original C function
+        run: |
+          source work/dependencies/linux-env.sh
+          root=factory-output/browser-classic
+          "$PYTHON" tools/source_ast_to_js.py --root "$root/source-tree/eduke32-master" \
+            --compile-commands "$root/compile_commands.json" --source source/build/src/lz4.c \
+            --exact-filter --filter LZ4_versionNumber --out-dir "$RUNNER_TEMP/linux-source-smoke"
+          module="$RUNNER_TEMP/linux-source-smoke/source/build/src/lz4.c.mjs"
+          node --check "$module"
+          node --input-type=module -e 'const {LZ4_versionNumber}=await import(process.argv[1]); if(LZ4_versionNumber()<10000) throw Error("Original LZ4 version function returned an invalid value");' "$module"
+      - name: Build the SDL2 browser services
+        run: |
+          source work/dependencies/linux-env.sh
+          npm run build:services
