@@ -112,4 +112,55 @@ int main(){for(int n=-128;n<128;n++){int value=step(n);printf("%d %d\\n",value,o
                       + 'if(wrapped[1].child!==child||Object.getPrototypeOf(child)!==childPrototype)throw Error("Nested native alias/prototype changed");'
                       + 'console.log([value,owner_read()].join(" "));}')
     assert run(['node', runner]).splitlines() == expected
-print('PASS: 512 native/JS array results, original alias/prototype preserved, byte-identical provider upgrade, incompatible layouts/types/extents/prototype requirements rejected')
+    # The defining TU does not instantiate Vec::sum. The consumer calls
+    # that original method through nested records in the same native array.
+    (original / 'three.cpp').write_text('''#include "types.hpp"
+Wrap borrowed[4];
+extern "C" int owner_borrowed(Wrap *p) { return borrowed[1].child.x*3 + borrowed[2].child.y + (p==&borrowed[1]); }
+''')
+    (original / 'four.cpp').write_text('''#include "types.hpp"
+extern Wrap borrowed[4]; extern "C" int owner_borrowed(Wrap *);
+extern "C" int step_methods(int n) {
+    Wrap *ptr = &borrowed[1];
+    borrowed[1].child.x += n;
+    ptr->child.y -= 2;
+    borrowed[2] = *ptr;
+    borrowed[2].child.y++;
+    return owner_borrowed(ptr) + ptr->child.sum() + borrowed[2].child.sum()*11
+        + (ptr==&borrowed[1]) + (&borrowed[2]-ptr)*7;
+}
+''')
+    (original / 'main_methods.cpp').write_text('''#include <cstdio>
+extern "C" int step_methods(int);
+int main(){for(int n=-128;n<128;n++) printf("%d\\n",step_methods(n));}
+''')
+    run(['clang++', original / 'three.cpp', original / 'four.cpp',
+         original / 'main_methods.cpp', '-o', root / 'native_methods'])
+    expected = run([root / 'native_methods']).splitlines()
+    run([*compiler, '--source', 'three.cpp', '--out-dir', output])
+    index.write_text(json.dumps({'borrowed':'three.cpp','owner_borrowed':'three.cpp'}))
+    methods_dir = root/'method-consumer'
+    run([*compiler, '--source', 'four.cpp', '--out-dir', methods_dir,
+         '--project-symbols', index, '--import-root', output])
+    method_manifest=json.loads((methods_dir/'four.cpp.manifest.json').read_text())
+    assert method_manifest['blocked']==0,method_manifest
+    evidence=next(dep for dep in method_manifest['imports'] if dep['name']=='borrowed')
+    assert evidence.get('record_array_method_view'),evidence
+    borrowed_module=output/'three.cpp.mjs'
+    borrowed_owner=json.loads(borrowed_module.with_suffix('.manifest.json').read_text())
+    actual=next(row['object_storage'] for row in borrowed_owner['definitions'] if row['name']=='borrowed')
+    assert evidence['schema_sha256']!=actual['schema_sha256']
+    method_units={'three.cpp':{'manifest':borrowed_owner,'module':borrowed_module}}
+    assert storage_import_error(evidence,method_units) is None
+    wrong=copy.deepcopy(evidence);wrong['record_array_method_view']='invalid'
+    assert storage_import_error(wrong,method_units)
+    wrong=copy.deepcopy(evidence);wrong['native_nested_layout']['sha256']='0'*64
+    assert storage_import_error(wrong,method_units)
+    script=root/'run-methods.mjs'
+    script.write_text('import {step_methods} from '+json.dumps((methods_dir/'four.cpp.mjs').as_uri())
+                      +';import {borrowed} from '+json.dumps(borrowed_module.as_uri())
+                      +';const child=borrowed[1].child;'
+                      +'for(let n=-128;n<128;n++){console.log(step_methods(n));'
+                      +'if(borrowed[1].child!==child || child.sum!==undefined) throw Error("Changed original owner prototype");}')
+    assert run(['node',script]).splitlines()==expected
+print('PASS: 768 native/JS array results, including consumer-only nested methods and cross-TU pointer identity. Original storage and its prototype remained intact.')

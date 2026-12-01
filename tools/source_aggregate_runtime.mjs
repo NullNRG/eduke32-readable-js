@@ -380,6 +380,35 @@ const cByteRecordNDArray = (schema,dims,prototypes={},initializers=[],storage=nu
   return rows;
 };
 
+// A consuming TU can instantiate additional authored methods on a trivial
+// record. Attach its prototypes to a view while keeping the owner's bytes.
+const cBorrowedRecordArrays = new WeakMap();
+const cBorrowRecordArray = (owner, schema, dims, prototypes) => {
+  const key=JSON.stringify({schema,dims});
+  let views=cBorrowedRecordArrays.get(owner);
+  if(views?.has(key))return views.get(key);
+  const original=owner?.[Symbol.for('source-first.byte-record-array-layout/1')];
+  if(!original)throw new TypeError('Record array method view requires original Clang storage');
+  const storage=JSON.parse(original);
+  const native=record=>{
+    if(record.projection)throw new TypeError('Record array method view cannot replace a nontrivial object');
+    const {prototype,fields,...layout}=record;
+    return {...layout,fields:Object.fromEntries(Object.entries(fields).map(([name,field])=>{
+      const {byteRecord,recordArray,...shape}=field;
+      if(byteRecord)shape.byteRecord=native(byteRecord);
+      if(recordArray)shape.recordArray=native(recordArray);
+      return [name,shape];
+    }))};
+  };
+  if(JSON.stringify(storage.dims)!==JSON.stringify(dims)||
+     JSON.stringify(native(storage.schema))!==JSON.stringify(native(schema)))
+    throw new TypeError('Record array method view differs from its original Clang layout');
+  const view=cByteRecordNDArray(schema,dims,prototypes,[],owner[cByteRecordArrayStorage]);
+  if(!views){views=new Map();cBorrowedRecordArrays.set(owner,views);}
+  views.set(key,view);
+  return view;
+};
+
 // Typed casts create views over original bytes, never detached struct copies.
 const cRecordPointerViews = (()=>{
   const key=Symbol.for('source-first.record-pointer-views/1');

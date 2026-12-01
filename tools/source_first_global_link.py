@@ -143,7 +143,9 @@ def storage_import_error(dependency,units,*,export_reader=exported_names):
             return 'private record array cannot cross original translation-unit ownership'
         metadata=rows[0].get('object_storage',{})
         if (metadata.get('abi')!='source-byte-record-array/1' or dependency.get('stride')!=metadata.get('stride') or
-                dependency.get('schema_sha256')!=metadata.get('schema_sha256') and not compatible_record_array_storage(dependency,metadata)):
+                (dependency.get('record_array_method_view') is not None or
+                 dependency.get('schema_sha256')!=metadata.get('schema_sha256')) and
+                not compatible_record_array_storage(dependency,metadata)):
             return 'record array provider lacks identical contiguous Clang storage'
         dimensions=dependency.get('dimensions',[]);actual=metadata.get('dimensions',[])
         if len(dimensions)!=len(actual) or any(a is not None and a!=b for a,b in zip(dimensions,actual)):

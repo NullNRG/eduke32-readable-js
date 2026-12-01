@@ -10,6 +10,12 @@ from source_record_data_access import layout_contract, LAYOUT_ABI, physical_sche
 DATA_VIEW_ABI = 'source-native-record-array-data-view/1'
 NESTED_LAYOUT_ABI = 'source-native-record-array-layout/2'
 NESTED_VIEW_ABI = 'source-native-record-array-data-view/2'
+METHOD_VIEW_ABI = 'source-native-record-array-method-view/1'
+
+
+def supports_method_view(schema):
+    return not schema.get('projection') and all(supports_method_view(field[key])
+        for field in schema.get('fields',{}).values() for key in ('byteRecord','recordArray') if key in field)
 
 def needs_prototype(schema):
     return bool(schema.get('prototype') or any(needs_prototype(field[key])
@@ -21,6 +27,7 @@ def metadata(schema):
               'native_nested_layout': {'abi':NESTED_LAYOUT_ABI,
                 'sha256':hashlib.sha256(json.dumps(physical_schema(schema),sort_keys=True).encode()).hexdigest()}}
     if not needs_prototype(schema):result['record_array_nested_data_view']=NESTED_VIEW_ABI
+    if supports_method_view(schema):result['record_array_method_view_storage']=METHOD_VIEW_ABI
     if not schema.get('prototype'):
         result['record_array_data_view'] = DATA_VIEW_ABI
     return result
@@ -28,7 +35,13 @@ def metadata(schema):
 
 def compatible(dependency, provider):
     if 'record_array_nested_data_view' in dependency and dependency['record_array_nested_data_view']!=NESTED_VIEW_ABI:return False
-    nested=dependency.get('record_array_nested_data_view') == NESTED_VIEW_ABI
+    method_view=dependency.get('record_array_method_view')
+    if method_view is not None:
+        if method_view!=METHOD_VIEW_ABI or provider.get('record_array_method_view_storage')!=METHOD_VIEW_ABI:
+            return False
+        if any(not isinstance(n,int) or n<1 for n in dependency.get('dimensions',[])):
+            return False
+    nested=method_view is not None or dependency.get('record_array_nested_data_view') == NESTED_VIEW_ABI
     if not nested and dependency.get('record_array_data_view') != DATA_VIEW_ABI:
         return False
     # Array bounds are verified independently by the linker; aliases with

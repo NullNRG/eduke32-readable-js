@@ -18,7 +18,8 @@ from source_runtime_helpers import embedded as embedded_runtime
 from source_record_pointer_identity import identities as record_pointer_identities, pointer_identity
 from source_included_implementations import included_implementation_bytes
 from source_record_data_access import layout_contract as record_field_layout, field_access_contract
-from source_record_array_storage import metadata as record_array_storage_metadata
+from source_record_array_storage import (metadata as record_array_storage_metadata,
+    METHOD_VIEW_ABI)
 from source_record_layout_extraction import extract as extract_record_layouts, REVISION as RECORD_LAYOUT_REVISION
 from source_terminal_pointer_steps import plan as terminal_pointer_steps, plan_body_tail as terminal_body_pointer_steps
 from source_deferred_pointer_limits import plan as deferred_pointer_limits
@@ -1464,6 +1465,12 @@ class Emit:
                     raise Unsupported('global storage binding collides with original symbol: '+cell['name'])
                 self.used_global_cells.add(cell['name'])
                 return cell['binding']+'().value'
+            method_view=getattr(self,'external_record_array_views',{}).get(decl.get('id'))
+            if method_view:
+                schema=method_view['recordArray']
+                return (f'cBorrowRecordArray({js_ident(decl["name"])}, '
+                        f'{json.dumps(schema,sort_keys=True)}, {json.dumps(method_view["dims"])}, '
+                        f'{self.byte_record_prototypes(schema)})')
             if decl.get('kind')=='VarDecl' and decl.get('id') in self.static_member_refs:
                 return self.static_member_refs[decl['id']]
             if decl.get('kind')=='EnumConstantDecl':
@@ -6153,6 +6160,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em.lexical_local_ids=local_ids
         em.external_global_cells={};em.external_aggregate_globals=set();em.used_global_cells=set()
         external_pointer_arrays={}
+        em.external_record_array_views={}
         em.global_address_cells={}
         em.static_source_owners=source_owners
         em.static_source_signature_owners=source_signature_owners
@@ -6213,7 +6221,16 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                     if existing.get('object_storage',{}).get('abi')=='source-byte-record-array/1':
                         raise Unsupported('sizeof/alignof record layout: '+element)
                     raise Unsupported('private array storage requires verified owner ABI: '+refname)
-                if array_metadata:external_pointer_arrays[refname]={**array_metadata,'consumer_source':source_rel}
+                if array_metadata:
+                    external_pointer_arrays[refname]={**array_metadata,'consumer_source':source_rel}
+                    if (array_metadata['abi']=='source-byte-record-array/1' and
+                            all(extent is not None for extent in array_metadata['dimensions']) and
+                            not array_metadata.get('record_array_nested_data_view') and
+                            array_metadata.get('record_array_method_view_storage')==METHOD_VIEW_ABI):
+                        shape=aggregate_type_schema(qual(decl),global_storage_records,aliases,record_layouts,
+                            allow_pointer_storage=True,enum_types=enum_types)
+                        em.external_record_array_views[refid]=shape
+                        external_pointer_arrays[refname]['record_array_method_view']=METHOD_VIEW_ABI
                 record_address=addressable_record_global(decl,global_storage_records,aliases,record_layouts,enum_types,addressable_classes)
                 if mutable_scalar_global(decl,aliases,enum_types) or record_address:
                     em.external_global_cells[refid]=storage_metadata(decl,refname)
@@ -7848,7 +7865,7 @@ const cStackAlloc = amount => {
                       +'const cStaticReference = resolve => ({ __cReference:true, __cDeferredReference:true, resolve, get value() { return resolve().value; }, set value(value) { resolve().value=value; } });\n'
                       +emit_primitive_references()) if any(helper in body for helper in ('cRef(', 'cArrayRef(', 'cRecordObject(', 'cObjectFieldRef(', 'cStaticReference(')) else ''
     span_helpers=(HERE/'tools/source_pointer_span_runtime.mjs').read_text(encoding='utf-8')+'\n' if 'cxxPointerSpan(' in body else ''
-    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cEncodePointerUnionRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cNativeArray(', 'cRecordArrayByteAddress(')) else ''
+    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cEncodePointerUnionRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cNativeArray(', 'cRecordArrayByteAddress(', 'cBorrowRecordArray(')) else ''
     # Embedded helpers have dependencies too: record references call
     # cPointerElementRef, and aggregate record views call cPointer. Selecting
     # helpers from original function bodies alone stranded those bindings.
