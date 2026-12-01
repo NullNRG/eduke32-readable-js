@@ -696,6 +696,11 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
             while base in aliases and base not in seen:
                 seen.add(base)
                 base = clean_type(aliases[base])
+            # Clang retains the elaborated spelling even after desugaring a
+            # self-tag typedef. Only a verified fixed enum scalar may use it.
+            enum_storage=aliases.get(base.removeprefix('enum ')) if base.startswith('enum ') else None
+            if enum_storage in native:
+                base=enum_storage
             if large_view and not (has_outer_indirection(base, '*') or
                                    base in native and not dims and not field.get('isBitfield')):
                 # A large projection exposes proved scalar and pointer slots.

@@ -226,6 +226,12 @@ def recover_type_aliases(ast):
             else:ty=node.get('type',{})
             desugared=ty.get('desugaredQualType') or ty.get('qualType')
             if not desugared or desugared==name:continue
+            # A tag typedef's elaborated spelling aliases the enum declaration
+            # itself. It must not compete with the tag's underlying ABI type.
+            if kind(node)=='TypedefDecl' and desugared=='enum '+name and any(
+                    kind(child)=='EnumType' and child.get('decl',{}).get('name')==name
+                    for child in descendants(node)):
+                continue
             if name in aliases and aliases[name]!=desugared:ambiguous.add(name)
             else:aliases[name]=desugared
     return {name:typ for name,typ in aliases.items() if name not in ambiguous}

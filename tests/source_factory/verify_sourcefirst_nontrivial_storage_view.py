@@ -24,14 +24,17 @@ struct Counter {
 };
 struct Node {};
 template<typename T> struct Pending {T*head;int stamp;Pending():head(nullptr),stamp(41){};};
-struct Outer {Counter counter;unsigned flags;short samples[3];Pending<Node> pending;};
+typedef enum State : signed char { Idle=-7, Active=13 } State;
+struct Outer {Counter counter;unsigned flags;short samples[3];Pending<Node> pending;State state;};
 ''')
     (root/'unit.cpp').write_text('''#include "state.hpp"
 extern "C" int modify(Outer*p,int n){
  p->counter.value+=n;p->flags^=(unsigned)(n*37);
  p->samples[n%3]=(short)(p->samples[n%3]+n*11);
  p->pending.stamp+=n*3;
- return p->counter.value+(int)p->flags+p->samples[0]+p->samples[1]+p->samples[2]+p->pending.stamp;
+ int oldState=p->state;
+ p->state=(n%2)?Active:Idle;
+ return p->counter.value+(int)p->flags+p->samples[0]+p->samples[1]+p->samples[2]+p->pending.stamp+oldState;
 }
 extern "C" int copy_value(Outer*p){Outer x=*p;return x.counter.value;}
 extern "C" int make_local(){Outer x;return x.counter.value;}
@@ -44,7 +47,7 @@ extern "C" int modify(Outer*,int);
 void bytes(const Outer&x){const unsigned char*p=(const unsigned char*)&x;
  for(unsigned i=0;i<sizeof(x);i++)printf("%02x",p[i]);}
 int main(){for(int n=0;n<256;n++){
- Outer x;x.counter.value=n*3-17;x.flags=n*71;x.samples[0]=2;x.samples[1]=-7;x.samples[2]=29;
+ Outer x;x.counter.value=n*3-17;x.flags=n*71;x.samples[0]=2;x.samples[1]=-7;x.samples[2]=29;x.state=(n%2)?Idle:Active;
  bytes(x);int result=modify(&x,n);printf(",%d,",result);bytes(x);printf("\\n");}}
 ''')
     exe=root/'oracle.exe'
