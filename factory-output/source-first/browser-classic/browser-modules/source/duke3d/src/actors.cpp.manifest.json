@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\actors.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1,
-  "emitted": 1,
+  "found": 4,
+  "emitted": 4,
   "blocked": 0,
   "definitions": [
     {
@@ -72,6 +72,83 @@
       "physical_source": "source/duke3d/src/actors.cpp",
       "source_references": [],
       "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "SpriteTracerData",
+      "source_name": "SpriteTracerData",
+      "kind": "CXXRecordDecl",
+      "line": 3420,
+      "original_type": "",
+      "linkage": "external",
+      "source_references": [],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "VM_HaveEvent__header_59649c4ec63c",
+      "source_name": "VM_HaveEvent",
+      "kind": "FunctionDecl",
+      "line": 44,
+      "original_type": "int (const int)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/actors.cpp",
+        "preprocessor_sha256": "841734cc1a0dd4ff9803188f9d3f3eb983b7bad0d34a3e6121cffdd4b6970911",
+        "mangled_name": "_ZL12VM_HaveEventi",
+        "original_type": "int (const int)",
+        "source_name": "VM_HaveEvent",
+        "source_offset": 1580,
+        "body_sha256": "fb1c8b4c7684d31bb84b5920b66f9fc132d4aeaaf20867a63047e3ad26eec371",
+        "original_definition": {
+          "source_header": "source/duke3d/src/gameexec.h",
+          "source_offset": 1580,
+          "source_line": 44,
+          "header_sha256": "eb26c4cff6f60e236bf4c33fd1ef0c2a2415e442a03fc8b184a7353d787106e6"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/gameexec.h",
+        "source_offset": 1580,
+        "source_line": 44,
+        "header_sha256": "eb26c4cff6f60e236bf4c33fd1ef0c2a2415e442a03fc8b184a7353d787106e6"
+      },
+      "physical_source": "source/duke3d/src/gameexec.h",
+      "source_references": [
+        "apScriptEvents"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "apScriptEvents"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "block_deletesprite",
+      "source_name": "block_deletesprite",
+      "kind": "VarDecl",
+      "line": 783,
+      "original_type": "int",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/actors.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_14f28ae14cb6c4eab34e859f",
+        "abi": "source-global-cell/2",
+        "original_type": "int"
+      },
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
@@ -198,7 +275,14 @@
     }
   ],
   "header_inline_filter": null,
-  "storage_exports": [],
+  "storage_exports": [
+    {
+      "name": "block_deletesprite",
+      "binding": "__cxx_global_cell_14f28ae14cb6c4eab34e859f",
+      "abi": "source-global-cell/2",
+      "original_type": "int"
+    }
+  ],
   "private_storage_exports": [],
   "module_fragments": [
     {
@@ -214,6 +298,31 @@
       "imports": [],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "df8e522e685b5bacc8a78eb4586556f5bf8d5729beb5768e892e79051cd36823"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_actors_cpp_58c5f08dd93c.mjs",
+      "sha256": "58c5f08dd93c678e997353e23f5c73edccf5341c834ac4858a10ab4e980c27aa",
+      "original_source": "source/duke3d/src/actors.cpp",
+      "exports": [
+        "SpriteTracerData",
+        "VM_HaveEvent__header_59649c4ec63c",
+        "block_deletesprite"
+      ],
+      "reexports": [
+        "SpriteTracerData",
+        "VM_HaveEvent__header_59649c4ec63c",
+        "block_deletesprite",
+        "__cxx_global_cell_14f28ae14cb6c4eab34e859f"
+      ],
+      "imports": [
+        {
+          "name": "apScriptEvents",
+          "from": "source/duke3d/src/gameexec.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "053c138674e295fce2d8f04747703a385208f9cff3c8514ed90fb595a6056998"
     }
   ]
 }

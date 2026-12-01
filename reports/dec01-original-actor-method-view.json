@@ -6,14 +6,22 @@
   "checks": [
     "original Build vec2<int>::operator+ produced (21, 30)",
     "a write through the new view reached the owner and the original overlapping union member",
-    "the owner and consumer vector views encoded to the same LP64 address"
+    "the owner and consumer vector views encoded to the same LP64 address",
+    "the original event presence function observed a null and non-null value in every script event slot",
+    "the original deletion guard retained live owner storage",
+    "the original tracer constructor zeroed all six fields"
   ],
   "original_vm_execution_verified": false,
   "gameplay_verified": false,
   "inputs": {
-    "work/verify_original_actor_method_view.mjs": "c1bfffc8232659b1423137ba49f88756a0eb0c109004a63df64bf79e506e3a9d",
+    "work/verify_original_actor_method_view.mjs": "c3da914c62b4ca35be7a505e5e6b1549c9784b0c028bfd6a305550bd84d7e4d0",
     "tools/source_aggregate_runtime.mjs": "297a42f46c206028a6ee24d038356216262ab0e0e89b03d8339c5836a2cbb0a7",
     "factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/global.cpp.mjs": "48eeaebe32fe8ed466673e923772fa06cce1a8ca393cb136fd97405bd68afed6",
-    "factory-output/source-first/browser-classic/browser-modules/source/build/src/clip.cpp.mjs": "1cb49d4be0c94aa23e4461c429f1e738a198cf8876037dc6feea64bdce8a0766"
-  }
+    "factory-output/source-first/browser-classic/browser-modules/source/build/src/clip.cpp.mjs": "1cb49d4be0c94aa23e4461c429f1e738a198cf8876037dc6feea64bdce8a0766",
+    "factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/actors.cpp.mjs": "f2d0ae1d5c4fd4691c7d1e4e881ab5fbc53c4637bcb2be655c561bf3e47ad041",
+    "factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_actors_cpp_58c5f08dd93c.mjs": "58c5f08dd93c678e997353e23f5c73edccf5341c834ac4858a10ab4e980c27aa",
+    "factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/gameexec.cpp.mjs": "b8dcfcd56a92d68a45cbc897de7a5241fe81b0e7034925d6c1bb5adae984915a"
+  },
+  "original_event_slots_tested": 164,
+  "original_sprite_deletion_verified": false
 }

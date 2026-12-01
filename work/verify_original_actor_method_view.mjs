@@ -34,6 +34,30 @@ try {
   assert.equal(sourceAddressSpace.encode(lhs), sourceAddressSpace.encode(original.xy));
   assert.equal(actor.length, 16384);
   console.log('Original actor storage, nested vec2 operator+, union alias and LP64 address passed.');
+
+  const actors = await import(new URL('source/duke3d/src/actors.cpp.mjs', base));
+  const { apScriptEvents } = await import(new URL('source/duke3d/src/gameexec.cpp.mjs', base));
+  const hasEvent = actors.VM_HaveEvent__header_59649c4ec63c;
+  for (let event = 0; event < apScriptEvents.length; event++) {
+    const previous = apScriptEvents[event];
+    try {
+      apScriptEvents[event] = 0n;
+      assert.equal(hasEvent(event), 0);
+      apScriptEvents[event] = 3n;
+      assert.equal(hasEvent(event), 1);
+    } finally {
+      apScriptEvents[event] = previous;
+    }
+  }
+  const deletionGuard = actors.__cxx_global_cell_14f28ae14cb6c4eab34e859f();
+  assert.equal(actors.block_deletesprite, 0);
+  deletionGuard.value = 1;
+  assert.equal(actors.block_deletesprite, 1);
+  deletionGuard.value = 0;
+  const tracer = new actors.SpriteTracerData();
+  assert.deepEqual([tracer.x, tracer.y, tracer.z, tracer.xVel, tracer.yVel, tracer.zVel], [0,0,0,0,0,0]);
+  console.log(`Original actor deletion support passed for ${apScriptEvents.length} event slots, the deletion guard, and tracer initialization.`);
 } finally {
   release();
+  runtime.close();
 }
