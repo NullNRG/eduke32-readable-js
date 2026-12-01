@@ -1,0 +1,48 @@
+{
+  "source": "source/audiolib/src/drivers.cpp",
+  "requested": [
+    "SoundDriver_PCM_Lock",
+    "SoundDriver_PCM_Unlock"
+  ],
+  "requested_resolved": {
+    "SoundDriver_PCM_Lock": false,
+    "SoundDriver_PCM_Unlock": false
+  },
+  "requested_export_bindings": {
+    "SoundDriver_PCM_Lock": [],
+    "SoundDriver_PCM_Unlock": []
+  },
+  "requested_still_unlinked": [
+    "SoundDriver_PCM_Lock",
+    "SoundDriver_PCM_Unlock"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_audiolib_src_drivers.cpp/reachable-6bd351362c3283c8/source/audiolib/src/drivers.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "<anonymous>",
+      "reason": "ambiguous/overloaded source definitions require type-qualified JS identifiers",
+      "dependencies": []
+    },
+    {
+      "name": "SoundDrivers",
+      "reason": "static pointer initializer requires a proven original source address: ImplicitCastExpr int (*)()",
+      "dependencies": []
+    },
+    {
+      "name": "SoundDriver_PCM_Lock",
+      "reason": "unlinked identifiers: SoundDrivers",
+      "dependencies": [
+        "SoundDrivers"
+      ]
+    },
+    {
+      "name": "SoundDriver_PCM_Unlock",
+      "reason": "unlinked identifiers: SoundDrivers",
+      "dependencies": [
+        "SoundDrivers"
+      ]
+    }
+  ],
+  "installed_closed_definitions": 1,
+  "original_gameplay_verified": false
+}
