@@ -1,0 +1,53 @@
+{
+  "source": "source/duke3d/src/sounds.cpp",
+  "requested": [
+    "S_StopEnvSound"
+  ],
+  "requested_resolved": {
+    "S_StopEnvSound": false
+  },
+  "requested_export_bindings": {
+    "S_StopEnvSound": []
+  },
+  "requested_still_unlinked": [
+    "S_StopEnvSound"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_sounds.cpp/reachable-62597c01d58ef159/source/duke3d/src/sounds.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "freeSlotReadIndex",
+      "reason": "unlinked identifiers: __cxx_record_atomic_aa344d5dcb6da060",
+      "dependencies": [
+        "__cxx_record_atomic_aa344d5dcb6da060"
+      ]
+    },
+    {
+      "name": "S_Cleanup",
+      "reason": "unlinked identifiers: freeSlotReadIndex",
+      "dependencies": [
+        "freeSlotReadIndex"
+      ]
+    },
+    {
+      "name": "S_StopEnvSound",
+      "reason": "unlinked identifiers: S_Cleanup",
+      "dependencies": [
+        "S_Cleanup"
+      ]
+    },
+    {
+      "name": "FX_StopSound__header_9eebd504816d",
+      "reason": "unlinked identifiers: MV_Kill",
+      "dependencies": [
+        "MV_Kill"
+      ]
+    },
+    {
+      "name": "__cxx_record_atomic_aa344d5dcb6da060",
+      "reason": "C++ inheritance requires a source-level inheritance lowering pass",
+      "dependencies": []
+    }
+  ],
+  "installed_closed_definitions": 3,
+  "original_gameplay_verified": false
+}

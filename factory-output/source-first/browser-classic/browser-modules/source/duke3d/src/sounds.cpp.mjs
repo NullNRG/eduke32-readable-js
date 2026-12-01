@@ -5,3 +5,6 @@ export { ACCESSCARD____header_global_3b8ec1594c196385, ACCESSSWITCH2____header_g
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { G_GetLogoFlags__header_26835414235c, VM_HaveEvent__header_271c78e13dbb } from "./_source_legacy_sounds_cpp_fb28ea20c9b5.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { FX_CheckMVErr__header_233871245baf, FX_SetErrorCode__header_a12cfef2df41, FX_SoundValidAndActive__header_1a861f674efe } from "./_source_legacy_sounds_cpp_0b58489a04af.mjs";
