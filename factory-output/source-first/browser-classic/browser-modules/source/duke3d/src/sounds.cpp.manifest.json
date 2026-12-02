@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sounds.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 844,
-  "emitted": 844,
+  "found": 845,
+  "emitted": 845,
   "blocked": 0,
   "definitions": [
     {
@@ -26262,6 +26262,42 @@
         "MV_VoicePlaying"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "S_ClearSoundLocks",
+      "source_name": "S_ClearSoundLocks",
+      "kind": "FunctionDecl",
+      "line": 1196,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [
+        "g_highestSoundIdx",
+        "g_sounds",
+        "rts_lumplockbyte"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_highestSoundIdx",
+          "binding": "__cxx_global_cell_ee31083067930f45ce0bf187",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sounds",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "g_highestSoundIdx",
+        "g_sounds",
+        "rts_lumplockbyte"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -29047,6 +29083,42 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "fe60f3a21c2027a2c73764d534c54fe0a00013c6f89f919b3e08ade0d885701c"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sounds_cpp_7557a2e9b024.mjs",
+      "sha256": "7557a2e9b024f48d38c3f34ee28d2f32236bf54019cd8205d6046b2f20b15ecc",
+      "original_source": "source/duke3d/src/sounds.cpp",
+      "exports": [
+        "S_ClearSoundLocks"
+      ],
+      "reexports": [
+        "S_ClearSoundLocks"
+      ],
+      "imports": [
+        {
+          "name": "g_highestSoundIdx",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ee31083067930f45ce0bf187",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sounds",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        },
+        {
+          "name": "rts_lumplockbyte",
+          "from": "source/duke3d/src/rts.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "83b52ea4835c7bbd0c782635ec1ad5a925c4ddd336fab0fb4a9911182dfaa38a"
     }
   ]
 }

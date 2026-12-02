@@ -8,3 +8,6 @@ export { G_GetLogoFlags__header_26835414235c, VM_HaveEvent__header_271c78e13dbb 
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { FX_CheckMVErr__header_233871245baf, FX_SetErrorCode__header_a12cfef2df41, FX_SoundValidAndActive__header_1a861f674efe } from "./_source_legacy_sounds_cpp_0b58489a04af.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { S_ClearSoundLocks } from "./_source_legacy_sounds_cpp_7557a2e9b024.mjs";
