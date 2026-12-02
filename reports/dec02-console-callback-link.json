@@ -1,0 +1,86 @@
+{
+  "source": "source/duke3d/src/osdfuncs.cpp",
+  "requested": [
+    "dukeConsoleGetColumnWidth",
+    "dukeConsoleGetRowHeight",
+    "dukeConsoleClearBackground",
+    "dukeConsolePrintChar",
+    "dukeConsolePrintString",
+    "dukeConsolePrintCursor"
+  ],
+  "requested_resolved": {
+    "dukeConsoleGetColumnWidth": true,
+    "dukeConsoleGetRowHeight": true,
+    "dukeConsoleClearBackground": true,
+    "dukeConsolePrintChar": false,
+    "dukeConsolePrintString": false,
+    "dukeConsolePrintCursor": false
+  },
+  "requested_export_bindings": {
+    "dukeConsoleGetColumnWidth": [
+      "dukeConsoleGetColumnWidth"
+    ],
+    "dukeConsoleGetRowHeight": [
+      "dukeConsoleGetRowHeight"
+    ],
+    "dukeConsoleClearBackground": [
+      "dukeConsoleClearBackground"
+    ],
+    "dukeConsolePrintChar": [],
+    "dukeConsolePrintString": [],
+    "dukeConsolePrintCursor": []
+  },
+  "requested_still_unlinked": [
+    "dukeConsolePrintChar",
+    "dukeConsolePrintString",
+    "dukeConsolePrintCursor"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_osdfuncs.cpp/reachable-60f10cac8f6102af/source/duke3d/src/osdfuncs.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "dukeConsolePrintChar",
+      "reason": "unlinked identifiers: rotatesprite_fs__header_1b9992fe4311",
+      "dependencies": [
+        "rotatesprite_fs__header_1b9992fe4311"
+      ]
+    },
+    {
+      "name": "dukeConsolePrintString",
+      "reason": "unlinked identifiers: rotatesprite_fs__header_1b9992fe4311",
+      "dependencies": [
+        "rotatesprite_fs__header_1b9992fe4311"
+      ]
+    },
+    {
+      "name": "dukeConsolePrintCursor",
+      "reason": "unlinked identifiers: BGetTime__header_71123973dd9e, rotatesprite_fs__header_1b9992fe4311",
+      "dependencies": [
+        "BGetTime__header_71123973dd9e",
+        "rotatesprite_fs__header_1b9992fe4311"
+      ]
+    },
+    {
+      "name": "dukeConsoleOnShowCallback",
+      "reason": "unlinked identifiers: G_UpdateScreenArea",
+      "dependencies": [
+        "G_UpdateScreenArea"
+      ]
+    },
+    {
+      "name": "rotatesprite_fs__header_1b9992fe4311",
+      "reason": "unlinked identifiers: rotatesprite_",
+      "dependencies": [
+        "rotatesprite_"
+      ]
+    },
+    {
+      "name": "BGetTime__header_71123973dd9e",
+      "reason": "unlinked identifiers: ClockTicks",
+      "dependencies": [
+        "ClockTicks"
+      ]
+    }
+  ],
+  "installed_closed_definitions": 788,
+  "original_gameplay_verified": false
+}

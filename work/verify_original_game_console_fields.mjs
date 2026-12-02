@@ -18,7 +18,30 @@ try {
   assert.equal(scale.value, 1);
   scale.value = 1.5;
   assert.equal(osd.osdscale, 1.5);
-  console.log('Original console tile and spacing checks passed for 128 characters. Scale storage is shared.');
+  const engine = await import(new URL('source/build/src/engine.cpp.mjs', base));
+  const glyph = engine.tilesiz[first + 32];
+  glyph.x = 7;
+  glyph.y = 8;
+  const reciprocal = osd.__cxx_global_cell_675a671ba8b11019fd9494af();
+  const roundedEven = value => value % 1 === 0.5 ? (Math.floor(value) + 1) & ~1 : Math.round(value);
+  for (const ratio of [0.5, 1, 1.5]) {
+    reciprocal.value = ratio;
+    for (let pixels = 0; pixels < 256; pixels++) {
+      assert.equal(osd.dukeConsoleGetColumnWidth(pixels), roundedEven(Math.trunc(pixels / 7) * ratio));
+      assert.equal(osd.dukeConsoleGetRowHeight(pixels), roundedEven(Math.trunc(pixels / 9) * ratio));
+    }
+  }
+  const { sourceAddressSpace } = await import('../tools/source_address_runtime.mjs');
+  const platform = await import(new URL('source/build/src/sdlayer.cpp.mjs', base));
+  const frame = new Uint8Array(128).fill(0x55);
+  platform.__cxx_global_cell_f0c9c3446e396d6353338d7e().value = sourceAddressSpace.encode(frame);
+  platform.__cxx_global_cell_56606cfee73eb8d6c7d57541().value = 8;
+  engine.__cxx_global_cell_ce636929c03d679219ea2982().value = 16;
+  engine.editorcolors[16] = 0;
+  osd.dukeConsoleClearBackground(0, 0);
+  assert.deepEqual(frame.slice(0, 112), new Uint8Array(112));
+  assert.deepEqual(frame.slice(112), new Uint8Array(16).fill(0x55));
+  console.log('Original console lookup, 1,536 dimension comparisons and bounded framebuffer clear passed.');
 } finally {
   release();
   runtime.close();
