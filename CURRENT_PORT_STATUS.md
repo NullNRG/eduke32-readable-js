@@ -2,6 +2,12 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+## December 2 packed sprite interpolation storage
+
+The compiler now runs the selected original constructors for packed static arrays in their owning bytes on first use. Delegating constructors preserve the receiver, and calls on the original packed subobject no longer impose standalone alignment. The installed EDuke32 sprite constructor placed and initialized `ClockTicks` at byte 36 of the original 52-byte record. The native-versus-Node and Chromium regression suite passed for full, filtered, and indirect compilation. Reproduce the original constructor check with `node work/verify_original_sprite_static_constructors.mjs`. [Chromium engine startup](reports/dec02-engine-after-packed-sprite-constructors.json)
+
+The original renderer recompile advances past static array construction. It still stops at the later aggregate assignment in `dorotatesprite`, so `rotatesprite_` remains unlinked. Original menu-to-gameplay startup has yet to pass the release gate. [Renderer dependencies](reports/dec02-rotatesprite-after-packed-construction.json) [Release check](reports/dec02-release-after-packed-sprite-constructors.json)
+
 ## December 2 game startup providers
 
 The current JavaScript checkpoint links and executes four more original functions called by `app_main`: sound lock cleanup and console width, height, and background clearing. The local checks covered both sound lock tables, 1,536 dimension cases, and exact framebuffer bounds. Chromium still passes original Build startup. [Runtime evidence](reports/dec02-browser-engine-after-console-callbacks.json)

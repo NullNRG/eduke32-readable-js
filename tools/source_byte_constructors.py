@@ -39,9 +39,21 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
             if child:visit(child,scope)
     for tree in ast:visit(tree)
     def record_for(name):
-        choices=records.get(name,[])
-        identities={(r.get('id'),r.get('loc',{}).get('offset')) for r in choices}
-        return choices[0] if len(identities)==1 else None
+        choices=list({(r.get('id'),r.get('loc',{}).get('offset')):r
+            for r in records.get(name,[])}.values())
+        if len(choices)<2:return choices[0] if choices else None
+        def constructors(record):
+            return [ctor for ctor in record.get('inner',[]) if ctor.get('kind')=='CXXConstructorDecl']
+        # Filters and the complete same TU dump can repeat a definition
+        # under different process-local Clang IDs. Join only when they share
+        # a physical declaration and an exact constructor ABI.
+        def origins(record):
+            return {(item['source_header'],record['loc']['offset'],item['mangled_name'])
+                for ctor in constructors(record) if ctor.get('mangledName') and (item:=proof(record,ctor))}
+        if not set.intersection(*(origins(record) for record in choices)):return None
+        return max(choices,key=lambda record:(id(record) in full_records,
+            sum(any(item.get('kind')=='CompoundStmt' for item in ctor.get('inner',[]))
+                for ctor in constructors(record))))
     files=None
     def proof(record,ctor):
         nonlocal files
@@ -99,13 +111,20 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
         this={'kind':'CXXThisExpr','type':{'qualType':name+' *'}}
         statements=[];active.add(key)
         try:
-            for init in ctor.get('inner',[]):
-                if init.get('kind')!='CXXCtorInitializer':continue
+            initializers=[node for node in ctor.get('inner',[]) if node.get('kind')=='CXXCtorInitializer']
+            for init in initializers:
                 values=init.get('inner',[])
                 if len(values)!=1:return None
                 value=values[0]
-                if init.get('delegatingInit'):return None
-                if init.get('baseInit'):
+                if init.get('delegatingInit'):
+                    # A delegate initializes the same original receiver. Its
+                    # body and member/base initializers must complete before
+                    # the delegating body can observe the original fields.
+                    target=normalize(spelling({'type':init['delegatingInit']}),aliases)
+                    if len(initializers)!=1 or target!=name or value.get('kind')!='CXXConstructExpr':
+                        return None
+                    destination=copy.deepcopy(this)
+                elif init.get('baseInit'):
                     bases=schema.get('bases',[])
                     if len(bases)!=1 or bases[0]['offset']!=0:return None
                     target=normalize(spelling({'type':init['baseInit']}),aliases)
@@ -121,7 +140,15 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
                         if not field.get('hasInClassInitializer') or len(defaults)!=1:return None
                         value=defaults[0]
                 if value.get('kind')=='CXXConstructExpr':
-                    child=plan(target,value.get('ctorType',{}).get('qualType',''))
+                    nested_ctor=value.get('ctorType',{}).get('qualType','')
+                    nested=record_for(target)
+                    if (not init.get('delegatingInit') and not value.get('inner')
+                            and not value.get('zeroing') and nested_ctor in ('void ()','void () noexcept')
+                            and nested and nested['definitionData'].get('defaultCtor',{}).get('trivial') is True):
+                        # Default initialization of a trivial subobject does
+                        # not write its storage. Its enclosing lifetime owns it.
+                        continue
+                    child=plan(target,nested_ctor)
                     if not child:return None
                     statements.append({'kind':'SourceByteConstructInPlaceExpr','helper':child['name'],
                         'inner':[destination,*copy.deepcopy(value.get('inner',[]))]})
@@ -148,6 +175,28 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
         finally:active.remove(key)
     for candidate in candidates:
         for node in walk(candidate):
+            if (candidate.get('kind')=='FunctionDecl' and node.get('kind')=='VarDecl'
+                    and node.get('storageClass')=='static' and not node.get('tls')):
+                node.pop('_source_byte_static_array_constructor',None)
+                extent=re.fullmatch(r'([^\[\]]+)\s*\[(\d+)\]',spelling(node))
+                initializers=[child for child in node.get('inner',[]) if child.get('kind')=='CXXConstructExpr']
+                if extent and len(initializers)==len(node.get('inner',[]))==1:
+                    construct=initializers[0]
+                    count=int(extent[2])
+                    name=normalize(extent[1].strip(),aliases)
+                    record=record_for(name);schema=views.get(name,{}).get('byte_schema')
+                    traits=record.get('definitionData',{}) if record else {}
+                    signature=construct.get('ctorType',{}).get('qualType','')
+                    if (schema and 1<=count<=1000000 and schema['size']*count<=268435456
+                            and not construct.get('inner') and function_type_parts(signature)==('void', [])
+                            and traits.get('defaultCtor',{}).get('nonTrivial') is True
+                            and traits.get('dtor',{}).get('trivial') is True
+                            and len(schema['fields'])==sum(child.get('kind')=='FieldDecl' for child in record.get('inner',[]))):
+                        helper=plan(name,signature)
+                        if helper:
+                            node['_source_byte_static_array_constructor']={
+                                'name':helper['name'],'record_name':name,'schema':schema,'count':count}
+                continue
             if node.get('kind')!='CXXNewExpr' or node.get('isArray') or node.get('isPlacement'):continue
             values=node.get('inner',[])
             if len(values)!=1 or values[0].get('kind')!='CXXConstructExpr':continue
@@ -172,5 +221,6 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
                     if node.get('kind')=='SourceByteConstructInPlaceExpr':retain(node['helper'])
     for candidate in candidates:
         for node in walk(candidate):
-            if node.get('_source_byte_constructor_call'):retain(node['_source_byte_constructor_call']['name'])
+            for key in ('_source_byte_constructor_call','_source_byte_static_array_constructor'):
+                if key in node:retain(node[key]['name'])
     return [h for h in helpers.values() if h['name'] in selected],native_classes

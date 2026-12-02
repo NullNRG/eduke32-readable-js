@@ -94,8 +94,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\oct29-browser-startup-leaf-project\\source\\build\\src\\engine.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 820,
-  "emitted": 818,
+  "found": 825,
+  "emitted": 823,
   "blocked": 2,
   "definitions": [
     {
@@ -33885,6 +33885,742 @@
         "yax_getneighborsect"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_ctor_3134190d4cfdf8cc0eaa",
+      "source_name": "__source_byte_ctor_3134190d4cfdf8cc0eaa",
+      "kind": "FunctionDecl",
+      "line": 23,
+      "original_type": "void (ClockTicks *)",
+      "linkage": "internal",
+      "original_byte_constructor": {
+        "abi": "source-byte-constructor/1",
+        "source_header": "source/build/include/clockticks.hpp",
+        "source_offset": 598,
+        "source_line": 23,
+        "header_sha256": "29b89c8c60b90cc515db25e00c212b981298cccf4c1d6678b0ed943ac2e0db1f",
+        "mangled_name": "_ZN10ClockTicksC1Ev",
+        "original_type": "void ()",
+        "original_ast_kind": "CXXConstructorDecl",
+        "implicit": false,
+        "translation_unit": "source/build/src/engine.cpp",
+        "destruction": "clang-trivial",
+        "copy_semantics_granted": false,
+        "receiver_schema": {
+          "size": 16,
+          "align": 8,
+          "union": false,
+          "fields": {
+            "wholeTicks": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "ticksS32": {
+              "offset": 8,
+              "native": "BigInt64Array",
+              "size": 8
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": false
+        }
+      },
+      "physical_source": "source/build/include/clockticks.hpp",
+      "source_references": [
+        "__source_byte_ctor_8f2976896be85687caef"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_ctor_8f2976896be85687caef",
+      "source_name": "__source_byte_ctor_8f2976896be85687caef",
+      "kind": "FunctionDecl",
+      "line": 25,
+      "original_type": "void (ClockTicks *, const int32_t, const uint32_t)",
+      "linkage": "internal",
+      "original_byte_constructor": {
+        "abi": "source-byte-constructor/1",
+        "source_header": "source/build/include/clockticks.hpp",
+        "source_offset": 701,
+        "source_line": 25,
+        "header_sha256": "29b89c8c60b90cc515db25e00c212b981298cccf4c1d6678b0ed943ac2e0db1f",
+        "mangled_name": "_ZN10ClockTicksC1Eij",
+        "original_type": "void (const int32_t, const uint32_t)",
+        "original_ast_kind": "CXXConstructorDecl",
+        "implicit": false,
+        "translation_unit": "source/build/src/engine.cpp",
+        "destruction": "clang-trivial",
+        "copy_semantics_granted": false,
+        "receiver_schema": {
+          "size": 16,
+          "align": 8,
+          "union": false,
+          "fields": {
+            "wholeTicks": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "ticksS32": {
+              "offset": 8,
+              "native": "BigInt64Array",
+              "size": 8
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": false
+        }
+      },
+      "physical_source": "source/build/include/clockticks.hpp",
+      "source_references": [
+        "__source_byte_method_set_99ec1772afcb75c5f040"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_ctor_fe93580455878c39fce7",
+      "source_name": "__source_byte_ctor_fe93580455878c39fce7",
+      "kind": "FunctionDecl",
+      "line": null,
+      "original_type": "void (sm *)",
+      "linkage": "internal",
+      "original_byte_constructor": {
+        "abi": "source-byte-constructor/1",
+        "source_header": "source/build/src/engine.cpp",
+        "source_offset": 262422,
+        "source_line": 7886,
+        "header_sha256": "50eabed8f9c6826cce08ad970ff7ac63b45cf94fabb535e03ba31c705b16cec2",
+        "mangled_name": "_ZZL14dorotatespriteiiissacihhiiiiiEN2smC1Ev",
+        "original_type": "void () noexcept(false)",
+        "original_ast_kind": "CXXConstructorDecl",
+        "implicit": true,
+        "translation_unit": "source/build/src/engine.cpp",
+        "destruction": "clang-trivial",
+        "copy_semantics_granted": false,
+        "receiver_schema": {
+          "size": 52,
+          "align": 1,
+          "union": false,
+          "fields": {
+            "lerp": {
+              "offset": 0,
+              "byteRecord": {
+                "size": 16,
+                "align": 4,
+                "union": false,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 16,
+                      "align": 4,
+                      "union": true,
+                      "fields": {
+                        "__cxx_anonymous_0": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 16,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "x": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "y": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "z": {
+                                "offset": 8,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "a": {
+                                "offset": 12,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        },
+                        "__cxx_anonymous_1": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 16,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "d": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "u": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "v": {
+                                "offset": 8,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "w": {
+                                "offset": 12,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        },
+                        "xyz": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 12,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "__cxx_anonymous_0": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 12,
+                                  "align": 4,
+                                  "union": true,
+                                  "fields": {
+                                    "__cxx_anonymous_0": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 12,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "x": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "y": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "z": {
+                                            "offset": 8,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    },
+                                    "__cxx_anonymous_1": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 12,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "d": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "u": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "v": {
+                                            "offset": 8,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    },
+                                    "xy": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 8,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "x": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "y": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "projection": true,
+                                  "overlaps": true
+                                }
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": true
+                          }
+                        },
+                        "xy": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 8,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "x": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "y": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "projection": true,
+                      "overlaps": true
+                    }
+                  }
+                },
+                "arrayAlign": 1,
+                "projection": true,
+                "overlaps": true
+              }
+            },
+            "goal": {
+              "offset": 16,
+              "byteRecord": {
+                "size": 16,
+                "align": 4,
+                "union": false,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 16,
+                      "align": 4,
+                      "union": true,
+                      "fields": {
+                        "__cxx_anonymous_0": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 16,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "x": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "y": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "z": {
+                                "offset": 8,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "a": {
+                                "offset": 12,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        },
+                        "__cxx_anonymous_1": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 16,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "d": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "u": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "v": {
+                                "offset": 8,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "w": {
+                                "offset": 12,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        },
+                        "xyz": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 12,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "__cxx_anonymous_0": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 12,
+                                  "align": 4,
+                                  "union": true,
+                                  "fields": {
+                                    "__cxx_anonymous_0": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 12,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "x": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "y": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "z": {
+                                            "offset": 8,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    },
+                                    "__cxx_anonymous_1": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 12,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "d": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "u": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "v": {
+                                            "offset": 8,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    },
+                                    "xy": {
+                                      "offset": 0,
+                                      "byteRecord": {
+                                        "size": 8,
+                                        "align": 4,
+                                        "union": false,
+                                        "fields": {
+                                          "x": {
+                                            "offset": 0,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          },
+                                          "y": {
+                                            "offset": 4,
+                                            "native": "Int32Array",
+                                            "size": 4
+                                          }
+                                        },
+                                        "arrayAlign": 1,
+                                        "projection": true,
+                                        "overlaps": false
+                                      }
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "projection": true,
+                                  "overlaps": true
+                                }
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": true
+                          }
+                        },
+                        "xy": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 8,
+                            "align": 4,
+                            "union": false,
+                            "fields": {
+                              "x": {
+                                "offset": 0,
+                                "native": "Int32Array",
+                                "size": 4
+                              },
+                              "y": {
+                                "offset": 4,
+                                "native": "Int32Array",
+                                "size": 4
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "projection": true,
+                            "overlaps": false
+                          }
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "projection": true,
+                      "overlaps": true
+                    }
+                  }
+                },
+                "arrayAlign": 1,
+                "projection": true,
+                "overlaps": true
+              }
+            },
+            "picnum": {
+              "offset": 32,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "flags": {
+              "offset": 34,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "clock": {
+              "offset": 36,
+              "byteRecord": {
+                "size": 16,
+                "align": 8,
+                "union": false,
+                "fields": {
+                  "wholeTicks": {
+                    "offset": 0,
+                    "native": "Int32Array",
+                    "size": 4
+                  },
+                  "ticksS32": {
+                    "offset": 8,
+                    "native": "BigInt64Array",
+                    "size": 8
+                  }
+                },
+                "arrayAlign": 1,
+                "projection": true,
+                "overlaps": false
+              }
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": true
+        }
+      },
+      "physical_source": "source/build/src/engine.cpp",
+      "source_references": [
+        "__source_byte_ctor_3134190d4cfdf8cc0eaa"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_method_set_99ec1772afcb75c5f040",
+      "source_name": "__source_byte_method_set_99ec1772afcb75c5f040",
+      "kind": "FunctionDecl",
+      "line": 36,
+      "original_type": "int64_t (ClockTicks *, const int32_t, const uint16_t)",
+      "linkage": "internal",
+      "original_byte_method": {
+        "source_header": "source/build/include/clockticks.hpp",
+        "source_offset": 1166,
+        "source_line": 36,
+        "header_sha256": "29b89c8c60b90cc515db25e00c212b981298cccf4c1d6678b0ed943ac2e0db1f",
+        "mangled_name": "_ZN10ClockTicks3setEit",
+        "original_type": "int64_t (const int32_t, const uint16_t)",
+        "original_name": "set",
+        "original_ast_kind": "CXXMethodDecl",
+        "translation_unit": "source/build/src/engine.cpp",
+        "abi": "source-byte-instance-method/1",
+        "receiver_schema": {
+          "size": 16,
+          "align": 8,
+          "union": false,
+          "fields": {
+            "wholeTicks": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "ticksS32": {
+              "offset": 8,
+              "native": "BigInt64Array",
+              "size": 8
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": false
+        },
+        "receiver_schema_sha256": "2d7bcd615cc6f49fbb691569166e24e8102c6f1302dadfae2f7c1f6ce8129278",
+        "method_type": "int64_t (const int32_t, const uint16_t)"
+      },
+      "physical_source": "source/build/include/clockticks.hpp",
+      "source_references": [
+        "__source_byte_method_update_e6998b0ae8aa326e2b0e"
+      ],
+      "non_odr_static_constants": [
+        {
+          "value": 65535,
+          "type": "unsigned long",
+          "name": "FRACTION_16_MASK",
+          "source_header": "source/build/include/clockticks.hpp",
+          "class_offset": 573,
+          "member_offset": 5465
+        }
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_method_update_e6998b0ae8aa326e2b0e",
+      "source_name": "__source_byte_method_update_e6998b0ae8aa326e2b0e",
+      "kind": "FunctionDecl",
+      "line": 152,
+      "original_type": "void (ClockTicks *)",
+      "linkage": "internal",
+      "original_byte_method": {
+        "source_header": "source/build/include/clockticks.hpp",
+        "source_offset": 5524,
+        "source_line": 152,
+        "header_sha256": "29b89c8c60b90cc515db25e00c212b981298cccf4c1d6678b0ed943ac2e0db1f",
+        "mangled_name": "_ZN10ClockTicks6updateEv",
+        "original_type": "void ()",
+        "original_name": "update",
+        "original_ast_kind": "CXXMethodDecl",
+        "translation_unit": "source/build/src/engine.cpp",
+        "abi": "source-byte-instance-method/1",
+        "receiver_schema": {
+          "size": 16,
+          "align": 8,
+          "union": false,
+          "fields": {
+            "wholeTicks": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "ticksS32": {
+              "offset": 8,
+              "native": "BigInt64Array",
+              "size": 8
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": false
+        },
+        "receiver_schema_sha256": "2d7bcd615cc6f49fbb691569166e24e8102c6f1302dadfae2f7c1f6ce8129278",
+        "method_type": "void ()"
+      },
+      "physical_source": "source/build/include/clockticks.hpp",
+      "source_references": [],
+      "non_odr_static_constants": [
+        {
+          "value": 18446744073709486080,
+          "type": "unsigned long",
+          "name": "VALUE_MASK",
+          "source_header": "source/build/include/clockticks.hpp",
+          "class_offset": 573,
+          "member_offset": 5231
+        }
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
     }
   ],
   "imports": [
@@ -61886,6 +62622,90 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "17c6d12f08bfc960dca91ebbf5e8ea2a1e6503e89bb52f6d9d799c6f22de7b9c"
+    },
+    {
+      "module": "source/build/src/_source_legacy_engine_cpp_be48d252218b.mjs",
+      "sha256": "be48d252218b6c7eda1ca12ae7eea9214ac54a92445ad0638e75f7174f47e7c8",
+      "original_source": "source/build/src/engine.cpp",
+      "exports": [
+        "__source_byte_ctor_3134190d4cfdf8cc0eaa",
+        "__source_byte_ctor_8f2976896be85687caef",
+        "__source_byte_ctor_fe93580455878c39fce7",
+        "__source_byte_method_set_99ec1772afcb75c5f040",
+        "__source_byte_method_update_e6998b0ae8aa326e2b0e"
+      ],
+      "reexports": [
+        "__source_byte_ctor_3134190d4cfdf8cc0eaa",
+        "__source_byte_ctor_8f2976896be85687caef",
+        "__source_byte_ctor_fe93580455878c39fce7",
+        "__source_byte_method_set_99ec1772afcb75c5f040",
+        "__source_byte_method_update_e6998b0ae8aa326e2b0e"
+      ],
+      "imports": [
+        {
+          "name": "animateoffs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "globalorientation",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ea54eab8067004e04507e160",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "picanm",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 5,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861",
+          "original_type": "picanm_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "rottile",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "0f7bc4fb06da8ca46e93126e3f22b6f048f0a6d6eabc9eb807b8df4537a6fc2a",
+          "original_type": "rottile_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "0f7bc4fb06da8ca46e93126e3f22b6f048f0a6d6eabc9eb807b8df4537a6fc2a"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "0f7bc4fb06da8ca46e93126e3f22b6f048f0a6d6eabc9eb807b8df4537a6fc2a"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/engine.cpp"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "37d404b876d72882c432856894cf4cfc8f842161d632c7f40d8ffe8173e9ce1a"
     }
   ],
   "superseded_module_fragments": [

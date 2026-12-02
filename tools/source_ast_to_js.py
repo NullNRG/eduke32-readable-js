@@ -1964,8 +1964,13 @@ class Emit:
                     return self.call_expression(n,target+'.call',prefix_arguments=[receiver],argument_nodes=arguments)
             byte_call=n.get('_source_byte_method_call')
             if k=='CXXMemberCallExpr' and byte_call and kind(a[0])=='MemberExpr' and kids(a[0]) and self.raw_record_receiver(kids(a[0])[0],a[0].get('isArrow',False)):
-                receiver=self.expr(kids(a[0])[0])
-                receiver='cRecordObject(cRecordPointer('+receiver+', '+json.dumps(byte_call['receiver_schema'],sort_keys=True)+'))'
+                original_receiver=kids(a[0])[0]
+                receiver=self.expr(original_receiver)
+                # An in-place thunk already received an exact Clang view.
+                # Recasting its this to a pointer to a standalone class
+                # would give its packed subobject an invalid alignment.
+                if not (getattr(self,'byte_this_parameter',None) and kind(original_receiver)=='CXXThisExpr'):
+                    receiver='cRecordObject(cRecordPointer('+receiver+', '+json.dumps(byte_call['receiver_schema'],sort_keys=True)+'))'
                 target=byte_call['name']
                 self.used_byte_methods=getattr(self,'used_byte_methods',set())|{target}
                 return self.call_expression(n,target,prefix_arguments=[receiver],argument_nodes=byte_call['arguments'])
@@ -2999,8 +3004,21 @@ class Emit:
                     # The aggregate/byte-record emitter must separately prove
                     # every element's layout and lifetime. This gate does not
                     # grant unknown constructors or pointer ownership.
-                    value=global_initializer(n,self.enum_values,self.record_layouts,
-                        self.global_storage_records,self.type_aliases,self.enum_types,self)
+                    byte_array=n.get('_source_byte_static_array_constructor')
+                    if byte_array:
+                        helper=byte_array['name']
+                        count=byte_array['count']
+                        record=byte_array['schema']
+                        self.used_byte_methods=getattr(self,'used_byte_methods',set())|{helper}
+                        self.storage_constructor_nodes=getattr(self,'storage_constructor_nodes',set())|{id(a[0])}
+                        value=(f'(() => {{ const records = ({static_name} ??= cByteRecordNDArray('
+                            +json.dumps(record,sort_keys=True)
+                            +f', [{count}], {{}}, [], new Uint8Array({record["size"]*count}))); '
+                            +f'for (let index = 0; index < {count}; index++) {helper}(records[index]); return records; }})()')
+                        dynamic=True
+                    else:
+                        value=global_initializer(n,self.enum_values,self.record_layouts,
+                            self.global_storage_records,self.type_aliases,self.enum_types,self)
                     if dynamic:
                         guard=static_name+'__init'
                         self.static_locals[source_name]=static_name

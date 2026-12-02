@@ -483,6 +483,23 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
             if key in field_bindings and field_bindings[key]!=binding:ambiguous_fields.add(key)
             else:field_bindings[key]=binding
     for identity in ambiguous_fields:field_bindings.pop(identity,None)
+    def storage_declaration_shape(record):
+        # A projection borrows existing bytes and never supplies lifetime or
+        # method semantics. Filtered ASTs can omit instantiated special
+        # members on a record with the same original fields and layout.
+        traits=record.get('definitionData',{})
+        return (
+            record.get('kind'),record.get('tagUsed'),record.get('name'),
+            record.get('_source_record_qualified_name'),declaration_shape(record.get('bases',[])),
+            tuple(traits.get(key,False) for key in ('isPolymorphic','isStandardLayout','isTriviallyCopyable')),
+            [declaration_shape(child) if child.get('kind') not in ('RecordDecl','CXXRecordDecl')
+             else storage_declaration_shape(child)
+             for child in children(record) if child.get('kind') in ('FieldDecl','TemplateArgument')
+             or child.get('kind','').endswith('Attr')
+             or child.get('kind') in ('RecordDecl','CXXRecordDecl') and child.get('completeDefinition')],
+        )
+
+    identity_shape=storage_declaration_shape if storage_views else declaration_shape
     unique = {}
     for name,ids in names.items():
         ordered=sorted(ids)
@@ -492,7 +509,7 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
         # semantic shape remains ambiguous, including across namespaces.
         if (all(identity in physical_proofs for identity in ordered)
                 and len({physical_proofs[identity] for identity in ordered})==1
-                and all(declaration_shape(records[identity])==declaration_shape(records[ordered[0]])
+                and all(identity_shape(records[identity])==identity_shape(records[ordered[0]])
                         for identity in ordered[1:])):
             unique[name]=ordered[0]
     by_id_names = {}
