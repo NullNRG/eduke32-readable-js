@@ -1,0 +1,67 @@
+{
+  "source": "source/duke3d/src/osdfuncs.cpp",
+  "requested": [
+    "dukeConsoleClearBackground",
+    "dukeConsoleGetColumnWidth",
+    "dukeConsoleGetRowHeight"
+  ],
+  "requested_resolved": {
+    "dukeConsoleClearBackground": false,
+    "dukeConsoleGetColumnWidth": false,
+    "dukeConsoleGetRowHeight": false
+  },
+  "requested_lowered": {
+    "dukeConsoleClearBackground": true,
+    "dukeConsoleGetColumnWidth": true,
+    "dukeConsoleGetRowHeight": true
+  },
+  "requested_compiled": {
+    "dukeConsoleClearBackground": false,
+    "dukeConsoleGetColumnWidth": false,
+    "dukeConsoleGetRowHeight": false
+  },
+  "requested_still_unlinked": [
+    "dukeConsoleClearBackground",
+    "dukeConsoleGetColumnWidth",
+    "dukeConsoleGetRowHeight"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_osdfuncs.cpp/reachable-ea1611dcca7fb1b0/source/duke3d/src/osdfuncs.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "dukeConsoleGetColumnWidth",
+      "reason": "unlinked identifiers: Blrintf__header_a04b7f8e7d8c",
+      "dependencies": [
+        "Blrintf__header_a04b7f8e7d8c"
+      ]
+    },
+    {
+      "name": "dukeConsoleGetRowHeight",
+      "reason": "unlinked identifiers: Blrintf__header_a04b7f8e7d8c",
+      "dependencies": [
+        "Blrintf__header_a04b7f8e7d8c"
+      ]
+    },
+    {
+      "name": "dukeConsoleClearBackground",
+      "reason": "unlinked identifiers: Blrintf__header_a04b7f8e7d8c",
+      "dependencies": [
+        "Blrintf__header_a04b7f8e7d8c"
+      ]
+    },
+    {
+      "name": "Blrintf__header_a04b7f8e7d8c",
+      "reason": "unlinked identifiers: _mm_cvtss_si32, _mm_load_ss",
+      "dependencies": [
+        "_mm_cvtss_si32",
+        "_mm_load_ss"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "1257e779054a76f19c36c5e123b357baebcdcedc489755ca5c96e57557a42b4e",
+  "provider_index_sha256": "13fbb9e7832682497f06c28aea127d797548187eddac050a11ce12f7266923c5",
+  "query_limit": 14,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}
