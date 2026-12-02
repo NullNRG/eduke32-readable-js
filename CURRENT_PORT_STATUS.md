@@ -2,6 +2,12 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+## December 2 game startup providers
+
+The current JavaScript checkpoint links and executes four more original functions called by `app_main`: sound lock cleanup and console width, height, and background clearing. The local checks covered both sound lock tables, 1,536 dimension cases, and exact framebuffer bounds. Chromium still passes original Build startup. [Runtime evidence](reports/dec02-browser-engine-after-console-callbacks.json)
+
+The console text callbacks need `rotatesprite_`. The original renderer reaches a packed, function-static array in `dorotatesprite` whose nested `ClockTicks` class needs original layout, construction, and assignment semantics. The strict release gate still fails on unresolved startup and gameplay. [Renderer dependencies](reports/dec02-original-rotatesprite-frontier.json) [Release check](reports/dec02-release-after-console-callbacks.json)
+
 ## December 1 sound-first startup
 
 Chromium still executes original Build startup without page errors. The sound-first import now constructs the original save state before the menu module has evaluated. The original save constructor and reset, four compiler regressions, and ten runtime tests passed. [Chromium startup](reports/dec01-browser-engine-after-menu-save-cycle.json) [Compiler regressions](reports/dec01-menu-save-cycle-regressions.json)
