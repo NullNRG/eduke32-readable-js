@@ -12,19 +12,20 @@ import json
 import sys
 from pathlib import Path
 from verify_port_acceptance import evaluate
-from browser_classic_profile import selected_commands
+from browser_classic_profile import configured_build_root, selected_commands
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads(path.read_text()) if path.is_file() else None
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--root',type=Path,default=ROOT)
 parser.add_argument('--reports-root',type=Path)
-parser.add_argument('--build-root',type=Path,default=ROOT/'factory-output/source-first/autonomous')
+parser.add_argument('--build-root',type=Path)
 args=parser.parse_args()
 ROOT=args.root.resolve()
-commands=read(selected_commands(ROOT,args.build_root)) or []
+build=(args.build_root.resolve() if args.build_root else
+       configured_build_root(ROOT) or ROOT/'factory-output/source-first/autonomous')
+commands=read(selected_commands(ROOT,build)) or []
 expected=len({entry['file'] for entry in commands})
-build=args.build_root.resolve()
 recover=read(build/'automatic/recovery-report.json') or {}
 manifest=build/'globally-linked/global-recovery.json'
 link=read(manifest) or {}

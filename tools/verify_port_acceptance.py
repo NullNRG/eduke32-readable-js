@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from source_recovery_compare import read_json, snapshot_json, sha256, write_json
 from browser_service_contract import offline_runtime_verified
+from browser_classic_profile import configured_build_root, selected_commands
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ('app_main', 'engine-initialization', 'game-data-loading', 'menus',
@@ -32,8 +33,11 @@ def artifact_verified(artifact, root):
 
 def evaluate(root, reports_root=None, build_root=None):
     root = Path(root).resolve()
-    reports = Path(reports_root).resolve() if reports_root else root/'reports'
-    build = Path(build_root).resolve() if build_root else root/'factory-output/source-first/autonomous'
+    canonical = configured_build_root(root)
+    build = Path(build_root).resolve() if build_root else (
+        canonical or root/'factory-output/source-first/autonomous')
+    reports = Path(reports_root).resolve() if reports_root else (
+        build/'reports' if build == canonical else root/'reports')
     paths = {'source_inventory': reports/'source-files-current.json',
              'semantic_index': reports/'semantic-index.summary.json',
              'compile_report': build/'automatic/recovery-report.json',
@@ -51,7 +55,6 @@ def evaluate(root, reports_root=None, build_root=None):
                                   else 'recovery-regression.json')}
     snapshots = {key: snapshot_json(path) for key,path in paths.items()}
     data = {key: value[0] or {} for key,value in snapshots.items()}
-    from browser_classic_profile import selected_commands
     commands_path = selected_commands(root,build)
     commands = read_json(commands_path) or []
     selected = {entry['file'].replace('\\','/') for entry in commands}

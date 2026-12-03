@@ -104,6 +104,32 @@ class RecoveryComparison(unittest.TestCase):
 
 
 class PortAcceptance(unittest.TestCase):
+    def test_default_gates_use_the_configured_build_and_its_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            profile = root/'tools/browser_classic_profile.json'
+            profile.parent.mkdir()
+            profile.write_text(json.dumps({'format':'sourcefactory-browser-profile/1',
+                                            'build_root':'output/classic'}))
+            build = root/'output/classic'
+            (build/'reports').mkdir(parents=True)
+            commands = build/'compile_commands.json'
+            commands.write_text(json.dumps([{'file':'source/classic.cpp'}]))
+            (build/'build-profile.json').write_text(json.dumps({
+                'command_database':'output/classic/compile_commands.json',
+                'commands_sha256':sha256(commands),'selected_units':1}))
+            (build/'reports/source-files-current.json').write_text('{}')
+            result = evaluate(root)
+            self.assertEqual(Path(result['inputs']['source_inventory']['path']),
+                             build/'reports/source-files-current.json')
+            self.assertEqual(Path(result['inputs']['compile_report']['path']),
+                             build/'automatic/recovery-report.json')
+            self.assertFalse(result['original_game_playable_verified'])
+            process = subprocess.run([sys.executable, str(ROOT/'tools/source_first_game_gate.py'),
+                                      '--root', tmp],capture_output=True,text=True)
+            self.assertEqual(process.returncode,2,process.stderr)
+            self.assertEqual(json.loads(process.stdout)['original_make_selected_translation_units'],1)
+
     def test_empty_project_and_partial_state_produce_factual_failure_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = evaluate(tmp)

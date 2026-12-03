@@ -9,6 +9,20 @@ ROOT=Path(__file__).resolve().parents[1]
 PROFILE=ROOT/'tools/browser_classic_profile.json'
 def sha(data):return hashlib.sha256(data).hexdigest()
 
+def configured_build_root(root):
+    root = Path(root).resolve()
+    config = root / 'tools/browser_classic_profile.json'
+    if not config.is_file():
+        return None
+    profile = json.loads(config.read_text(encoding='utf-8'))
+    if profile.get('format') != 'sourcefactory-browser-profile/1':
+        raise ValueError('Unknown build profile')
+    build = (root / profile['build_root']).resolve()
+    if not build.is_relative_to(root) or build == root:
+        raise ValueError('Browser build root escapes the configured output tree')
+    return build
+
+
 def selected_commands(root,build):
     """One command database for compilation, recovery and acceptance."""
     metadata=Path(build)/'build-profile.json'
