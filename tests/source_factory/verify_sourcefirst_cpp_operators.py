@@ -34,6 +34,10 @@ with tempfile.TemporaryDirectory(prefix='eduke_source_ops_') as folder:
             assert 'operator_mix' in exported,manifest['definitions']
             ops=[e for e in manifest['definitions'] if e['source_name']=='operator|']
             assert len(ops)==2 and len({e['name'] for e in ops})==2 and all(e['status']=='source-first' for e in ops),ops
+            templates=[e for e in manifest['definitions'] if e['source_name']=='operator^'
+                       and '__template_' in e['name']]
+            assert len(templates)==2 and len({e['name'] for e in templates})==2
+            assert all(e['status']=='source-first' for e in templates),templates
         run(['node','--check',str(module)])
     (path/'driver.cpp').write_text('''#include <cstdio>
 extern "C" int operator_mix(int),member_ops(int),conversion_probe(int);

@@ -5734,6 +5734,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
     for n in candidates:
         name=n.get('name')
         if not name:continue
+        symbolic_operator=kind(n)=='FunctionDecl' and re.fullmatch(r'operator(?:\[\]|\(\)|[+*/%\-=&|^!<>~]+)',name)
         if kind(n)=='FunctionDecl' and allocation_symbol(n):
             symbol=allocation_symbol(n)
         elif id(n) in header_global_internal:
@@ -5757,9 +5758,9 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                       'template-args\0'+name+'\0'+qual(n)+'\0'+canonical)
             if id(n) in source_template_ids and n.get('storageClass')=='static':
                 identity=source_rel+'\0'+identity
-            symbol=js_ident(name)+'__template_'+hashlib.sha256(
-                identity.encode()).hexdigest()[:16]
-        elif kind(n)=='FunctionDecl' and re.fullmatch(r'operator(?:\[\]|\(\)|[+*/%\-=&|^!<>~]+)', name) is not None:
+            base=operator_js_symbol(name,qual(n)) if symbolic_operator else js_ident(name)
+            symbol=base+'__template_'+hashlib.sha256(identity.encode()).hexdigest()[:16]
+        elif symbolic_operator:
             if signatures[(name,qual(n))]!=1:continue
             try:symbol=operator_js_symbol(name,qual(n))
             except Unsupported:continue

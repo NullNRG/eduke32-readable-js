@@ -42,3 +42,6 @@ export { G_Cleanup, G_FatalEngineInitError } from "./_source_legacy_game_cpp_be9
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { FX_CheckMVErr__header_d57fb66bb209, FX_SetErrorCode__header_c6eb91badbc8, app_crashhandler } from "./_source_legacy_game_cpp_e8b9c32f7261.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { P_SetupMiscInputSettings, idle } from "./_source_legacy_game_cpp_07016920c8ba.mjs";

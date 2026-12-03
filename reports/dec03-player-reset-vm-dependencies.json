@@ -1,0 +1,54 @@
+{
+  "source": "source/duke3d/src/premap.cpp",
+  "requested": [
+    "P_ResetWeapons",
+    "P_ResetInventory"
+  ],
+  "requested_resolved": {
+    "P_ResetWeapons": false,
+    "P_ResetInventory": false
+  },
+  "requested_lowered": {
+    "P_ResetWeapons": true,
+    "P_ResetInventory": true
+  },
+  "requested_compiled": {
+    "P_ResetWeapons": false,
+    "P_ResetInventory": false
+  },
+  "requested_still_unlinked": [
+    "P_ResetWeapons",
+    "P_ResetInventory"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_premap.cpp/reachable-e6ce6b201677fdc5/source/duke3d/src/premap.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "P_ResetWeapons",
+      "reason": "unlinked identifiers: VM_OnEvent__header_3f38cdcba119",
+      "dependencies": [
+        "VM_OnEvent__header_3f38cdcba119"
+      ]
+    },
+    {
+      "name": "P_ResetInventory",
+      "reason": "unlinked identifiers: VM_OnEvent__header_3f38cdcba119",
+      "dependencies": [
+        "VM_OnEvent__header_3f38cdcba119"
+      ]
+    },
+    {
+      "name": "VM_OnEvent__header_3f38cdcba119",
+      "reason": "unlinked identifiers: VM_ExecuteEvent",
+      "dependencies": [
+        "VM_ExecuteEvent"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "ccfe29111bc4f636b0245cd60a3a095fc658001ebf4582cfdebf1a1238b86860",
+  "provider_index_sha256": "7baa0c1f767188595df9e7e9e003e87b7eb614223bb205f8067a2f3a3fbae80c",
+  "query_limit": 18,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

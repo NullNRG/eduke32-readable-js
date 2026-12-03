@@ -55,8 +55,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\game.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1022,
-  "emitted": 1022,
+  "found": 1024,
+  "emitted": 1024,
   "blocked": 0,
   "definitions": [
     {
@@ -32060,6 +32060,110 @@
         "CONTROL_DefineFlag"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "P_SetupMiscInputSettings",
+      "source_name": "P_SetupMiscInputSettings",
+      "kind": "FunctionDecl",
+      "line": 638,
+      "original_type": "void ()",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/game.cpp",
+        "preprocessor_sha256": "2c5ce5ca38fda424249be488ccf72399c190d4f49a78ac7411361e545da02568",
+        "mangled_name": "_ZL24P_SetupMiscInputSettingsv",
+        "original_type": "void ()",
+        "source_name": "P_SetupMiscInputSettings",
+        "source_offset": 20208,
+        "body_sha256": "dec080047efcf158e1a4f439fde429dba1240024b0f97c047a56f6270ea888f7",
+        "original_definition": {
+          "source_header": "source/duke3d/src/game.h",
+          "source_offset": 20208,
+          "source_line": 638,
+          "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/game.h",
+        "source_offset": 20208,
+        "source_line": 638,
+        "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+      },
+      "physical_source": "source/duke3d/src/game.h",
+      "source_references": [
+        "g_player",
+        "myconnectindex",
+        "ud"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "myconnectindex",
+          "binding": "__cxx_global_cell_04adffdeab684b9c52206917",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ud",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "g_player",
+        "myconnectindex",
+        "ud"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "idle",
+      "source_name": "idle",
+      "kind": "FunctionDecl",
+      "line": 88,
+      "original_type": "void (const int)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/game.cpp",
+        "preprocessor_sha256": "2c5ce5ca38fda424249be488ccf72399c190d4f49a78ac7411361e545da02568",
+        "mangled_name": "_ZL4idlei",
+        "original_type": "void (const int)",
+        "source_name": "idle",
+        "source_offset": 5750,
+        "body_sha256": "70e2b42b24376c118d75168bf81c5c3a3e15eaeb58fb2a7402d88fc5bec5fec2",
+        "original_definition": {
+          "source_header": "source/build/include/sdlayer.h",
+          "source_offset": 5750,
+          "source_line": 88,
+          "header_sha256": "fc4a6813691e6d53c83081b4554a7c4c53e970e875b72d0327bf69dad9cae84a"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/sdlayer.h",
+        "source_offset": 5750,
+        "source_line": 88,
+        "header_sha256": "fc4a6813691e6d53c83081b4554a7c4c53e970e875b72d0327bf69dad9cae84a"
+      },
+      "physical_source": "source/build/include/sdlayer.h",
+      "source_references": [
+        "nanosleep"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "nanosleep"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -45012,6 +45116,54 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "2d5300084cc7204d4de08bb5f2a2911b38958daaf157299d3d6c97a94aad67fa"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_game_cpp_07016920c8ba.mjs",
+      "sha256": "07016920c8badb1db440c6d134365182e9a1ecd9d71be6fc09edb897918e7243",
+      "original_source": "source/duke3d/src/game.cpp",
+      "exports": [
+        "P_SetupMiscInputSettings",
+        "idle"
+      ],
+      "reexports": [
+        "P_SetupMiscInputSettings",
+        "idle"
+      ],
+      "imports": [
+        {
+          "name": "g_player",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "myconnectindex",
+          "from": "source/build/src/mmulti.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_04adffdeab684b9c52206917",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "nanosleep",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "ud",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "9fd5e36ded4c1b177894dfeb04c04ee0a7b7e14e7445929331dab6a33f7e7cd5"
     }
   ],
   "superseded_module_fragments": [
