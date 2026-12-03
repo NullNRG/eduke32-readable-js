@@ -8,3 +8,9 @@ export { G_AddClipMap, G_AddDefModule, __cxx_record_GrowArray_ec8996144672420e, 
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { Paths_ParseXDGDesktopFilesFromGOG, check_file_exist, fnlist_clearnames, fnlist_getnames, getatoken } from "./_source_legacy_common_cpp_30af07d9231a.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { buildprint__template_f9afed7b2d797a38, buildprint_internal____header_0d70ed0a9bc6, buildprint_internal____template_06bbc3e7aeb4237a, buildprint_internal____template_3089e5552828c6be, buildprint_internal____template_39fe3f5b7ab98735, buildprint_internal____template_54bbd2ad456bc3f9, buildprint_internal____template_9483e8bfa4b0f995, buildprint_internal____template_9cca4853aa0439fc, buildprint_internal____template_d95fdda3969623ee, buildprint_internal____template_e578523b4edcf438 } from "./_source_legacy_common_cpp_f3b6ffe96625.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { COMMON_clearbackground, PrintBuildInfo, buildprintpiece__cxx_d7482732af7d, buildprintpiece__template_f17781d52482de20, divide__template_ba3592ae5cd0f0c1, divrhs__template_e6a545e349d7765b, ldist, logbase__template_ef39ddd0b1a25155, logbasenegative__template_7dfeaa46fcd63cf2 } from "./_source_legacy_common_cpp_73b8e671c186.mjs";

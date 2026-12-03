@@ -7,7 +7,7 @@ const runtime = new NativeRuntime({ memoryBytes: 16 << 20 });
 const release = (await import(new URL('browser-abi/libc_provider.mjs', base))).bindBrowserC(runtime);
 try {
   await import(new URL('source/build/src/engine.cpp.mjs', base));
-  const { P_SetupMiscInputSettings } = await import(new URL('source/duke3d/src/game.cpp.mjs', base));
+  const { P_SetupMiscInputSettings, idle } = await import(new URL('source/duke3d/src/game.cpp.mjs', base));
   const globals = await import(new URL('source/duke3d/src/global.cpp.mjs', base));
   const multiplayer = await import(new URL('source/build/src/mmulti.cpp.mjs', base));
   multiplayer.__cxx_global_cell_04adffdeab684b9c52206917().value = 0;
@@ -25,7 +25,9 @@ try {
     expected.set([aim, autoAim, weaponSwitch], 589);
     assert.deepEqual(storage, expected);
   }
-  console.log('Original player input synchronization updated exactly three native fields.');
+  idle(0);
+  idle(1);
+  console.log('Original input synchronization and Node idle timing passed.');
 } finally {
   release();
   runtime.close();

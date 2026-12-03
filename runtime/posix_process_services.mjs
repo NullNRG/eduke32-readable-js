@@ -21,10 +21,23 @@ export function createPosixProcessServices({heap,errnoLocation,raiseSignal}={}){
      fields.forEach((name,i)=>heap.write(Number(ptr)+32+i*8,'i64',BigInt(usage[name]??0)));
      return 0;
    },
-   nanosleep:(req,rem)=>{
-     heap.check(Number(req),16);
-     const sec=heap.read(Number(req),'i64'),ns=heap.read(Number(req)+8,'i64');
+   nanosleep:(req)=>{
+     let sec,ns;
+     if(req?.__cReference===true && req.__cPointer!==true){
+       // The source compiler can keep a stack timespec in a marked C
+       // aggregate and pass its lvalue instead of a runtime-heap address.
+       const duration=req.value;
+       if(duration?.[Symbol.for('source-first.original-record-storage/1')]!==true ||
+           typeof duration.tv_sec!=='bigint'||typeof duration.tv_nsec!=='bigint')return fail(14);
+       ({tv_sec:sec,tv_nsec:ns}=duration);
+     }else{
+       const address=Number(req);
+       heap.check(address,16);
+       sec=heap.read(address,'i64');
+       ns=heap.read(address+8,'i64');
+     }
      if(sec<0n||ns<0n||ns>=1000000000n)return fail(22);
+     if(sec===0n&&ns===0n)return 0;
      // Atomics.wait is expressly forbidden on the browser's main thread;
      // there is no synchronous host sleep there. Correct ENOSYS branch.
      if(typeof globalThis.process?.resourceUsage!=='function'||typeof Atomics.wait!=='function'||typeof SharedArrayBuffer==='undefined')return fail(38);
@@ -32,7 +45,7 @@ export function createPosixProcessServices({heap,errnoLocation,raiseSignal}={}){
      if(!Number.isFinite(ms)||ms>3600000)return fail(22);
      const buf=new Int32Array(new SharedArrayBuffer(4));
      Atomics.wait(buf,0,0,ms);
-     if(rem){heap.check(Number(rem),16);heap.memset(Number(rem),0,16);}
+     // The remaining-time argument is written only on interruption.
      return 0;
    },
    kill:(pid,sig)=>{

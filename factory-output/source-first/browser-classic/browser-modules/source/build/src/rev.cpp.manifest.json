@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\build\\src\\rev.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1,
-  "emitted": 1,
+  "found": 2,
+  "emitted": 2,
   "blocked": 0,
   "definitions": [
     {
@@ -74,6 +74,26 @@
       "external_reference_imports": [],
       "global_storage": {
         "binding": "__cxx_global_cell_552d0c90c43704c86f3ecf87",
+        "abi": "source-global-cell/2",
+        "original_type": "const char *"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "s_buildTimestamp",
+      "source_name": "s_buildTimestamp",
+      "kind": "VarDecl",
+      "line": 8,
+      "original_type": "const char *",
+      "linkage": "external",
+      "physical_source": "source/build/src/rev.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_f42b7bf492951f79b8f131ab",
         "abi": "source-global-cell/2",
         "original_type": "const char *"
       },
@@ -202,7 +222,30 @@
       "binding": "__cxx_global_cell_552d0c90c43704c86f3ecf87",
       "abi": "source-global-cell/2",
       "original_type": "const char *"
+    },
+    {
+      "name": "s_buildTimestamp",
+      "binding": "__cxx_global_cell_f42b7bf492951f79b8f131ab",
+      "abi": "source-global-cell/2",
+      "original_type": "const char *"
     }
   ],
-  "private_storage_exports": []
+  "private_storage_exports": [],
+  "module_fragments": [
+    {
+      "module": "source/build/src/_source_legacy_rev_cpp_d053f94eeaaf.mjs",
+      "sha256": "d053f94eeaafa294fd9724a39d6c4b7400f99bf1070e0edad4abe39cbd2cd5c1",
+      "original_source": "source/build/src/rev.cpp",
+      "exports": [
+        "s_buildTimestamp"
+      ],
+      "reexports": [
+        "s_buildTimestamp",
+        "__cxx_global_cell_f42b7bf492951f79b8f131ab"
+      ],
+      "imports": [],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "5821f75be4f8554a1f113331e82f82cb6839bedcbc85091618f8940b6cb1a6e4"
+    }
+  ]
 }
