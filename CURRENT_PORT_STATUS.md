@@ -1,6 +1,12 @@
-# Current EDuke32 JavaScript port status — December 1, 2026
+# Current EDuke32 JavaScript port status — December 3, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
+
+## December 3 startup and release checks
+
+The original `P_SetupMiscInputSettings` and `PrintBuildInfo` now link and execute. The player routine writes only the expected three fields on the original player record. The logger reads the live timestamp from the original `rev.cpp`. The compiler now emits unique JavaScript identifiers for specialized C++ operator templates, with 600 native comparison cases passing. The LP64 POSIX adapter takes the original `timespec` lvalue and the original `idle` routine passes its Node timing checks. [Build information linkage](reports/dec03-original-build-info-link.json) [Input settings and timing test](work/verify_original_player_input_setup.mjs)
+
+The original SDL event pump lowers, but its resize record needs a verified private address and the community callback has no linked implementation in this probe. The original game event wrapper depends on the event pump. The player reset routines both depend on the original CON event dispatcher. The strict release check still fails startup closure, reachable gameplay, and the offline artifact. [SDL event dependencies](reports/dec03-sdl-handleevents-frontier.json) [Player reset dependencies](reports/dec03-player-reset-vm-dependencies.json) [Strict release check](reports/dec03-current-release-acceptance.json)
 
 ## December 2 packed sprite interpolation storage
 

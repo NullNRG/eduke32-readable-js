@@ -1,0 +1,60 @@
+{
+  "source": "source/build/src/sdlayer.cpp",
+  "requested": [
+    "handleevents"
+  ],
+  "requested_resolved": {
+    "handleevents": false
+  },
+  "requested_lowered": {
+    "handleevents": true
+  },
+  "requested_compiled": {
+    "handleevents": false
+  },
+  "requested_still_unlinked": [
+    "handleevents"
+  ],
+  "blocked": [
+    {
+      "name": "handleevents_pollsdl",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "handleevents",
+      "reason": "unlinked identifiers: communityapiRunCallbacks",
+      "dependencies": [
+        "communityapiRunCallbacks"
+      ],
+      "affected_by_rejected_import": true
+    }
+  ],
+  "import_rejections": [
+    {
+      "name": "sdl_resize",
+      "provider": "source/build/src/sdlayer.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: sdl_resize",
+      "dependency": {
+        "name": "sdl_resize",
+        "binding": "__cxx_global_cell_e61e072c4925ef7b60d1b27c",
+        "abi": "source-global-cell/2",
+        "original_type": "vec2<int>",
+        "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+        "byte_record_native_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+        },
+        "from": "source/build/src/sdlayer.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    }
+  ],
+  "rejected_import_catalog": "factory-output/source-first/browser-classic/boot-probes/source_build_src_sdlayer.cpp/reachable-dae9b5a1d8ead07c/source/build/src/sdlayer.cpp.rejected-imports.json",
+  "compiler_runtime_input_sha256": "0254e176c3a0a446c12f29f79778715803049bbd9d67064844c6928c074b6bd2",
+  "probe_only": false,
+  "installed": false,
+  "original_gameplay_verified": false
+}
