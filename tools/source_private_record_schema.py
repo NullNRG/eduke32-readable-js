@@ -15,7 +15,9 @@ def private_record_schema_compatible(schema):
 
     Pointer bytes may not overlap ANY other leaf, including a numeric union
     alternative. Such type-punning needs a separate verified pointer ABI.
-    Arrays, bitfields, class prototypes and inferred/invalid extents stay out.
+    A compiler-generated template prototype can decorate an otherwise
+    eligible view. The owner keeps that prototype and the linker compares the
+    entire schema. Arrays, bitfields and nontrivial projections stay out.
     """
     leaves=[];seen=set();count=0
     def integer(value):return type(value) is int
@@ -25,7 +27,12 @@ def private_record_schema_compatible(schema):
         if count>4096 or depth>16 or not isinstance(record,dict) or id(record) in seen:return False
         seen.add(id(record))
         try:
-            if set(record)-{'size','align','arrayAlign','fields','union','overlaps'}:return False
+            if set(record)-{'size','align','arrayAlign','fields','union','overlaps','prototype'}:return False
+            if 'prototype' in record:
+                prototype=record['prototype']
+                if (not isinstance(prototype,str) or
+                        not re.fullmatch(r'__cxx_record_[A-Za-z_]\w*_[0-9a-f]{16}',prototype)):
+                    return False
             size=record.get('size');alignment=record.get('align')
             if (not integer(size) or size<1 or size>1048576 or not integer(alignment)
                     or alignment<1 or alignment&(alignment-1) or size%alignment):return False

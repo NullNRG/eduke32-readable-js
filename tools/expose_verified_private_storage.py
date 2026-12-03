@@ -55,7 +55,7 @@ def expose(manifest_path,target,names,report_path):
             # Verify the exact constructor, byte store and pointer registry.
             blocks=(helpers[:helpers.index('const cPointerArray =')].strip(),
                     helpers[helpers.index('const cByteArrayMember ='):helpers.index('const cByteRecordArrayStorage =')].strip(),
-                    helpers[helpers.index('const cZeroAggregate ='):].strip())
+                    helpers[helpers.index('function cZeroAggregate('):].strip())
             if any(block not in existing or block not in generated for block in blocks):
                 raise ValueError('Original record storage runtime differs: '+name)
         # Verify the scalar narrowing helper too, when the factory uses one.
