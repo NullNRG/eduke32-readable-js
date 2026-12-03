@@ -61,8 +61,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\build\\src\\communityapi.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 5,
-  "emitted": 5,
+  "found": 7,
+  "emitted": 7,
   "blocked": 0,
   "definitions": [
     {
@@ -188,6 +188,72 @@
       "physical_source": "source/build/src/communityapi.cpp",
       "source_references": [
         "Voidwrap_Steam_SetRichPresence__header_global_2c82f3d8f9e65e3e",
+        "steamworks_enabled"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1579ba6e487199dacdaf9391",
+          "owner_source": "source/build/src/communityapi.cpp",
+          "original_type": "bool",
+          "name": "steamworks_enabled",
+          "consumer_source": "source/build/src/communityapi.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "steamworks_enabled"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "Voidwrap_Steam_RunCallbacks__header_global_9f5ef894913c3931",
+      "source_name": "Voidwrap_Steam_RunCallbacks",
+      "kind": "VarDecl",
+      "line": 39,
+      "original_type": "void (*)()",
+      "linkage": "internal",
+      "header_global_definition": {
+        "source_header": "source/voidwrap/include/voidwrap_steam.h",
+        "source_offset": 1193,
+        "source_line": 39,
+        "translation_unit": "source/build/src/communityapi.cpp",
+        "clang_decl_id": "0x20f03211058",
+        "redeclaration_chain": [
+          "0x20f03211058"
+        ],
+        "linkage": "internal",
+        "definition_rule": "namespace-scope-non-extern-storage",
+        "scope_evidence": "nonlocal-native-mangling",
+        "clang_initializer_kind": null,
+        "physical_origin_proof": "unique-original-header-identifier-byte-offset",
+        "source_kind": "header"
+      },
+      "physical_source": "source/voidwrap/include/voidwrap_steam.h",
+      "source_references": [],
+      "external_reference_imports": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_4f77f3483046f50e6dcd19f1",
+        "owner_source": "source/build/src/communityapi.cpp",
+        "original_type": "void (*)()"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "communityapiRunCallbacks",
+      "source_name": "communityapiRunCallbacks",
+      "kind": "FunctionDecl",
+      "line": 122,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/build/src/communityapi.cpp",
+      "source_references": [
+        "Voidwrap_Steam_RunCallbacks__header_global_9f5ef894913c3931",
         "steamworks_enabled"
       ],
       "external_reference_imports": [],
@@ -404,6 +470,13 @@
       "binding": "__cxx_private_cell_273dc370d4333d04dac99e62",
       "owner_source": "source/build/src/communityapi.cpp",
       "original_type": "void (*)(const char *, const char *)"
+    },
+    {
+      "name": "Voidwrap_Steam_RunCallbacks__header_global_9f5ef894913c3931",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_4f77f3483046f50e6dcd19f1",
+      "owner_source": "source/build/src/communityapi.cpp",
+      "original_type": "void (*)()"
     }
   ],
   "module_fragments": [
@@ -454,6 +527,34 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "9bd4601ac1cc3d11c911918a9a91823389394a19da36861180435ac565ae1be4"
+    },
+    {
+      "module": "source/build/src/_source_legacy_communityapi_cpp_293c3e3a2a0f.mjs",
+      "sha256": "293c3e3a2a0fc1a9e0bbfb4d95390ef9ece7acbae98b71fb5d9e345441854fce",
+      "original_source": "source/build/src/communityapi.cpp",
+      "exports": [
+        "Voidwrap_Steam_RunCallbacks__header_global_9f5ef894913c3931",
+        "communityapiRunCallbacks"
+      ],
+      "reexports": [
+        "Voidwrap_Steam_RunCallbacks__header_global_9f5ef894913c3931",
+        "communityapiRunCallbacks",
+        "__cxx_private_cell_4f77f3483046f50e6dcd19f1"
+      ],
+      "imports": [
+        {
+          "name": "steamworks_enabled",
+          "from": "source/build/src/communityapi.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1579ba6e487199dacdaf9391",
+          "owner_source": "source/build/src/communityapi.cpp",
+          "original_type": "bool",
+          "consumer_source": "source/build/src/communityapi.cpp"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "fb382e494010ce1508aaca2fb741a3b465012996cd041d828c1930c6b2bff458"
     }
   ]
 }
