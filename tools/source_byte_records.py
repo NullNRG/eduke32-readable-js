@@ -181,13 +181,74 @@ def owned_anonymous_record_members(node,source_root=None):
     return result
 
 
-def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases=None, *, storage_views=False, source_rel=None):
+def owned_cpp_enum_aliases(ast):
+    """Read finalized C++ enum widths from Clang's typed initializers.
+
+    Clang Sema converts explicit enumerator initializers to the selected
+    underlying type, then assigns each enumerator the enum type. Match an
+    anonymous enum typedef only through its owned EnumType declaration ID.
+    C enumerators do not carry this C++ invariant.
+    """
+    declarations = {}
+    typedefs = []
+    for root in ast:
+        for node in descendants(root):
+            if node.get('kind')=='EnumDecl' and not node.get('name') and node.get('id'):
+                constants = [child for child in children(node) if child.get('kind')=='EnumConstantDecl']
+                if constants:
+                    declarations.setdefault(node['id'], []).append(constants)
+            elif node.get('kind')=='TypedefDecl' and node.get('id'):
+                name = node.get('name')
+                if node.get('type',{}).get('qualType')!='enum '+str(name):
+                    continue
+                for owned in children(node):
+                    if owned.get('kind')=='EnumType' and owned.get('isTagOwned') is True:
+                        typedefs.append((node['id'], name, owned.get('decl',{}).get('id')))
+
+    result = {}
+    for alias_id, name, enum_id in typedefs:
+        choices = declarations.get(enum_id, [])
+        if len(choices)!=1:
+            continue
+        constants = choices[0]
+        if any(item.get('type',{}).get('qualType') not in (name,'enum '+name) for item in constants):
+            continue
+        types = set()
+        for item in constants:
+            expressions = [child for child in children(item) if not child.get('kind','').endswith(('Comment','Attr'))]
+            if not expressions:
+                continue
+            if len(expressions)!=1:
+                types.add(None)
+                break
+            expression = expressions[0]
+            if expression.get('kind')=='ImplicitCastExpr' and expression.get('castKind')=='IntegralCast':
+                value = children(expression)
+                if len(value)!=1 or value[0].get('kind')!='ConstantExpr':
+                    types.add(None)
+                    break
+            elif expression.get('kind')!='ConstantExpr':
+                types.add(None)
+                break
+            typ = expression.get('type',{})
+            types.add(typ.get('desugaredQualType') or typ.get('qualType'))
+        if len(types)!=1 or None in types:
+            continue
+        native = next(iter(types))
+        info = scalar_info(native)
+        if info and info[0]=='integer' and info[1] in (1,2,4,8):
+            result.setdefault(alias_id,set()).add((name, native))
+    return {alias:next(iter(types)) for alias,types in result.items() if len(types)==1}
+
+
+def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases=None, *, storage_views=False, source_rel=None, compile_as_cpp=False):
     """Return records and exact anonymous FieldDecl-ID -> JS-property bindings.
 
     Spellings are accepted only when they identify one physical declaration.
     Anonymous child record spellings come from their enclosing FieldDecl;
     they are never reconstructed from a guessed size or a source type name.
     """
+    enum_aliases = owned_cpp_enum_aliases(ast) if compile_as_cpp else {}
     records = {}
     names = {}
     record_spellings = {}
@@ -716,6 +777,11 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
             # Clang retains the elaborated spelling even after desugaring a
             # self-tag typedef. Only a verified fixed enum scalar may use it.
             enum_storage=aliases.get(base.removeprefix('enum ')) if base.startswith('enum ') else None
+            field_type=field.get('type',{})
+            selected_enum=enum_aliases.get(field_type.get('typeAliasDeclId'))
+            if (selected_enum and clean_type(field_type.get('qualType',''))==selected_enum[0]
+                    and base=='enum '+selected_enum[0]):
+                enum_storage=selected_enum[1]
             if enum_storage in native:
                 base=enum_storage
             if large_view and not (has_outer_indirection(base, '*') or

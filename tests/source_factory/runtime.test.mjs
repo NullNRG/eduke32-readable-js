@@ -152,3 +152,17 @@ test('C-style I/O through ABI heap and mounted VirtualFS', () => {
   assert.throws(() => runtime.registerCompiledModule('missing', {}, ['RealEDukeEngineMain']), /Unresolved external/);
   runtime.close();
 });
+
+test('classic browser C provider returns the original named lldiv_t fields',async()=>{
+  const { bindBrowserC: bindClassic, lldiv } = await import(
+    '../../factory-output/source-first/browser-classic/browser-modules/browser-abi/libc_provider.mjs');
+  const runtime = new NativeRuntime();
+  const release = bindClassic(runtime);
+  try {
+    assert.deepEqual(lldiv(-17n,5n),{quot:-3n,rem:-2n});
+    assert.deepEqual(lldiv(17n,-5n),{quot:-3n,rem:2n});
+    assert.deepEqual(lldiv(1n<<61n,1n<<32n),{quot:1n<<29n,rem:0n});
+    assert.deepEqual(runtime.library.symbols.lldiv(-17n,5n),[-3n,-2n]);
+    assert.throws(()=>lldiv(17n,0n),/divide by zero/);
+  } finally {release();runtime.close();}
+});

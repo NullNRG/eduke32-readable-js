@@ -122,6 +122,12 @@ const call=(name,args)=>{
   if (!active) throw new Error('Browser C ABI is not bound: '+name);
   const fn=active.symbols[name];
   if (typeof fn!=='function') throw new Error('Browser C ABI missing actual implementation: '+name);
+  if(name==='lldiv'){
+    // The runtime ABI returns a positional pair. Source-first Clang emits
+    // the original lldiv_t as a record with the named signed LP64 fields.
+    const [quot,rem]=fn(...args);
+    return {quot,rem};
+  }
   if(name==='opendir')return withCStrings(args,[0],a=>sourceAllocatedPointer(fn(...a)));
   if(name==='readdir')return sourceAllocatedPointer(fn(sourceHeapAddress(args[0],active.heap)));
   if(name==='closedir')return fn(sourceHeapAddress(args[0],active.heap));

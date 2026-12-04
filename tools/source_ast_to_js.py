@@ -5325,7 +5325,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
     record_layouts.update(typedef_record_layouts(ast,record_layouts,source_root))
     record_layouts.update(specialization_layouts(ast,record_layouts))
     record_layouts.update(recover_typedef_record_layouts(ast, record_layouts))
-    byte_records=recover_byte_records(ast,record_layouts,aliases,source_root=source_root,layout_aliases=record_layouts,source_rel=source_rel)
+    byte_records=recover_byte_records(ast,record_layouts,aliases,source_root=source_root,layout_aliases=record_layouts,source_rel=source_rel,compile_as_cpp=compile_as_cpp)
     # Exact byte-record identity also proves destruction for unnamed local
     # unions and qualified template records. Never infer that from a spelling
     # containing '*' inside a template argument or from a guessed layout.
@@ -5333,7 +5333,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         canonical=normalized_record_name(record_name,aliases)
         if canonical and record.get('trivial_destructor') and destructor_evidence.get(record_name,{True})=={True}:
             trivial_destructors.add(canonical)
-    record_storage_views=recover_byte_records(ast,record_layouts,aliases,source_root=source_root,storage_views=True,source_rel=source_rel)
+    record_storage_views=recover_byte_records(ast,record_layouts,aliases,source_root=source_root,storage_views=True,source_rel=source_rel,compile_as_cpp=compile_as_cpp)
     for record_name,record in byte_records.items():
         # Preserve the older, explicitly opaque copy-only ABI for wrappers
         # that were already proven to use exact-size byte buffers.

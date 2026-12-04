@@ -391,7 +391,9 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
       if(!(initialized&EVENTS))return 0;
       if(!events.length)return 0;
       if(!ptr)return 1; // SDL_PollEvent(NULL) checks pending input without dequeue.
-      heap.check(ptr,eventSize);heap.u8.set(events.shift(),ptr);return 1;
+      const destination=sourceSizedBytes(ptr,eventSize,heap);
+      destination.set(events.shift());
+      return 1;
     },
     SDL_FlushEvent:type=>{for(let i=events.length-1;i>=0;i--)if(new DataView(events[i].buffer).getUint32(0,true)===(type>>>0))events.splice(i,1);},
     SDL_PeepEvents:(ptr,count,action,minType,maxType)=>{

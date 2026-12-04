@@ -10,6 +10,8 @@ test('SDL2 real browser listeners produce ABI-packed keyboard and mouse events',
   assert.equal(s.SDL_Init(0x4000|0x20),0);assert.equal(listeners.size,8); // keyboard/mouse and pointer-capture lifecycle listeners
   const win=s.SDL_CreateWindow(h.writeCString('Input'),0,0,640,480,0);assert.ok(win);
   const keyptr=h.malloc(56),num=h.malloc(4);
+  const stack=new Uint8Array(72);
+  const event={__cPointer:true,array:false,buffer:stack.buffer,lower:8,offset:8,upper:64};
   const keys=s.SDL_GetKeyboardState(num);
   assert.equal(h.read(num,'i32'),512);assert.equal(h.read(keys+4,'u8'),0);
   listeners.get('keydown')({code:'KeyA',key:'A',shiftKey:true,ctrlKey:false,altKey:false,metaKey:false,repeat:false});
@@ -24,7 +26,16 @@ test('SDL2 real browser listeners produce ABI-packed keyboard and mouse events',
   assert.equal(s.SDL_GetModState(),3);
   listeners.get('keyup')({code:'KeyA',key:'a',shiftKey:false,ctrlKey:false,altKey:false,metaKey:false});
   assert.equal(h.read(keys+4,'u8'),0);
-  assert.equal(s.SDL_PollEvent(keyptr),1);assert.equal(h.read(keyptr,'u32'),0x301);
+  assert.equal(s.SDL_PollEvent(null),1);
+  assert.throws(()=>s.SDL_PollEvent({...event,upper:63}),/original source byte bounds/);
+  stack.fill(0xab);
+  assert.equal(s.SDL_PollEvent(event),1);
+  const copied=new DataView(stack.buffer,8,56);
+  assert.equal(copied.getUint32(0,true),0x301);
+  assert.equal(copied.getInt32(16,true),4);
+  assert.equal(stack[7],0xab);
+  assert.equal(stack[64],0xab);
+  assert.equal(s.SDL_PollEvent(event),0);
   listeners.get('mousemove')({offsetX:45,offsetY:20});
   listeners.get('mousedown')({button:0,offsetX:45,offsetY:20});
   const x=h.malloc(4),y=h.malloc(4);
