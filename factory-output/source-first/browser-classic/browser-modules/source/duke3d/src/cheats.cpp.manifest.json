@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\cheats.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 2,
-  "emitted": 2,
+  "found": 3,
+  "emitted": 3,
   "blocked": 0,
   "definitions": [
     {
@@ -110,6 +110,68 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "G_SetupCheats",
+      "source_name": "G_SetupCheats",
+      "kind": "FunctionDecl",
+      "line": 151,
+      "original_type": "void ()",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z13G_SetupCheatsv",
+        "original_type": "void ()",
+        "source_name": "G_SetupCheats"
+      },
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/cheats.cpp",
+      "source_references": [
+        "CheatKeys",
+        "CheatStrings",
+        "g_gameType",
+        "g_gametypeNames",
+        "strcpy"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_gameType",
+          "binding": "__cxx_global_cell_c0e288040dbf9a805036c27d",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "CheatStrings",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            27,
+            20
+          ],
+          "original_type": "char[27][20]",
+          "consumer_source": "source/duke3d/src/cheats.cpp"
+        },
+        {
+          "name": "g_gametypeNames",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            16,
+            33
+          ],
+          "original_type": "char[16][33]",
+          "consumer_source": "source/duke3d/src/cheats.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "CheatKeys",
+        "CheatStrings",
+        "g_gameType",
+        "g_gametypeNames",
+        "strcpy"
+      ],
       "unresolved_references": []
     }
   ],
@@ -278,6 +340,65 @@
       "imports": [],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "a0ddf8aff1f9bb32f11e486787375c002d4b00445b0530f43defd6c1cdc20045"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_cheats_cpp_4b0400a7c3d5.mjs",
+      "sha256": "4b0400a7c3d50a9f4200ce05dc98582f489339117942767937f0d6eef345a116",
+      "original_source": "source/duke3d/src/cheats.cpp",
+      "exports": [
+        "G_SetupCheats"
+      ],
+      "reexports": [
+        "G_SetupCheats"
+      ],
+      "imports": [
+        {
+          "name": "CheatKeys",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "CheatStrings",
+          "from": "source/duke3d/src/cheats.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            27,
+            20
+          ],
+          "original_type": "char[27][20]",
+          "consumer_source": "source/duke3d/src/cheats.cpp"
+        },
+        {
+          "name": "g_gameType",
+          "from": "source/duke3d/src/common.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c0e288040dbf9a805036c27d",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_gametypeNames",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            16,
+            33
+          ],
+          "original_type": "char[16][33]",
+          "consumer_source": "source/duke3d/src/cheats.cpp"
+        },
+        {
+          "name": "strcpy",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "18fd1bb4e65c29374e40ad277b88738854f4e934205b42ce4d7d8fa484fa1a06"
     }
   ]
 }
