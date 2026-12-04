@@ -15,6 +15,43 @@ def normalized(text):
     # Keep nonempty lines byte-for-byte; never strip spaces from string data.
     return '\n'.join(line for line in text.splitlines() if line.strip())
 
+# Each pair identifies exact compiler-emitted constructor blocks. The reviewed
+# transition added reference fields, overlapping pointer encoding, and borrowed
+# class projections. The private schema gate excludes all three features and
+# still restricts allocation to the same 1 MiB bound. Scalar, pointer, nested
+# records and prototype installation follow identical code in these versions.
+PRIVATE_RECORD_CONSTRUCTOR_REVISIONS={
+    ('96ae891a4e1159399f4236519d3c27cb213e60e009d6762740e732f820564dbe',
+     'ba5d798753c294f33095163c22d69572482597e5ea691d84f046afae791abdc4'),
+}
+
+def verified_record_runtime(existing,generated,helpers):
+    """Require the same byte ABI, with exact proof for the known revision pair."""
+    prefix, start, end='const cPointerArray =','const cByteArrayMember =','const cByteRecordArrayStorage ='
+    registry=helpers[:helpers.index(prefix)].strip()
+    constructor=helpers[helpers.index(start):helpers.index(end)].strip()
+    zero=helpers[helpers.index('function cZeroAggregate('):].strip()
+    if any(block not in generated for block in (registry,constructor,zero)) or registry not in existing:
+        return None
+    if constructor in existing and zero in existing:
+        return 'identical'
+    marker='function cZeroAggregate(schema, prototypes={}) {'
+    if not zero.startswith(marker) or not zero.endswith('\n}'):
+        return None
+    legacy_zero=zero.replace(marker,'const cZeroAggregate = (schema, prototypes={}) => {',1)+';'
+    if zero not in existing and legacy_zero not in existing:
+        return None
+    # Reject unknown edits to either constructor, even when layout matches.
+    match=re.findall(r'^const cByteArrayMember = .*?(?=^const cByteRecordArrayStorage =)',
+                     existing,re.S|re.M)
+    if len(match)!=1:
+        return None
+    pair=(hashlib.sha256(match[0].strip().encode()).hexdigest(),
+          hashlib.sha256(constructor.encode()).hexdigest())
+    if pair[0]==pair[1] or pair in PRIVATE_RECORD_CONSTRUCTOR_REVISIONS:
+        return 'verified-compatible-revision'
+    return None
+
 def expose(manifest_path,target,names,report_path):
     manifest_path=Path(manifest_path);target=Path(target).resolve()
     fresh=json.loads(manifest_path.read_text());source=fresh['source']
@@ -45,18 +82,13 @@ def expose(manifest_path,target,names,report_path):
         if len(matches)!=1:raise ValueError('Fresh declaration/factory shape unproven')
         original=matches[0]
         if existing.count(original)!=1:raise ValueError('Fresh original initializer/address factory differs: '+name)
+        runtime_proof=None
         if contract.get('byte_record'):
             if not private_record_schema_compatible(contract['byte_record']):
                 raise ValueError('Unsupported private record storage schema: '+name)
             helpers=normalized(embedded_runtime(Path(__file__).parent/'source_aggregate_runtime.mjs'))
-            # Scalar/pointer records and nested numeric unions execute the same
-            # recursive constructor. Arrays, bitfields and overlapping pointer
-            # alternatives are rejected by the shared eligibility gate above.
-            # Verify the exact constructor, byte store and pointer registry.
-            blocks=(helpers[:helpers.index('const cPointerArray =')].strip(),
-                    helpers[helpers.index('const cByteArrayMember ='):helpers.index('const cByteRecordArrayStorage =')].strip(),
-                    helpers[helpers.index('function cZeroAggregate('):].strip())
-            if any(block not in existing or block not in generated for block in blocks):
+            runtime_proof=verified_record_runtime(existing,generated,helpers)
+            if not runtime_proof:
                 raise ValueError('Original record storage runtime differs: '+name)
         # Verify the scalar narrowing helper too, when the factory uses one.
         for helper in ('i32','u32','i64','u64','f32'):
@@ -83,8 +115,12 @@ def expose(manifest_path,target,names,report_path):
         owner.setdefault('private_storage_exports',[]).append({'name':name,**contract})
         wrapper='export function '+binding+'() { return '+address+'(); }'
         if generated.count(wrapper)!=1:raise ValueError('Fresh address forwarder differs')
-        additions.append(wrapper);proofs.append({'name':name,'binding':binding,
-            'declaration_and_factory_sha256':hashlib.sha256(original.encode()).hexdigest()})
+        additions.append(wrapper)
+        proof={'name':name,'binding':binding,
+               'declaration_and_factory_sha256':hashlib.sha256(original.encode()).hexdigest()}
+        if runtime_proof:
+            proof['record_runtime_verification']=runtime_proof
+        proofs.append(proof)
     rendered=before+b'\n// Verified same-original-unit fragment storage exports.\n'+('\n'.join(additions)+'\n').encode()
     temp=module.with_suffix('.candidate.mjs');temp.write_bytes(rendered)
     try:subprocess.run(['node','--check',str(temp)],check=True,capture_output=True)

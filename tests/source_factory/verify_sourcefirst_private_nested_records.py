@@ -72,9 +72,29 @@ extern "C" int fragment_step(int x){
     old.pop('private_storage_exports')
     for row in old['definitions']:row.pop('private_storage',None)
     (legacy/'owner.cpp.mjs').write_text(code);(legacy/'owner.cpp.manifest.json').write_text(json.dumps(old))
-    original=(legacy/'owner.cpp.mjs').read_bytes()
-    expose(owner/'owner.cpp.manifest.json',legacy,['state','table','coords'],temp/'upgrade.json')
-    assert (legacy/'owner.cpp.mjs').read_bytes().startswith(original)
+    legacy_module=legacy/'owner.cpp.mjs'
+    address_probe=owner/'owner.cpp.manifest.json'
+    zero_start=code.index('function cZeroAggregate(schema, prototypes={}) {')
+    zero_end=code.index('\n}',zero_start)+2
+    legacy_zero=code[zero_start:zero_end].replace('function cZeroAggregate(schema, prototypes={}) {',
+        'const cZeroAggregate = (schema, prototypes={}) => {',1)+';'
+    legacy_code=code[:zero_start]+legacy_zero+code[zero_end:]
+    scalar_read="get:()=>view['get'+suffix](field.offset,true)"
+    assert legacy_code.count(scalar_read)==1
+    legacy_module.write_text(legacy_code.replace(scalar_read,scalar_read.replace('offset','offset+1')))
+    mismatched_original=legacy_module.read_bytes()
+    try:
+        expose(address_probe,legacy,['coords'],temp/'upgrade.json')
+        raise AssertionError('A changed record constructor passed the byte ABI check')
+    except ValueError as failure:
+        assert str(failure)=='Original record storage runtime differs: coords',failure
+    assert legacy_module.read_bytes()==mismatched_original
+    legacy_module.write_text(legacy_code)
+    original=legacy_module.read_bytes()
+    proof=expose(address_probe,legacy,['state','table','coords'],temp/'upgrade.json')
+    assert [row.get('record_runtime_verification') for row in proof['proofs']]==[
+        None,'verified-compatible-revision','verified-compatible-revision'],proof
+    assert legacy_module.read_bytes().startswith(original)
     manifest=json.loads((legacy/'owner.cpp.manifest.json').read_text());owner=legacy
     index=temp/'symbols.json';index.write_text(json.dumps({name:'owner.cpp' for name in ('state','table','coords','owner_address','owner_read')}))
     run(compiler+['--filter','fragment_step','--out-dir',str(fragment),'--project-symbols',str(index),

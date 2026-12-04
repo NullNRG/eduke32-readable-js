@@ -455,7 +455,33 @@
       "external_imports": [
         "__cxx_record_vec2_2150e186aab2ebda"
       ],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+        "owner_source": "source/build/src/sdlayer.cpp",
+        "original_type": "vec2<int>",
+        "byte_record": {
+          "size": 8,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "x": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "y": {
+              "offset": 4,
+              "native": "Int32Array",
+              "size": 4
+            }
+          },
+          "arrayAlign": 1,
+          "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+          "overlaps": false
+        }
+      }
     },
     {
       "name": "sdl_minimized",
@@ -6121,6 +6147,33 @@
           512
         ]
       }
+    },
+    {
+      "name": "sdl_resize",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+      "owner_source": "source/build/src/sdlayer.cpp",
+      "original_type": "vec2<int>",
+      "byte_record": {
+        "size": 8,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "x": {
+            "offset": 0,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "y": {
+            "offset": 4,
+            "native": "Int32Array",
+            "size": 4
+          }
+        },
+        "arrayAlign": 1,
+        "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+        "overlaps": false
+      }
     }
   ],
   "unconsumed_legacy_export_omissions": [
@@ -6947,6 +7000,27 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "5f00b7c08c8aa4ed5a284161da1d71826fa14991ceaa293464ae30561dc78605"
+    }
+  ],
+  "private_storage_upgrades": [
+    {
+      "format": "verified-private-storage-export/1",
+      "source": "source/build/src/sdlayer.cpp",
+      "proofs": [
+        {
+          "name": "sdl_resize",
+          "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+          "declaration_and_factory_sha256": "8f61d0ceee056d1633f59530be96b2809fe4de3289e422b126b628e0bbdf332d",
+          "record_runtime_verification": "verified-compatible-revision"
+        }
+      ],
+      "original_bytes_retained": 258698,
+      "original_definitions_recovered": 0,
+      "global_initializers_changed": false,
+      "fresh_manifest_sha256": "b5f5b59ee8b59909b7c2729a30208544a9a111c40fab6aa9b091b4d8350a806f",
+      "before_module_sha256": "2bde35d2cd728a70874a41f0118f1c32cfc8a92c40749a680ea286c248e84510",
+      "after_module_sha256": "3623eb40c889b0c7958ed02607c32a2a97238999c0993dd947f3847df4e25113",
+      "gameplay_verified": false
     }
   ]
 }
