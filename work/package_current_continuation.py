@@ -43,7 +43,8 @@ def selected(root,public=False):
     for relative in roots:
         folder=package_tool.safe_path(root,relative)
         for path in folder.rglob('*'):
-            if any(part in ('boot-probes','byte-debug','owner-history','owner-rebuilds','owner-function-rebuilds','storage-rebuilds') for part in path.relative_to(folder).parts):continue
+            if any(part in ('boot-probes','byte-debug','owner-history','owner-rebuilds','owner-function-rebuilds',
+                            'storage-rebuilds','private-storage-backup') for part in path.relative_to(folder).parts):continue
             if path.suffix in ('.mjs','.json','.csv','.md','.wasm','.symbols') and path.is_file() and path.stat().st_size<80_000_000:add(path)
     # Retain the actual manifests referenced by the current frontier reports,
     # without copying every superseded recovery stage or raw AST database.
@@ -82,6 +83,10 @@ def selected(root,public=False):
     add(root/'reports/historical-latest/dependency-graph.json')
     add(root/'reports/port-acceptance.json')
     add(root/profile['engine_execution_report'])
+    status = root/'CURRENT_PORT_STATUS.md'
+    if status.is_file():
+        for relative in re.findall(r'\]\((reports/[^()#\s]+)', status.read_text(encoding='utf-8')):
+            add(package_tool.safe_path(root, relative))
     report_keys=('current_scoped_startup_frontier','current_acceptance_report',
                  'latest_frozen_targeted_regression','original_con_script_resize_report',
                  'original_con_gamevar_lifecycle_report','original_con_gamevar_lookup_report',

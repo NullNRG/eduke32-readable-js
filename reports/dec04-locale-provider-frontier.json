@@ -1,0 +1,42 @@
+{
+  "source": "source/build/src/screentext.cpp",
+  "compiler_runtime_input_sha256": "c09d3928e42f882b9c84fc0a92e3d8678e1cc698af7f1dc5f6c4446b6f4e0200",
+  "query_limit": 12,
+  "source_probe": "factory-output/source-first/browser-classic/reports/frontier-source_build_src_screentext.cpp.json",
+  "definitions": {
+    "localeSetCurrent": {
+      "lowered": false,
+      "linked": false
+    },
+    "localeGetCurrent": {
+      "lowered": false,
+      "linked": false
+    },
+    "localeLookup": {
+      "lowered": false,
+      "linked": false
+    }
+  },
+  "blocked": [
+    {
+      "name": "LocaleCharWrapper_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "localeSetCurrent",
+      "reason": "record pointer member requires original byte layout: value_type",
+      "dependencies": []
+    },
+    {
+      "name": "localeGetCurrent",
+      "reason": "record pointer member requires original byte layout: value_type",
+      "dependencies": []
+    },
+    {
+      "name": "localeLookup",
+      "reason": "record pointer member requires original byte layout: value_type",
+      "dependencies": []
+    }
+  ]
+}

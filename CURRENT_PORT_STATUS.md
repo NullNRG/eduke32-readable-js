@@ -10,6 +10,8 @@ A fresh 18-query compile lowers `app_main` and finds 29 direct unresolved refere
 
 The current build again ran original engine initialization, loaded E1L1 and rendered the original 640 × 480 room frame in Chromium with zero page errors. The renderer probe enters the engine directly at the map start. [Engine and rendering trace](reports/dec04-e1l1-component-evidence.json)
 
+The locale providers used by configuration and menus still require Clang's `value_type` layout for the original C++ map iterators and pointer aliasing for `LocaleCharWrapper_t`. The launcher handoff now includes the evidence linked from this status page and skips obsolete private-storage backups during import traversal. [Locale provider probe](reports/dec04-locale-provider-frontier.json)
+
 ## December 4 SDL event pump and timer
 
 The original resize record now has a private address export. The upgrade checks both compiler-emitted constructor variants and retains the existing address factory, object and bytes. The original `G_SetupCheats` also links and passed execution checks for the Duke, NAM and WWII GI branches. [Resize ownership proof](reports/dec04-sdl-resize-storage.json) [Original cheat setup](reports/dec04-original-cheat-setup.json)
