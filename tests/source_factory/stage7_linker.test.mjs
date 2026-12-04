@@ -132,6 +132,35 @@ test('Actual timezone and chrono ABI operations include gmtoff, tm_zone and nano
  const err=s.strerror(2);assert.match(h.readCString(err),/No such file/);
 });
 
+test('C time and localtime use the same signed LP64 source storage',()=>{
+ const heap=new ABIHeap(), epoch=2_200_000_000_000, timestamp=2_200_000_000n;
+ const api=createStdlib({heap,wallClock:()=>epoch}).symbols;
+ const stack=new Uint8Array(16).fill(0xac), seconds=stack.subarray(4,12);
+ const destination=new Uint8Array(64).fill(0xba), tm=destination.subarray(4,60);
+ const timeHeap=heap.malloc(8);
+ assert.equal(api.time(0),timestamp);
+ assert.equal(api.time(timeHeap),timestamp);
+ assert.equal(api.time(seconds),timestamp);
+ const view=new DataView(seconds.buffer,seconds.byteOffset);
+ assert.equal(view.getBigInt64(0,true),timestamp);
+ assert.deepEqual([...stack.subarray(0,4),...stack.subarray(12)],new Array(8).fill(0xac));
+ assert.equal(api.localtime_r(seconds,tm),tm);
+ assert.deepEqual([...tm],[...heap.bytes(api.localtime(timeHeap),56)]);
+ assert.deepEqual([...destination.subarray(0,4),...destination.subarray(60)],new Array(8).fill(0xba));
+ let value=0n;
+ const scalar={__cReference:true,
+   [Symbol.for('source-first.scalar-lvalue-io/1')]:{abi:'source-scalar-lvalue-io/1',Type:BigInt64Array},
+   get value(){return value;},set value(next){value=next;}};
+ assert.equal(api.time(scalar),timestamp);
+ assert.equal(value,timestamp);
+ assert.deepEqual([...tm],[...heap.bytes(api.localtime(scalar),56)]);
+ view.setBigInt64(0,-1234n,true);value=-1234n;
+ assert.equal(api.localtime_r(seconds,tm),tm);
+ assert.deepEqual([...tm],[...heap.bytes(api.localtime(scalar),56)]);
+ assert.equal(new DataView(tm.buffer,tm.byteOffset).getInt32(20,true),new Date(-1_234_000).getFullYear()-1900);
+ assert.throws(()=>api.time(stack.subarray(0,7)),RangeError);
+});
+
 test('Process exit runs mixed C and C++ registered destructors in reverse order',()=>{
  const c=new LLVMContext(),events=[],a=c.libraries;
  c.register('cleanupA',()=>events.push('a'));

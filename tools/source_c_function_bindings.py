@@ -7,12 +7,12 @@ AST proves the ABI name at each unchanged source callsite instead.
 import hashlib,json
 from source_explicit_member_operators import walk,_semantic
 
-SCALAR_NAMES={'abs','labs','llabs','fabs','fabsf'}
+C_ABI_NAMES={'abs','labs','llabs','fabs','fabsf','time'}
 
 def contexts(complete):
     declarations={node.get('id'):node for top in complete for node in walk(top)
                   if node.get('kind')=='FunctionDecl' and node.get('mangledName')==node.get('name')
-                  and node.get('name') in SCALAR_NAMES}
+                  and node.get('name') in C_ABI_NAMES}
     owners=[node for top in complete for node in walk(top)
             if node.get('kind') in ('FunctionDecl','CXXMethodDecl') and any(
                 ref.get('kind')=='DeclRefExpr' and ref.get('referencedDecl',{}).get('id') in declarations
@@ -21,7 +21,7 @@ def contexts(complete):
 
 def rebind(filtered,complete):
     declarations={node.get('id'):node for top in complete for node in walk(top)
-        if node.get('kind')=='FunctionDecl' and node.get('name') in SCALAR_NAMES
+        if node.get('kind')=='FunctionDecl' and node.get('name') in C_ABI_NAMES
         and node.get('mangledName')==node.get('name')
         and not any(child.get('kind')=='CompoundStmt' for child in node.get('inner',[]))}
     if not declarations:return 0
@@ -37,7 +37,7 @@ def rebind(filtered,complete):
                 if (owner['kind'],mangled,owner.get('type',{}).get('qualType'),offset) not in anchors:continue
                 refs=[node for node in walk(bodies[0]) if node.get('kind')=='DeclRefExpr'
                       and node.get('referencedDecl',{}).get('kind')=='FunctionDecl']
-                if not any(ref['referencedDecl'].get('name') in SCALAR_NAMES for ref in refs):continue
+                if not any(ref['referencedDecl'].get('name') in C_ABI_NAMES for ref in refs):continue
                 digest=hashlib.sha256(json.dumps(_semantic(bodies[0]),sort_keys=True,separators=(',',':')).encode()).hexdigest()
                 prefix=(owner['kind'],mangled,owner.get('type',{}).get('qualType'),offset,digest)
                 for ordinal,ref in enumerate(refs):yield (*prefix,ordinal),ref

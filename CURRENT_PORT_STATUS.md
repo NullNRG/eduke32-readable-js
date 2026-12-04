@@ -2,6 +2,10 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+## December 4 CON and player state
+
+The compiler follows Clang's selected C `time` declaration and keeps its signed 64-bit output in the original stack object for `localtime`. The original `G_GetTimeDate` now links and returns all eight fields in Chromium. The same probe ran both user-map selectors on separate game and menu state, exercised both space-sector checks, and verified the original player's kill count, inventory priority and palette changes in their original storage. [Chromium results](reports/dec04-original-gameexec-player.json) [Reproduction test](work/verify_original_gameexec_player.py)
+
 ## December 4 SDL event pump and timer
 
 The original resize record now has a private address export. The upgrade checks both compiler-emitted constructor variants and retains the existing address factory, object and bytes. The original `G_SetupCheats` also links and passed execution checks for the Duke, NAM and WWII GI branches. [Resize ownership proof](reports/dec04-sdl-resize-storage.json) [Original cheat setup](reports/dec04-original-cheat-setup.json)

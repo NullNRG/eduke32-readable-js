@@ -1,4 +1,4 @@
-import {sourceByteView,sourceByteOffset,sourceSizedBytes} from './source_bytes.mjs';
+import {sourceByteView,sourceByteOffset,sourceSizedBytes,sourceOutputBytes} from './source_bytes.mjs';
 /** POSIX/C host-backed calls for a single-threaded, x86-64 SysV ABI heap.
  * A clock domain that the host cannot supply is an explicit error (never fake time).
  */
@@ -229,7 +229,11 @@ export function createPosixRuntime({heap, errnoLocation, callIndirect,
     },
     time:ptr=>{
       const seconds=checkMillisecondClock(wallClock)/1000000n;
-      if(ptr)heap.write(ptr,'i64',seconds);
+      if(ptr){
+        const {bytes,commit}=sourceOutputBytes(ptr,8,heap);
+        new DataView(bytes.buffer,bytes.byteOffset,8).setBigInt64(0,seconds,true);
+        commit(8);
+      }
       return seconds;
     },
   });

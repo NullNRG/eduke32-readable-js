@@ -1,3 +1,5 @@
+import {sourceInputBytes,sourceSizedBytes} from './source_bytes.mjs';
+
 /** C-locale/POSIX time and errno adapters using the host's actual local time.
  * x86-64 glibc struct tm: 9x i32, padding, gmtoff i64, zone char*.
  */
@@ -21,8 +23,10 @@ export function createCTimeLocale({heap,errnoLocation,wallClock=()=>Date.now(),m
   let localtimeBuffer=0;
   function writeTM(input,out){
     if(!input||!out)return fail(22);
-    heap.check(input,8);heap.check(out,56);
-    const seconds=heap.read(input,'i64');
+    const time=sourceInputBytes(input,8,heap);
+    const bytes=sourceSizedBytes(out,56,heap);
+    const seconds=new DataView(time.buffer,time.byteOffset,8).getBigInt64(0,true);
+    const tm=new DataView(bytes.buffer,bytes.byteOffset,56);
     const milliseconds=Number(seconds)*1000;
     if(!Number.isFinite(milliseconds)||Math.abs(milliseconds)>8.64e15)return fail(75);
     const d=new Date(milliseconds);if(Number.isNaN(d.getTime()))return fail(75);
@@ -30,12 +34,12 @@ export function createCTimeLocale({heap,errnoLocation,wallClock=()=>Date.now(),m
     const offset=d.getTimezoneOffset(),standard=Math.max(first.getTimezoneOffset(),july.getTimezoneOffset());
     const yday=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000);
     const values=[d.getSeconds(),d.getMinutes(),d.getHours(),d.getDate(),d.getMonth(),d.getFullYear()-1900,d.getDay(),yday,+(offset<standard)];
-    heap.memset(out,0,56);values.forEach((value,i)=>heap.write(out+i*4,'i32',value));
-    heap.write(out+40,'i64',BigInt(-offset*60));
+    bytes.fill(0);values.forEach((value,i)=>tm.setInt32(i*4,value,true));
+    tm.setBigInt64(40,BigInt(-offset*60),true);
     let zone='';
     try{zone=new Intl.DateTimeFormat('en-US',{timeZoneName:'short'}).formatToParts(d).find(x=>x.type==='timeZoneName')?.value??'';}catch{}
     if(!zone)zone=d.toString().match(/\(([^)]+)\)$/)?.[1]??'Local';
-    heap.write(out+48,'u64',BigInt(intern(zone)));
+    tm.setBigUint64(48,BigInt(intern(zone)),true);
     return out;
   }
   const nowNS=fn=>{

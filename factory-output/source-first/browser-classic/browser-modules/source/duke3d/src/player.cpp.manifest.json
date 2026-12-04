@@ -70,8 +70,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\player.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 18,
-  "emitted": 18,
+  "found": 21,
+  "emitted": 21,
   "blocked": 0,
   "definitions": [
     {
@@ -570,6 +570,78 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "P_AddKills",
+      "source_name": "P_AddKills",
+      "kind": "FunctionDecl",
+      "line": 51,
+      "original_type": "void (DukePlayer_t *const, uint16_t)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/player.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "P_SelectNextInvItem",
+      "source_name": "P_SelectNextInvItem",
+      "kind": "FunctionDecl",
+      "line": 3824,
+      "original_type": "void (DukePlayer_t *)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/player.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "P_UpdateScreenPal",
+      "source_name": "P_UpdateScreenPal",
+      "kind": "FunctionDecl",
+      "line": 56,
+      "original_type": "void (DukePlayer_t *const)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/player.cpp",
+      "source_references": [
+        "FLOORSLIME",
+        "g_restorePalette",
+        "sector"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "FLOORSLIME",
+          "binding": "__cxx_global_cell_dd256742704b5f1c06481a00",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "g_restorePalette",
+          "binding": "__cxx_global_cell_305f0ee39b11eeb0d4e07876",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sector",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "FLOORSLIME",
+        "g_restorePalette",
+        "sector"
+      ],
       "unresolved_references": []
     }
   ],
@@ -1152,6 +1224,49 @@
       "imports": [],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "908261b1dfd9cc47b03b5038215f9e97d598fd4b4f8fe266f2cb9f14cbcb7305"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_player_cpp_a58dbf4a46ff.mjs",
+      "sha256": "a58dbf4a46ff3ad97093264e498674be039132682bd4057a3a07f7591027e8e8",
+      "original_source": "source/duke3d/src/player.cpp",
+      "exports": [
+        "P_AddKills",
+        "P_SelectNextInvItem",
+        "P_UpdateScreenPal"
+      ],
+      "reexports": [
+        "P_AddKills",
+        "P_SelectNextInvItem",
+        "P_UpdateScreenPal"
+      ],
+      "imports": [
+        {
+          "name": "FLOORSLIME",
+          "from": "source/duke3d/src/dnames.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_dd256742704b5f1c06481a00",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "g_restorePalette",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_305f0ee39b11eeb0d4e07876",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sector",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "128102faf78963ab687f9959d226148c90d2faad3af4fc97c11faaa651f1ed03"
     }
   ]
 }

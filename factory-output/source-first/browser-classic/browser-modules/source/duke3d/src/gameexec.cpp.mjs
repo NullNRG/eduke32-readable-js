@@ -32,3 +32,9 @@ export { G_GetAngleDelta, VM_SetStruct } from "./_source_legacy_gameexec_cpp_fb5
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { A_CheckEnemySprite, A_CheckEnemyTile__header_c07f565e0d70, P_GetP } from "./_source_legacy_gameexec_cpp_26a04fef9afd.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { Menu_HaveUserMap } from "./_source_legacy_gameexec_cpp_7a0259590aed.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { G_CheckForSpaceCeiling, G_CheckForSpaceFloor, G_GetTimeDate } from "./_source_legacy_gameexec_cpp_40809d890c1c.mjs";

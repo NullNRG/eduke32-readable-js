@@ -938,6 +938,42 @@ class Emit:
         if native:return binding+' = cScalarStorage('+native+(', '+name if kind(node)=='ParmVarDecl' or kids(node) else '')+')'
         assigned=self.expression_temp()
         return binding+' = cRef(() => '+name+', '+assigned+' => { '+name+' = '+js_cast(assigned,qual(node))+'; })'
+    def time_output_statement(self,statement,reference):
+        """Recognize the original LP64 C time() call as a full scalar write."""
+        if kind(statement)!='CallExpr' or len(kids(statement))!=2:
+            return False
+        callee,argument=kids(statement)
+        while kind(callee) in WRAPPERS and len(kids(callee))==1:
+            callee=kids(callee)[0]
+        while kind(argument) in WRAPPERS and len(kids(argument))==1:
+            argument=kids(argument)[0]
+        if (kind(callee)!='DeclRefExpr' or kind(argument)!='UnaryOperator' or
+                argument.get('opcode')!='&' or len(kids(argument))!=1):
+            return False
+        target=kids(argument)[0]
+        while kind(target) in WRAPPERS and len(kids(target))==1:
+            target=kids(target)[0]
+        if target is not reference:
+            return False
+        selected=callee.get('referencedDecl',{})
+        if (selected.get('kind')!='FunctionDecl' or selected.get('name')!='time' or
+                not getattr(self,'uses_browser_c_time',False)):
+            return False
+        declaration=self.all_declarations.get(selected.get('id'),{})
+        if not declaration.get('mangledName') and selected.get('_source_c_abi_selection',{}).get('abi')=='same-tu-c-function-selection/1':
+            declaration=selected
+        if not declaration.get('mangledName'):
+            raise Unsupported('original C time output requires selected declaration')
+        if declaration.get('mangledName')!='time' or any(kind(child)=='CompoundStmt' for child in kids(declaration)):
+            return False
+        parts=function_type_parts(qual(selected))
+        if not parts or len(parts[1])!=1 or not parts[1][0].rstrip().endswith('*'):
+            return False
+        output_type=parts[1][0].rstrip()[:-1].strip()
+        return (not re.search(r'\b(?:const|volatile)\b',output_type) and
+                scalar_info(resolve_scalar_storage_alias(output_type,self.type_aliases))==('integer',8,False) and
+                scalar_info(resolve_scalar_storage_alias(parts[0],self.type_aliases))==('integer',8,False))
+
     def plan_byte_scalar_cells(self,function):
         """Materialize scalar locals whose address is reinterpreted.
 
@@ -972,6 +1008,8 @@ class Emit:
                     lhs=kids(later)[0]
                     while kind(lhs) in WRAPPERS and len(kids(lhs))==1:lhs=kids(lhs)[0]
                     initialization_proofs[identity]=len(references)==1 and lhs is references[0]
+                elif len(references)==1:
+                    initialization_proofs[identity]=self.time_output_statement(later,references[0])
                 break
             return initialization_proofs[identity]
         casts={'CStyleCastExpr','CXXReinterpretCastExpr','CXXStaticCastExpr','ImplicitCastExpr'}
@@ -6198,6 +6236,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em.static_source_owners=source_owners
         em.static_source_signature_owners=source_signature_owners
         em.project_source_symbols=set(project_symbols)
+        em.uses_browser_c_time=project_symbols.get('time')=='browser-abi/libc_provider' and 'time' not in source_owned_names
         em.global_binding_collisions=reserved_bindings
         em.expression_bindings=reserved_bindings|{js_ident(v['name']) for v in descendants(n) if v.get('name')}
         record_reference_groups=None
@@ -7197,7 +7236,9 @@ def main():
             node.get('foundReferencedDecl',{}).get('kind')=='FunctionTemplateDecl' and
             node.get('referencedDecl',{}).get('name') in missing_template_names
             for tree in ast for node in descendants(tree))
-        c_overloads=template_call_selection or any('ambiguous C++ overload call:' in row.get('reason','') for row in report)
+        c_call_selection=template_call_selection or any(
+            'ambiguous C++ overload call:' in row.get('reason','') or
+            row.get('reason')=='original C time output requires selected declaration' for row in report)
         unresolved_enums=bool(enum_closure['rejected'])
         # A named POD query can prove fields while omitting its namespace.
         # Keep the original same-TU declaration context before joining its
@@ -7215,7 +7256,7 @@ def main():
         implicit_assignment_types=any(row.get('required_record_types') and row.get('reason','').startswith(
             'C++ member operator requires source-defined class/method ABI:') for row in report)
         union_initializers=any(row.get('reason','').startswith('union initializer lacks exact Clang-selected field') for row in report)
-        if (pod_record_closure['rejected'] or anonymous_arrays or explicit_members or ordinary_members or static_members or heap_types or c_overloads or unresolved_enums or unresolved_record_views or implicit_assignment_types or union_initializers) and not full_type_closure['attempted']:
+        if (pod_record_closure['rejected'] or anonymous_arrays or explicit_members or ordinary_members or static_members or heap_types or c_call_selection or unresolved_enums or unresolved_record_views or implicit_assignment_types or union_initializers) and not full_type_closure['attempted']:
             full_type_closure['attempted']=True
             full_command=[frontend,*language,'-Xclang','-ast-dump=json','-fsyntax-only',*args,opt.source]
             full_cache=None
