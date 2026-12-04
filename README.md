@@ -5,8 +5,8 @@ This project translates original EDuke32 game/Build C/C++ source into readable J
 **Current status: original engine rendering works; original game boot and playable gameplay are not verified. No verified playable dist/index.html exists.**
 
 - Original E1L1 GRP/ART/MAP loading, palettes, room/mask rendering, font initialization and presentation execute in Chromium with zero page exceptions.
-- Native comparison covers the original CON arithmetic and division helpers. The new original scalar writer, angle delta and sprite query tests pass in Chromium.
-- Original game startup still needs CON and menu closure, including actor array aliases and compatible vector factories. The [VM diagnostic](reports/nov24-vm-provider-frontier.json) lists the unresolved names and rejected imports for its recorded build.
+- Chromium has executed the original keyboard and resize handler, CON date and space-sector helpers, and the player inventory and palette routines. The original CON arithmetic and division helpers pass native comparison tests.
+- The current `app_main` probe leaves 29 direct references unresolved, including startup, CON events, menus, drawing, audio and saves. [Startup dependency report](reports/dec04-current-app-main-frontier.json)
 
 [Current status and evidence](CURRENT_PORT_STATUS.md) · [Continuation commands](CONTINUE_HERE.md) · [Release tracker](https://github.com/NullNRG/eduke32-readable-js/issues/2)
 

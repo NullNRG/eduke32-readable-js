@@ -6,6 +6,10 @@ The original Build engine renders a raw E1L1 scene in Chromium through readable 
 
 The compiler follows Clang's selected C `time` declaration and keeps its signed 64-bit output in the original stack object for `localtime`. The original `G_GetTimeDate` now links and returns all eight fields in Chromium. The same probe ran both user-map selectors on separate game and menu state, exercised both space-sector checks, and verified the original player's kill count, inventory priority and palette changes in their original storage. [Chromium results](reports/dec04-original-gameexec-player.json) [Reproduction test](work/verify_original_gameexec_player.py)
 
+A fresh 18-query compile lowers `app_main` and finds 29 direct unresolved references, down from 31 after linking `G_SetupCheats` and `gameHandleEvents`. The remaining direct references include configuration, CON event dispatch, menus, room drawing, audio startup and saves. The dependency query budget was exhausted, so transitive blockers extend beyond this list. The strict browser check still fails because the original game HTML is absent. [Startup probe](reports/dec04-current-app-main-frontier.json) [Gameplay gate](reports/dec04-current-gameplay-gate.json)
+
+The current build again ran original engine initialization, loaded E1L1 and rendered the original 640 × 480 room frame in Chromium with zero page errors. The renderer probe enters the engine directly at the map start. [Engine and rendering trace](reports/dec04-e1l1-component-evidence.json)
+
 ## December 4 SDL event pump and timer
 
 The original resize record now has a private address export. The upgrade checks both compiler-emitted constructor variants and retains the existing address factory, object and bytes. The original `G_SetupCheats` also links and passed execution checks for the Duke, NAM and WWII GI branches. [Resize ownership proof](reports/dec04-sdl-resize-storage.json) [Original cheat setup](reports/dec04-original-cheat-setup.json)
