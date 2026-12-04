@@ -27,6 +27,10 @@ test('SDL2 real browser listeners produce ABI-packed keyboard and mouse events',
   listeners.get('keyup')({code:'KeyA',key:'a',shiftKey:false,ctrlKey:false,altKey:false,metaKey:false});
   assert.equal(h.read(keys+4,'u8'),0);
   assert.equal(s.SDL_PollEvent(null),1);
+  assert.equal(s.SDL_PeepEvents(null,0,1,0x301,0x301),1);
+  assert.equal(s.SDL_PeepEvents(null,0,2,0x301,0x301),1);
+  assert.equal(s.SDL_PeepEvents(null,1,1,0x300,0x300),0);
+  assert.equal(s.SDL_PeepEvents(event,1,1,0x301,0x301),1);
   assert.throws(()=>s.SDL_PollEvent({...event,upper:63}),/original source byte bounds/);
   stack.fill(0xab);
   assert.equal(s.SDL_PollEvent(event),1);

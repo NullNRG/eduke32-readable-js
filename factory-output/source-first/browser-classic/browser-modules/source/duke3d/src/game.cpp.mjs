@@ -45,3 +45,6 @@ export { FX_CheckMVErr__header_d57fb66bb209, FX_SetErrorCode__header_c6eb91badbc
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { P_SetupMiscInputSettings, idle } from "./_source_legacy_game_cpp_07016920c8ba.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { gameHandleEvents } from "./_source_legacy_game_cpp_b35b19194f12.mjs";

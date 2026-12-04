@@ -3267,3 +3267,6 @@ export { system_getcvars, videoSetVsync } from "./_source_legacy_sdlayer_cpp_f02
 
 // Verified same-original-unit fragment storage exports.
 export function __cxx_private_cell_6767ac62baba5bd380c8777b() { return __cxx_static_address_6767ac62baba5bd380c8777b(); }
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { handleevents, handleevents_pollsdl } from "./_source_legacy_sdlayer_cpp_1623d874ec66.mjs";

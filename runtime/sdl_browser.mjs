@@ -256,6 +256,11 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     heap.write(dst,'u32',0x16762004);heap.write(dst+4,'i32',w);
     heap.write(dst+8,'i32',h);heap.write(dst+12,'i32',refresh);
   };
+  const setSurfaceExtent=(ptr,pixels,w,h,pitch)=>{
+    heap.write(ptr+16,'i32',w);heap.write(ptr+20,'i32',h);heap.write(ptr+24,'i32',pitch);
+    heap.write(ptr+32,'u64',BigInt(pixels));
+    heap.write(ptr+72,'i32',w);heap.write(ptr+76,'i32',h);
+  };
   const createSurface=(pixels,w,h,pitch,ownsPixels=false,opaque=false)=>{
     if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0||w>32768||h>32768||pitch<w*4){
       setError('Invalid RGBA SDL_Surface dimensions');return 0;
@@ -269,9 +274,8 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     heap.write(fmt,'u32',opaque?0x16561804:0x16762004);heap.write(fmt+16,'u8',opaque?24:32);heap.write(fmt+17,'u8',4);
     // SDL_PixelFormat masks, offsets 16..28. RGBA in memory on little endian.
     [0x000000ff,0x0000ff00,0x00ff0000,opaque?0:0xff000000].forEach((mask,i)=>heap.write(fmt+20+i*4,'u32',mask));
-    heap.write(ptr+8,'u64',BigInt(fmt));heap.write(ptr+16,'i32',w);
-    heap.write(ptr+20,'i32',h);heap.write(ptr+24,'i32',pitch);
-    heap.write(ptr+32,'u64',BigInt(pixels));heap.write(ptr+72,'i32',w);heap.write(ptr+76,'i32',h);heap.write(ptr+88,'i32',1);
+    heap.write(ptr+8,'u64',BigInt(fmt));setSurfaceExtent(ptr,pixels,w,h,pitch);
+    heap.write(ptr+88,'i32',1);
     surfaceHandles.set(ptr,{pixels,fmt,w,h,pitch,ownsPixels,opaque,locks:0});return ptr;
   };
   const destroySurface=ptr=>{
@@ -279,6 +283,20 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     if(s.locks)throw Error('Cannot free locked SDL_Surface');
     if(s.ownsPixels)heap.free(s.pixels);
     heap.free(s.fmt);heap.free(ptr);surfaceHandles.delete(ptr);
+  };
+  const resizeWindow=(win,w,h)=>{
+    if(windowSurface){
+      // EDuke32 reads the borrowed window surface's format immediately after
+      // resizing. Keep its browser-owned shell live and replace the pixels
+      // and dimensions together before that palette update.
+      const surface=surfaceHandles.get(windowSurface);
+      if(surface.locks)throw Error('Cannot resize a locked SDL_Surface');
+      const pitch=w*4,pixels=heap.malloc(pitch*h);
+      setSurfaceExtent(windowSurface,pixels,w,h,pitch);
+      heap.free(surface.pixels);
+      Object.assign(surface,{pixels,w,h,pitch});
+    }
+    win.w=w;win.h=h;canvas.width=w;canvas.height=h;
   };
   const updateSurface=ptr=>{
     const sf=surfaceHandles.get(ptr);
@@ -400,19 +418,26 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
       if(!(initialized&EVENTS))return setError('SDL event subsystem is not initialized');
       if(!Number.isInteger(count)||count<0)return setError('Invalid SDL event count');
       if(action===0){ // SDL_ADDEVENT adds caller-supplied 56-byte ABI records.
-        heap.check(ptr,count*eventSize);
+        if(count===0)return 0;
+        const input=sourceSizedBytes(ptr,count*eventSize,heap);
         const before=events.length;
-        for(let i=0;i<count;i++)enqueue(heap.bytes(ptr+i*eventSize,eventSize));
+        for(let i=0;i<count;i++)enqueue(input.slice(i*eventSize,(i+1)*eventSize));
         return events.length-before;
       }
       if(action!==1&&action!==2)return setError('Unsupported SDL peep action');
+      const matches=ev=>{
+        const type=new DataView(ev.buffer,ev.byteOffset,ev.byteLength).getUint32(0,true);
+        return type>=(minType>>>0)&&type<=(maxType>>>0);
+      };
+      // SDL_PeepEvents(NULL,...) counts matching events without dequeuing.
+      if(!ptr)return events.filter(matches).length;
       if(count===0)return 0;
-      heap.check(ptr,count*eventSize);
+      const output=sourceSizedBytes(ptr,count*eventSize,heap);
       let written=0;
       for(let i=0;i<events.length&&written<count;){
-        const ev=events[i],type=new DataView(ev.buffer,ev.byteOffset).getUint32(0,true);
-        if(type>=(minType>>>0)&&type<=(maxType>>>0)){
-          heap.u8.set(ev,ptr+written*eventSize);written++;
+        const ev=events[i];
+        if(matches(ev)){
+          output.set(ev,written*eventSize);written++;
           if(action===2){events.splice(i,1);continue;}
         }
         i++;
@@ -463,15 +488,18 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
           const entry=entries.find(e=>e.target===canvas);if(!entry||!windows.has(ptr))return;
           const w=Math.round(entry.contentRect.width),h=Math.round(entry.contentRect.height);
           if(w<=0||h<=0||w>32768||h>32768||(win.w===w&&win.h===h))return;
-          if(windowSurface){destroySurface(windowSurface);windowSurface=0;}
-          win.w=w;win.h=h;canvas.width=w;canvas.height=h;
+          resizeWindow(win,w,h);
           const event=makeEvent(0x200);event.bytes[12]=5;
           event.view.setInt32(16,w,true);event.view.setInt32(20,h,true);enqueue(event.bytes);
         });win.observer.observe(canvas);
       }
       return ptr;
     },
-    SDL_DestroyWindow:ptr=>{getWindow(ptr).observer?.disconnect();windows.delete(ptr);heap.free(ptr);},
+    SDL_DestroyWindow:ptr=>{
+      const win=getWindow(ptr);
+      if(windowSurface){destroySurface(windowSurface);windowSurface=0;}
+      win.observer?.disconnect();windows.delete(ptr);heap.free(ptr);
+    },
     SDL_GetWindowID:ptr=>getWindow(ptr).id,
     SDL_GetWindowFlags:ptr=>{
       const win=getWindow(ptr);
@@ -482,10 +510,10 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     SDL_GL_GetDrawableSize:(ptr,wPtr,hPtr)=>{getWindow(ptr);writeInt(wPtr,canvas.width);writeInt(hPtr,canvas.height);},
     SDL_SetWindowSize:(ptr,w,h)=>{
       const win=getWindow(ptr);
-      if(!Number.isInteger(w)||!Number.isInteger(h)||w<=0||h<=0)
+      if(!Number.isInteger(w)||!Number.isInteger(h)||w<=0||h<=0||w>32768||h>32768)
         throw RangeError('Invalid SDL window dimensions');
       if(win.w===w&&win.h===h)return;
-      if(windowSurface){destroySurface(windowSurface);windowSurface=0;}win.w=w;win.h=h;canvas.width=w;canvas.height=h;
+      resizeWindow(win,w,h);
       if(win.flags&0x20)Object.assign(canvas.style,{width:w+'px',height:h+'px'});
     },
     SDL_SetWindowTitle:(ptr,titlePtr)=>{

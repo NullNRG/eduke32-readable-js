@@ -1,6 +1,14 @@
-# Current EDuke32 JavaScript port status — December 3, 2026
+# Current EDuke32 JavaScript port status — December 4, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
+
+## December 4 SDL event pump and timer
+
+The original resize record now has a private address export. The upgrade checks both compiler-emitted constructor variants and retains the existing address factory, object and bytes. The original `G_SetupCheats` also links and passed execution checks for the Duke, NAM and WWII GI branches. [Resize ownership proof](reports/dec04-sdl-resize-storage.json) [Original cheat setup](reports/dec04-original-cheat-setup.json)
+
+The browser C adapter now returns the named quotient and remainder fields used by the original timer. After this correction, Chromium ran the original event pump with an empty queue. The compiler now recovers the byte layout of the original SDL event union, including the signed and unsigned enum fields in its nested records. The SDL adapter can write into bounded source storage. [Strict release check](reports/dec04-canonical-release-acceptance.json)
+
+The original `gameHandleEvents` now runs in Chromium. The probe verified the pending-key check, the original Build A-key press and release, and the resize from an 801 × 601 event to an 800 × 600 window. The existing resize record retained its identity and was cleared after the mode change. The browser keeps its borrowed SDL surface and format valid while replacing the pixel buffer. No page errors were observed. `app_main`, the original menu, CON gameplay and `dist/index.html` remain open. [Chromium event trace](reports/dec04-sdl-event-pump-verified.json) [Game event linkage](reports/dec04-original-game-event-wrapper.json)
 
 ## December 3 startup and release checks
 

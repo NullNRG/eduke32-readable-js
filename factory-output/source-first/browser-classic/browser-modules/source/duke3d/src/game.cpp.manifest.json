@@ -55,8 +55,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\game.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1024,
-  "emitted": 1024,
+  "found": 1025,
+  "emitted": 1025,
   "blocked": 0,
   "definitions": [
     {
@@ -32164,6 +32164,49 @@
         "nanosleep"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "gameHandleEvents",
+      "source_name": "gameHandleEvents",
+      "kind": "FunctionDecl",
+      "line": 463,
+      "original_type": "int32_t ()",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/game.cpp",
+        "preprocessor_sha256": "2c5ce5ca38fda424249be488ccf72399c190d4f49a78ac7411361e545da02568",
+        "mangled_name": "_ZL16gameHandleEventsv",
+        "original_type": "int32_t ()",
+        "source_name": "gameHandleEvents",
+        "source_offset": 14879,
+        "body_sha256": "66fc28d0b7b1c5b3bb15af912c72eab5f8b91609eda08e07233b916454e0954c",
+        "original_definition": {
+          "source_header": "source/duke3d/src/game.h",
+          "source_offset": 14879,
+          "source_line": 463,
+          "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/game.h",
+        "source_offset": 14879,
+        "source_line": 463,
+        "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+      },
+      "physical_source": "source/duke3d/src/game.h",
+      "source_references": [
+        "Net_GetPackets",
+        "handleevents"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "Net_GetPackets",
+        "handleevents"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -45164,6 +45207,31 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "9fd5e36ded4c1b177894dfeb04c04ee0a7b7e14e7445929331dab6a33f7e7cd5"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_game_cpp_b35b19194f12.mjs",
+      "sha256": "b35b19194f120d92ed4484d821ce6c3eeac31b04026d97547303dd924f6bf90c",
+      "original_source": "source/duke3d/src/game.cpp",
+      "exports": [
+        "gameHandleEvents"
+      ],
+      "reexports": [
+        "gameHandleEvents"
+      ],
+      "imports": [
+        {
+          "name": "Net_GetPackets",
+          "from": "source/duke3d/src/network.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "handleevents",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "75f03c9a6283a8f368b30f6e7881d5179f389dd7b11a048ef64b5b1f911054b3"
     }
   ],
   "superseded_module_fragments": [

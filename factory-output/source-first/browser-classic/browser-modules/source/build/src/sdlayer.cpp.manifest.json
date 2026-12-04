@@ -59,8 +59,8 @@
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\build\\src\\sdlayer.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
   "found": 133,
-  "emitted": 126,
-  "blocked": 7,
+  "emitted": 128,
+  "blocked": 5,
   "definitions": [
     {
       "name": "fix16_rad_to_deg_mult__header_global_ee3d6a8a30e73686",
@@ -3186,253 +3186,6 @@
       "unresolved_references": []
     },
     {
-      "name": "handleevents_pollsdl",
-      "source_name": "handleevents_pollsdl",
-      "kind": "FunctionDecl",
-      "line": 2512,
-      "original_type": "int32_t ()",
-      "linkage": "external",
-      "source_references": [
-        "OSD_HandleChar",
-        "OSD_HandleScanCode",
-        "OSD_OSDKey",
-        "SDL_Event",
-        "SDL_GetWindowDisplayIndex",
-        "SDL_IsTextInputActive",
-        "SDL_PollEvent",
-        "SDL_free",
-        "__cxx_record_vec2_2150e186aab2ebda",
-        "appactive",
-        "fullscreen",
-        "g_ImGuiCapturedDevices",
-        "g_fileDropCallback",
-        "g_keyAsciiTable__header_global_e0315c00aee82342",
-        "g_mouseBits",
-        "g_mouseCallback",
-        "g_mouseEnabled",
-        "g_mouseGrabbed",
-        "g_mouseInsideWindow",
-        "g_windowPos",
-        "g_windowPosValid",
-        "grabmouse_low",
-        "handleevents_sdlcommon",
-        "keyBufferFull__header_2416764f7b64",
-        "keyBufferInsert__header_d7a503e0bd19",
-        "keyGetState",
-        "keySetState",
-        "keypresscallback",
-        "keytranslation__header_global_2a81fca88473fd62",
-        "modeschecked",
-        "r_displayindex",
-        "sdl_minimized",
-        "sdl_resize",
-        "sdl_window",
-        "videoGetModes"
-      ],
-      "storage_constructor_count": 0,
-      "storage_assignment_count": 2,
-      "external_reference_imports": [
-        {
-          "name": "__cxx_record_vec2_2150e186aab2ebda",
-          "header_record_proof": {
-            "source_header": "source/build/include/vec.h",
-            "source_offset": 116,
-            "enclosing_record": "vec2<int>",
-            "type": "vec2<int>",
-            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
-            "prototype_factory_abi": "source-header-record-factory/1",
-            "leaf_prototype": {
-              "format": "source-leaf-record-prototype/1",
-              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
-              "method_bodies": {
-                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
-              }
-            }
-          }
-        }
-      ],
-      "emitted_constructor_providers": [
-        "SDL_Event"
-      ],
-      "external_storage_imports": [
-        {
-          "name": "g_fileDropCallback",
-          "binding": "__cxx_global_cell_aaf60fd1c42f81465bb8841b",
-          "abi": "source-global-cell/2",
-          "original_type": "void (*)(const char *)"
-        },
-        {
-          "name": "g_mouseBits",
-          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        },
-        {
-          "name": "g_mouseCallback",
-          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
-          "abi": "source-global-cell/2",
-          "original_type": "void (*)(int32_t, int32_t)"
-        },
-        {
-          "name": "g_mouseEnabled",
-          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
-          "abi": "source-global-cell/2",
-          "original_type": "bool"
-        },
-        {
-          "name": "g_mouseGrabbed",
-          "binding": "__cxx_global_cell_98758ea3e7ef83f477f7ff1f",
-          "abi": "source-global-cell/2",
-          "original_type": "bool"
-        },
-        {
-          "name": "g_mouseInsideWindow",
-          "binding": "__cxx_global_cell_80f8e5fd148b9081d92a796f",
-          "abi": "source-global-cell/2",
-          "original_type": "bool"
-        },
-        {
-          "name": "g_windowPos",
-          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
-          "abi": "source-global-cell/2",
-          "original_type": "vec2<int>",
-          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
-          "byte_record_native_layout": {
-            "abi": "source-record-field-storage/1",
-            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
-          }
-        },
-        {
-          "name": "g_windowPosValid",
-          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
-          "abi": "source-global-cell/2",
-          "original_type": "bool"
-        },
-        {
-          "name": "keypresscallback",
-          "binding": "__cxx_global_cell_77d14caa4bb6e2cb2f6b3f8f",
-          "abi": "source-global-cell/2",
-          "original_type": "void (*)(int32_t, int32_t)"
-        },
-        {
-          "name": "r_displayindex",
-          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        }
-      ],
-      "status": "blocked",
-      "reason": "unlinked identifiers: OSD_HandleChar, OSD_HandleScanCode",
-      "unresolved_references": [
-        "OSD_HandleChar",
-        "OSD_HandleScanCode"
-      ]
-    },
-    {
-      "name": "handleevents",
-      "source_name": "handleevents",
-      "kind": "FunctionDecl",
-      "line": 2801,
-      "original_type": "int32_t ()",
-      "linkage": "external",
-      "source_references": [
-        "OSD_HandleClipboard",
-        "OSD_HandleWheel",
-        "SDL_GetClipboardText",
-        "SDL_HasClipboardText",
-        "SDL_free",
-        "__cxx_record_vec2_2150e186aab2ebda",
-        "bpp",
-        "communityapiRunCallbacks",
-        "frameplace",
-        "fullscreen",
-        "g_mouseBits",
-        "g_mouseCallback",
-        "g_mouseEnabled",
-        "handleevents_pollsdl",
-        "inputchecked",
-        "osd",
-        "qsetmode",
-        "sdl_resize",
-        "startwin_idle",
-        "timerUpdateClock",
-        "upscalefactor",
-        "videoSet2dMode",
-        "videoSetGameMode"
-      ],
-      "storage_constructor_count": 0,
-      "storage_assignment_count": 1,
-      "external_reference_imports": [
-        {
-          "name": "__cxx_record_vec2_2150e186aab2ebda",
-          "header_record_proof": {
-            "source_header": "source/build/include/vec.h",
-            "source_offset": 116,
-            "enclosing_record": "vec2<int>",
-            "type": "vec2<int>",
-            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
-            "prototype_factory_abi": "source-header-record-factory/1",
-            "leaf_prototype": {
-              "format": "source-leaf-record-prototype/1",
-              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
-              "method_bodies": {
-                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
-              }
-            }
-          }
-        }
-      ],
-      "external_storage_imports": [
-        {
-          "name": "g_mouseBits",
-          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        },
-        {
-          "name": "g_mouseCallback",
-          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
-          "abi": "source-global-cell/2",
-          "original_type": "void (*)(int32_t, int32_t)"
-        },
-        {
-          "name": "g_mouseEnabled",
-          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
-          "abi": "source-global-cell/2",
-          "original_type": "bool"
-        },
-        {
-          "name": "osd",
-          "binding": "__cxx_global_cell_5a97be12fac9e104b96ea90d",
-          "abi": "source-global-cell/2",
-          "original_type": "osdmain_t *"
-        },
-        {
-          "name": "qsetmode",
-          "binding": "__cxx_global_cell_6fba320e7d23de23519fe332",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        },
-        {
-          "name": "upscalefactor",
-          "binding": "__cxx_global_cell_46fbe924187022a575efe0a8",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        }
-      ],
-      "status": "blocked",
-      "reason": "unlinked identifiers: OSD_HandleClipboard, OSD_HandleWheel, communityapiRunCallbacks, handleevents_pollsdl, timerUpdateClock, videoSet2dMode, videoSetGameMode",
-      "unresolved_references": [
-        "OSD_HandleClipboard",
-        "OSD_HandleWheel",
-        "communityapiRunCallbacks",
-        "handleevents_pollsdl",
-        "timerUpdateClock",
-        "videoSet2dMode",
-        "videoSetGameMode"
-      ]
-    },
-    {
       "name": "pow2char__header_global_bb6efa1861c3764c",
       "source_name": "pow2char",
       "kind": "VarDecl",
@@ -4671,6 +4424,458 @@
         "vsync_unsupported",
         "xres",
         "yres"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "handleevents",
+      "source_name": "handleevents",
+      "kind": "FunctionDecl",
+      "line": 2801,
+      "original_type": "int32_t ()",
+      "linkage": "external",
+      "source_references": [
+        "OSD_HandleClipboard",
+        "OSD_HandleWheel",
+        "SDL_GetClipboardText",
+        "SDL_HasClipboardText",
+        "SDL_free",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "bpp",
+        "communityapiRunCallbacks",
+        "frameplace",
+        "fullscreen",
+        "g_mouseBits",
+        "g_mouseCallback",
+        "g_mouseEnabled",
+        "handleevents_pollsdl",
+        "inputchecked",
+        "osd",
+        "qsetmode",
+        "sdl_resize",
+        "startwin_idle",
+        "timerUpdateClock",
+        "upscalefactor",
+        "videoSet2dMode",
+        "videoSetGameMode"
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 1,
+      "trivial_record_assignment_proofs": [
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "__cxx_record_vec2_2150e186aab2ebda",
+          "source_record": "__cxx_record_vec2_2150e186aab2ebda",
+          "clang_method_id": "0x18cd39e26e0",
+          "clang_assignment_signature": "vec2<int> &(vec2<int> &&) noexcept",
+          "assignment_mode": "moveAssign",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        }
+      ],
+      "external_reference_imports": [
+        {
+          "name": "__cxx_record_vec2_2150e186aab2ebda",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 116,
+            "enclosing_record": "vec2<int>",
+            "type": "vec2<int>",
+            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
+            "prototype_factory_abi": "source-header-record-factory/1",
+            "leaf_prototype": {
+              "format": "source-leaf-record-prototype/1",
+              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+              "method_bodies": {
+                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
+              }
+            }
+          }
+        }
+      ],
+      "external_storage_imports": [
+        {
+          "name": "bpp",
+          "binding": "__cxx_global_cell_b3926346e92cac557f00175c",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "frameplace",
+          "binding": "__cxx_global_cell_f0c9c3446e396d6353338d7e",
+          "abi": "source-global-cell/2",
+          "original_type": "long"
+        },
+        {
+          "name": "fullscreen",
+          "binding": "__cxx_global_cell_b58ae57ccd52d0f91d0874d6",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_mouseBits",
+          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_mouseCallback",
+          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "g_mouseEnabled",
+          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "inputchecked",
+          "binding": "__cxx_global_cell_442ee18d0bd3b7af452b37d9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "osd",
+          "binding": "__cxx_global_cell_5a97be12fac9e104b96ea90d",
+          "abi": "source-global-cell/2",
+          "original_type": "osdmain_t *"
+        },
+        {
+          "name": "qsetmode",
+          "binding": "__cxx_global_cell_6fba320e7d23de23519fe332",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+            "overlaps": false
+          },
+          "name": "sdl_resize",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "upscalefactor",
+          "binding": "__cxx_global_cell_46fbe924187022a575efe0a8",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "OSD_HandleClipboard",
+        "OSD_HandleWheel",
+        "SDL_GetClipboardText",
+        "SDL_HasClipboardText",
+        "SDL_free",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "bpp",
+        "communityapiRunCallbacks",
+        "frameplace",
+        "fullscreen",
+        "g_mouseBits",
+        "g_mouseCallback",
+        "g_mouseEnabled",
+        "inputchecked",
+        "osd",
+        "qsetmode",
+        "sdl_resize",
+        "timerUpdateClock",
+        "upscalefactor",
+        "videoSet2dMode",
+        "videoSetGameMode"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "handleevents_pollsdl",
+      "source_name": "handleevents_pollsdl",
+      "kind": "FunctionDecl",
+      "line": 2512,
+      "original_type": "int32_t ()",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z20handleevents_pollsdlv",
+        "original_type": "int32_t ()",
+        "source_name": "handleevents_pollsdl"
+      },
+      "linkage": "external",
+      "source_references": [
+        "OSD_HandleChar",
+        "OSD_HandleScanCode",
+        "OSD_OSDKey",
+        "SDL_GetWindowDisplayIndex",
+        "SDL_IsTextInputActive",
+        "SDL_PollEvent",
+        "SDL_free",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "appactive",
+        "fullscreen",
+        "g_ImGuiCapturedDevices",
+        "g_fileDropCallback",
+        "g_keyAsciiTable__header_global_e0315c00aee82342",
+        "g_mouseBits",
+        "g_mouseCallback",
+        "g_mouseEnabled",
+        "g_mouseGrabbed",
+        "g_mouseInsideWindow",
+        "g_windowPos",
+        "g_windowPosValid",
+        "grabmouse_low",
+        "handleevents_sdlcommon",
+        "keyBufferFull__header_2416764f7b64",
+        "keyBufferInsert__header_d7a503e0bd19",
+        "keyGetState",
+        "keySetState",
+        "keypresscallback",
+        "keytranslation__header_global_2a81fca88473fd62",
+        "modeschecked",
+        "r_displayindex",
+        "sdl_minimized",
+        "sdl_resize",
+        "sdl_window",
+        "videoGetModes"
+      ],
+      "storage_constructor_count": 1,
+      "storage_assignment_count": 2,
+      "trivial_record_assignment_proofs": [
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "__cxx_record_vec2_2150e186aab2ebda",
+          "source_record": "__cxx_record_vec2_2150e186aab2ebda",
+          "clang_method_id": "0x18cd39e26e0",
+          "clang_assignment_signature": "vec2<int> &(vec2<int> &&) noexcept",
+          "assignment_mode": "moveAssign",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "__cxx_record_vec2_2150e186aab2ebda",
+          "source_record": "__cxx_record_vec2_2150e186aab2ebda",
+          "clang_method_id": "0x18cd39e26e0",
+          "clang_assignment_signature": "vec2<int> &(vec2<int> &&) noexcept",
+          "assignment_mode": "moveAssign",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        }
+      ],
+      "external_reference_imports": [
+        {
+          "name": "__cxx_record_vec2_2150e186aab2ebda",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 116,
+            "enclosing_record": "vec2<int>",
+            "type": "vec2<int>",
+            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
+            "prototype_factory_abi": "source-header-record-factory/1",
+            "leaf_prototype": {
+              "format": "source-leaf-record-prototype/1",
+              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+              "method_bodies": {
+                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
+              }
+            }
+          }
+        }
+      ],
+      "external_storage_imports": [
+        {
+          "name": "appactive",
+          "binding": "__cxx_global_cell_026e4893be4e21af32359651",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "fullscreen",
+          "binding": "__cxx_global_cell_b58ae57ccd52d0f91d0874d6",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_ImGuiCapturedDevices",
+          "binding": "__cxx_global_cell_a784f64073c8e6317721f5a6",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_fileDropCallback",
+          "binding": "__cxx_global_cell_aaf60fd1c42f81465bb8841b",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(const char *)"
+        },
+        {
+          "name": "g_mouseBits",
+          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_mouseCallback",
+          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "g_mouseEnabled",
+          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseGrabbed",
+          "binding": "__cxx_global_cell_98758ea3e7ef83f477f7ff1f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseInsideWindow",
+          "binding": "__cxx_global_cell_80f8e5fd148b9081d92a796f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_windowPos",
+          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "name": "g_windowPosValid",
+          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "keypresscallback",
+          "binding": "__cxx_global_cell_77d14caa4bb6e2cb2f6b3f8f",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_3c52322206130a3fcc904774",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "char",
+          "name": "modeschecked",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "r_displayindex",
+          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_113e1d18026c11b638a523cd",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "name": "sdl_minimized",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+            "overlaps": false
+          },
+          "name": "sdl_resize",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1807b37dcb1d3a7c8be4b656",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Window *",
+          "name": "sdl_window",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "OSD_HandleChar",
+        "OSD_HandleScanCode",
+        "OSD_OSDKey",
+        "SDL_GetWindowDisplayIndex",
+        "SDL_IsTextInputActive",
+        "SDL_PollEvent",
+        "SDL_free",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "appactive",
+        "fullscreen",
+        "g_ImGuiCapturedDevices",
+        "g_fileDropCallback",
+        "g_keyAsciiTable__header_global_e0315c00aee82342",
+        "g_mouseBits",
+        "g_mouseCallback",
+        "g_mouseEnabled",
+        "g_mouseGrabbed",
+        "g_mouseInsideWindow",
+        "g_windowPos",
+        "g_windowPosValid",
+        "keyGetState",
+        "keySetState",
+        "keypresscallback",
+        "keytranslation__header_global_2a81fca88473fd62",
+        "modeschecked",
+        "r_displayindex",
+        "sdl_minimized",
+        "sdl_resize",
+        "sdl_window"
       ],
       "unresolved_references": []
     }
@@ -7000,6 +7205,1474 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "5f00b7c08c8aa4ed5a284161da1d71826fa14991ceaa293464ae30561dc78605"
+    },
+    {
+      "module": "source/build/src/_source_legacy_sdlayer_cpp_1623d874ec66.mjs",
+      "sha256": "1623d874ec660de2ff15dbd138cab7289cd5ee523bd7a10f34b96e987db76494",
+      "original_source": "source/build/src/sdlayer.cpp",
+      "exports": [
+        "handleevents",
+        "handleevents_pollsdl"
+      ],
+      "reexports": [
+        "handleevents",
+        "handleevents_pollsdl"
+      ],
+      "imports": [
+        {
+          "name": "Alloc__cxx_static_e0036cfb06bcfe42",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Bstrtoken",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Destroy__cxx_static_777d0ae31c789182",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Free__cxx_static_0dfd3f42f0dc2c05",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleChar",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleClipboard",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleScanCode",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleWheel",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_OSDKey",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_CreateRGBSurfaceFrom",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_CreateWindow",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_DestroyWindow",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_FlushEvent",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_FreeSurface",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerAddMappingsFromRW",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerClose",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerGetSerial",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerGetStringForAxis",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerGetStringForButton",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerHasAxis",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerHasButton",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerHasRumble",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerName",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerNameForIndex",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerOpen",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GameControllerRumble",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetClipboardText",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetClosestDisplayMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetCurrentVideoDriver",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetDesktopDisplayMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetDisplayMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetDisplayName",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetError",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetKeyName",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetNumDisplayModes",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetNumVideoDisplays",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetRevision",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetVersion",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetWindowDisplayIndex",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetWindowGammaRamp",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetWindowSurface",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_HasClipboardText",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_InitSubSystem",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_IsGameController",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_IsTextInputActive",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickClose",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickEventState",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickHasRumble",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickNameForIndex",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickNumAxes",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickNumBalls",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickNumButtons",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickNumHats",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickOpen",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_JoystickRumble",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_LockSurface",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_NumJoysticks",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_PeepEvents",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_PollEvent",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_PumpEvents",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_Quit",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_RWFromConstMem",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetHint",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetRelativeMouseMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetThreadPriority",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowBordered",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowDisplayMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowFullscreen",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowGammaRamp",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowGrab",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowIcon",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowPosition",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowSize",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowTitle",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_ShowCursor",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_ShowMessageBox",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_ShowSimpleMessageBox",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_StartTextInput",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_StopTextInput",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_UnlockSurface",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_UpdateWindowSurface",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_WasInit",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_free",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "__cxx_record_vec2_2150e186aab2ebda",
+          "from": "source/build/src/clip.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 116,
+            "enclosing_record": "vec2<int>",
+            "type": "vec2<int>",
+            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
+            "prototype_factory_abi": "source-header-record-factory/1",
+            "leaf_prototype": {
+              "format": "source-leaf-record-prototype/1",
+              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+              "method_bodies": {
+                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
+              }
+            }
+          }
+        },
+        {
+          "name": "abs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "appactive",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_026e4893be4e21af32359651",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "appicon",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_feff729a4afb22c72f286a77",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Surface *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "apptitle",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "bpp",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b3926346e92cac557f00175c",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "bytesperline",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_56606cfee73eb8d6c7d57541",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "calc_ylookup",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "communityapiRunCallbacks",
+          "from": "source/build/src/communityapi.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "controller",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_e515be6fd81f17336a26bdc9",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_GameController *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "curpalettefaded",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            256
+          ],
+          "schema_sha256": "ec95ab605c4c9da739461fa3b2876734189e3e70ae8601847c4cacc00644b630",
+          "original_type": "palette_t[256]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "ec95ab605c4c9da739461fa3b2876734189e3e70ae8601847c4cacc00644b630"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "ec95ab605c4c9da739461fa3b2876734189e3e70ae8601847c4cacc00644b630"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "current_verbosity_cutoff",
+          "from": "source/build/src/loguru.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "frameplace",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0c9c3446e396d6353338d7e",
+          "abi": "source-global-cell/2",
+          "original_type": "long"
+        },
+        {
+          "name": "fullscreen",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b58ae57ccd52d0f91d0874d6",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_ImGuiCapturedDevices",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a784f64073c8e6317721f5a6",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_controllerHotplugCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_98c8686ca508db9a2275a6f8",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)()"
+        },
+        {
+          "name": "g_controllerSupportFlags",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_d0cb64ef22766dce0c3d933d",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "g_defaultVideoModes__header_global_a19ca09ee2b13510",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_displayindex",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1593acb7552d6b6c91fb2a4b",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_fileDropCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_aaf60fd1c42f81465bb8841b",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(const char *)"
+        },
+        {
+          "name": "g_keyAsciiEnd",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ee6f4502eccd328f27b46fb8",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_keyAsciiFIFO",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_keyAsciiPos",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a6fc8c10b0aec7fd31285ec6",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_keyAsciiTable__header_global_e0315c00aee82342",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_keyNameTable",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            256,
+            24
+          ],
+          "original_type": "char[256][24]",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "g_mouseAbs",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c9714796681e8c5a7f827938",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 2,
+            "accesses": [
+              {
+                "clang_reference_id": "0x18cd3952ec8",
+                "fields": [
+                  {
+                    "id": "0x18cd315a5a0",
+                    "name": "y"
+                  }
+                ],
+                "result_type": "int"
+              },
+              {
+                "clang_reference_id": "0x18cd3952ec8",
+                "fields": [
+                  {
+                    "id": "0x18cd315a540",
+                    "name": "x"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        },
+        {
+          "name": "g_mouseBits",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_mouseCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "g_mouseClickState",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e05bfe76ea6b9140ad7ed9e7",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_mouseEnabled",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseGrabbed",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_98758ea3e7ef83f477f7ff1f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseInsideWindow",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_80f8e5fd148b9081d92a796f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseLockedToWindow",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f2b488870f755876d24f149d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mousePos",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_52921ad2f7df0862590c48b4",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 2,
+            "accesses": [
+              {
+                "clang_reference_id": "0x18cd3952e48",
+                "fields": [
+                  {
+                    "id": "0x18cd315a5a0",
+                    "name": "y"
+                  }
+                ],
+                "result_type": "int"
+              },
+              {
+                "clang_reference_id": "0x18cd3952e48",
+                "fields": [
+                  {
+                    "id": "0x18cd315a540",
+                    "name": "x"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        },
+        {
+          "name": "g_numdisplays",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9fad9f5c6a95d4e89a1de80a",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sm_heap",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_11016d3c7177543e564ab46c",
+          "abi": "source-global-cell/2",
+          "original_type": "void *"
+        },
+        {
+          "name": "g_videoContrast",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_eb7ec64efb5dec6e758a65c7",
+          "abi": "source-global-cell/2",
+          "original_type": "float"
+        },
+        {
+          "name": "g_videoGamma",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_92f6ec0c3a993b574f308abb",
+          "abi": "source-global-cell/2",
+          "original_type": "float"
+        },
+        {
+          "name": "g_windowPos",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "name": "g_windowPosValid",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "gameControllerDBLoaded",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_458e8b34185fcfefb7603898",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "bool",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "gammabrightness",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a8e62b4a4ba82cd2a9215fe2",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "handle_memerr",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "initprintf",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "inpreparemirror",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9541123d8c6d2c52896ac26a",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "inputchecked",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_442ee18d0bd3b7af452b37d9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "inputdevices",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_816e78cbc24a2eb6f3b7a4ee",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "joydev",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_9bcc038ce6382964e70f2374",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Joystick *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "joystick",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_39a39d1bfab5e142a4f76536",
+          "abi": "source-global-cell/2",
+          "original_type": "struct controllerinput_t",
+          "byte_record_schema_sha256": "a45135acd55cc8b443582efba69ee3647ff802b4fb7d11796aa435fa664d89ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "a45135acd55cc8b443582efba69ee3647ff802b4fb7d11796aa435fa664d89ca"
+          }
+        },
+        {
+          "name": "kclose",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keyFlushChars",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keyFlushScans",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keyGetState",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keySetState",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keypresscallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_77d14caa4bb6e2cb2f6b3f8f",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "keytranslation__header_global_2a81fca88473fd62",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "kfilelength",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "kopen4load",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "kread",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "lastvidgcb",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b7667aed095ebace4c73b0ae",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "float[2]",
+          "scalar_array": {
+            "array": "Float32Array",
+            "dims": [
+              2
+            ]
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "linked",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b3a946a86164333a07ed9373",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "struct SDL_version",
+          "byte_record": {
+            "size": 3,
+            "align": 1,
+            "union": false,
+            "fields": {
+              "major": {
+                "offset": 0,
+                "native": "Uint8Array",
+                "size": 1
+              },
+              "minor": {
+                "offset": 1,
+                "native": "Uint8Array",
+                "size": 1
+              },
+              "patch": {
+                "offset": 2,
+                "native": "Uint8Array",
+                "size": 1
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "lockcount",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_82b1d07c07b2d44b437f8e68",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "loguru_log",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "m_initprintf",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_9d6af81b93470456d23952cd",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "maxrefreshfreq",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_bbb4a9ec7fb6f0c4ded01621",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "memcmp",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "memcpy",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "memset",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "mirrorBuffer",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_96cc27380f17556df4ccc300",
+          "abi": "source-global-cell/2",
+          "original_type": "uint8_t *"
+        },
+        {
+          "name": "modechange",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1fc8813e2419d4023365727f",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "modeschecked",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_3c52322206130a3fcc904774",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "char",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "mutex_init",
+          "from": "source/build/src/mutex.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "novideo",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_468c46341ac515257fedfe76",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "numjoysticks",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_358ef267a617a1927024295f",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "numpages",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e7587e075f0e1bcf83dd9001",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "offscreenrendering",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_93d7c17084d3a8832fd9f6c6",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "osd",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_5a97be12fac9e104b96ea90d",
+          "abi": "source-global-cell/2",
+          "original_type": "osdmain_t *"
+        },
+        {
+          "name": "palfadedelta",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_fba044f5949b228db52cb0a4",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "palfadergb",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_226fe25bac1ac7d5f7db4e7a",
+          "abi": "source-global-cell/2",
+          "original_type": "struct palette_t",
+          "byte_record_schema_sha256": "ec95ab605c4c9da739461fa3b2876734189e3e70ae8601847c4cacc00644b630",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "ec95ab605c4c9da739461fa3b2876734189e3e70ae8601847c4cacc00644b630"
+          }
+        },
+        {
+          "name": "qsetmode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_6fba320e7d23de23519fe332",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "qsort",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "quitevent",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_2eb868e64aeb8bef352d4729",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "r_borderless",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_67da6fc124c3ab1d5da4a606",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "r_displayindex",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "refreshfreq",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_84c518e352f66f31d8eaf74c",
+          "abi": "source-global-cell/2",
+          "original_type": "double"
+        },
+        {
+          "name": "sdl_minimized",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_113e1d18026c11b638a523cd",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdl_resize",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+            "overlaps": false
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdl_surface",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_36c1ac07e31aed8d3265cb02",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Surface *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdl_window",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1807b37dcb1d3a7c8be4b656",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Window *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdlappicon",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_2089c0bc3ad32484ac117017",
+          "abi": "source-global-cell/2",
+          "original_type": "struct sdlappicon",
+          "byte_record_schema_sha256": "381d7dcb056376c059a207817569d7b10691a88ef485900740ae450f78a1af1a",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "381d7dcb056376c059a207817569d7b10691a88ef485900740ae450f78a1af1a"
+          }
+        },
+        {
+          "name": "snprintf",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "softsurface_blitBuffer",
+          "from": "source/build/src/softsurface.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "softsurface_destroy",
+          "from": "source/build/src/softsurface.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "softsurface_getBuffer",
+          "from": "source/build/src/softsurface.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "softsurface_setPalette",
+          "from": "source/build/src/softsurface.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sprintf",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strcpy",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strlen",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sysReadCPUID",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sysgamma",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_23e29cf0928ef78b6f37ee25",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "uint16_t[3][256]",
+          "scalar_array": {
+            "array": "Uint16Array",
+            "dims": [
+              3,
+              256
+            ]
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "timerInit",
+          "from": "source/build/src/timer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "timerUpdateClock",
+          "from": "source/build/src/timer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "upscalefactor",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_46fbe924187022a575efe0a8",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "validmode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 16,
+          "dimensions": [
+            256
+          ],
+          "schema_sha256": "25fe317ed74831260dee414468917d87f8f6ced31de4f88725bac5ca38eddf8d",
+          "original_type": "struct validmode_t[256]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "25fe317ed74831260dee414468917d87f8f6ced31de4f88725bac5ca38eddf8d"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "25fe317ed74831260dee414468917d87f8f6ced31de4f88725bac5ca38eddf8d"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "validmodecnt",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_959ecb0f89b58217d69a30a7",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "videoFadePalette",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "videoSet2dMode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "videoSetGameMode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "videomodereset",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_be076cccfa4a217ba3cad38e",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "vsnprintf",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "vsync",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f60600beda8cdf07cf996425",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "vsync_renderlayer",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_4aa781b00af78a297342921a",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "vsync_unsupported",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_0cb7862380d719c241f6375a",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "xdim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_22f848239c12c0d9f2b6f9e3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "xres",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_56bd65d018548900199db93f",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ydim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ce636929c03d679219ea2982",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "yres",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_18fd7bea782d2fdc86805764",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "cc8ccfa32405f10e3adfad0d94f925164f604e7aad7068a0318a277f98c42fb6"
     }
   ],
   "private_storage_upgrades": [
@@ -7021,6 +8694,438 @@
       "before_module_sha256": "2bde35d2cd728a70874a41f0118f1c32cfc8a92c40749a680ea286c248e84510",
       "after_module_sha256": "3623eb40c889b0c7958ed02607c32a2a97238999c0993dd947f3847df4e25113",
       "gameplay_verified": false
+    }
+  ],
+  "superseded_module_fragments": [
+    {
+      "module": "source/build/src/_source_legacy_sdlayer_cpp_28c2cd940fb2.mjs",
+      "sha256": "28c2cd940fb20d793c7f7428c21eeaab51776ed569dff78513ef0d099e9059a2",
+      "original_source": "source/build/src/sdlayer.cpp",
+      "exports": [
+        "handleevents",
+        "handleevents_pollsdl"
+      ],
+      "reexports": [
+        "handleevents",
+        "handleevents_pollsdl"
+      ],
+      "imports": [
+        {
+          "name": "OSD_HandleChar",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleClipboard",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleScanCode",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_HandleWheel",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "OSD_OSDKey",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_Event",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "platform/Windows/include/SDL2/SDL_events.h",
+            "source_offset": 25705,
+            "enclosing_record": "SDL_Event",
+            "type": "SDL_Event",
+            "semantic_sha256": "284ce1fe23d5762049c43bd7dfad98c054c7b6c74e84151c6db962fa70ea8e71",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        },
+        {
+          "name": "SDL_GetClipboardText",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_GetWindowDisplayIndex",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_HasClipboardText",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_IsTextInputActive",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_PollEvent",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetRelativeMouseMode",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_SetWindowGrab",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SDL_free",
+          "from": "browser-abi/sdl_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "__cxx_record_vec2_2150e186aab2ebda",
+          "from": "source/build/src/clip.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 116,
+            "enclosing_record": "vec2<int>",
+            "type": "vec2<int>",
+            "semantic_sha256": "ceabb2edfdab5a508c5473aa5b5a6525b35c4e28155f1e512200157ae33cba6f",
+            "prototype_factory_abi": "source-header-record-factory/1",
+            "leaf_prototype": {
+              "format": "source-leaf-record-prototype/1",
+              "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+              "method_bodies": {
+                "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
+              }
+            }
+          }
+        },
+        {
+          "name": "appactive",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_026e4893be4e21af32359651",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "bpp",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b3926346e92cac557f00175c",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "communityapiRunCallbacks",
+          "from": "source/build/src/communityapi.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "frameplace",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0c9c3446e396d6353338d7e",
+          "abi": "source-global-cell/2",
+          "original_type": "long"
+        },
+        {
+          "name": "fullscreen",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b58ae57ccd52d0f91d0874d6",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_ImGuiCapturedDevices",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a784f64073c8e6317721f5a6",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_fileDropCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_aaf60fd1c42f81465bb8841b",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(const char *)"
+        },
+        {
+          "name": "g_keyAsciiEnd",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ee6f4502eccd328f27b46fb8",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_keyAsciiFIFO",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_keyAsciiPos",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a6fc8c10b0aec7fd31285ec6",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "g_keyAsciiTable__header_global_e0315c00aee82342",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_a3fbcdbf6cb7d9e264ce099d",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "const const char[128]",
+          "scalar_array": {
+            "array": "Uint8Array",
+            "dims": [
+              128
+            ]
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "g_mouseBits",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1e0923736d676262c5e9d588",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_mouseCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_1cf0029028a3e73171a1adee",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "g_mouseEnabled",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_489f4a2f5e930aaf72c81254",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseGrabbed",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_98758ea3e7ef83f477f7ff1f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_mouseInsideWindow",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_80f8e5fd148b9081d92a796f",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "g_windowPos",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "0b4ac5bb65f1a001ecfc6adbe40655837304669bb85384b269243c02c374d1ca",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "name": "g_windowPosValid",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "handleevents_sdlcommon",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "inputchecked",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_442ee18d0bd3b7af452b37d9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "keyGetState",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keySetState",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "keypresscallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_77d14caa4bb6e2cb2f6b3f8f",
+          "abi": "source-global-cell/2",
+          "original_type": "void (*)(int32_t, int32_t)"
+        },
+        {
+          "name": "keytranslation__header_global_2a81fca88473fd62",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_8ca7d7a7ca60e7cb410b8814",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "char[512]",
+          "scalar_array": {
+            "array": "Uint8Array",
+            "dims": [
+              512
+            ]
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "modeschecked",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_3c52322206130a3fcc904774",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "char",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "osd",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_5a97be12fac9e104b96ea90d",
+          "abi": "source-global-cell/2",
+          "original_type": "osdmain_t *"
+        },
+        {
+          "name": "qsetmode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_6fba320e7d23de23519fe332",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "r_displayindex",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sdl_minimized",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_113e1d18026c11b638a523cd",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "int",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdl_resize",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_6767ac62baba5bd380c8777b",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+            "overlaps": false
+          },
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "sdl_window",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1807b37dcb1d3a7c8be4b656",
+          "owner_source": "source/build/src/sdlayer.cpp",
+          "original_type": "SDL_Window *",
+          "consumer_source": "source/build/src/sdlayer.cpp"
+        },
+        {
+          "name": "startwin_idle",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "timerUpdateClock",
+          "from": "source/build/src/timer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "upscalefactor",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_46fbe924187022a575efe0a8",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "videoGetModes",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "videoSet2dMode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "videoSetGameMode",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "2814b1b348c06a9d9074b30c1a9a195a7c3e4e248cd1f0e272f5cdd9c010d2ea"
     }
   ]
 }

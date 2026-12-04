@@ -33,9 +33,13 @@ setup=r'''
       if(!matches(sourceSizedBytes(engine.blendtable[0],65536,runtime.heap),rawPalette.subarray(770+shadeBytes,770+shadeBytes+65536)))throw Error('Original translucency table differs from the archive');
       engineInitialization={original_engineInit_executed:true,original_native_trig_crc_constants_passed:true,palette_and_lookup_bytes_verified:768+shadeBytes+65536,original_palette_loaded:true,grp_entries:vfs.gnumfiles[0],palette_flags:palette.paletteloaded,palette_shades:palette.numshades,original_app_main_executed:false,original_CON_executed:false,original_world_rendered:false};
 '''
-video_mode_probe='--video-mode' in sys.argv
-if video_mode_probe:
+sdl_events_probe='--sdl-events' in sys.argv
+if sdl_events_probe:
+    sys.argv.remove('--sdl-events')
+video_mode_probe=sdl_events_probe or '--video-mode' in sys.argv
+if '--video-mode' in sys.argv:
     sys.argv.remove('--video-mode')
+if video_mode_probe:
     setup+=r'''
       const consoleModule=await import(base+'/source/build/src/osd.cpp.mjs');
       await enter('OSD_Init',()=>consoleModule.OSD_Init());
@@ -46,6 +50,48 @@ if video_mode_probe:
       engineInitialization.original_videoSetGameMode_executed=true;
       engineInitialization.video={width:engine.xdim,height:engine.ydim};
       if(engine.xdim!==640||engine.ydim!==480)throw Error('Original video dimensions differ');
+'''
+if sdl_events_probe:
+    setup+=r'''
+      // Start the original key translation table from the SDL startup wrapper.
+      const keyBuilders=Object.keys(videoPlatform).filter(name=>name.startsWith('buildkeytranslationtable__header_'));
+      if(keyBuilders.length!==1)throw Error('Original key translation table owner differs');
+      if(await enter('buildkeytranslationtable',()=>videoPlatform[keyBuilders[0]]())!==0)throw Error('Original SDL key translation failed');
+      if(await enter('baselayer_init',()=>baseLayer.baselayer_init())!==0||baseLayer.g_keyRemapTable[0x1e]!==0x1e)
+        throw Error('Original key remapping did not initialize');
+      const game=await import(base+'/source/duke3d/src/game.cpp.mjs');
+      const pump=()=>game.gameHandleEvents();
+      if(await enter('handleevents empty',pump)!==0)throw Error('Original event pump failed with an empty queue');
+      const canvas=document.querySelector('canvas');
+      const pushKey=type=>canvas.dispatchEvent(new KeyboardEvent(type,{code:'KeyA',key:'a',bubbles:true}));
+      pushKey('keydown');
+      if(await enter('handleevents_peekkeys',()=>videoPlatform.handleevents_peekkeys())!==1)
+        throw Error('Original keyboard peek did not see the pending key');
+      if(await enter('handleevents key down',pump)!==0||baseLayer.keyGetState(0x1e)!==1)
+        throw Error('Original Build A key did not latch');
+      pushKey('keyup');
+      if(await enter('handleevents key up',pump)!==0||baseLayer.keyGetState(0x1e)!==0)
+        throw Error('Original Build A key did not release');
+
+      const {heap,sdl}=runtime;
+      const event=heap.calloc(1,56);
+      const oldResize=videoPlatform.sdl_resize;
+      try {
+        // SDL2's target layout for SDL_WindowEvent. The original pump
+        // reads and normalizes this resize through its existing owner.
+        heap.write(event,'u32',0x200);
+        heap.write(event+12,'u8',5);
+        heap.write(event+16,'i32',801);
+        heap.write(event+20,'i32',601);
+        if(sdl.symbols.SDL_PeepEvents(event,1,0,0,0)!==1)throw Error('Could not queue the SDL resize event');
+        if(await enter('handleevents resize',pump)!==0||engine.xdim!==800||engine.ydim!==600)
+          throw Error('Original resize did not set the expected even dimensions: '+engine.xdim+'x'+engine.ydim);
+        if(videoPlatform.sdl_resize!==oldResize||oldResize.x!==0||oldResize.y!==0)
+          throw Error('Original resize storage was detached or remained pending');
+      } finally { heap.free(event); }
+
+      engineInitialization.original_sdl_events={keyboard_pressed_and_released:true,resize_dimensions:[engine.xdim,engine.ydim],
+        shared_resize_record_preserved:true,original_game_event_wrapper_executed:true,gameplay_verified:false};
 '''
 script=script.replace('const trace=[];let runtime=', 'const trace=[];let engineInitialization=null;let runtime=').replace('component_passed:false,trace,error:', 'component_passed:false,trace,engine_initialization:engineInitialization,error:')
 draw_console='--draw-console' in sys.argv
@@ -82,6 +128,6 @@ except SystemExit:
     if report.is_file():
         d=json.loads(report.read_text());d['original_engine_init_probe']={'script':Path(__file__).relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'manual_game_state_initialized':False,'original_app_main_executed':False,'gameplay_verified':False}
         report.write_bytes((json.dumps(d,indent=2)+'\n').encode())
-        if video_mode_probe and not draw_console:
+        if video_mode_probe and not draw_console and not sdl_events_probe:
             profile=json.loads((ROOT/'tools/browser_classic_profile.json').read_text());target=ROOT/profile['engine_execution_report'];temporary=target.with_suffix('.tmp');temporary.write_bytes((json.dumps(d,indent=2)+'\n').encode());temporary.replace(target)
     raise
