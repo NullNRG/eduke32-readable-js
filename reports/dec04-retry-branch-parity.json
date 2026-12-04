@@ -1,0 +1,41 @@
+{
+  "format": "source-lexical-nested-goto-parity/1",
+  "passed": true,
+  "native_node_cases": 512,
+  "native_chromium_cases": 512,
+  "compared_values": 8192,
+  "functions": [
+    "nested_forward",
+    "nested_backward",
+    "nested_switch",
+    "nested_do_while",
+    "nested_alias",
+    "nested_range",
+    "nested_reentry",
+    "nested_addressed_for",
+    "case_suffixes",
+    "forward_if_label",
+    "flat_case_suffix",
+    "flat_dispatch_exit",
+    "local_record",
+    "local_copy",
+    "local_anonymous",
+    "guarded_retry"
+  ],
+  "browser_version": "158.0.4370.45",
+  "compiler_sha256": "dc78697b89bef3f9bacc75a199eff7f6f02128d3dd6bf20acd21b968e80604dc",
+  "flow_sha256": "e23796dc159d1d79b8197c38ce88288ac2ca4972a9ec4d6fb8f8e3ab3284b41a",
+  "checks": [
+    "forward and backward lexical jumps",
+    "original break/continue ownership across inserted loops",
+    "switch exits and continue to enclosing loop",
+    "do/while and range-loop iteration",
+    "borrowed/shadowed locals and single for-init storage",
+    "nested-to-outer restart",
+    "direct Clang noreturn side entry preserves exit status",
+    "switch-arm terminal suffixes preserve loop ownership and ordered continuation",
+    "backward entry into guarded retry branches preserves condition and initialization effects",
+    "unproven, cross-loop and cyclic copied side entries rejected"
+  ],
+  "gameplay_verified": false
+}

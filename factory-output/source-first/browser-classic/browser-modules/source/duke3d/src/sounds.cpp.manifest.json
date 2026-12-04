@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sounds.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 845,
-  "emitted": 845,
+  "found": 847,
+  "emitted": 847,
   "blocked": 0,
   "definitions": [
     {
@@ -26298,6 +26298,99 @@
         "rts_lumplockbyte"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "cacheAllSounds",
+      "source_name": "cacheAllSounds",
+      "kind": "FunctionDecl",
+      "line": 541,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [
+        "S_LoadSound",
+        "g_highestSoundIdx",
+        "g_sounds",
+        "gameHandleEvents__header_a05b3cd7caba",
+        "nullsound"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_highestSoundIdx",
+          "binding": "__cxx_global_cell_ee31083067930f45ce0bf187",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sounds",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        },
+        {
+          "name": "nullsound",
+          "binding": "__cxx_global_cell_f513886a13ac5b6ce90c04ec",
+          "abi": "source-global-cell/2",
+          "original_type": "struct sound_t",
+          "byte_record_schema_sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf"
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "S_LoadSound",
+        "g_highestSoundIdx",
+        "g_sounds",
+        "nullsound"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "gameHandleEvents__header_a05b3cd7caba",
+      "source_name": "gameHandleEvents",
+      "kind": "FunctionDecl",
+      "line": 463,
+      "original_type": "int32_t ()",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/sounds.cpp",
+        "preprocessor_sha256": "005c2a691180d82587b75e218ab8b2937ccaa0fb824fd3cc1f5f21f93d8c726f",
+        "mangled_name": "_ZL16gameHandleEventsv",
+        "original_type": "int32_t ()",
+        "source_name": "gameHandleEvents",
+        "source_offset": 14879,
+        "body_sha256": "66fc28d0b7b1c5b3bb15af912c72eab5f8b91609eda08e07233b916454e0954c",
+        "original_definition": {
+          "source_header": "source/duke3d/src/game.h",
+          "source_offset": 14879,
+          "source_line": 463,
+          "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/game.h",
+        "source_offset": 14879,
+        "source_line": 463,
+        "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+      },
+      "physical_source": "source/duke3d/src/game.h",
+      "source_references": [
+        "Net_GetPackets",
+        "handleevents"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "Net_GetPackets",
+        "handleevents"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -29119,6 +29212,90 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "83b52ea4835c7bbd0c782635ec1ad5a925c4ddd336fab0fb4a9911182dfaa38a"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sounds_cpp_bb88c344d6df.mjs",
+      "sha256": "bb88c344d6df693bdcc326faaaf515480f849e9b8f049b6ebea3f89e99de9347",
+      "original_source": "source/duke3d/src/sounds.cpp",
+      "exports": [
+        "cacheAllSounds",
+        "gameHandleEvents__header_a05b3cd7caba"
+      ],
+      "reexports": [
+        "cacheAllSounds",
+        "gameHandleEvents__header_a05b3cd7caba"
+      ],
+      "imports": [
+        {
+          "name": "Alloc__cxx_static_e0036cfb06bcfe42",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Free__cxx_static_0dfd3f42f0dc2c05",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Net_GetPackets",
+          "from": "source/duke3d/src/network.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "S_LoadSound",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_highestSoundIdx",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ee31083067930f45ce0bf187",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sm_heap",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_11016d3c7177543e564ab46c",
+          "abi": "source-global-cell/2",
+          "original_type": "void *"
+        },
+        {
+          "name": "g_sounds",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        },
+        {
+          "name": "handle_memerr",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "handleevents",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "nullsound",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f513886a13ac5b6ce90c04ec",
+          "abi": "source-global-cell/2",
+          "original_type": "struct sound_t",
+          "byte_record_schema_sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf"
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "d3ab44032032fa42a043bb1769e3b0354381a845a46d4357b069c325b3d637f9"
     }
   ]
 }

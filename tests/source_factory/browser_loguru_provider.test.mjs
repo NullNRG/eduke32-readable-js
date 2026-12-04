@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loguru_log } from '../../runtime/browser_loguru.mjs';
+import { bindLoguruHeap, loguru_add_callback, loguru_add_file, loguru_log,
+         loguru_remove_callback } from '../../runtime/browser_loguru.mjs';
 import { NativeRuntime } from '../../runtime/index.mjs';
 const cstr = value => Uint8Array.from(Buffer.from(value+'\0'));
 test('Loguru browser provider renders original printf arguments and source provenance',()=>{
@@ -33,4 +34,54 @@ test('native math log remains numerically distinct from C++ Loguru logging',()=>
     assert.ok(Math.abs(rt.library.symbols.log(Math.E)-1)<1e-12);
     assert.notEqual(rt.library.symbols.log,loguru_log);
   } finally { rt.close(); }
+});
+
+test('Loguru callbacks share the original cutoff and VFS files honor append and truncate',()=>{
+  const rt=new NativeRuntime(), consoleLines=[], events=[];
+  const previous=console.info;
+  let cutoff=-9;
+  const release=bindLoguruHeap(rt.heap,{
+    symbols:rt.library.symbols, stderrCutoff:()=>-9, writeCallbackCutoff:value=>{cutoff=value;}
+  });
+  try {
+    console.info=message=>consoleLines.push(message);
+    const read=bytes=>new TextDecoder().decode(bytes.subarray(0,bytes.indexOf(0)));
+    const id=cstr('engine console'), data={};
+    loguru_add_callback(id,(context,message)=>{
+      assert.equal(context,data);
+      assert.equal(read(message.filename),'unit.cpp');
+      assert.deepEqual([message.verbosity,message.line,read(message.message)],[3,8,'value 9']);
+      events.push('message');
+    },data,3,()=>events.push('close'),()=>events.push('flush'));
+    assert.equal(cutoff,3);
+    loguru_log(4,'unit.cpp',6,'filtered');
+    loguru_log(3,'unit.cpp',8,'value %d',9);
+    assert.deepEqual(events,['message','flush']);
+    assert.equal(loguru_remove_callback(id),true);
+    assert.deepEqual(events,['message','flush','close']);
+    assert.equal(cutoff,-9);
+
+    const path='logs/session/eduke32.log';
+    const text=()=>new TextDecoder().decode(rt.fs.readFile(path));
+    rt.fs.writeFile(path,cstr('previous log'));
+    assert.equal(loguru_add_file(path,0,2),true);
+    assert.equal(cutoff,2);
+    loguru_log(2,'unit.cpp',9,'original data');
+    loguru_log(3,'unit.cpp',10,'outside cutoff');
+    assert.match(text(),/^file:line message\n.*Started at /);
+    assert.match(text(),/unit.cpp:9 original data\n$/);
+    assert.equal(loguru_remove_callback(path),true);
+    assert.equal(cutoff,-9);
+    const previousLog=text();
+    assert.equal(loguru_add_file(path,1,0),true);
+    loguru_log(0,'unit.cpp',15,'later line');
+    assert.ok(text().startsWith(previousLog+'\n\n\n\n\n'));
+    assert.match(text(),/unit.cpp:15 later line\n$/);
+    assert.deepEqual(consoleLines,[]);
+  } finally {
+    console.info=previous;
+    release();
+    rt.close();
+  }
+  assert.equal(cutoff,-9);
 });

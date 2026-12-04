@@ -54,11 +54,27 @@ def emitted_owners(folder):
     ambiguous={name:sorted(set(paths)) for name,paths in candidates.items() if len(set(paths))>1}
     return unique,ambiguous,blocked
 
-def runtime_module(names,source_bytes_import):
+def loguru_callback_storage(out):
+    module=out/'source/build/src/loguru.cpp.mjs'
+    manifest=module.with_suffix('.manifest.json')
+    if not module.is_file() or not manifest.is_file():return None
+    rows=json.loads(manifest.read_text(encoding='utf-8')).get('definitions',[])
+    maximum=next((row.get('private_storage',{}) for row in rows if row.get('name')=='s_max_out_verbosity'
+                  and row.get('status')=='source-first'),{})
+    binding=maximum.get('binding','')
+    if (maximum.get('abi')!='source-private-cell/1' or maximum.get('original_type')!='int'
+            or maximum.get('owner_source')!='source/build/src/loguru.cpp' or not IDENT.fullmatch(binding)
+            or not {binding,'g_stderr_verbosity'}<=active_exports(module)):
+        return None
+    return binding
+
+
+def runtime_module(names,source_bytes_import,loguru_storage=None):
     # Constructor source is actual existing runtime, not a synthesized service.
     content='''// Auto-generated from NativeRuntime's real, tested C ABI table.
 import {bindLoguruHeap} from './loguru_provider.mjs';
 import {sourceHeapAddress} from SOURCE_BYTES_IMPORT;
+LOGURU_STORAGE_IMPORT
 let active=null;
 export const BROWSER_C_SYMBOLS=Object.freeze(LIST);
 export function bindBrowserC(runtime) {
@@ -67,7 +83,7 @@ export function bindBrowserC(runtime) {
   if (!symbols) throw new TypeError('NativeRuntime C services required');
   for (const name of BROWSER_C_SYMBOLS) if (typeof symbols[name]!=='function')
     throw new Error('Missing implemented browser C function: '+name);
-  const releaseLoguru=bindLoguruHeap(runtime.heap);
+  const releaseLoguru=bindLoguruHeap(runtime.heap,{symbols LOGURU_STORAGE_HOOKS});
   active={symbols,heap:runtime.heap};
   let detached=false;
   return ()=>{if (!detached){detached=true;releaseLoguru();if (active?.symbols===symbols)active=null;}};
@@ -154,6 +170,12 @@ const call=(name,args)=>{
   return fn(...args);
 };
 '''.replace('LIST',json.dumps(names)).replace('SOURCE_BYTES_IMPORT',json.dumps(source_bytes_import))
+    storage_import=storage_hooks=''
+    if loguru_storage:
+        storage_import=('import {g_stderr_verbosity, '+loguru_storage+' as loguruCallbackCutoff} '
+                        "from '../source/build/src/loguru.cpp.mjs';")
+        storage_hooks=', stderrCutoff:()=>g_stderr_verbosity, writeCallbackCutoff:value=>{loguruCallbackCutoff().value=value;}'
+    content=content.replace('LOGURU_STORAGE_IMPORT',storage_import).replace('LOGURU_STORAGE_HOOKS',storage_hooks)
     for name in names:
         if not IDENT.fullmatch(name):continue
         if name in ('Bgethomedir','Bgetappdir'):
@@ -221,7 +243,8 @@ def build(snapshot,out,report_path,entry_source='source/duke3d/src/game.cpp',ent
     file=out/(OWNER+'.mjs');file.parent.mkdir(parents=True,exist_ok=True)
     source_bytes_import=os.path.relpath(ROOT/'runtime/source_bytes.mjs',file.parent).replace('\\','/')
     if not source_bytes_import.startswith('.'):source_bytes_import='./'+source_bytes_import
-    file.write_text(runtime_module(c,source_bytes_import),encoding='utf-8')
+    loguru_storage=loguru_callback_storage(out)
+    file.write_text(runtime_module(c,source_bytes_import,loguru_storage),encoding='utf-8')
     source,ambiguous,blocked=emitted_owners(snapshot)
     # Preserve source-derived newly emitted functions from the browser target.
     # Accept only the same exact original TU owner and an actual export; a
@@ -340,6 +363,9 @@ def build(snapshot,out,report_path,entry_source='source/duke3d/src/game.cpp',ent
     if not re.search(r'^export function loguru_log\(',logger_target.read_text(),re.M):
         raise RuntimeError('No concrete browser Loguru implementation')
     host['loguru_log']='browser-abi/loguru_provider'
+    if loguru_storage:
+        for name in ('loguru_add_callback','loguru_remove_callback','loguru_add_file'):
+            host[name]='browser-abi/loguru_provider'
 
     # Never claim a source provider that cannot be found and exported.
     overlap=sorted(host.keys() & source.keys())

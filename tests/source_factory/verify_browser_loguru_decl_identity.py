@@ -30,3 +30,23 @@ with tempfile.TemporaryDirectory() as directory:
     assert refusal['status']=='blocked' and 'incompatible C host provider' in refusal['reason'],refusal
     assert blocked['emitted']<correct['emitted']
 print('PASS exact Clang Loguru identity, math-log noncollision and fail-closed missing typed provider')
+
+with tempfile.TemporaryDirectory() as directory:
+    root=Path(directory)
+    (root/'unit.cpp').write_text('''namespace loguru { bool remove_callback(const char *); }
+namespace other { bool remove_callback(const char *); }
+extern "C" bool original(const char *id) { return loguru::remove_callback(id); }
+extern "C" bool unrelated(const char *id) { return other::remove_callback(id); }
+''',encoding='utf-8')
+    providers=root/'providers.json'
+    providers.write_text(json.dumps({'loguru_remove_callback':'browser-abi/loguru_provider'}),encoding='utf-8')
+    out=root/'emitted'
+    subprocess.run([sys.executable,str(COMPILER),'--root',str(root),'--source','unit.cpp',
+                    '--filter','original,unrelated','--exact-filter','--dependency-closure',
+                    '--project-symbols',str(providers),'--out-dir',str(out)],
+                   cwd=ROOT,check=True,capture_output=True,text=True,timeout=60)
+    data=json.loads((out/'unit.cpp.manifest.json').read_text())
+    rows={row['source_name']:row for row in data['definitions']}
+    assert rows['original']['status']=='source-first' and rows['original']['external_imports']==['loguru_remove_callback'],rows['original']
+    assert rows['unrelated']['status']=='blocked' and 'remove_callback' in rows['unrelated']['reason'],rows['unrelated']
+print('PASS filtered C++ callback binding uses the exact original namespace and rejects a same-signature external')

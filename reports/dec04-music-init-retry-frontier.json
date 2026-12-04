@@ -1,0 +1,63 @@
+{
+  "source": "source/audiolib/src/music.cpp",
+  "requested": [
+    "MUSIC_Init",
+    "MUSIC_SetVolume",
+    "MUSIC_Shutdown"
+  ],
+  "requested_resolved": {
+    "MUSIC_Init": false,
+    "MUSIC_SetVolume": false,
+    "MUSIC_Shutdown": false
+  },
+  "requested_lowered": {
+    "MUSIC_Init": true,
+    "MUSIC_SetVolume": true,
+    "MUSIC_Shutdown": true
+  },
+  "requested_compiled": {
+    "MUSIC_Init": false,
+    "MUSIC_SetVolume": false,
+    "MUSIC_Shutdown": false
+  },
+  "requested_still_unlinked": [
+    "MUSIC_Init",
+    "MUSIC_SetVolume",
+    "MUSIC_Shutdown"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_audiolib_src_music.cpp/reachable-c227c67b1f27ad53/source/audiolib/src/music.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MUSIC_Init",
+      "reason": "unlinked identifiers: ASS_MIDISoundDriver, SoundDriver_GetName, SoundDriver_IsMIDISupported, SoundDriver_MIDI_Init",
+      "dependencies": [
+        "ASS_MIDISoundDriver",
+        "SoundDriver_GetName",
+        "SoundDriver_IsMIDISupported",
+        "SoundDriver_MIDI_Init"
+      ]
+    },
+    {
+      "name": "MUSIC_Shutdown",
+      "reason": "unlinked identifiers: MIDI_StopSong, SoundDriver_MIDI_Shutdown",
+      "dependencies": [
+        "MIDI_StopSong",
+        "SoundDriver_MIDI_Shutdown"
+      ]
+    },
+    {
+      "name": "MUSIC_SetVolume",
+      "reason": "unlinked identifiers: MIDI_SetVolume",
+      "dependencies": [
+        "MIDI_SetVolume"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "624359db3f3ab3b133302c6d9b7abcdde13b42890de136c7e48bab94d071199a",
+  "provider_index_sha256": "5ae78cf7ae478090c39ed050ca6d04f47ae3e300dd487d6ffc8ac74997bba06e",
+  "query_limit": 14,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

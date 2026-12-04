@@ -101,6 +101,57 @@ def recover(body,selector):
     return {'body':rewritten,'selector':selector,'labels':sorted(target_names.values()),
             'strategy':'readable-original-resume-guards'}
 
+def recover_retry_branches(body,selector):
+    """Lower jumps to the starts of consecutive, top-level guarded branches."""
+    nodes=list(walk(body))
+    jumps=[node for node in nodes if node.get('kind')=='GotoStmt']
+    targets={node.get('targetLabelDeclId') for node in jumps}
+    if len(targets)<2 or not all(targets):return None
+    statements=kids(body)
+    branches={}
+    for index,statement in enumerate(statements):
+        parts=kids(statement)
+        if (statement.get('kind')!='IfStmt' or statement.get('hasInit') or statement.get('hasVar')
+                or len(parts)!=2 or parts[1].get('kind')!='CompoundStmt'):continue
+        nested=kids(parts[1])
+        if not nested or nested[0].get('kind')!='LabelStmt' or nested[0].get('declId') not in targets:continue
+        labelled=kids(nested[0])
+        if len(labelled)==1 and labelled[0].get('kind')!='DeclStmt':branches[index]=nested[0]
+    if {label['declId'] for label in branches.values()}!=targets:return None
+    first=min(branches);last=max(branches)
+    if set(branches)!=set(range(first,last+1)):return None
+    if any(node.get('kind')=='GotoStmt' for stmt in statements[:first] for node in walk(stmt)):return None
+    unsafe={'CXXConstructExpr','CXXTemporaryObjectExpr','CXXBindTemporaryExpr','CXXNewExpr','CXXDeleteExpr',
+            'CXXThrowExpr','CXXTryStmt','CXXForRangeStmt','LambdaExpr','IndirectGotoStmt','AddrLabelExpr',
+            'GCCAsmStmt','AsmStmt'}
+    if any(node.get('kind') in unsafe for stmt in statements[first:] for node in walk(stmt)):return None
+    names={label['declId']:label['name'] for label in branches.values()}
+    loop=selector+'_retry'
+
+    def rewrite(node):
+        if node.get('kind')=='GotoStmt':
+            return {'kind':'SourceRetryJumpStmt','selector':selector,'loop':loop,
+                    'name':names[node['targetLabelDeclId']]}
+        if node.get('kind')=='LabelStmt' and node.get('declId') in names:
+            return {'kind':'SourceResumeLabelStmt','selector':selector,'name':node['name'],
+                    'inner':[rewrite(child) for child in kids(node)]}
+        return {**node,'inner':[rewrite(child) if child else child for child in node['inner']]} if 'inner' in node else node
+
+    retry=[]
+    for index in range(first,len(statements)):
+        statement=rewrite(statements[index])
+        if index in branches:
+            original,branch=kids(statement)
+            condition={'kind':'SourceResumeCondition','selector':selector,
+                       'labels':[branches[index]['name']],'inner':[original]}
+            statement={**statement,'inner':[condition,branch]}
+        retry.append(statement)
+    loop_ast={'kind':'SourceRetryLoopStmt','loop':loop,'inner':retry}
+    return {'body':{**body,'inner':[*statements[:first],loop_ast]},'selector':selector,
+            'labels':list(names.values()),'strategy':'structured-original-retry-branches',
+            'detected':{'original_retry_branches':len(branches)}}
+
+
 def allowed_expression(selector,labels):
     import json
     return ' || '.join([f'!{selector}',*(selector+' === '+json.dumps(name) for name in labels)])

@@ -2,6 +2,12 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+## December 4 startup logging and sound cache
+
+The new `app_main` probe reports 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
+
+Clang's original MIDI retry labels now lower to a structured JavaScript loop that preserves the branch-entry effects. The lexical jump regression compared 8,192 values with the native fixture in both Node and Chromium. Original `MUSIC_Init` now lowers and still awaits the MIDI driver dispatch and selected driver state. [Native parity](reports/dec04-retry-branch-parity.json) [Music startup dependencies](reports/dec04-music-init-retry-frontier.json)
+
 ## December 4 CON and player state
 
 The compiler follows Clang's selected C `time` declaration and keeps its signed 64-bit output in the original stack object for `localtime`. The original `G_GetTimeDate` now links and returns all eight fields in Chromium. The same probe ran both user-map selectors on separate game and menu state, exercised both space-sector checks, and verified the original player's kill count, inventory priority and palette changes in their original storage. [Chromium results](reports/dec04-original-gameexec-player.json) [Reproduction test](work/verify_original_gameexec_player.py)

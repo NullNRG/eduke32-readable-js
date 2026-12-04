@@ -2040,3 +2040,6 @@ export function divscale__header_18a18144367e(eax, ebx, ecx) {
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { engineFPSLimit, joyReadButtons, mouseReadAbs, mouseReadButtons, mouseReadPos } from "./_source_legacy_baselayer_cpp_b98c4052df16.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { engineSetLogFile } from "./_source_legacy_baselayer_cpp_2e75a3763cec.mjs";

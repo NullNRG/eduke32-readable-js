@@ -237,6 +237,17 @@ int nested_addressed_for(int n){
  }
  return sum;
 }
+int guarded_retry(int n){
+ int mode=n%8-1, conditions=0, attempts=0;
+ if(++conditions && mode==0){retry:++attempts;mode=2;}
+ if(++conditions && (mode<0 || mode>5)){failed:return 100*conditions+10*attempts+mode;}
+ if(mode==1){mode=0;goto retry;}
+ if(mode==2 && attempts<2)goto retry;
+ if(mode==3){mode=6;goto failed;}
+ {int local=n&1; attempts+=local;}
+ {int local=(n>>1)&1; attempts+=local;}
+ return 100*conditions+10*attempts+mode;
+}
 // Legal C++ side entry is intentionally rejected until a separate proof can
 // preserve the skipped loop initializer/condition and lexical declarations.
 int unproven_side_entry(int n){
@@ -246,7 +257,7 @@ int unproven_side_entry(int n){
 }
 '''
 FUNCTIONS=('nested_forward','nested_backward','nested_switch','nested_do_while',
-           'nested_alias','nested_range','nested_reentry','nested_addressed_for','case_suffixes','forward_if_label','flat_case_suffix','flat_dispatch_exit','local_record','local_copy','local_anonymous')
+           'nested_alias','nested_range','nested_reentry','nested_addressed_for','case_suffixes','forward_if_label','flat_case_suffix','flat_dispatch_exit','local_record','local_copy','local_anonymous','guarded_retry')
 
 def run(args,cwd):
  p=subprocess.run(args,cwd=cwd,capture_output=True,text=True,timeout=180)
@@ -268,6 +279,7 @@ with tempfile.TemporaryDirectory(prefix='eduke-nested-goto-') as directory:
   detection='forward_unbraced_if_label' if name=='forward_if_label' else 'nested_lexical_jumps'
   if name in ('flat_case_suffix','flat_dispatch_exit'):detection='same_loop_terminal_jumps'
   if name in ('local_record','local_copy','local_anonymous'):detection='forward_goto'
+  if name=='guarded_retry':detection='original_retry_branches'
   assert rows[name]['control_flow']['detected'].get(detection,0)>0,rows[name]
  assert rows['unproven_side_entry']['status']=='blocked',rows['unproven_side_entry']
  assert 'different lexical scope' in rows['unproven_side_entry']['reason'],rows['unproven_side_entry']
@@ -308,6 +320,7 @@ with tempfile.TemporaryDirectory(prefix='eduke-nested-goto-') as directory:
    'borrowed/shadowed locals and single for-init storage','nested-to-outer restart',
    'direct Clang noreturn side entry preserves exit status',
    'switch-arm terminal suffixes preserve loop ownership and ordered continuation',
+   'backward entry into guarded retry branches preserves condition and initialization effects',
    'unproven, cross-loop and cyclic copied side entries rejected'],'gameplay_verified':False}
  (ROOT/'reports/oct19-nested-goto-parity.json').write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps(report,indent=2))

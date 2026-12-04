@@ -11,3 +11,6 @@ export { FX_CheckMVErr__header_233871245baf, FX_SetErrorCode__header_a12cfef2df4
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { S_ClearSoundLocks } from "./_source_legacy_sounds_cpp_7557a2e9b024.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { cacheAllSounds, gameHandleEvents__header_a05b3cd7caba } from "./_source_legacy_sounds_cpp_bb88c344d6df.mjs";

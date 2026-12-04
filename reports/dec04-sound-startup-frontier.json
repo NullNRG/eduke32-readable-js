@@ -1,0 +1,82 @@
+{
+  "source": "source/duke3d/src/sounds.cpp",
+  "requested": [
+    "S_MusicStartup",
+    "S_SoundStartup",
+    "cacheAllSounds",
+    "S_SoundShutdown",
+    "S_MusicShutdown"
+  ],
+  "requested_resolved": {
+    "S_MusicStartup": false,
+    "S_SoundStartup": false,
+    "cacheAllSounds": true,
+    "S_SoundShutdown": false,
+    "S_MusicShutdown": false
+  },
+  "requested_export_bindings": {
+    "S_MusicStartup": [],
+    "S_SoundStartup": [],
+    "cacheAllSounds": [
+      "cacheAllSounds"
+    ],
+    "S_SoundShutdown": [],
+    "S_MusicShutdown": []
+  },
+  "requested_still_unlinked": [
+    "S_MusicStartup",
+    "S_SoundStartup",
+    "S_SoundShutdown",
+    "S_MusicShutdown"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_sounds.cpp/reachable-226bef6fc0d291ff/source/duke3d/src/sounds.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "S_SoundStartup",
+      "reason": "C++ member operator requires source-defined class/method ABI: ('std::__atomic_base<unsigned int>', 'operator=', '__int_type (__int_type) noexcept')",
+      "dependencies": []
+    },
+    {
+      "name": "S_SoundShutdown",
+      "reason": "unlinked identifiers: FX_ErrorString, FX_Shutdown, G_GameExit",
+      "dependencies": [
+        "FX_ErrorString",
+        "FX_Shutdown",
+        "G_GameExit"
+      ]
+    },
+    {
+      "name": "S_MusicStartup",
+      "reason": "unlinked identifiers: AL_RegisterTimbreBank, MIDI_GetDevice, MUSIC_Init, MUSIC_SetVolume",
+      "dependencies": [
+        "AL_RegisterTimbreBank",
+        "MIDI_GetDevice",
+        "MUSIC_Init",
+        "MUSIC_SetVolume"
+      ]
+    },
+    {
+      "name": "S_MusicShutdown",
+      "reason": "unlinked identifiers: MUSIC_Shutdown",
+      "dependencies": [
+        "MUSIC_Shutdown"
+      ]
+    },
+    {
+      "name": "S_StopMusic",
+      "reason": "unlinked identifiers: MUSIC_StopSong",
+      "dependencies": [
+        "MUSIC_StopSong"
+      ]
+    },
+    {
+      "name": "FX_StopSound__header_9eebd504816d",
+      "reason": "unlinked identifiers: MV_Kill",
+      "dependencies": [
+        "MV_Kill"
+      ]
+    }
+  ],
+  "installed_closed_definitions": 2,
+  "original_gameplay_verified": false
+}

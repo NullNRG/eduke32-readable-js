@@ -6,7 +6,7 @@ This project translates original EDuke32 game/Build C/C++ source into readable J
 
 - Original E1L1 GRP/ART/MAP loading, palettes, room/mask rendering, font initialization and presentation execute in Chromium with zero page exceptions.
 - Chromium has executed the original keyboard and resize handler, CON date and space-sector helpers, and the player inventory and palette routines. The original CON arithmetic and division helpers pass native comparison tests.
-- The current `app_main` probe leaves 29 direct references unresolved, including startup, CON events, menus, drawing, audio and saves. [Startup dependency report](reports/dec04-current-app-main-frontier.json)
+- The current `app_main` probe leaves 27 direct references unresolved, including startup, CON events, menus, drawing, audio and saves. [Startup dependency report](reports/dec04-app-main-after-log-and-sound.json)
 
 [Current status and evidence](CURRENT_PORT_STATUS.md) · [Continuation commands](CONTINUE_HERE.md) · [Release tracker](https://github.com/NullNRG/eduke32-readable-js/issues/2)
 

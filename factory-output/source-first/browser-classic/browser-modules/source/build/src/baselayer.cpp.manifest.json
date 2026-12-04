@@ -59,8 +59,8 @@
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\build\\src\\baselayer.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
   "found": 105,
-  "emitted": 94,
-  "blocked": 11,
+  "emitted": 95,
+  "blocked": 10,
   "definitions": [
     {
       "name": "fix16_rad_to_deg_mult__header_global_48319d0eb71d99ae",
@@ -828,37 +828,6 @@
       ],
       "status": "blocked",
       "reason": "C++ conversion requires linked source-defined class method: operator void (*)(const loguru::Message &)"
-    },
-    {
-      "name": "engineSetLogFile",
-      "source_name": "engineSetLogFile",
-      "kind": "FunctionDecl",
-      "line": 249,
-      "original_type": "void (const char *, loguru::Verbosity, loguru::FileMode)",
-      "linkage": "external",
-      "source_references": [
-        "add_callback",
-        "add_file",
-        "engineLogCallback",
-        "g_stderr_verbosity",
-        "remove_callback"
-      ],
-      "external_reference_imports": [],
-      "external_storage_imports": [
-        {
-          "name": "g_stderr_verbosity",
-          "binding": "__cxx_global_cell_15062f896ae6daef493e80a9",
-          "abi": "source-global-cell/2",
-          "original_type": "int"
-        }
-      ],
-      "status": "blocked",
-      "reason": "unlinked identifiers: add_callback, add_file, remove_callback",
-      "unresolved_references": [
-        "add_callback",
-        "add_file",
-        "remove_callback"
-      ]
     },
     {
       "name": "keypresscallback",
@@ -3117,6 +3086,46 @@
         "g_mousePos"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "engineSetLogFile",
+      "source_name": "engineSetLogFile",
+      "kind": "FunctionDecl",
+      "line": 249,
+      "original_type": "void (const char *, loguru::Verbosity, loguru::FileMode)",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z16engineSetLogFilePKciN6loguru8FileModeE",
+        "original_type": "void (const char *, loguru::Verbosity, loguru::FileMode)",
+        "source_name": "engineSetLogFile"
+      },
+      "linkage": "external",
+      "physical_source": "source/build/src/baselayer.cpp",
+      "source_references": [
+        "engineLogCallback",
+        "g_stderr_verbosity",
+        "loguru_add_callback",
+        "loguru_add_file",
+        "loguru_remove_callback"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_stderr_verbosity",
+          "binding": "__cxx_global_cell_15062f896ae6daef493e80a9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "engineLogCallback",
+        "g_stderr_verbosity",
+        "loguru_add_callback",
+        "loguru_add_file",
+        "loguru_remove_callback"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [
@@ -4427,6 +4436,49 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "1c88ab14caab9475fd3f9af0332d70a1f2039d564265cade02083b275a854941"
+    },
+    {
+      "module": "source/build/src/_source_legacy_baselayer_cpp_2e75a3763cec.mjs",
+      "sha256": "2e75a3763cec2239a6b09fb0d72b7e1d0d67fed606da6382f9299e1d958fadfc",
+      "original_source": "source/build/src/baselayer.cpp",
+      "exports": [
+        "engineSetLogFile"
+      ],
+      "reexports": [
+        "engineSetLogFile"
+      ],
+      "imports": [
+        {
+          "name": "engineLogCallback",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_stderr_verbosity",
+          "from": "source/build/src/loguru.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_15062f896ae6daef493e80a9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "loguru_add_callback",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "loguru_add_file",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "loguru_remove_callback",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "bd0f3b6e20e819e81c5504fbd5fb3aeace4f8a098f0b4f9ff9164065bcb97aa9"
     }
   ]
 }

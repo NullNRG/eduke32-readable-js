@@ -25,7 +25,7 @@ from source_terminal_pointer_steps import plan as terminal_pointer_steps, plan_b
 from source_deferred_pointer_limits import plan as deferred_pointer_limits
 from source_pointer_comparison_values import plan as comparison_pointer_values, arithmetic as comparison_pointer_arithmetic, selected_lvalue as comparison_pointer_lvalue
 from source_scalar_helpers import emit as emit_scalar_helpers, emit_references as emit_primitive_references
-from source_resume_dispatch import recover as recover_resume_dispatch, allowed_expression as resume_allowed_expression
+from source_resume_dispatch import recover as recover_resume_dispatch, recover_retry_branches, allowed_expression as resume_allowed_expression
 from source_coroutine_cfg import CoroutineCFG, CoroutineUnsupported, needs_cfg
 from source_byte_records import recover_byte_records, clean_type as clean_record_type, owned_anonymous_record_members, typedef_record_layouts
 from source_trivial_assignment import recover_trivial_assignment_methods, annotate_typedef_assignment_names
@@ -55,7 +55,7 @@ import source_non_odr_constants as header_constants
 from source_parameter_bindings import unique_parameters
 from source_c_allocators import complete as complete_c_allocator_declarations
 from source_explicit_member_operators import explicit_operator, has_unresolved_explicit_operators, rebind_explicit_operators
-from source_c_function_bindings import rebind as rebind_c_function_references, contexts as c_function_contexts
+from source_c_function_bindings import LOGURU_CALLBACK_ABI, rebind as rebind_c_function_references, contexts as c_function_contexts
 from source_template_bindings import ABI as TEMPLATE_SELECTION_ABI, rebind as rebind_template_references, contexts as template_function_contexts
 from source_field_bindings import index as index_source_fields, rebind as rebind_source_fields
 from source_header_definitions import load as load_header_definitions, match as match_header_definition
@@ -2904,6 +2904,11 @@ class Emit:
             return (pad+'// Original resume label: '+n['name']+'\n'+pad+'if ('+
                 resume_allowed_expression(n['selector'],[n['name']])+') {\n'+pad+'  '+n['selector']+' = null;\n'+
                 '\n'.join(self.statements(child,level+1) for child in a)+'\n'+pad+'}')
+        if k=='SourceRetryLoopStmt':
+            body=self.statements({'kind':'CompoundStmt','inner':[*a,{'kind':'BreakStmt'}]},level+1)
+            return pad+n['loop']+': while (true) {\n'+body+'\n'+pad+'}'
+        if k=='SourceRetryJumpStmt':
+            return pad+n['selector']+' = '+json.dumps(n['name'])+';\n'+pad+'continue '+n['loop']+';'
         control=self.goto_plan.control_prefix(n) if self.goto_plan else ''
         if k=='CompoundStmt':
             owned=[node for child in a for node in (kids(child) if kind(child)=='DeclStmt' else [child])
@@ -3791,7 +3796,8 @@ class Emit:
         if any(kind(v)=='GotoStmt' for v in descendants(bodies[-1])):
             forward_if_label=recover_forward_if_label(bodies[-1],self.expression_temp())
             if forward_if_label:bodies=[forward_if_label]
-            resume=recover_resume_dispatch(bodies[-1],self.expression_temp())
+            selector=self.expression_temp()
+            resume=recover_resume_dispatch(bodies[-1],selector) or recover_retry_branches(bodies[-1],selector)
             if resume:bodies=[resume['body']]
         terminal_jumps=recover_loop_terminal_jumps(bodies[-1],self.trivial_destructors,
             lambda name:normalized_record_name(name,self.type_aliases))
@@ -3832,6 +3838,7 @@ class Emit:
             text='  let '+resume['selector']+' = null;\n'+text
             self.last_flow_report={**(self.last_flow_report or {}),'strategy':resume['strategy'],
                 'original_resume_labels':resume['labels']}
+            if resume.get('detected'):self.last_flow_report['detected']=resume['detected']
         if sibling_tail:
             self.last_flow_report={**(self.last_flow_report or {}),
                 'sibling_branch_tail':{key:value for key,value in sibling_tail.items() if key!='body'}}
@@ -5867,6 +5874,22 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                         and decl.get('type',{}).get('qualType')==loguru_signature):
                     if decl.get('id'):by_id[decl['id']]='loguru_log'
                     by_signature[('log',loguru_signature)]='loguru_log'
+    loguru_callbacks={name:(mangled,symbol) for name,(mangled,symbol) in LOGURU_CALLBACK_ABI.items()
+                      if project_symbols.get(symbol)=='browser-abi/loguru_provider'}
+    if loguru_callbacks:
+        declarations={node.get('id'):node for tree in ast for node in descendants(tree)
+                      if kind(node)=='FunctionDecl' and node.get('name') in loguru_callbacks and node.get('mangledName')}
+        for tree in ast:
+            for reference in descendants(tree):
+                if kind(reference)!='DeclRefExpr':continue
+                selected=reference.get('referencedDecl',{})
+                callback=loguru_callbacks.get(selected.get('name'))
+                if not callback or kind(selected)!='FunctionDecl' or not selected.get('id'):continue
+                declaration=declarations.get(selected['id'],{})
+                if (not declaration and selected.get('_source_c_abi_selection',{}).get('abi')=='same-tu-c-function-selection/1'):
+                    declaration=selected
+                if declaration.get('mangledName')==callback[0] and qual(declaration)==qual(selected):
+                    by_id[selected['id']]=callback[1]
     # A header VarDecl may be referenced through a separate Clang declaration
     # ID (the non-defining redeclaration) and can use either the original
     # typedef spelling or its desugared type. Link only exact Clang-proven,
@@ -7236,7 +7259,9 @@ def main():
             node.get('foundReferencedDecl',{}).get('kind')=='FunctionTemplateDecl' and
             node.get('referencedDecl',{}).get('name') in missing_template_names
             for tree in ast for node in descendants(tree))
-        c_call_selection=template_call_selection or any(
+        loguru_call_selection=any(name in missing_template_names and index.get(symbol)=='browser-abi/loguru_provider'
+                                  for name,(_,symbol) in LOGURU_CALLBACK_ABI.items())
+        c_call_selection=template_call_selection or loguru_call_selection or any(
             'ambiguous C++ overload call:' in row.get('reason','') or
             row.get('reason')=='original C time output requires selected declaration' for row in report)
         unresolved_enums=bool(enum_closure['rejected'])
