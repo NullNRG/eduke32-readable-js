@@ -1,14 +1,10 @@
-"""Upgrade verified zero-initialized byte-field record arrays in their source owner.
-
-The fresh canonical compiler must prove the layout. Only one-dimensional,
-zero-initialized unsigned-byte records are accepted here. Existing functions,
-source global names and address factories remain in the original owner. A
-fresh generated storage shard performs the one original initialization.
-"""
+"""Install Clang-verified zero-initialized records in their existing source owner."""
 import hashlib,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 from browser_target_closure import active_exports
+from source_scalar_types import scalar_info
+from upgrade_zero_pointer_nd_array import replace
 
 def upgrade(manifest_path,target,report_path):
     fresh=json.loads(Path(manifest_path).read_text());target=Path(target).resolve();source=fresh['source']
@@ -90,7 +86,120 @@ def upgrade(manifest_path,target,report_path):
         owner.write_bytes(before);mf.write_bytes(before_mf);shard.unlink(missing_ok=True);raise
     finally:staged.unlink(missing_ok=True)
     Path(report_path).write_text(json.dumps(report,indent=2)+'\n');return report
+
+
+def upgrade_private_scalar_arrays(manifest_path, names, report_path):
+    """Replace proven zeroed legacy scalar-record arrays in their existing owner."""
+    profile=json.loads((ROOT/'tools/browser_classic_profile.json').read_bytes())
+    target=(ROOT/profile['boot_module_root']).resolve()
+    fresh=json.loads(manifest_path.read_bytes())
+    source=fresh['source']
+    assert fresh['toolchain']['abi_verified'] and fresh['record_layout_extraction']['explicitly_required']
+    assert len(names)==len(set(names)) and not fresh['imports']
+    owner=(target/(source+'.mjs')).resolve()
+    assert owner.is_relative_to(target)
+    manifest=owner.with_suffix('.manifest.json')
+    original_manifest=manifest.read_bytes()
+    old=json.loads(original_manifest)
+    selected=[row for row in fresh['definitions'] if row['name'] in names]
+    current={row['name']:row for row in selected}
+    assert len(current)==len(selected) and set(current)==set(names)
+    assert all(row['status']=='source-first' and not row['source_references'] for row in selected)
+    module=manifest_path.with_name(manifest_path.name.removesuffix('.manifest.json')+'.mjs')
+    generated=module.read_bytes()
+    compiler_module_digest=hashlib.sha256(generated).hexdigest()
+    assert compiler_module_digest==fresh['emitted_module_sha256']
+    first_definition=re.search(rb'^// C/C\+\+ source:',generated,re.M)
+    assert first_definition
+    payload=[generated[:first_definition.start()]]
+    declarations=(ROOT/profile['prepared_source_root']/source).read_text(encoding='utf-8').splitlines()
+    facades=re.findall(r'^export \{([^}]+)\} from [\'"]\./([^\'"]+)[\'"];',owner.read_text(encoding='utf-8'),re.M)
+    originals={}
+    rewritten={}
+    witnesses=[]
+    for name in names:
+        assert re.fullmatch(r'[A-Za-z_]\w*',name)
+        row=current[name]
+        previous,=[item for item in old['definitions'] if item['name']==name]
+        assert all(row[key]==previous[key] for key in ('source_name','kind','line','linkage','original_type','status'))
+        assert row['kind']=='VarDecl' and row['linkage']=='internal' and not previous.get('object_storage')
+        storage=row['object_storage']
+        dims=storage['dimensions']
+        assert storage['abi']=='source-byte-record-array/1'
+        assert tuple(dims)==tuple(map(int,re.findall(r'\[(\d+)\]',row['original_type'])))
+        assert re.fullmatch(r'\s*static [^;=]+\b'+name+r'(\s*\[[^\]]+\]){'+str(len(dims))+r'}\s*;\s*',declarations[row['line']-1])
+        init,=re.finditer(rb'^// C/C\+\+ source: '+re.escape(f'{source}:{row["line"]}'.encode())+
+                         rb'\r?\nexport (?:let|const) '+name.encode()+rb' = cByteRecordNDArray\((\{[^\r\n]+\}), '
+                         +re.escape(json.dumps(dims).encode())+rb', \{\}, cStaticInitializerValues\(\[\]\)\);\r?$',generated,re.M)
+        schema=json.loads(init[1])
+        assert not schema['union'] and not schema['overlaps'] and 'prototype' not in schema
+        assert schema['size']==storage['stride'] and hashlib.sha256(json.dumps(schema,sort_keys=True).encode()).hexdigest()==storage['schema_sha256']
+        assert schema['fields'] and all(set(field)=={'native','size','offset'} for field in schema['fields'].values())
+        leaf_name,=[filename for exports,filename in facades if name in exports.strip().split(', ')]
+        leaf=(owner.parent/leaf_name).resolve()
+        assert leaf.is_relative_to(target)
+        if leaf not in originals:
+            originals[leaf]=leaf.read_bytes()
+        data=rewritten.get(leaf,originals[leaf])
+        prefix=''.join(f'Array.from({{length:{length}}}, () => ' for length in dims)
+        match,=re.finditer(rb'^export (let|const) '+name.encode()+rb' = '+re.escape(prefix.encode())
+                          +rb'cZeroAggregate\((\{[^\r\n]+\})\)'+re.escape(b')'*len(dims))+rb';\r?$',data,re.M)
+        old_shape=json.loads(match[2])
+        assert set(old_shape)=={'record'} and set(old_shape['record'])==set(schema['fields'])
+        for field,shape in old_shape['record'].items():
+            assert set(shape)=={'scalar'}
+            original_type=shape['scalar']
+            info=scalar_info(original_type)
+            assert original_type=='enum' or (info and info[1]==schema['fields'][field]['size'])
+        alias='__original_zero_record_'+hashlib.sha256(name.encode()).hexdigest()[:20]
+        assert alias.encode() not in data
+        carriage=b'\r' if match[0].endswith(b'\r') else b''
+        imported=f'import {{ {name} as {alias} }} from "./__SOURCE_ZERO_RECORD_SHARD__";'.encode()+carriage+b'\n'
+        new_decl=b'export '+match[1]+b' '+name.encode()+b' = '+alias.encode()+b';'+carriage
+        rewritten[leaf]=imported+data[:match.start()]+new_decl+data[match.end():]
+        witnesses.append({'symbol':name,'line':row['line'],'object_storage':storage,
+                          'old_initializer_sha256':hashlib.sha256(match[0]).hexdigest()})
+        previous['object_storage']=storage
+        payload.append(init[0]+b'\n')
+
+    selected_code=b''.join(payload)
+    digest=hashlib.sha256(selected_code).hexdigest()
+    shard=owner.parent/('_source_zero_record_storage_'+digest[:16]+'.mjs')
+    assert not shard.exists()
+    for leaf,data in rewritten.items():
+        rewritten[leaf]=data=data.replace(b'__SOURCE_ZERO_RECORD_SHARD__',shard.name.encode())
+        fragment,=[entry for entry in old['module_fragments']
+                   if entry['module']==leaf.relative_to(target).as_posix()]
+        fragment['sha256']=hashlib.sha256(data).hexdigest()
+    report={'source':source,'compiler_runtime_input_sha256':fresh['compiler_runtime_input_sha256'],
+            'compiler_module_sha256':compiler_module_digest,
+            'storage_fragment':shard.relative_to(target).as_posix(),'storage_fragment_sha256':digest,
+            'arrays':witnesses,'source_initializers_executed_once':True}
+    old.setdefault('storage_upgrades',[]).append(report)
+    bytes_manifest=(json.dumps(old,indent=2)+'\n').encode()
+    if b'\r\n' in original_manifest:
+        bytes_manifest=bytes_manifest.replace(b'\n',b'\r\n')
+    try:
+        replace(shard,selected_code)
+        assert set(active_exports(shard))==set(names)
+        for path,data in rewritten.items():
+            replace(path,data)
+        for path in (shard,*rewritten):
+            subprocess.run(['node','--check',str(path)],check=True,capture_output=True)
+        replace(manifest,bytes_manifest)
+    except Exception:
+        for path,data in originals.items():
+            replace(path,data)
+        replace(manifest,original_manifest)
+        shard.unlink(missing_ok=True)
+        raise
+    report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    return report
+
+
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
-    print(json.dumps(upgrade(a.manifest,ROOT/'factory-output/source-first/oct20-engine-preinit-browser',a.report),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--report',type=Path,required=True)
+    p.add_argument('--name',action='append',help='Select a private original scalar-record array in the active browser profile');a=p.parse_args()
+    info=upgrade_private_scalar_arrays(a.manifest,a.name,a.report) if a.name else upgrade(a.manifest,ROOT/'factory-output/source-first/oct20-engine-preinit-browser',a.report)
+    print(json.dumps(info,indent=2))

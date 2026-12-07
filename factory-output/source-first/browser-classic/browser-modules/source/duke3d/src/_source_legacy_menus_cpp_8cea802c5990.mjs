@@ -1,3 +1,6 @@
+import { MEO_NEWGAMECUSTOML3 as __original_zero_record_6d5975f1f19236977b7f } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
+import { MEO_NEWGAMECUSTOMSUB as __original_zero_record_1911e4e8ad5baaafd2b8 } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
+import { MEO_NEWGAMECUSTOM as __original_zero_record_80a45a3f629be122b991 } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
 import { MEOSN_NetLevels as __original_pointer_storage_96fb124fa1e3c631 } from "./_source_pointer_storage_96fb124fa1e3c631.mjs";
 // Source-first C/C++ -> JavaScript (original identifiers/structured statements).
 // Original translation unit: source/duke3d/src/menus.cpp
@@ -9981,7 +9984,7 @@ function __cxx_static_address_634442ce425f8fc9021b1d67() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:412
-export let MEO_NEWGAMECUSTOM = Array.from({length:7}, () => cZeroAggregate({"record": {"animation": {"scalar": "enum"}, "linkID": {"scalar": "int"}}}));
+export let MEO_NEWGAMECUSTOM = __original_zero_record_80a45a3f629be122b991;
 function __cxx_static_address_62aedab95d38a3fc85448c44() {
   return __cxx_static_address_62aedab95d38a3fc85448c44.reference || (__cxx_static_address_62aedab95d38a3fc85448c44.reference = {
     __cReference: true,
@@ -10001,7 +10004,7 @@ function __cxx_static_address_7b49424bf294f61823f1607d() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:414
-export let MEO_NEWGAMECUSTOMSUB = Array.from({length:7}, () => Array.from({length:7}, () => cZeroAggregate({"record": {"animation": {"scalar": "enum"}, "linkID": {"scalar": "int"}}})));
+export let MEO_NEWGAMECUSTOMSUB = __original_zero_record_1911e4e8ad5baaafd2b8;
 function __cxx_static_address_2c1daa5b289e1a8e8e536c97() {
   return __cxx_static_address_2c1daa5b289e1a8e8e536c97.reference || (__cxx_static_address_2c1daa5b289e1a8e8e536c97.reference = {
     __cReference: true,
@@ -10041,7 +10044,7 @@ function __cxx_static_address_7674598ab417f173b2fa97f3() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:422
-export let MEO_NEWGAMECUSTOML3 = Array.from({length:7}, () => Array.from({length:7}, () => Array.from({length:7}, () => cZeroAggregate({"record": {"animation": {"scalar": "enum"}, "linkID": {"scalar": "int"}}}))));
+export let MEO_NEWGAMECUSTOML3 = __original_zero_record_6d5975f1f19236977b7f;
 function __cxx_static_address_c7af71e6c7ffb234cccf0e40() {
   return __cxx_static_address_c7af71e6c7ffb234cccf0e40.reference || (__cxx_static_address_c7af71e6c7ffb234cccf0e40.reference = {
     __cReference: true,

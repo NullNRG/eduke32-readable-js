@@ -56,7 +56,8 @@ from source_parameter_bindings import unique_parameters
 from source_c_allocators import complete as complete_c_allocator_declarations
 from source_explicit_member_operators import explicit_operator, has_unresolved_explicit_operators, rebind_explicit_operators
 from source_c_function_bindings import LOGURU_CALLBACK_ABI, rebind as rebind_c_function_references, contexts as c_function_contexts
-from source_enum_storage import array_record_name as enum_array_record_name, attest as attest_enum_storage
+from source_enum_storage import (array_record_name as enum_array_record_name,
+    attest as attest_enum_storage, original_scope as original_enum_scope)
 from source_template_bindings import ABI as TEMPLATE_SELECTION_ABI, rebind as rebind_template_references, contexts as template_function_contexts
 from source_field_bindings import index as index_source_fields, rebind as rebind_source_fields
 from source_header_definitions import load as load_header_definitions, match as match_header_definition
@@ -7135,8 +7136,28 @@ def main():
                   'queried':[],'proven_values':{},'rejected':{},'rounds':0}
     pod_record_closure={'queried':[],'proven':[],'rejected':{}}
     full_type_closure={'attempted':False,'retained_type_roots':0}
+    enum_storage_scope=None
+    attempted_enum_storage=set()
+
+    def retry_inferred_enum_storage():
+        nonlocal emitted,report
+        if enum_storage_scope is None:
+            return
+        summary=full_type_closure.setdefault('inferred_enum_storage',{'proven':{}})
+        while True:
+            proof=attest_enum_storage(enum_storage_scope,report,src,root,frontend,[*language,*args],
+                                        parse_json_stream,attempted_enum_storage)
+            if proof.get('rejected'):
+                summary.setdefault('rejected',{}).update(dict.fromkeys(proof['rejected'],proof['reason']))
+            if not proof.get('proven'):
+                return
+            summary['proven'].update(proof['proven'])
+            emitted,report=produce_current(ast,src,opt.source,opt.filter,include_header_inlines=opt.header_inlines,
+                project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
+                source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
+
     def retry_pod_record_closure(required_types=()):
-        nonlocal emitted, report, static_reference_context
+        nonlocal emitted, report, static_reference_context, enum_storage_scope
         if not opt.filter:return
         unresolved_types=set(required_types)
         nullary_record_names=None;anonymous_member_owners=None;range_record_names=None
@@ -7402,12 +7423,8 @@ def main():
                     project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
                     source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
                 if compile_as_cpp:
-                    storage_proof=attest_enum_storage(complete,report,src,root,frontend,[*language,*args],parse_json_stream)
-                    full_type_closure['inferred_enum_storage']=storage_proof
-                    if storage_proof.get('proven'):
-                        emitted,report=produce_current(ast,src,opt.source,opt.filter,include_header_inlines=opt.header_inlines,
-                            project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
-                            source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
+                    enum_storage_scope=original_enum_scope(complete)
+                    retry_inferred_enum_storage()
             except (subprocess.TimeoutExpired,OSError,ValueError) as exc:
                 full_type_closure['error']=str(exc)
         if pod_record_closure['proven']:
@@ -7806,6 +7823,10 @@ def main():
         # emitter on the first pass. Revisit actual source dependencies too;
         # the shared query set keeps failed/ambiguous declarations bounded.
         retry_dependency_closure()
+        try:
+            retry_inferred_enum_storage()
+        except (subprocess.TimeoutExpired,OSError,ValueError) as exc:
+            full_type_closure['inferred_enum_storage']['error']=str(exc)
         # A newly discovered function can be the first to dereference a
         # record, after the earlier ABI pass has already run. Complete the
         # same fixed point over layouts as well as declarations; never strand

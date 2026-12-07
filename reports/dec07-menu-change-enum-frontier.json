@@ -1,0 +1,151 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Change"
+  ],
+  "requested_resolved": {
+    "Menu_Change": false
+  },
+  "requested_lowered": {
+    "Menu_Change": true
+  },
+  "requested_compiled": {
+    "Menu_Change": false
+  },
+  "requested_still_unlinked": [
+    "Menu_Change"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-1929750fbbb1e475/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "m_currentMenu",
+      "reason": "unlinked identifiers: Menus",
+      "dependencies": [
+        "Menus"
+      ]
+    },
+    {
+      "name": "m_previousMenu",
+      "reason": "unlinked identifiers: Menus",
+      "dependencies": [
+        "Menus"
+      ]
+    },
+    {
+      "name": "Menu_FindFiltered",
+      "reason": "unlinked identifiers: Menu_Find",
+      "dependencies": [
+        "Menu_Find"
+      ]
+    },
+    {
+      "name": "Menu_MaybeSetSelectionToChild",
+      "reason": "record field requires verified native storage: MenuEntry_t::type",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_AboutToStartDisplaying",
+      "reason": "unlinked identifiers: G_DrawRooms, ME_JOYSTICK_HORIZONTALAIMSENSITIVITY, ME_JOYSTICK_LOOKINVERT, ME_JOYSTICK_VERTICALAIMSENSITIVITY, ME_MAIN_LOADGAME, ME_SOUND_SF2, M_LOAD, M_SAVE, Menu_AdjustForCurrentEntryAssignmentBlind, Menu_EntryFocus, Menu_FileSelectInit, Menu_LoadReadHeaders",
+      "dependencies": [
+        "G_DrawRooms",
+        "ME_JOYSTICK_HORIZONTALAIMSENSITIVITY",
+        "ME_JOYSTICK_LOOKINVERT",
+        "ME_JOYSTICK_VERTICALAIMSENSITIVITY",
+        "ME_MAIN_LOADGAME",
+        "ME_SOUND_SF2",
+        "M_LOAD",
+        "M_SAVE",
+        "Menu_AdjustForCurrentEntryAssignmentBlind",
+        "Menu_EntryFocus",
+        "Menu_FileSelectInit",
+        "Menu_LoadReadHeaders",
+        "Menu_PopulateJoystick",
+        "Menu_PopulateNewGameCustom",
+        "Menu_PopulateNewGameCustomL3",
+        "Menu_PopulateNewGameCustomSub",
+        "Menu_RefreshSoundProperties",
+        "Menu_SaveReadHeaders",
+        "Menu_ValidateSelectionIsActive",
+        "SF2_BankFile",
+        "m_previousMenu",
+        "videoGetRenderMode"
+      ]
+    },
+    {
+      "name": "Menu_ChangingTo",
+      "reason": "unlinked identifiers: Menu_StartTextInput",
+      "dependencies": [
+        "Menu_StartTextInput"
+      ]
+    },
+    {
+      "name": "Menu_Change",
+      "reason": "unlinked identifiers: Menu_AboutToStartDisplaying, Menu_ChangingTo, Menu_FindFiltered, Menu_MaybeSetSelectionToChild, m_currentMenu, m_previousMenu",
+      "dependencies": [
+        "Menu_AboutToStartDisplaying",
+        "Menu_ChangingTo",
+        "Menu_FindFiltered",
+        "Menu_MaybeSetSelectionToChild",
+        "m_currentMenu",
+        "m_previousMenu"
+      ]
+    },
+    {
+      "name": "Menu_Close",
+      "reason": "unlinked identifiers: G_UpdateScreenArea, S_PauseSounds",
+      "dependencies": [
+        "G_UpdateScreenArea",
+        "S_PauseSounds"
+      ]
+    },
+    {
+      "name": "VM_OnEventWithReturn__header_4b91ef4f52fb",
+      "reason": "unlinked identifiers: VM_ExecuteEventWithValue, VM_HaveEvent",
+      "dependencies": [
+        "VM_ExecuteEventWithValue",
+        "VM_HaveEvent"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "d8ada78fbc20166cdca888b270f7090cfcc48afa7e46428049037ebce64d42e0",
+  "provider_index_sha256": "d25a54ae7572f222116bb641342dd674a3d505462388482dc0c246f56b44a738",
+  "query_limit": 8,
+  "dependency_budget_exhausted": true,
+  "unqueried_references": [
+    "G_DrawRooms",
+    "G_UpdateScreenArea",
+    "ME_JOYSTICK_HORIZONTALAIMSENSITIVITY",
+    "ME_JOYSTICK_LOOKINVERT",
+    "ME_JOYSTICK_VERTICALAIMSENSITIVITY",
+    "ME_MAIN_LOADGAME",
+    "ME_SOUND_SF2",
+    "M_LOAD",
+    "M_SAVE",
+    "Menu_AdjustForCurrentEntryAssignmentBlind",
+    "Menu_EntryFocus",
+    "Menu_FileSelectInit",
+    "Menu_Find",
+    "Menu_LoadReadHeaders",
+    "Menu_PopulateJoystick",
+    "Menu_PopulateNewGameCustom",
+    "Menu_PopulateNewGameCustomL3",
+    "Menu_PopulateNewGameCustomSub",
+    "Menu_RefreshSoundProperties",
+    "Menu_SaveReadHeaders",
+    "Menu_StartTextInput",
+    "Menu_ValidateSelectionIsActive",
+    "Menus",
+    "SF2_BankFile",
+    "S_PauseSounds",
+    "VM_ExecuteEventWithValue",
+    "VM_HaveEvent",
+    "videoGetRenderMode"
+  ],
+  "probe_only": true
+}

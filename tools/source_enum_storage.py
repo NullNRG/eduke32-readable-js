@@ -37,7 +37,36 @@ def array_record_name(row):
     return match[1] if match and scalar_info(match[1]) is None else None
 
 
-def attest(roots, blocked, original, root, frontend, flags, parse_ast):
+def original_scope(roots):
+    top = [decl for tree in roots if tree.get('kind') == 'TranslationUnitDecl' for decl in file_scope(tree)]
+    records = {}
+    variables = {}
+    possible = {}
+    for decl in top:
+        name = decl.get('name')
+        if not name:
+            continue
+        kind = decl.get('kind')
+        if kind in ('CXXRecordDecl','RecordDecl') and decl.get('completeDefinition'):
+            records[name] = {type_name(child) for child in decl.get('inner',[]) if child.get('kind')=='FieldDecl'}
+        elif kind == 'VarDecl':
+            variables.setdefault(name,set()).add(type_name(decl))
+        elif (kind == 'EnumDecl' and not decl.get('fixedUnderlyingType')
+              and any(child.get('kind')=='EnumConstantDecl' for child in decl.get('inner',[]))
+              and re.fullmatch(r'[A-Za-z_]\w*',name)):
+            possible[name] = decl
+    identities = {name:set() for name in possible}
+    if possible:
+        for tree in roots:
+            for node in walk(tree):
+                name = node.get('name')
+                if node.get('kind')=='EnumDecl' and name in identities:
+                    identities[name].add(node.get('id'))
+    enums = {name:decl for name,decl in possible.items() if len(identities[name])==1 and None not in identities[name]}
+    return records,variables,enums
+
+
+def attest(scope, blocked, original, root, frontend, flags, parse_ast, attempted):
     demand = set()
     variables = set()
     for row in blocked:
@@ -58,10 +87,9 @@ def attest(roots, blocked, original, root, frontend, flags, parse_ast):
     if not (demand or variables):
         return {}
 
-    top = [decl for tree in roots if tree.get('kind') == 'TranslationUnitDecl' for decl in file_scope(tree)]
-    demand.update(type_name(node) for node in top if node.get('kind')=='VarDecl' and node.get('name') in variables)
-    records = {decl['name']:decl for decl in top if decl.get('kind') in ('CXXRecordDecl','RecordDecl')
-               and decl.get('completeDefinition') and decl.get('name')}
+    records, variable_types, enums = scope
+    for name in variables:
+        demand.update(variable_types.get(name, ()))
     fields = set()
     seen = set()
     while demand:
@@ -69,25 +97,12 @@ def attest(roots, blocked, original, root, frontend, flags, parse_ast):
         if name in seen or name not in records:
             continue
         seen.add(name)
-        for child in records[name].get('inner', []):
-            if child.get('kind') == 'FieldDecl':
-                field = type_name(child)
-                fields.add(field)
-                demand.add(field)
-    possible = {decl['name']:decl for decl in top if decl.get('kind')=='EnumDecl'
-                and decl.get('name') in fields and not decl.get('fixedUnderlyingType')
-                and any(child.get('kind')=='EnumConstantDecl' for child in decl.get('inner', []))
-                and re.fullmatch(r'[A-Za-z_]\w*',decl['name'])}
-    if not possible:
-        return {}
-    identities = {name:set() for name in possible}
-    for tree in roots:
-        for node in walk(tree):
-            if node.get('kind')=='EnumDecl' and node.get('name') in identities:
-                identities[node['name']].add(node.get('id'))
-    selected = {name:possible[name] for name in sorted(possible) if len(identities[name])==1 and None not in identities[name]}
+        fields.update(records[name])
+        demand.update(records[name]-seen)
+    selected = {name:enums[name] for name in sorted((enums.keys() & fields)-attempted)}
     if not selected:
         return {}
+    attempted.update(selected)
 
     source_bytes = original.read_bytes()
     prefix = '__cxx_source_enum_storage_probe_'

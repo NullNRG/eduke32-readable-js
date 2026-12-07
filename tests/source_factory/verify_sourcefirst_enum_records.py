@@ -57,9 +57,15 @@ with tempfile.TemporaryDirectory(prefix='eduke-inferred-enum-storage-') as temp:
     (root/'unit.cpp').write_text('''
 typedef enum MenuType { Main, Confirm, Credits } MenuType;
 typedef struct MenuRecord { MenuType type; unsigned short count; } MenuRecord;
-extern "C" int menu_type_read(MenuRecord *menu, int state) {
+typedef enum EntryType { Normal, Hidden, Highlighted } EntryType;
+typedef struct EntryRecord { unsigned short count; EntryType type; } EntryRecord;
+static int set_entry_type(EntryRecord *entry, int state) {
+    entry->type = state ? Highlighted : Hidden;
+    return entry->type * 2 + entry->count;
+}
+extern "C" int menu_type_read(MenuRecord *menu, EntryRecord *entry, int state) {
     menu->type = state ? Confirm : Credits;
-    return menu->type + menu->count * 8;
+    return menu->type + menu->count * 8 + set_entry_type(entry,state);
 }
 ''',encoding='utf-8')
     (root/'main.cpp').write_text('''
@@ -67,10 +73,12 @@ extern "C" int menu_type_read(MenuRecord *menu, int state) {
 #include "unit.cpp"
 int main() {
     static_assert(sizeof(MenuType)==1 && sizeof(MenuRecord)==4, "short-enum layout");
+    static_assert(sizeof(EntryType)==1 && sizeof(EntryRecord)==4, "entry enum and storage layout");
     for (int i=0;i<256;i++) {
         MenuRecord record{Main, static_cast<unsigned short>(i*257)};
-        int value=menu_type_read(&record,i&1);
-        std::printf("%d,%d\\n",value,static_cast<int>(record.type));
+        EntryRecord entry{static_cast<unsigned short>(i*257),Normal};
+        int value=menu_type_read(&record,&entry,i&1);
+        std::printf("%d,%d,%d\\n",value,static_cast<int>(record.type),static_cast<int>(entry.type));
     }
 }
 ''',encoding='utf-8')
@@ -78,20 +86,23 @@ int main() {
     run(['clang++','-std=c++14','-fshort-enums','main.cpp','-o',str(native)],root)
     expected=run([str(native)],root).splitlines()
     run([sys.executable,str(ROOT/'tools/source_ast_to_js.py'),'--root',str(root),
-         '--source','unit.cpp','--filter','menu_type_read','--exact-filter','--require-record-layouts',
+         '--source','unit.cpp','--filter','menu_type_read','--exact-filter','--require-record-layouts','--dependency-closure',
          '--extra=-fshort-enums','--out-dir',str(root/'out')],root)
     module=root/'out/unit.cpp.mjs'
     manifest=json.loads(module.with_suffix('.manifest.json').read_text())
     row,=[item for item in manifest['definitions'] if item['source_name']=='menu_type_read']
     assert row['status']=='source-first',row
-    proof=manifest['full_type_closure']['inferred_enum_storage']['proven']['MenuType']
-    assert proof['qualType']=='unsigned char',proof
+    proofs=manifest['full_type_closure']['inferred_enum_storage']['proven']
+    assert {name:proof['qualType'] for name,proof in proofs.items()}=={'MenuType':'unsigned char','EntryType':'unsigned char'},proofs
+    assert 'set_entry_type' in manifest['dependency_closure']['additional_ast_filters']
     (root/'verify.mjs').write_text('import {menu_type_read} from '+json.dumps(module.as_uri())+''';
 for(let i=0;i<256;i++) {
   const object=Uint8Array.of(0,0xa5,i,i);
-  const value=menu_type_read(object,i&1);
+  const entry=Uint8Array.of(i,i,0,0xa5);
+  const value=menu_type_read(object,entry,i&1);
   if(object[1]!==0xa5||object[2]!==i||object[3]!==i) throw Error('enum write crossed its declared byte');
-  console.log(value+','+object[0]);
+  if(entry[0]!==i||entry[1]!==i||entry[3]!==0xa5) throw Error('dependency enum write crossed its declared byte');
+  console.log(value+','+object[0]+','+entry[2]);
 }''',encoding='utf-8')
     assert run(['node','verify.mjs'],root).splitlines()==expected
     print('PASS 256 original Clang inferred-enum storage reads and writes with short enums')
