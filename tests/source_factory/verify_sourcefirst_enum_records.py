@@ -51,3 +51,47 @@ int main(){ for(int i=0;i<256;i++)std::printf("%d\n",check(i)); }
     assert transpiled==native,next(({'i':i,'native':a,'js':b}
         for i,(a,b) in enumerate(zip(native,transpiled)) if a!=b),None)
     print('PASS 256 Clang-enum POD / nested-record native-JavaScript comparisons')
+
+with tempfile.TemporaryDirectory(prefix='eduke-inferred-enum-storage-') as temp:
+    root=Path(temp)
+    (root/'unit.cpp').write_text('''
+typedef enum MenuType { Main, Confirm, Credits } MenuType;
+typedef struct MenuRecord { MenuType type; unsigned short count; } MenuRecord;
+extern "C" int menu_type_read(MenuRecord *menu, int state) {
+    menu->type = state ? Confirm : Credits;
+    return menu->type + menu->count * 8;
+}
+''',encoding='utf-8')
+    (root/'main.cpp').write_text('''
+#include <cstdio>
+#include "unit.cpp"
+int main() {
+    static_assert(sizeof(MenuType)==1 && sizeof(MenuRecord)==4, "short-enum layout");
+    for (int i=0;i<256;i++) {
+        MenuRecord record{Main, static_cast<unsigned short>(i*257)};
+        int value=menu_type_read(&record,i&1);
+        std::printf("%d,%d\\n",value,static_cast<int>(record.type));
+    }
+}
+''',encoding='utf-8')
+    native=root/'enum-test.exe'
+    run(['clang++','-std=c++14','-fshort-enums','main.cpp','-o',str(native)],root)
+    expected=run([str(native)],root).splitlines()
+    run([sys.executable,str(ROOT/'tools/source_ast_to_js.py'),'--root',str(root),
+         '--source','unit.cpp','--filter','menu_type_read','--exact-filter','--require-record-layouts',
+         '--extra=-fshort-enums','--out-dir',str(root/'out')],root)
+    module=root/'out/unit.cpp.mjs'
+    manifest=json.loads(module.with_suffix('.manifest.json').read_text())
+    row,=[item for item in manifest['definitions'] if item['source_name']=='menu_type_read']
+    assert row['status']=='source-first',row
+    proof=manifest['full_type_closure']['inferred_enum_storage']['proven']['MenuType']
+    assert proof['qualType']=='unsigned char',proof
+    (root/'verify.mjs').write_text('import {menu_type_read} from '+json.dumps(module.as_uri())+''';
+for(let i=0;i<256;i++) {
+  const object=Uint8Array.of(0,0xa5,i,i);
+  const value=menu_type_read(object,i&1);
+  if(object[1]!==0xa5||object[2]!==i||object[3]!==i) throw Error('enum write crossed its declared byte');
+  console.log(value+','+object[0]);
+}''',encoding='utf-8')
+    assert run(['node','verify.mjs'],root).splitlines()==expected
+    print('PASS 256 original Clang inferred-enum storage reads and writes with short enums')

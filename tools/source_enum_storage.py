@@ -1,0 +1,122 @@
+"""Attest inferred C++ enum storage with the same Clang target and source."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from source_scalar_types import scalar_info
+
+
+def walk(node):
+    yield node
+    for child in node.get('inner', []):
+        if child:
+            yield from walk(child)
+
+
+def file_scope(node):
+    for child in node.get('inner', []):
+        if child.get('kind') == 'LinkageSpecDecl':
+            yield from file_scope(child)
+        else:
+            yield child
+
+
+def type_name(node):
+    typ = node.get('type', {})
+    spelling = typ.get('desugaredQualType') or typ.get('qualType','')
+    return re.sub(r'\b(?:const|volatile|enum|struct|class)\b|\[[0-9]*\]|[&*]', '', spelling).strip()
+
+
+def array_record_name(row):
+    if row.get('kind')!='VarDecl' or row.get('status')!='source-first' or row.get('object_storage'):
+        return None
+    match=re.fullmatch(r'(?:const )?(?:(?:struct|class) )?([A-Za-z_]\w*)(?:\s*\[\s*\d+\s*\])+',row.get('original_type',''))
+    return match[1] if match and scalar_info(match[1]) is None else None
+
+
+def attest(roots, blocked, original, root, frontend, flags, parse_ast):
+    demand = set()
+    variables = set()
+    for row in blocked:
+        array_record = array_record_name(row)
+        if array_record:
+            demand.add(array_record)
+        reason = row.get('reason','')
+        match = re.fullmatch(r'record field requires verified native storage: ([A-Za-z_]\w*)::[A-Za-z_]\w*',reason)
+        if match:
+            demand.add(match[1])
+        if match or reason.startswith(('private array storage requires verified owner ABI:',
+                                       'global aggregate array requires verified storage shape:',
+                                       'sizeof/alignof record layout:')):
+            variables.update(row.get('source_references', []))
+            demand.update(row.get('required_record_types', []))
+            if reason.startswith('private array storage requires verified owner ABI:'):
+                variables.add(reason.split(':',1)[1].strip())
+    if not (demand or variables):
+        return {}
+
+    top = [decl for tree in roots if tree.get('kind') == 'TranslationUnitDecl' for decl in file_scope(tree)]
+    demand.update(type_name(node) for node in top if node.get('kind')=='VarDecl' and node.get('name') in variables)
+    records = {decl['name']:decl for decl in top if decl.get('kind') in ('CXXRecordDecl','RecordDecl')
+               and decl.get('completeDefinition') and decl.get('name')}
+    fields = set()
+    seen = set()
+    while demand:
+        name = demand.pop()
+        if name in seen or name not in records:
+            continue
+        seen.add(name)
+        for child in records[name].get('inner', []):
+            if child.get('kind') == 'FieldDecl':
+                field = type_name(child)
+                fields.add(field)
+                demand.add(field)
+    possible = {decl['name']:decl for decl in top if decl.get('kind')=='EnumDecl'
+                and decl.get('name') in fields and not decl.get('fixedUnderlyingType')
+                and any(child.get('kind')=='EnumConstantDecl' for child in decl.get('inner', []))
+                and re.fullmatch(r'[A-Za-z_]\w*',decl['name'])}
+    if not possible:
+        return {}
+    identities = {name:set() for name in possible}
+    for tree in roots:
+        for node in walk(tree):
+            if node.get('kind')=='EnumDecl' and node.get('name') in identities:
+                identities[node['name']].add(node.get('id'))
+    selected = {name:possible[name] for name in sorted(possible) if len(identities[name])==1 and None not in identities[name]}
+    if not selected:
+        return {}
+
+    source_bytes = original.read_bytes()
+    prefix = '__cxx_source_enum_storage_probe_'
+    aliases = {prefix+str(index):name for index,name in enumerate(selected)}
+    witnesses = ''.join(f'\nusing {alias} = __underlying_type(::{name});\n' for alias,name in aliases.items())
+    with tempfile.TemporaryDirectory(prefix='source-enum-') as directory:
+        directory = Path(directory)
+        shadow = directory/'witness.cpp'
+        shadow.write_bytes(source_bytes+witnesses.encode())
+        overlay = directory/'overlay.json'
+        overlay.write_text(json.dumps({'version':0,'use-external-names':False,'roots':[
+            {'type':'file','name':original.as_posix(),'external-contents':shadow.as_posix()}]}),encoding='utf-8')
+        command = [frontend,*flags,'-ivfsoverlay',str(overlay),'-Xclang','-ast-dump=json',
+                   '-Xclang','-ast-dump-filter='+prefix,'-fsyntax-only',str(original)]
+        response = subprocess.run(command,cwd=root,capture_output=True,text=True,encoding='utf-8',timeout=60)
+    if response.returncode:
+        return {'rejected':list(selected),'reason':'Clang underlying-type witness failed'}
+    evidence = {}
+    for node in parse_ast(response.stdout):
+        name = aliases.get(node.get('name'))
+        if not name or node.get('kind')!='TypeAliasDecl':
+            continue
+        typ = node.get('type', {})
+        native = typ.get('desugaredQualType','')
+        layout = scalar_info(native)
+        if typ.get('qualType')!=f'__underlying_type(::{name})' or not layout or layout[0]!='integer' or layout[1]>8:
+            continue
+        proof = {'abi':'same-tu-clang-underlying-type/1','qualType':native,
+                 'declaration_id':selected[name]['id'],'source_sha256':hashlib.sha256(source_bytes).hexdigest()}
+        selected[name]['_source_enum_storage_type'] = proof
+        evidence[name] = proof
+    return {'proven':evidence}

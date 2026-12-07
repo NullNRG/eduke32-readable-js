@@ -56,6 +56,7 @@ from source_parameter_bindings import unique_parameters
 from source_c_allocators import complete as complete_c_allocator_declarations
 from source_explicit_member_operators import explicit_operator, has_unresolved_explicit_operators, rebind_explicit_operators
 from source_c_function_bindings import LOGURU_CALLBACK_ABI, rebind as rebind_c_function_references, contexts as c_function_contexts
+from source_enum_storage import array_record_name as enum_array_record_name, attest as attest_enum_storage
 from source_template_bindings import ABI as TEMPLATE_SELECTION_ABI, rebind as rebind_template_references, contexts as template_function_contexts
 from source_field_bindings import index as index_source_fields, rebind as rebind_source_fields
 from source_header_definitions import load as load_header_definitions, match as match_header_definition
@@ -220,9 +221,11 @@ def recover_type_aliases(ast):
             if kind(node)=='EnumDecl':
                 if name in record_names:
                     ambiguous.add(name);continue
-                # Only Clang's explicit fixed underlying type proves enum
-                # object width/sign. Never assume an inferred enum is int.
                 ty=node.get('fixedUnderlyingType',{})
+                proof=node.get('_source_enum_storage_type',{})
+                if (not ty and proof.get('abi')=='same-tu-clang-underlying-type/1'
+                        and proof.get('declaration_id')==node.get('id')):
+                    ty=proof
             else:ty=node.get('type',{})
             desugared=ty.get('desugaredQualType') or ty.get('qualType')
             if not desugared or desugared==name:continue
@@ -7288,13 +7291,15 @@ def main():
         # A named POD query can prove fields while omitting its namespace.
         # Keep the original same-TU declaration context before joining its
         # qualified target layout; never join merely by a matching short name.
-        unresolved_record_views=any(row.get('reason','').startswith(('record pointer member requires original byte layout:',
+        unproven_record_arrays=compile_as_cpp and opt.require_record_layouts and any(enum_array_record_name(row) for row in report)
+        unresolved_record_views=unproven_record_arrays or any(row.get('reason','').startswith(('record pointer member requires original byte layout:',
             'external C++ overload requires original selected declaration:',
             'if condition-variable lifetime requires class ABI',
             'reference member access requires original field declaration:',
             'sizeof/alignof record layout:',
             'record field requires verified native storage:',
             'global aggregate array requires verified storage shape:',
+            'private array storage requires verified owner ABI:',
             'aggregate copy requires verified pointer-free field shape:',
             'nontrivial byte-view method requires original class prototype:')) for row in report)
         ordinary_members=any(row.get('reason','').startswith(('overloaded member requires exact Clang-selected source method:', 'instance call requires exact source declaration:')) for row in report)
@@ -7396,6 +7401,13 @@ def main():
                 emitted,report=produce_current(ast,src,opt.source,opt.filter,include_header_inlines=opt.header_inlines,
                     project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
                     source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
+                if compile_as_cpp:
+                    storage_proof=attest_enum_storage(complete,report,src,root,frontend,[*language,*args],parse_json_stream)
+                    full_type_closure['inferred_enum_storage']=storage_proof
+                    if storage_proof.get('proven'):
+                        emitted,report=produce_current(ast,src,opt.source,opt.filter,include_header_inlines=opt.header_inlines,
+                            project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
+                            source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
             except (subprocess.TimeoutExpired,OSError,ValueError) as exc:
                 full_type_closure['error']=str(exc)
         if pod_record_closure['proven']:

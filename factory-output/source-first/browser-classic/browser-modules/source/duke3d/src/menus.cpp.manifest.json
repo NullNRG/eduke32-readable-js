@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\menus.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1244,
-  "emitted": 1244,
+  "found": 1245,
+  "emitted": 1245,
   "blocked": 0,
   "definitions": [
     {
@@ -41443,6 +41443,47 @@
         "mouseReadAbs"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "G_GetLogoFlags__header_90cc3c201591",
+      "source_name": "G_GetLogoFlags",
+      "kind": "FunctionDecl",
+      "line": 130,
+      "original_type": "int32_t ()",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/menus.cpp",
+        "preprocessor_sha256": "83021547709aea185655edc5cfcdc8df80460925bf218e0bffd862314eaac4f3",
+        "mangled_name": "_ZL14G_GetLogoFlagsv",
+        "original_type": "int32_t ()",
+        "source_name": "G_GetLogoFlags",
+        "source_offset": 4035,
+        "body_sha256": "cdc1f1b66e72abbd5793fb91f6e606383d69ba3d7faf77117509c0eeb10a9380",
+        "original_definition": {
+          "source_header": "source/duke3d/src/game.h",
+          "source_offset": 4035,
+          "source_line": 130,
+          "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/game.h",
+        "source_offset": 4035,
+        "source_line": 130,
+        "header_sha256": "765ebd092aa01e5fa7cb3016421adfc1be370720c955b6e31d87b045e4c03b00"
+      },
+      "physical_source": "source/duke3d/src/game.h",
+      "source_references": [
+        "Gv_GetVarByLabel"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "Gv_GetVarByLabel"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -51144,6 +51185,26 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "e2716d6b2a32c9831aa7b3d2838405c863314090c73d4be43b7570a387bd9706"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_menus_cpp_4fe3162c00cf.mjs",
+      "sha256": "4fe3162c00cfe64c432068ef796dc1d1c937c4b588bd69a2de3978b100169fb2",
+      "original_source": "source/duke3d/src/menus.cpp",
+      "exports": [
+        "G_GetLogoFlags__header_90cc3c201591"
+      ],
+      "reexports": [
+        "G_GetLogoFlags__header_90cc3c201591"
+      ],
+      "imports": [
+        {
+          "name": "Gv_GetVarByLabel",
+          "from": "source/duke3d/src/gamevars.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "94d0a3bae0cc875e9e50415a3bbfd3688a9f41cae038c91e17a513963034d35c"
     }
   ],
   "storage_upgrades": [

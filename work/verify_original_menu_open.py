@@ -43,8 +43,18 @@ PROBE = r'''async base => {
       check(expected.every((value,index)=>value===player[index]),'Original menu flags or player storage changed unexpectedly');
       check(layer.keyGetState(30)===0,'Original menu did not clear the pressed key');
     }
+    const hash = await import(base+'/source/build/src/hash.cpp.mjs');
+    const script = await import(duke+'gamedef.cpp.mjs');
+    const variables = await import(duke+'gamevars.cpp.mjs');
+    hash.hash_init(script.h_gamevars);
+    const logoFlags = menus.G_GetLogoFlags__header_90cc3c201591;
+    check(logoFlags()===255,'Original menu logo flags default');
+    variables.Gv_NewVar(Uint8Array.from([...new TextEncoder().encode('LOGO_FLAGS'),0]),19n,0);
+    check(logoFlags()===19,'Original menu logo flags did not read the CON variable');
+    variables.Gv_Clear();
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
-            original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true};
+            original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
+            original_logo_flags_cases:[255,19]};
   } finally {
     releaseC();
     releaseSDL();
@@ -55,5 +65,5 @@ PROBE = r'''async base => {
 
 if __name__ == '__main__':
     result = run_browser_probe(PROBE)
-    (ROOT / 'reports/dec04-original-menu-open.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    (ROOT / 'reports/dec07-original-menu-input-logo.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result))

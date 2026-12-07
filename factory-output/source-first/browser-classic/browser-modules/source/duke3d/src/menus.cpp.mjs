@@ -5,3 +5,6 @@ export { ACCESSCARD____header_global_17df8de21629846a, ACCESSSWITCH2____header_g
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { Menu_Open } from "./_source_legacy_menus_cpp_5f79b77d236b.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { G_GetLogoFlags__header_90cc3c201591 } from "./_source_legacy_menus_cpp_4fe3162c00cf.mjs";

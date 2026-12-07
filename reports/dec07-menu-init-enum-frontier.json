@@ -1,0 +1,128 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "requested_resolved": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_export_bindings": {
+    "Menu_Init": [],
+    "Menu_Change": []
+  },
+  "requested_still_unlinked": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-0c892ac7e004b3fa/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MenuEntry_t",
+      "reason": "unlinked identifiers: mulscale16",
+      "dependencies": [
+        "mulscale16"
+      ]
+    },
+    {
+      "name": "ME_EPISODE_TEMPLATE",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_EPISODE",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_EPISODE_USERMAP",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_CheatCodes",
+      "reason": "static pointer initializer requires a proven original source address: ImplicitCastExpr const char *",
+      "dependencies": []
+    },
+    {
+      "name": "MEL_CHEATS",
+      "reason": "static pointer initializer requires a proven original source address: UnaryOperator MenuEntry_t *",
+      "dependencies": []
+    },
+    {
+      "name": "ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_KEYBOARDSETUPFUNCS",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_Init",
+      "reason": "unlinked identifiers: MEL_CHEATS, MEO_MAIN_NEWGAME, MEO_Space12, MEO_Space16, MEO_Space4, MEO_Space8, ME_CheatCodes, ME_EPISODE, ME_EPISODE_TEMPLATE, ME_EPISODE_USERMAP, ME_KEYBOARDSETUPFUNCS, ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "dependencies": [
+        "MEL_CHEATS",
+        "MEO_MAIN_NEWGAME",
+        "MEO_Space12",
+        "MEO_Space16",
+        "MEO_Space4",
+        "MEO_Space8",
+        "ME_CheatCodes",
+        "ME_EPISODE",
+        "ME_EPISODE_TEMPLATE",
+        "ME_EPISODE_USERMAP",
+        "ME_KEYBOARDSETUPFUNCS",
+        "ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+        "ME_MACROS",
+        "ME_MACROS_TEMPLATE",
+        "ME_MAIN_CREDITS",
+        "ME_MAIN_HELP",
+        "ME_MOUSEJOYSETUPBTNS_TEMPLATE",
+        "ME_MOUSESETUPBTNS",
+        "ME_NETOPTIONS_EPISODE",
+        "ME_NETOPTIONS_MONSTERS",
+        "ME_NEWGAMECUSTOMENTRIES",
+        "ME_NEWGAMECUSTOML3ENTRIES",
+        "ME_NEWGAMECUSTOMSUBENTRIES",
+        "ME_SKILL",
+        "ME_SKILL_TEMPLATE",
+        "ME_SOUND_DUKETALK",
+        "ME_Space2_Redfont",
+        "ME_Space4_Redfont",
+        "ME_Space6_Redfont",
+        "ME_Space8_Redfont",
+        "M_OPTIONS",
+        "MenuEntry_DisableOnCondition",
+        "MenuEntry_HideOnCondition",
+        "Menu_AdjustForCurrentEntryAssignmentBlind",
+        "Menu_PopulateJoystick",
+        "min"
+      ]
+    },
+    {
+      "name": "Menu_Change",
+      "reason": "record field requires verified native storage: Menu_t::type",
+      "dependencies": []
+    }
+  ],
+  "installed_closed_definitions": 1,
+  "original_gameplay_verified": false
+}
