@@ -3,8 +3,11 @@
 // Verify ACTUAL ESM imports/exports on disk, not manifest-declared names.
 // Includes original Clang-derived legacy shards and verified live reexports.
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
-const ROOT=path.resolve(__dirname,'..'),DIR=path.join(ROOT,'factory-output/source-first/browser-target');
-const report=path.join(ROOT,'reports/browser-target/active-esm-graph.json');
+const ROOT=path.resolve(__dirname,'..');
+const profile=JSON.parse(fs.readFileSync(path.join(__dirname,'browser_classic_profile.json'),'utf8'));
+const DIR=path.resolve(ROOT,profile.boot_module_root);
+const report=path.resolve(ROOT,profile.build_root,'reports/active-esm-graph.json');
+const allowed=[DIR,path.join(ROOT,'runtime'),path.join(ROOT,'tools')];
 function files(root){return fs.readdirSync(root,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(root,d.name)):(d.name.endsWith('.mjs')?[path.join(root,d.name)]:[]))}
 function source(p){const s=ts.createSourceFile(p,fs.readFileSync(p,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);if(s.parseDiagnostics.length)throw new Error('Invalid module syntax '+p);return s}
 const cache=new Map(),transitive=new Map(),errors=[];
@@ -34,35 +37,41 @@ function info(p){
 function resolve(from,spec){
  if(!spec.startsWith('.'))return null;
  const target=path.resolve(path.dirname(from),spec);
- if(!target.startsWith(DIR+path.sep)||!fs.existsSync(target))return null;
+ if(!allowed.some(root=>target.startsWith(root+path.sep))||!fs.existsSync(target))return null;
  return target;
 }
 function has(p,name,stack=new Set()){
- if(stack.has(p))return false;
  const token=p+'::'+name;
+ if(stack.has(token))return false;
  if(transitive.has(token))return transitive.get(token);
  let result=false;
  const d=info(p);
  if(d.exports.has(name))result=true;
- else{const sub=new Set(stack);sub.add(p);
+ else{const sub=new Set(stack);sub.add(token);
   for(const r of d.reexports){const dest=resolve(p,r.spec);if(!dest)continue;
    const mapped=r.names.find(x=>x.local===name||x.local==='*');
    if(mapped && has(dest,mapped.exported==='*'?name:mapped.exported,sub)){result=true;break}
   }
  }
- transitive.set(token,result);return result;
+ if(result||stack.size===0)transitive.set(token,result);
+ return result;
 }
 let importedEdges=0,linkedEdges=0;
-// The generated startup/ and probes/ directories contain test harnesses,
-// some of which record absolute build-machine URLs. They are NOT canonical
-// runtime modules. Audit canonical source and ABI providers only.
-const runtime=files(DIR).filter(p=>{const r=path.relative(DIR,p).replaceAll(path.sep,'/');
-  return r.startsWith('source/')||r.startsWith('browser-abi/');});
-for(const file of runtime){
+// Follow the active original translation units and browser ABI providers.
+// Their actual import edges select generated fragments and shared helpers.
+const pending=[
+  ...files(path.join(DIR,'source')).filter(file=>fs.existsSync(file.replace(/\.mjs$/,'.manifest.json'))),
+  ...files(path.join(DIR,'browser-abi')),
+];
+const visited=new Set();
+for(const file of pending){
+ if(visited.has(file))continue;
+ visited.add(file);
  const data=info(file);
  for(const i of [...data.imports,...data.reexports]){
    const dest=resolve(file,i.spec);const rel=path.relative(DIR,file),base={module:rel,provider:i.spec};
    if(!dest){importedEdges+=i.names.length||1;errors.push({...base,type:'missing-provider-module'});continue}
+   if(!visited.has(dest))pending.push(dest);
    const targets=i.names.length?i.names:[{exported:'*',local:'*'}];
    for(const t of targets){importedEdges++;
      if(t.exported==='*'||has(dest,t.exported)){linkedEdges++;continue}
@@ -70,7 +79,7 @@ for(const file of runtime){
    }
  }
 }
-const outcome={format:'eduke32-active-original-js-link-audit/1',checkedModules:runtime.length,importedEdges,linkedEdges,
+const outcome={format:'eduke32-active-original-js-link-audit/1',profile:profile.name,checkedModules:visited.size,importedEdges,linkedEdges,
  unresolvedEdges:errors.length,errors:errors.slice(0,300),originalGameBootVerified:false};
 fs.mkdirSync(path.dirname(report),{recursive:true});fs.writeFileSync(report,JSON.stringify(outcome,null,2)+'\n');
 console.log(JSON.stringify({checkedModules:outcome.checkedModules,importedEdges,linkedEdges,unresolvedEdges:errors.length,sample:errors.slice(0,9)},null,2));

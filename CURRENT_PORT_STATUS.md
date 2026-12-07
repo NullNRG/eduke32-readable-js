@@ -10,6 +10,8 @@ Clang now attests inferred enum storage against the original translation unit an
 
 Chromium verified the original logo-flags callback with default and CON-defined values. The three original new-game link arrays now use contiguous storage verified by Clang and share bytes with their indexed record views. Chromium checked zero initialization, signed link IDs, unsigned animation values, field offsets and row aliasing for all three ranks. The strict release check still fails because the offline original game page is missing. [Browser menu storage](reports/dec07-original-menu-link-storage.json) [Storage migration](reports/dec07-menu-link-storage.json) [Release gate](reports/dec07-current-gameplay-gate.json)
 
+`npm run audit:active-imports` follows the classic browser profile and resolves 30,163 imports and re-exports across 289 active modules. This checks the emitted JavaScript graph. Original startup closure is reported separately. [Active module audit](reports/dec07-active-browser-imports.json)
+
 ## December 4 startup logging and sound cache
 
 The new `app_main` probe reports 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
