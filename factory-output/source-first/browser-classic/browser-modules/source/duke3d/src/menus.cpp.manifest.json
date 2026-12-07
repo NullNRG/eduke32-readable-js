@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\menus.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1243,
-  "emitted": 1243,
+  "found": 1244,
+  "emitted": 1244,
   "blocked": 0,
   "definitions": [
     {
@@ -16582,7 +16582,19 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "object_storage": {
+        "name": "MEOSN_NetLevels",
+        "abi": "source-pointer-array/1",
+        "stride": 8,
+        "extent": 7,
+        "dimensions": [
+          7,
+          64
+        ],
+        "element_declaration": "const char *[][]",
+        "original_type": "const char *[7][64]"
+      }
     },
     {
       "name": "MEOSN_NetSkills",
@@ -41347,6 +41359,90 @@
         "ydim"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "Menu_Open",
+      "source_name": "Menu_Open",
+      "kind": "FunctionDecl",
+      "line": 5507,
+      "original_type": "void (uint8_t)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/menus.cpp",
+      "source_references": [
+        "I_ClearAllInput",
+        "g_mouseAbs",
+        "g_player",
+        "m_mouselastactivity",
+        "m_mousewake_watchpoint",
+        "m_prevmousepos",
+        "mouseLockToWindow",
+        "mouseReadAbs"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_mouseAbs",
+          "binding": "__cxx_global_cell_c9714796681e8c5a7f827938",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "name": "m_mouselastactivity",
+          "binding": "__cxx_global_cell_09f98d2a9a77d1d0ba356b5e",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "m_mousewake_watchpoint",
+          "binding": "__cxx_global_cell_f8cf9a80e61eccff7c1d84f9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_782c609241c6bfa7db0e6002",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "m_prevmousepos",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "I_ClearAllInput",
+        "g_mouseAbs",
+        "g_player",
+        "m_mouselastactivity",
+        "m_mousewake_watchpoint",
+        "m_prevmousepos",
+        "mouseLockToWindow",
+        "mouseReadAbs"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -50955,6 +51051,123 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "2ee2f1d3a6d0a459ded6ee79c0b7b845335ef3f754ff797616db158034ac63ca"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_menus_cpp_5f79b77d236b.mjs",
+      "sha256": "5f79b77d236bb69eadb36a66a523aadf214b50f8daa1e58bd8958a439aa1e889",
+      "original_source": "source/duke3d/src/menus.cpp",
+      "exports": [
+        "Menu_Open"
+      ],
+      "reexports": [
+        "Menu_Open"
+      ],
+      "imports": [
+        {
+          "name": "I_ClearAllInput",
+          "from": "source/duke3d/src/input.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_mouseAbs",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c9714796681e8c5a7f827938",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        },
+        {
+          "name": "g_player",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "m_mouselastactivity",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_09f98d2a9a77d1d0ba356b5e",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "m_mousewake_watchpoint",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f8cf9a80e61eccff7c1d84f9",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "m_prevmousepos",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_782c609241c6bfa7db0e6002",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "vec2<int>",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "x": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "y": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "mouseLockToWindow",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "mouseReadAbs",
+          "from": "source/build/src/baselayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "e2716d6b2a32c9831aa7b3d2838405c863314090c73d4be43b7570a387bd9706"
+    }
+  ],
+  "storage_upgrades": [
+    {
+      "source": "source/duke3d/src/menus.cpp",
+      "symbol": "MEOSN_NetLevels",
+      "line": 1446,
+      "object_storage": {
+        "name": "MEOSN_NetLevels",
+        "abi": "source-pointer-array/1",
+        "stride": 8,
+        "extent": 7,
+        "dimensions": [
+          7,
+          64
+        ],
+        "element_declaration": "const char *[][]",
+        "original_type": "const char *[7][64]"
+      },
+      "old_initializer_sha256": "9c135680c59895f618ea265688d279d2d109a53bb54415fbe6edc40fd5ebe82e",
+      "new_initializer_sha256": "96fb124fa1e3c63146749589a314b6bd9084503174bc43e2d3a3798c72c27507",
+      "compiler_runtime_input_sha256": "98639dca8b3c66ceaf787fc851c0126d939d2c0b9b549e50d963a53eb8bca155",
+      "owner_fragment": "source/duke3d/src/_source_legacy_menus_cpp_8cea802c5990.mjs",
+      "storage_fragment": "source/duke3d/src/_source_pointer_storage_96fb124fa1e3c631.mjs"
     }
   ]
 }

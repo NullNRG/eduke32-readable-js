@@ -166,7 +166,9 @@ def storage_import_error(dependency,units,*,export_reader=exported_names):
             return 'pointer array provider lacks contiguous LP64 pointer storage'
         if dependency.get('element_declaration')!=metadata.get('element_declaration'):
             return 'pointer array element type differs across translation units'
-        if dependency.get('extent') is not None and dependency['extent']!=metadata.get('extent'):
+        dimensions=dependency.get('dimensions',[dependency.get('extent')])
+        actual=metadata.get('dimensions',[metadata.get('extent')])
+        if len(dimensions)!=len(actual) or any(a is not None and a!=b for a,b in zip(dimensions,actual)):
             return 'pointer array extent differs across translation units'
         if not provider.get('module') or js_ident(name) not in export_reader(provider['module']):
             return 'pointer array absent from actual provider JavaScript'

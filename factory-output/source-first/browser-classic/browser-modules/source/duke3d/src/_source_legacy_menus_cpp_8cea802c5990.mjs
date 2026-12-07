@@ -1,3 +1,4 @@
+import { MEOSN_NetLevels as __original_pointer_storage_96fb124fa1e3c631 } from "./_source_pointer_storage_96fb124fa1e3c631.mjs";
 // Source-first C/C++ -> JavaScript (original identifiers/structured statements).
 // Original translation unit: source/duke3d/src/menus.cpp
 // Status: partial STRICT semantic conversion, not a full engine module.
@@ -11928,7 +11929,7 @@ function __cxx_static_address_75d8427e27eed2418a8c577c() {
 export function __cxx_private_cell_75d8427e27eed2418a8c577c() { return __cxx_static_address_75d8427e27eed2418a8c577c(); }
 
 // C/C++ source: source/duke3d/src/menus.cpp:1446
-export const MEOSN_NetLevels = Array.from({ length: 7 }, () => Array(64).fill(null));
+export const MEOSN_NetLevels = __original_pointer_storage_96fb124fa1e3c631;
 function __cxx_static_address_04f211cb3fa9715fb4e9d900() {
   return __cxx_static_address_04f211cb3fa9715fb4e9d900.reference || (__cxx_static_address_04f211cb3fa9715fb4e9d900.reference = {
     __cReference: true,

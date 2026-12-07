@@ -1,6 +1,10 @@
-# Current EDuke32 JavaScript port status — December 4, 2026
+# Current EDuke32 JavaScript port status — December 7, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
+
+## Menu input and level pointer storage
+
+Chromium executed original `Menu_Open`. It set the menu flag, preserved all other player bytes, and cleared the pressed key. The original 7 × 64 level-name array now uses one contiguous LP64 allocation. Native parity and a browser read of the original storage verified row aliases, zero initialization, and pointer identity. `Menu_Init` now reaches `MEO_NEWGAMECUSTOM`, whose original record-array ABI still needs verification. `Menu_Change` needs the original byte representation of `Menu_t::type`. [Menu input](reports/dec04-original-menu-open.json) [Native array parity](reports/dec04-menu-pointer-array-parity.json) [Menu dependency probe](reports/dec04-menus-after-pointer-storage.json)
 
 ## December 4 startup logging and sound cache
 

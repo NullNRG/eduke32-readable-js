@@ -1,0 +1,48 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "requested_resolved": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_lowered": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_compiled": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_still_unlinked": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-3397df49f1d37b0a/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_Init",
+      "reason": "private array storage requires verified owner ABI: MEO_NEWGAMECUSTOM",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_Change",
+      "reason": "record field requires verified native storage: Menu_t::type",
+      "dependencies": []
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "98639dca8b3c66ceaf787fc851c0126d939d2c0b9b549e50d963a53eb8bca155",
+  "provider_index_sha256": "d25a54ae7572f222116bb641342dd674a3d505462388482dc0c246f56b44a738",
+  "query_limit": 12,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

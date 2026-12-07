@@ -6,7 +6,7 @@ never emits LLVM registers, basic-block switches, or synthetic gameplay.
 This is deliberately an incremental source-to-source compiler, not a full C++ ABI.
 """
 from __future__ import annotations
-import argparse, json, re, subprocess, sys, os, hashlib, copy
+import argparse, json, re, subprocess, sys, os, hashlib, copy, math
 from collections import Counter
 from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
@@ -556,6 +556,15 @@ def range_container_names(ast):
             match=re.fullmatch(r'([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)(?:\s*<.*>)?',name)
             if match:found.add(match.group(1).split('::')[-1])
     return found
+
+def pointer_array_dimensions(spelling,aliases):
+    match=re.fullmatch(r'(.+?)\s*((?:\[\s*\d+\s*\]){2,8})',spelling.strip())
+    if not match:return None
+    element=resolve_scalar_storage_alias(match[1].strip(),aliases)
+    if not re.fullmatch(r'[^()\[\]&]+\*',element):return None
+    dims=[int(value) for value in re.findall(r'\d+',match[2])]
+    return dims if all(dims) and math.prod(dims)<=1_000_000 else None
+
 
 def aggregate_type_schema(t, records, aliases, layouts=None, depth=0, allow_pointer_storage=False, enum_types=None):
     """Provide the exact recursively copyable field shape, rejecting pointers/unions.
@@ -4328,6 +4337,11 @@ def _global_initializer(n, enum_values=None, record_layouts=None, aggregate_reco
         return 'cAlignedStorage('+value+', '+str(alignment)+')'
     t=qual(n); dims=[int(x) for x in re.findall(r'\[(\d+)\]',t)]
     base=re.sub(r'\[\s*\d+\s*\]','',t).strip()
+    pointer_dims=pointer_array_dimensions(t,type_aliases or {})
+    if pointer_dims:
+        if any(not kind(child).endswith('Attr') and kind(child)!='FullComment' for child in kids(n)):
+            raise Unsupported('multidimensional pointer array requires original implicit zero initialization')
+        return 'cPointerNDArray('+json.dumps(pointer_dims)+')'
     schema=aggregate_type_schema(base,aggregate_records or {},type_aliases or {},record_layouts or {},allow_pointer_storage=True,enum_types=enum_types)
     full_schema=aggregate_type_schema(t,aggregate_records or {},type_aliases or {},record_layouts or {},allow_pointer_storage=True,enum_types=enum_types)
     if full_schema and 'pointerArray' in full_schema:
@@ -6055,6 +6069,12 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         # its element type is known even though this TU cannot prove its extent.
         incomplete=bool(re.search(r'\[\s*\]',typ))
         probe=re.sub(r'\[\s*\]','[1]',typ) if incomplete else typ
+        dimensions=pointer_array_dimensions(probe,aliases)
+        if dimensions:
+            if incomplete:dimensions[0]=None
+            return {'name':name,'abi':'source-pointer-array/1','stride':8,'extent':dimensions[0],
+                'dimensions':dimensions,'element_declaration':re.sub(r'\[\s*\d*\s*\]','[]',typ),
+                'original_type':typ}
         schema=aggregate_type_schema(probe,global_storage_records,aliases,record_layouts,
             allow_pointer_storage=True,enum_types=enum_types)
         if schema and 'array' in schema and len(schema.get('dims',[]))>1:
@@ -7964,7 +7984,7 @@ const cStackAlloc = amount => {
                       +'const cStaticReference = resolve => ({ __cReference:true, __cDeferredReference:true, resolve, get value() { return resolve().value; }, set value(value) { resolve().value=value; } });\n'
                       +emit_primitive_references()) if any(helper in body for helper in ('cRef(', 'cArrayRef(', 'cRecordObject(', 'cObjectFieldRef(', 'cStaticReference(')) else ''
     span_helpers=(HERE/'tools/source_pointer_span_runtime.mjs').read_text(encoding='utf-8')+'\n' if 'cxxPointerSpan(' in body else ''
-    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cEncodePointerUnionRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cNativeArray(', 'cRecordArrayByteAddress(', 'cBorrowRecordArray(')) else ''
+    aggregate_helpers=embedded_runtime(HERE/'tools/source_aggregate_runtime.mjs')+'\n' if any(x in body for x in ('cCopyAggregate(', 'cZeroAggregate(', 'cInitByteRecord(', 'cEncodePointerUnionRecord(', 'cAssignAggregate(', 'cMarkAggregate(', 'cByteRecordArray(', 'cByteRecordNDArray(', 'cRecordPointer(', 'cPointerArray(', 'cPointerNDArray(', 'cNativeArray(', 'cRecordArrayByteAddress(', 'cBorrowRecordArray(')) else ''
     # Embedded helpers have dependencies too: record references call
     # cPointerElementRef, and aggregate record views call cPointer. Selecting
     # helpers from original function bodies alone stranded those bindings.

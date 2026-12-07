@@ -117,6 +117,13 @@ const cByteArrayMember = (field,bytes,prototypes,values=[]) => {
   Object.defineProperty(rows,Symbol.for('source-first.clang-byte-record-array/1'),{value:bytes});
   return rows;
 };
+const cPointerNDArray = dims => {
+  if (!Array.isArray(dims) || dims.length < 2 || dims.length > 8 ||
+      dims.some(n => !Number.isSafeInteger(n) || n < 1)) throw new RangeError('Invalid original pointer-array dimensions');
+  const count = dims.reduce((a,b) => a*b,1);
+  if (count > 1000000) throw new RangeError('Original pointer array exceeds bounded storage');
+  return cByteArrayMember({pointerArray:true,dims},new Uint8Array(count*8),{});
+};
 const cInitByteRecord = (schema, values={}, storage=null, prototypes={}, allocation=null) => {
   if(schema.pointerEncoding && (schema.pointerEncoding!=='source-lp64-addresses/2' ||
       globalThis[Symbol.for('source-first.native-pointer-abi')]!==schema.pointerEncoding))
