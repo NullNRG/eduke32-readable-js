@@ -50,3 +50,49 @@ with tempfile.TemporaryDirectory(prefix='header-record-project-') as directory:
     assert run(['node',str(driver)],root).splitlines()==expected
 
 print('PASS: 512 native values through two-unit header record ODR discovery, canonical imports and retained compiler-pass accounting')
+
+with tempfile.TemporaryDirectory(prefix='header-static-record-') as directory:
+    root=Path(directory)
+    (root/'menu.hpp').write_text('''
+enum EntryKind { Start, Back, Quit };
+struct Entry {
+    const char *label;
+    EntryKind kind;
+    int count;
+    int read() const { return static_cast<int>(kind)*101 + label[0] + count; }
+};
+''')
+    (root/'menu.cpp').write_text('''
+#include "menu.hpp"
+static Entry entries[2]={{"New",Start,5},{"Back",Back,7}};
+''')
+    (root/'main.cpp').write_text('''
+#include <cstdio>
+#include "menu.cpp"
+int main() {
+    for(int i=0;i<256;i++) {
+        auto &entry=entries[i&1];
+        entry.count+=i;
+        std::printf("%d\\n",entry.read());
+    }
+}
+''')
+    native=root/'native.exe'
+    run(['clang++','-std=c++14','-fshort-enums','main.cpp','-o',str(native)],root)
+    expected=run([str(native)],root).splitlines()
+    run([sys.executable,str(TOOLS/'source_ast_to_js.py'),'--root',str(root),'--source','menu.cpp',
+         '--filter','entries','--exact-filter','--dependency-closure','--header-dependency-closure',
+         '--require-record-layouts','--extra=-fshort-enums','--out-dir',str(root/'out')],root)
+    module=root/'out/menu.cpp.mjs'
+    manifest=json.loads(module.with_suffix('.manifest.json').read_text())
+    rows={row['source_name']:row for row in manifest['definitions']}
+    assert rows.get('Entry',{}).get('header_record_factory'),rows
+    assert rows['entries']['status']=='source-first',rows['entries']
+    proof=manifest['full_type_closure']['inferred_enum_storage']['proven']['EntryKind']
+    assert proof['qualType']=='unsigned char',proof
+    driver=root/'run.mjs'
+    driver.write_text('import {entries} from '+json.dumps(module.as_uri())+';\n'
+        +'for(let i=0;i<256;i++){const entry=entries[i&1];entry.count+=i;console.log(entry.read());}\n')
+    assert run(['node',str(driver)],root).splitlines()==expected
+
+print('PASS 256 native comparisons for a filtered static table with a source-proven header prototype')

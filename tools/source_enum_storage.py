@@ -31,7 +31,11 @@ def type_name(node):
 
 
 def array_record_name(row):
-    if row.get('kind')!='VarDecl' or row.get('status')!='source-first' or row.get('object_storage'):
+    if row.get('kind')!='VarDecl' or row.get('object_storage'):
+        return None
+    if row.get('status')!='source-first' and not row.get('reason','').startswith(
+            ('unsupported global array element type ', 'global aggregate array requires verified storage shape:',
+             'global aggregate methods require original static construction order:')):
         return None
     match=re.fullmatch(r'(?:const )?(?:(?:struct|class) )?([A-Za-z_]\w*)(?:\s*\[\s*\d+\s*\])+',row.get('original_type',''))
     return match[1] if match and scalar_info(match[1]) is None else None

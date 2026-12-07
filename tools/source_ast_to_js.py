@@ -5608,7 +5608,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                     not location.get('includedFrom') and isinstance(location.get('offset'),int)):
                 location['file']=source_rel
     header_records,header_record_proofs=demanded_header_records(ast,candidates,global_storage_records,aliases,
-        normalized_record_name,aggregate_type_schema,source_root,Unsupported,record_layouts=record_layouts)
+        normalized_record_name,aggregate_type_schema,source_root,Unsupported,record_layouts=record_layouts,enum_types=enum_types)
     header_record_factories=set(header_record_proofs)
     header_trivial_assignments={}
     for evidence in trivial_assignments.values():
@@ -7229,6 +7229,9 @@ def main():
             if match:unresolved_types.add(match.group(1))
             array_shape=re.fullmatch(r'global aggregate array requires verified storage shape: (?:(?:struct|class|union) )?([A-Za-z_]\w*)',reason)
             if array_shape:unresolved_types.add(array_shape.group(1))
+            static_prototype=re.fullmatch(r'global aggregate methods require original static construction order: '
+                                          r'(?:(?:struct|class) )?([A-Za-z_]\w*)',reason)
+            if static_prototype:unresolved_types.add(static_prototype.group(1))
             local_match=re.fullmatch(
                 r'C aggregate list requires verified storage shape: (?:(?:struct|class|union) )?'
                 r'([A-Za-z_]\w*(?:<[^<>]+>)?)',reason)

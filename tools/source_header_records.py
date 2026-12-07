@@ -378,7 +378,7 @@ def eligible_record(node):
             for child in node.get('inner',[])))
     return ordinary or authored_scalar or safe_scalar_default_member_record(node) or safe_zero_default_member_record(node)
 
-def demanded_header_records(ast,candidates,storage_records,aliases,normalize,schema,source_root,unsupported_error=ValueError,record_layouts=None):
+def demanded_header_records(ast,candidates,storage_records,aliases,normalize,schema,source_root,unsupported_error=ValueError,record_layouts=None,enum_types=None):
     needed=set()
     static_owners={}
     for root in ast:
@@ -404,6 +404,7 @@ def demanded_header_records(ast,candidates,storage_records,aliases,normalize,sch
         if shape.get('prototype'):needed.add(shape['prototype'])
         for child in shape.get('record',{}).values():prototypes(child)
         if shape.get('byteRecord'):prototypes(shape['byteRecord'])
+        if shape.get('recordArray'):prototypes(shape['recordArray'])
         for child in shape.get('fields',{}).values():prototypes(child)
     for candidate in candidates:
         if candidate.get('kind')=='CXXRecordDecl' and candidate.get('name'):
@@ -438,7 +439,8 @@ def demanded_header_records(ast,candidates,storage_records,aliases,normalize,sch
             # Prototype discovery must not fail on an unrelated Clang-unproven
             # aggregate layout. Actual aggregate uses still fail closed.
             try:
-                shape=schema(raw,storage_records,aliases,allow_pointer_storage=True)
+                shape=schema(raw,storage_records,aliases,layouts=record_layouts,
+                             allow_pointer_storage=True,enum_types=enum_types)
             except unsupported_error:
                 continue
             prototypes(shape)

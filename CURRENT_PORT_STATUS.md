@@ -16,7 +16,7 @@ The original engine allocator and `enginePreInit` passed a fresh Chromium run, i
 
 The original renderer also loaded E1L1 from the supplied GRP and rendered a 640 × 480 frame in Chromium with zero page errors. The probe starts the Build engine directly at the map coordinates. [E1L1 render trace](reports/dec07-original-e1l1-render-summary.json)
 
-The original cheat-menu pointer table now lowers. Its entry records still need the original header methods and static initialization order to be resolved. [Original menu entry probe](reports/dec07-original-menu-entries-frontier.json)
+The compiler now discovers the original header methods needed by static aggregate tables, including record arrays whose fields use inferred enum storage. The native test checked 256 original method calls through the static entries. The original cheat-menu records and pointer table now lower. The strict linker rejects four missing address bindings for private menu records, so these entries have not been installed. [Menu entry link probe](reports/dec07-menu-static-prototypes-frontier.json) [Native static table test](tests/source_factory/verify_sourcefirst_header_record_project.py)
 
 ## December 4 startup logging and sound cache
 

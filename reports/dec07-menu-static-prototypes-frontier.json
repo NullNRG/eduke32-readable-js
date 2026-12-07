@@ -1,0 +1,117 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "ME_CheatCodes",
+    "MEL_CHEATS",
+    "ME_ENTERCHEAT"
+  ],
+  "requested_resolved": {
+    "ME_CheatCodes": false,
+    "MEL_CHEATS": false,
+    "ME_ENTERCHEAT": false
+  },
+  "requested_lowered": {
+    "ME_CheatCodes": true,
+    "MEL_CHEATS": true,
+    "ME_ENTERCHEAT": true
+  },
+  "requested_compiled": {
+    "ME_CheatCodes": false,
+    "MEL_CHEATS": false,
+    "ME_ENTERCHEAT": false
+  },
+  "requested_still_unlinked": [
+    "ME_CheatCodes",
+    "MEL_CHEATS",
+    "ME_ENTERCHEAT"
+  ],
+  "blocked": [
+    {
+      "name": "ME_ENTERCHEAT",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "ME_CheatCodes",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "MEL_CHEATS",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": [],
+      "affected_by_rejected_import": false
+    }
+  ],
+  "import_rejections": [
+    {
+      "name": "MEO_CHEAT_SKILL",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_CHEAT_SKILL",
+      "dependency": {
+        "name": "MEO_CHEAT_SKILL",
+        "binding": "__cxx_global_cell_dff5315f0357387fcb941e61",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    },
+    {
+      "name": "MEO_CHEAT_WARP",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_CHEAT_WARP",
+      "dependency": {
+        "name": "MEO_CHEAT_WARP",
+        "binding": "__cxx_global_cell_085e7bdb3329317f9406862c",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    },
+    {
+      "name": "MEO_ENTERCHEAT",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_ENTERCHEAT",
+      "dependency": {
+        "name": "MEO_ENTERCHEAT",
+        "binding": "__cxx_global_cell_00c4ca77d7c6b5bd9d4b83a1",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    },
+    {
+      "name": "MEO_NULL",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_NULL",
+      "dependency": {
+        "name": "MEO_NULL",
+        "binding": "__cxx_global_cell_9e82227cf69cc8ca371a3aeb",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    }
+  ],
+  "rejected_import_catalog": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-34df3318346b95bd/source/duke3d/src/menus.cpp.rejected-imports.json",
+  "compiler_runtime_input_sha256": "76fe77cb9ed17110c05d73380b78809d275a2c8a9861e7908741b056bb7c788f",
+  "probe_only": false,
+  "installed": false,
+  "original_gameplay_verified": false
+}
