@@ -1,0 +1,60 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "ME_CheatCodes",
+    "MEL_CHEATS",
+    "ME_ENTERCHEAT"
+  ],
+  "requested_resolved": {
+    "ME_CheatCodes": false,
+    "MEL_CHEATS": false,
+    "ME_ENTERCHEAT": false
+  },
+  "requested_lowered": {
+    "ME_CheatCodes": false,
+    "MEL_CHEATS": true,
+    "ME_ENTERCHEAT": false
+  },
+  "requested_compiled": {
+    "ME_CheatCodes": false,
+    "MEL_CHEATS": false,
+    "ME_ENTERCHEAT": false
+  },
+  "requested_still_unlinked": [
+    "ME_CheatCodes",
+    "MEL_CHEATS",
+    "ME_ENTERCHEAT"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-1251b3f2f26448a2/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "ME_ENTERCHEAT",
+      "reason": "global aggregate methods require original static construction order: struct MenuEntry_t",
+      "dependencies": []
+    },
+    {
+      "name": "ME_CheatCodes",
+      "reason": "global aggregate methods require original static construction order: MenuEntry_t",
+      "dependencies": []
+    },
+    {
+      "name": "MEL_CHEATS",
+      "reason": "unlinked identifiers: ME_ENTERCHEAT",
+      "dependencies": [
+        "ME_ENTERCHEAT"
+      ]
+    },
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "04daec8495bbb8d8789ae2122ffe7e97bf93269135cf94c8e35b543404e11c7e",
+  "provider_index_sha256": "d25a54ae7572f222116bb641342dd674a3d505462388482dc0c246f56b44a738",
+  "query_limit": 8,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

@@ -14,6 +14,10 @@ Chromium verified the original logo-flags callback with default and CON-defined 
 
 The original engine allocator and `enginePreInit` passed a fresh Chromium run, including all 65,532 divider records. The current focused compiler probe lowers both original menu entry points and identifies 36 direct unresolved providers for `Menu_Init` and eight for `Menu_Change` under that query budget. Static source relocations now accept Clang-proven enum indices into original arrays. The 1,026-value native parity test covers pointer identity and writes through the shared label rows. [Engine startup](reports/dec07-engine-startup.json) [Menu compiler probe](reports/dec07-menus-current-frontier.json) [Static relocation regression](tests/source_factory/verify_sourcefirst_static_relocations.py)
 
+The original renderer also loaded E1L1 from the supplied GRP and rendered a 640 × 480 frame in Chromium with zero page errors. The probe starts the Build engine directly at the map coordinates. [E1L1 render trace](reports/dec07-original-e1l1-render-summary.json)
+
+The original cheat-menu pointer table now lowers. Its entry records still need the original header methods and static initialization order to be resolved. [Original menu entry probe](reports/dec07-original-menu-entries-frontier.json)
+
 ## December 4 startup logging and sound cache
 
 The latest `app_main` probe reports 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
