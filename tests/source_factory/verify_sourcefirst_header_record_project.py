@@ -65,11 +65,13 @@ struct Entry {
     (root/'menu.cpp').write_text('''
 #include "menu.hpp"
 static Entry entries[2]={{"New",Start,5},{"Back",Back,7}};
+static Entry active={"Quit",Quit,21};
 ''')
     (root/'main.cpp').write_text('''
 #include <cstdio>
 #include "menu.cpp"
 int main() {
+    std::printf("%d\\n",active.read());
     for(int i=0;i<256;i++) {
         auto &entry=entries[i&1];
         entry.count+=i;
@@ -93,6 +95,12 @@ int main() {
     driver=root/'run.mjs'
     driver.write_text('import {entries} from '+json.dumps(module.as_uri())+';\n'
         +'for(let i=0;i<256;i++){const entry=entries[i&1];entry.count+=i;console.log(entry.read());}\n')
-    assert run(['node',str(driver)],root).splitlines()==expected
+    assert run(['node',str(driver)],root).splitlines()==expected[1:]
+    run([sys.executable,str(TOOLS/'source_ast_to_js.py'),'--root',str(root),'--source','menu.cpp',
+         '--filter','active','--exact-filter','--dependency-closure','--header-dependency-closure',
+         '--require-record-layouts','--extra=-fshort-enums','--out-dir',str(root/'singleton')],root)
+    singleton=root/'singleton/menu.cpp.mjs'
+    driver.write_text('import {active} from '+json.dumps(singleton.as_uri())+';\nconsole.log(active.read());\n')
+    assert run(['node',str(driver)],root).splitlines()==expected[:1]
 
-print('PASS 256 native comparisons for a filtered static table with a source-proven header prototype')
+print('PASS 257 native comparisons for filtered static records with a source-proven header prototype')

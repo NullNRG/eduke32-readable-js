@@ -7318,8 +7318,10 @@ def main():
         # A named POD query can prove fields while omitting its namespace.
         # Keep the original same-TU declaration context before joining its
         # qualified target layout; never join merely by a matching short name.
-        unproven_record_arrays=compile_as_cpp and opt.require_record_layouts and any(enum_array_record_name(row) for row in report)
-        unresolved_record_views=unproven_record_arrays or any(row.get('reason','').startswith(('record pointer member requires original byte layout:',
+        unproven_static_records=compile_as_cpp and opt.require_record_layouts and any(
+            enum_array_record_name(row) or row.get('kind')=='VarDecl' and
+            row.get('reason','').startswith('C aggregate list requires verified storage shape:') for row in report)
+        unresolved_record_views=unproven_static_records or any(row.get('reason','').startswith(('record pointer member requires original byte layout:',
             'external C++ overload requires original selected declaration:',
             'if condition-variable lifetime requires class ABI',
             'reference member access requires original field declaration:',

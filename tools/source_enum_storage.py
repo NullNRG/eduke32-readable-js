@@ -81,6 +81,10 @@ def attest(scope, blocked, original, root, frontend, flags, parse_ast, attempted
         match = re.fullmatch(r'record field requires verified native storage: ([A-Za-z_]\w*)::[A-Za-z_]\w*',reason)
         if match:
             demand.add(match[1])
+        aggregate = re.fullmatch(r'C aggregate list requires verified storage shape: '
+                                 r'(?:(?:struct|class) )?([A-Za-z_]\w*)',reason)
+        if row.get('kind')=='VarDecl' and aggregate:
+            demand.add(aggregate[1])
         if match or reason.startswith(('private array storage requires verified owner ABI:',
                                        'global aggregate array requires verified storage shape:',
                                        'sizeof/alignof record layout:')):
