@@ -2540,6 +2540,9 @@ class Emit:
         def constant_index(n):
             if kind(n)=='ConstantExpr' and n.get('value') is not None:return True
             if kind(n) in ('IntegerLiteral','CharacterLiteral'):return True
+            if kind(n)=='DeclRefExpr':
+                declaration=n.get('referencedDecl',{})
+                return declaration.get('kind')=='EnumConstantDecl' and declaration.get('id') in self.enum_values
             if kind(n) in ('ParenExpr','ImplicitCastExpr','CStyleCastExpr') and len(kids(n))==1:
                 return constant_index(kids(n)[0])
             if kind(n)=='UnaryOperator' and n.get('opcode') in ('+','-') and len(kids(n))==1:

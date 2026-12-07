@@ -21,8 +21,10 @@ with tempfile.TemporaryDirectory(prefix='eduke-static-address-') as temporary:
 static int count=7;
 static int values[4]={11,13,17,19};
 static int twice(int x){return x*2;}
+enum Description { FIRST_LABEL, SECOND_LABEL };
+static char descriptions[2][8]={"A","B"};
 struct Entry { int *setting; int (*callback)(int); const char *label; };
-static Entry entries[2]={{&count,twice,"A"},{values+2,&twice,"B"}};
+static Entry entries[2]={{&count,twice,descriptions[FIRST_LABEL]},{values+2,&twice,descriptions[SECOND_LABEL]}};
 static int *aliases[3]={&count,&values[1],values+3};
 struct Node { Node *next; int value; };
 extern Node second;
@@ -60,6 +62,7 @@ extern "C" int exercise(int n){
   ring[n&1].next->value+=n&3;
   grid[(n>>1)&1][n&1].next->value^=n&7;
   group.links[1]->value+=n&1;
+  descriptions[n&1][0]='A'+(n&7);
   return count+values[0]+values[1]+values[2]+values[3]
     +(*entries[n&1].callback)(n)+entries[n&1].label[0]
     +first.value+second.value+forward_values[1]+ring[0].value+ring[1].value
@@ -72,7 +75,8 @@ extern "C" int identities(){
    +16*(forward.array==forward_values+1)+32*(forward.field==&second.value)
    +64*(entries[0].callback==&twice)+128*(ring[0].next==&ring[1])
    +256*(grid[0][0].next==&grid[1][1])+512*(grid[1][1].next==&grid[0][1])
-   +1024*(bytes==(uintptr_t)&ring[1])+2048*(group.links[0]==&first);
+   +1024*(bytes==(uintptr_t)&ring[1])+2048*(group.links[0]==&first)
+   +4096*(entries[0].label==descriptions[FIRST_LABEL])+8192*(entries[1].label==descriptions[SECOND_LABEL]);
 }
 ''')
     (directory/'driver.cpp').write_text(r'''#include <cstdio>
@@ -88,15 +92,15 @@ int main(){printf("%d,%d\n",identities(),initialization_check());for(int i=0;i<5
     run([sys.executable,str(ROOT/'tools/source_ast_to_js.py'),'--root',str(directory),
          '--source','unit.cpp','--out-dir',str(directory/'out')],directory)
     module=directory/'out/unit.cpp.mjs'
-    local_record = next(line for line in module.read_text().splitlines()
-                        if line.startswith('let __static_exercise_local_entry = '))
-    assert 'cStaticInitializerValues(' in local_record and 'cStaticReference(' in local_record
     manifest=json.loads(module.with_suffix('.manifest.json').read_text())
     definitions={row['source_name']:row for row in manifest['definitions']}
     for name in ('entries','aliases','first','second','forward','exercise','identities'):
         assert definitions[name]['status']=='source-first',(name,definitions[name])
     for name in ('forbidden_missing','forbidden_numeric','forbidden_dynamic'):
         assert definitions[name]['status']=='blocked',(name,definitions[name])
+    local_record = next(line for line in module.read_text().splitlines()
+                        if line.startswith('let __static_exercise_local_entry = '))
+    assert 'cStaticInitializerValues(' in local_record and 'cStaticReference(' in local_record
     run(['node','--check',str(module)],directory)
     (directory/'runner.mjs').write_text('import {exercise,identities,initialization_check} from '+json.dumps(module.as_uri())+';\n'
         +'console.log(`${identities()},${initialization_check()}`);for(let i=0;i<512;i++)console.log(`${exercise(i%37)},${identities()}`);\n')

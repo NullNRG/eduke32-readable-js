@@ -1,0 +1,170 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "requested_resolved": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_lowered": {
+    "Menu_Init": true,
+    "Menu_Change": true
+  },
+  "requested_compiled": {
+    "Menu_Init": false,
+    "Menu_Change": false
+  },
+  "requested_still_unlinked": [
+    "Menu_Init",
+    "Menu_Change"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-bbededa1c26ebb8c/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MenuEntry_t",
+      "reason": "unlinked identifiers: mulscale16",
+      "dependencies": [
+        "mulscale16"
+      ]
+    },
+    {
+      "name": "ME_EPISODE_TEMPLATE",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_EPISODE",
+      "reason": "unlinked identifiers: MenuEntry_t",
+      "dependencies": [
+        "MenuEntry_t"
+      ]
+    },
+    {
+      "name": "ME_CheatCodes",
+      "reason": "static pointer initializer requires a proven original source address: ImplicitCastExpr const char *",
+      "dependencies": []
+    },
+    {
+      "name": "MEL_CHEATS",
+      "reason": "static pointer initializer requires a proven original source address: UnaryOperator MenuEntry_t *",
+      "dependencies": []
+    },
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_Init",
+      "reason": "unlinked identifiers: MEL_CHEATS, MEO_MAIN_NEWGAME, MEO_Space12, MEO_Space16, MEO_Space4, MEO_Space8, ME_CheatCodes, ME_EPISODE, ME_EPISODE_TEMPLATE, ME_EPISODE_USERMAP, ME_KEYBOARDSETUPFUNCS, ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "dependencies": [
+        "MEL_CHEATS",
+        "MEO_MAIN_NEWGAME",
+        "MEO_Space12",
+        "MEO_Space16",
+        "MEO_Space4",
+        "MEO_Space8",
+        "ME_CheatCodes",
+        "ME_EPISODE",
+        "ME_EPISODE_TEMPLATE",
+        "ME_EPISODE_USERMAP",
+        "ME_KEYBOARDSETUPFUNCS",
+        "ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+        "ME_MACROS",
+        "ME_MACROS_TEMPLATE",
+        "ME_MAIN_CREDITS",
+        "ME_MAIN_HELP",
+        "ME_MOUSEJOYSETUPBTNS_TEMPLATE",
+        "ME_MOUSESETUPBTNS",
+        "ME_NETOPTIONS_EPISODE",
+        "ME_NETOPTIONS_MONSTERS",
+        "ME_NEWGAMECUSTOMENTRIES",
+        "ME_NEWGAMECUSTOML3ENTRIES",
+        "ME_NEWGAMECUSTOMSUBENTRIES",
+        "ME_SKILL",
+        "ME_SKILL_TEMPLATE",
+        "ME_SOUND_DUKETALK",
+        "ME_Space2_Redfont",
+        "ME_Space4_Redfont",
+        "ME_Space6_Redfont",
+        "ME_Space8_Redfont",
+        "M_OPTIONS",
+        "MenuEntry_DisableOnCondition",
+        "MenuEntry_HideOnCondition",
+        "Menu_AdjustForCurrentEntryAssignmentBlind",
+        "Menu_PopulateJoystick",
+        "min"
+      ]
+    },
+    {
+      "name": "Menu_Change",
+      "reason": "unlinked identifiers: Menu_AboutToStartDisplaying, Menu_ChangingTo, Menu_Close, Menu_FindFiltered, Menu_MaybeSetSelectionToChild, VM_OnEventWithReturn, m_currentMenu, m_previousMenu",
+      "dependencies": [
+        "Menu_AboutToStartDisplaying",
+        "Menu_ChangingTo",
+        "Menu_Close",
+        "Menu_FindFiltered",
+        "Menu_MaybeSetSelectionToChild",
+        "VM_OnEventWithReturn",
+        "m_currentMenu",
+        "m_previousMenu"
+      ]
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "b1899714087ab891626dcd655b2b8cad4f9bad71daa9e256e377571e6f80b10d",
+  "provider_index_sha256": "d25a54ae7572f222116bb641342dd674a3d505462388482dc0c246f56b44a738",
+  "query_limit": 10,
+  "dependency_budget_exhausted": true,
+  "unqueried_references": [
+    "CheatDescriptions",
+    "MEF_Cheats",
+    "MEO_CHEAT_SKILL",
+    "MEO_CHEAT_WARP",
+    "MEO_NULL",
+    "ME_ENTERCHEAT",
+    "ME_EPISODE_USERMAP",
+    "ME_KEYBOARDSETUPFUNCS",
+    "ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+    "ME_MACROS",
+    "ME_MACROS_TEMPLATE",
+    "ME_MAIN_CREDITS",
+    "ME_MAIN_HELP",
+    "ME_MOUSEJOYSETUPBTNS_TEMPLATE",
+    "ME_MOUSESETUPBTNS",
+    "ME_NETOPTIONS_EPISODE",
+    "ME_NETOPTIONS_MONSTERS",
+    "ME_NEWGAMECUSTOMENTRIES",
+    "ME_NEWGAMECUSTOML3ENTRIES",
+    "ME_NEWGAMECUSTOMSUBENTRIES",
+    "ME_SKILL",
+    "ME_SKILL_TEMPLATE",
+    "ME_SOUND_DUKETALK",
+    "ME_Space2_Redfont",
+    "ME_Space4_Redfont",
+    "ME_Space6_Redfont",
+    "ME_Space8_Redfont",
+    "MF_Bluefont",
+    "M_OPTIONS",
+    "MenuEntry_DisableOnCondition",
+    "MenuEntry_HideOnCondition",
+    "MenuEntry_t",
+    "Menu_AboutToStartDisplaying",
+    "Menu_AdjustForCurrentEntryAssignmentBlind",
+    "Menu_ChangingTo",
+    "Menu_Close",
+    "Menu_FindFiltered",
+    "Menu_MaybeSetSelectionToChild",
+    "Menu_PopulateJoystick",
+    "VM_OnEventWithReturn",
+    "m_currentMenu",
+    "m_previousMenu",
+    "min",
+    "mulscale16"
+  ],
+  "probe_only": true
+}
