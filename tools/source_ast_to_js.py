@@ -1270,6 +1270,9 @@ class Emit:
         while kind(expression) in WRAPPERS and len(kids(expression))==1:expression=kids(expression)[0]
         if kind(expression)=='UnaryOperator' and expression.get('opcode')=='*' and kids(expression):
             return self.raw_record_receiver(kids(expression)[0],True)
+        if kind(expression)=='ArraySubscriptExpr' and len(kids(expression))==2:
+            pointer=kids(expression)[0]
+            return self.record_pointer_stride(qual(pointer)) is not None and self.raw_record_receiver(pointer,True)
         if kind(expression)=='MemberExpr' and kids(expression) and not has_outer_indirection(qual(expression)):
             return self.raw_record_receiver(kids(expression)[0],expression.get('isArrow',False))
         return False

@@ -41,10 +41,12 @@ struct Brief {
 struct Entry {
     Brief info;
     union { struct { unsigned autoSave:1; unsigned unreadable:1; }; uint8_t flags; };
+    void mark(uint8_t value) { info.version=value; flags=value+9; }
 };
 extern "C" int copy_entry(Entry *destination, Entry const *source) {
-    *destination=*source;
-    return destination->info.name[0]+destination->info.version+destination->flags;
+    destination[1].mark(source->info.version);
+    destination[0]=*source;
+    return destination->info.name[0]+destination[1].info.version+destination->flags;
 }
 ''')
  (p/'main.cpp').write_text(r'''
@@ -53,12 +55,13 @@ extern "C" int copy_entry(Entry *destination, Entry const *source) {
 int main() {
     static_assert(sizeof(Entry)==12,"LP64 record extent");
     for(int i=0;i<256;i++) {
-        Entry from, to;
+        Entry from, to[2];
         auto *original=reinterpret_cast<unsigned char *>(&from);
         for(int j=0;j<12;j++) original[j]=static_cast<unsigned char>(i+j*13);
-        int result=copy_entry(&to,&from);
+        for(int j=0;j<24;j++) reinterpret_cast<unsigned char *>(to)[j]=0xa5;
+        int result=copy_entry(to,&from);
         std::printf("%d",result);
-        for(unsigned char byte: *reinterpret_cast<unsigned char (*)[12]>(&to)) std::printf(",%u",byte);
+        for(unsigned char byte: *reinterpret_cast<unsigned char (*)[24]>(to)) std::printf(",%u",byte);
         std::printf("\n");
     }
 }
@@ -71,11 +74,13 @@ int main() {
  manifest=json.loads(generated.with_suffix('.manifest.json').read_text())
  selected=next(row for row in manifest['definitions'] if row['source_name']=='copy_entry')
  assert selected['status']=='source-first',selected
- assert 'existing_copy_spans' in generated.read_text()
+ generated_source=generated.read_text()
+ assert 'existing_copy_spans' in generated_source
+ assert '__source_byte_method_mark_' in generated_source
  compare='''() => {
 const values=[];
 for(let i=0;i<256;i++) {
-  const from=Uint8Array.from({length:12},(_,j)=>i+j*13),to=new Uint8Array(12).fill(0xa5);
+  const from=Uint8Array.from({length:12},(_,j)=>i+j*13),to=new Uint8Array(24).fill(0xa5);
   const result=copy_entry(to,from);
   if (from.some((value,j)=>value!==((i+j*13)&255))) throw Error("Source record changed");
   values.push([result,...to].join(","));

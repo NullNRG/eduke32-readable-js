@@ -51,6 +51,9 @@ def recover(ast,candidates,views,aliases,normalize,source_root,source_rel,header
             return name in views and name not in managed
         if stripped.get('kind')=='UnaryOperator' and stripped.get('opcode')=='*':
             return raw(stripped['inner'][0],True,force_this)
+        if stripped.get('kind')=='ArraySubscriptExpr' and len(stripped.get('inner',[]))==2:
+            pointer=stripped['inner'][0]
+            return bool(re.fullmatch(r'[^()\[\]*]+\*',spelling(pointer).strip())) and raw(pointer,True,force_this)
         if stripped.get('kind')=='MemberExpr' and stripped.get('inner') and not spelling(stripped).rstrip().endswith(('*','&')):
             return raw(stripped['inner'][0],stripped.get('isArrow',False),force_this)
         return False
