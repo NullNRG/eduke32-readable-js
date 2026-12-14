@@ -595,6 +595,7 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
     }
     active = set()
     cached = {}
+    incomplete_views = set()
     normalized_layouts={}
     for name,layout in layouts.items():
         normalized_layouts.setdefault(cpp_layout_type(name),{})[repr(layout)]=layout
@@ -704,6 +705,8 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                   'union': record.get('tagUsed') == 'union', 'fields': {},
                   'arrayAlign': 1}
         large_view = storage_views and layout['size'] > 1048576
+        if large_view or record.get('bases'):
+            incomplete_views.add(identity)
         if storage_views:result['projection']=True
         elif methods:result['prototype']=record['name']
         overlaps = result['union']
@@ -851,11 +854,16 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                 # A template's anonymous type text can be identical across
                 # specializations. Its direct lexical AST owner is exact and
                 # wins over an intentionally ambiguous global name lookup.
-                child_schema = build(field_records.get(field.get('id')) or unique[base])
+                child_identity=field_records.get(field.get('id')) or unique[base]
+                child_schema = build(child_identity)
                 if not child_schema:
-                    if storage_views:continue
+                    if storage_views:
+                        incomplete_views.add(identity)
+                        continue
                     valid = False
                     break
+                if child_identity in incomplete_views:
+                    incomplete_views.add(identity)
                 item = {'recordArray':child_schema,'dims':dims} if dims else {'byteRecord':child_schema}
                 size=child_schema['size']
                 for dimension in dims:size*=dimension
@@ -871,7 +879,9 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                 result['arrayAlign'] = max(result['arrayAlign'],child_schema['arrayAlign'])
                 overlaps = overlaps or child_schema['overlaps']
             else:
-                if storage_views:continue
+                if storage_views:
+                    incomplete_views.add(identity)
+                    continue
                 valid = False
                 break
             if offset['offset'] < 0 or offset['offset'] + size > layout['size']:
@@ -894,6 +904,26 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
         active.remove(identity)
         cached[identity] = result if valid else None
         return cached[identity]
+
+    def copy_spans(schema, under_union=False):
+        """Copy named storage in structs and the entire representation of unions."""
+        spans=[]
+        union=schema['union']
+        for field in schema['fields'].values():
+            offset=field['offset']
+            if 'byteRecord' in field:
+                nested=copy_spans(field['byteRecord'],under_union or union)
+                if nested is None:return None
+                spans.extend((offset+start,offset+end) for start,end in nested)
+            elif 'native' in field and not field.get('oneByteTailArray'):
+                spans.append((offset,offset+field['size']))
+            elif 'bitfield' not in field or not (under_union or union):
+                return None
+        if union:return [(0,schema['size'])]
+        spans.sort()
+        if any(left[1]>right[0] for left,right in zip(spans,spans[1:])):
+            return None
+        return spans
 
     recovered = {}
     anonymous_types={}
@@ -921,4 +951,10 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                                'trivial_destructor':original.get('kind')=='RecordDecl' or traits.get('dtor',{}).get('trivial') is True,
                                'anonymous_members': field_names,
                                'anonymous_member_types':anonymous_types}
+            if (storage_views and identity not in incomplete_views
+                    and traits.get('isStandardLayout') is True and traits.get('isTriviallyCopyable') is True
+                    and traits.get('copyAssign',{}).get('trivial') is True):
+                spans=copy_spans(schema)
+                if spans:
+                    recovered[name]['existing_copy_spans']=spans
     return recovered

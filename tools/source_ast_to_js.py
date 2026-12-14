@@ -1931,6 +1931,12 @@ class Emit:
                     schema=aggregate_type_schema(storage_type,self.aggregate_records,self.type_aliases,self.record_layouts,enum_types=self.enum_types)
                     if schema is None:
                         schema=aggregate_type_schema(storage_type,self.global_storage_records,self.type_aliases,self.record_layouts,allow_pointer_storage=True,enum_types=self.enum_types)
+                    existing_spans=None
+                    if schema is None and receiver==argument:
+                        view=self.record_storage_views.get(local_record,{})
+                        existing_spans=view.get('existing_copy_spans')
+                        if existing_spans:
+                            schema={'byteRecord':view['byte_schema']}
                     if schema and schema.get('pointerAliases'):
                         schema=self.pointer_union_copy_schema(storage_type) or schema
                     if not receiver or receiver!=argument or schema is None:
@@ -1943,6 +1949,8 @@ class Emit:
                             'clang_method_id':decl.get('id'),'clang_assignment_signature':decl.get('type',{}).get('qualType'),
                             'assignment_mode':assignment['mode'],
                             'native_layout':record_field_layout(schema['byteRecord'])}
+                        if existing_spans:
+                            proof['existing_copy_spans']=existing_spans
                         if not proof['clang_method_id']:raise Unsupported('trivial record assignment lacks original Clang method identity')
                         em_proofs=getattr(self,'trivial_record_assignment_proofs',[]);em_proofs.append(proof);self.trivial_record_assignment_proofs=em_proofs
                         return f'cAssignAggregate({destination}, {source_value}, {json.dumps(schema,sort_keys=True)}, {json.dumps(proof,sort_keys=True)})'

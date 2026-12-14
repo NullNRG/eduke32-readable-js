@@ -26,7 +26,7 @@ The three private addresses from that retry are now available, along with the sh
 
 The subsequent strict link installed seven original definitions. Chromium verified the four template pointers and the initial bytes and native strides of all 80 episode, keyboard and chat-macro entries. The same link still reports 27 unresolved references for `Menu_Init`. [Current menu link](reports/dec13-menu-init-current-link.json) [Chromium table verification](reports/dec13-original-menu-initialization-tables.json)
 
-The fresh `ReadSaveGameHeaders` probe lowers the public function and stops inside `ReadSaveGameHeaders_Internal` at Clang's selected `menusave_t::operator=`. The compiler must verify assignment into existing native record storage containing the original save brief and overlapping status bits. [Save-header link probe](reports/dec13-save-headers-link.json)
+The first `ReadSaveGameHeaders` probe lowered the public function and stopped inside `ReadSaveGameHeaders_Internal` at Clang's selected `menusave_t::operator=`. The compiler now supports Clang-proven trivial assignment into existing pointer-free records. It copies the original member spans and the full storage of nested unions without invoking constructors. Node and Chromium each matched 256 native runs for this case. [Save-header link probe](reports/dec13-save-headers-link.json) [Native and browser regression](tests/source_factory/verify_sourcefirst_scoped_packed_assignment.py)
 
 ## December 4 startup logging and sound cache
 
