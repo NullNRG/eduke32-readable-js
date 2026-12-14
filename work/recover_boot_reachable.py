@@ -4,21 +4,32 @@ Semantic inventory remains complete. Emission recovers referenced header bodies
 without proactively emitting every unrelated inline body in a type-closure AST.
 """
 import argparse,contextlib,hashlib,json,re,subprocess,sys
+from collections import defaultdict
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 import recover_browser_component as component
 from browser_target_closure import active_exports,build
 def source_lowered(row):
     return row.get('status')=='source-first' or row.get('reason','').startswith('unlinked identifiers:')
-def retryable_roots(requested, definitions, affected, existing):
-    """Select exact, closed functions from the rejected batch for fresh emission."""
+def retryable_roots(requested, definitions, affected, existing, source=None):
+    """Select unaffected original definitions for a fresh strict link."""
+    by_name=defaultdict(list)
+    for row in definitions:
+        by_name[row.get('source_name')].append(row)
+    names=dict.fromkeys(requested)
+    if source:
+        names.update(dict.fromkeys(row['source_name'] for row in definitions
+            if row.get('source_name') and row.get('physical_source')==source
+            and row.get('kind') in ('FunctionDecl','VarDecl')))
     roots = []
-    for name in requested:
-        candidates = [row for row in definitions if row.get('source_name') == name]
+    for name in names:
+        candidates=by_name[name]
         if len(candidates) != 1:
             continue
         row = candidates[0]
-        if (row.get('kind') == 'FunctionDecl' and row['status'] == 'source-first'
+        local_variable=(source is not None and row.get('kind')=='VarDecl'
+                        and row.get('physical_source')==source)
+        if ((row.get('kind')=='FunctionDecl' or local_variable) and row['status']=='source-first'
                 and row['name'] not in affected and row['name'] not in existing):
             roots.append(name)
     return roots
@@ -146,8 +157,9 @@ def main(argv=None):
                         'probe_only':args.probe_only,'installed':False,'original_gameplay_verified':False}
                     frontier_path.write_text(json.dumps(frontier,indent=2)+'\n',encoding='utf-8')
                     if args.install_closed_leaves and not args.probe_only:
-                        roots = retryable_roots(frontier['requested'], definitions, affected, existing)
-                        if roots and len(roots) < len(frontier['requested']):
+                        roots = retryable_roots(frontier['requested'], definitions, affected, existing,
+                                               None if args.whole_unit else source)
+                        if roots and set(roots)!=set(frontier['requested']):
                             # A second, smaller compile runs the same emitter and
                             # strict installer. Rejected batch bytes never install.
                             retry = [source, ','.join(roots), '--query-limit', str(args.query_limit)]
@@ -160,9 +172,10 @@ def main(argv=None):
                                 frontier['independent_retry'] = {
                                     'requested': roots, 'exit_code': code, 'result': detail}
                                 if code == 0:
-                                    for name in roots:
-                                        frontier['requested_compiled'][name] = True
-                                        frontier['requested_resolved'][name] = True
+                                    for name in frontier['requested']:
+                                        if detail.get('requested_resolved',{}).get(name):
+                                            frontier['requested_compiled'][name] = True
+                                            frontier['requested_resolved'][name] = True
                                     frontier['requested_still_unlinked'] = [
                                         name for name, resolved in frontier['requested_resolved'].items() if not resolved]
                                     frontier['installed'] = bool(detail.get('installed_closed_definitions'))

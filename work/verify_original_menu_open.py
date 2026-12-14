@@ -161,13 +161,37 @@ PROBE = r'''async base => {
         [format.marginBottom,format.indent,font.zoom]=initial;
       }
     }
+    const initializationTables = [];
+    if (VERIFY_INITIALIZATION_TABLES) {
+      for (const [entry,link] of [
+        ['ME_EPISODE_TEMPLATE','MEO_EPISODE'],
+        ['ME_EPISODE_USERMAP','MEO_EPISODE_USERMAP'],
+        ['ME_KEYBOARDSETUPFUNCS_TEMPLATE','MEO_KEYBOARDSETUPFUNCS_TEMPLATE'],
+        ['ME_MACROS_TEMPLATE','MEO_MACROS_TEMPLATE'],
+      ]) {
+        check(sourceAddressSpace.encode(menus[entry].entry)===sourceAddressSpace.encode(menus[link]),entry+' original template address');
+      }
+      for (const [name,length] of [['ME_EPISODE',7],['ME_KEYBOARDSETUPFUNCS',63],['ME_MACROS',10]]) {
+        const rows=menus[name];
+        check(rows.length===length,name+' original table extent');
+        const bytes=sourceSizedBytes(rows,length*48,runtime.heap);
+        check(bytes.every(byte=>byte===0),name+' original static zero initialization');
+        const index=length-1;
+        rows[index].flags=33;
+        const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+        check(view.getInt32(index*48+36,true)===33 && view.getInt32(36,true)===0,name+' original record stride');
+        rows[index].flags=0;
+        initializationTables.push({name,length,stride:48});
+      }
+    }
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
             original_logo_flags_cases:[255,19],
             ...(VERIFY_LINK_RECORDS && {original_menu_link_records:recordArrays}),
             ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses,
                                         original_keyboard_pointer_slots:keyboardPointerSlots}),
-            ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls})};
+            ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls}),
+            ...(VERIFY_INITIALIZATION_TABLES && {original_menu_initialization_tables:initializationTables})};
   } finally {
     releaseC();
     releaseSDL();
@@ -181,11 +205,14 @@ if __name__ == '__main__':
     parser.add_argument('--link-records', action='store_true')
     parser.add_argument('--link-addresses', action='store_true')
     parser.add_argument('--cheat-entries', action='store_true')
+    parser.add_argument('--initialization-tables', action='store_true')
     args = parser.parse_args()
     result = run_browser_probe(PROBE.replace('VERIFY_LINK_RECORDS', json.dumps(args.link_records))
                                .replace('VERIFY_LINK_ADDRESSES', json.dumps(args.link_addresses))
-                               .replace('VERIFY_CHEAT_ENTRIES', json.dumps(args.cheat_entries)))
-    name = ('dec13-original-cheat-menu-entries' if args.cheat_entries else
+                               .replace('VERIFY_CHEAT_ENTRIES', json.dumps(args.cheat_entries))
+                               .replace('VERIFY_INITIALIZATION_TABLES', json.dumps(args.initialization_tables)))
+    name = ('dec13-original-menu-initialization-tables' if args.initialization_tables else
+            'dec13-original-cheat-menu-entries' if args.cheat_entries else
             'dec13-original-menu-private-addresses' if args.link_addresses else
             'dec07-original-menu-link-storage' if args.link_records else 'dec07-original-menu-input-logo')
     (ROOT / 'reports' / f'{name}.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

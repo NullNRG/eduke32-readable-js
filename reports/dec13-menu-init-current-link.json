@@ -1,0 +1,73 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Init",
+    "ME_EPISODE_TEMPLATE",
+    "ME_EPISODE_USERMAP",
+    "ME_KEYBOARDSETUPFUNCS_TEMPLATE"
+  ],
+  "requested_resolved": {
+    "Menu_Init": false,
+    "ME_EPISODE_TEMPLATE": true,
+    "ME_EPISODE_USERMAP": true,
+    "ME_KEYBOARDSETUPFUNCS_TEMPLATE": true
+  },
+  "requested_export_bindings": {
+    "Menu_Init": [],
+    "ME_EPISODE_TEMPLATE": [
+      "ME_EPISODE_TEMPLATE"
+    ],
+    "ME_EPISODE_USERMAP": [
+      "ME_EPISODE_USERMAP"
+    ],
+    "ME_KEYBOARDSETUPFUNCS_TEMPLATE": [
+      "ME_KEYBOARDSETUPFUNCS_TEMPLATE"
+    ]
+  },
+  "requested_still_unlinked": [
+    "Menu_Init"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-d0a1bec2681e8319/source/duke3d/src/menus.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "Menu_Init",
+      "reason": "unlinked identifiers: MEO_MAIN_NEWGAME, MEO_Space12, MEO_Space16, MEO_Space4, MEO_Space8, ME_MAIN_CREDITS, ME_MAIN_HELP, ME_MOUSEJOYSETUPBTNS_TEMPLATE, ME_MOUSESETUPBTNS, ME_NETOPTIONS_EPISODE, ME_NETOPTIONS_MONSTERS, ME_NEWGAMECUSTOMENTRIES",
+      "dependencies": [
+        "MEO_MAIN_NEWGAME",
+        "MEO_Space12",
+        "MEO_Space16",
+        "MEO_Space4",
+        "MEO_Space8",
+        "ME_MAIN_CREDITS",
+        "ME_MAIN_HELP",
+        "ME_MOUSEJOYSETUPBTNS_TEMPLATE",
+        "ME_MOUSESETUPBTNS",
+        "ME_NETOPTIONS_EPISODE",
+        "ME_NETOPTIONS_MONSTERS",
+        "ME_NEWGAMECUSTOMENTRIES",
+        "ME_NEWGAMECUSTOML3ENTRIES",
+        "ME_NEWGAMECUSTOMSUBENTRIES",
+        "ME_SKILL",
+        "ME_SKILL_TEMPLATE",
+        "ME_SOUND_DUKETALK",
+        "ME_Space2_Redfont",
+        "ME_Space4_Redfont",
+        "ME_Space6_Redfont",
+        "ME_Space8_Redfont",
+        "M_OPTIONS",
+        "MenuEntry_DisableOnCondition",
+        "MenuEntry_HideOnCondition",
+        "Menu_AdjustForCurrentEntryAssignmentBlind",
+        "Menu_PopulateJoystick",
+        "min"
+      ]
+    }
+  ],
+  "installed_closed_definitions": 7,
+  "original_gameplay_verified": false
+}

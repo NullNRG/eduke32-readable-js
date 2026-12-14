@@ -17,3 +17,6 @@ export { MEL_CHEATS, ME_CheatCodes, ME_ENTERCHEAT, MenuEntry_t } from "./_source
 export { __cxx_private_cell_1ba9502df829984fe3ae9d9a, __cxx_private_cell_7aefa2b91be22190cd34f052, __cxx_private_cell_36677590de30e52ceb8762fe } from "./_source_legacy_menus_cpp_8cea802c5990.mjs";
 
 export { __cxx_private_cell_c233e51201b3fb5da9ded572 } from "./_source_legacy_menus_cpp_8cea802c5990.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { ME_EPISODE, ME_EPISODE_TEMPLATE, ME_EPISODE_USERMAP, ME_KEYBOARDSETUPFUNCS, ME_KEYBOARDSETUPFUNCS_TEMPLATE, ME_MACROS, ME_MACROS_TEMPLATE } from "./_source_legacy_menus_cpp_7f84b16c1a70.mjs";
