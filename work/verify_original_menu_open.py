@@ -83,23 +83,45 @@ PROBE = r'''async base => {
       }
     }
     const privateAddresses = [];
+    let keyboardPointerSlots = 0;
     if (VERIFY_LINK_ADDRESSES) {
-      for (const [name, originalId] of [
-        ['MEO_NULL', -2147483648], ['MEO_ENTERCHEAT', 801],
-        ['MEO_CHEAT_WARP', 802], ['MEO_CHEAT_SKILL', 803],
-      ]) {
+      const privateCell = async name => {
         const input = new TextEncoder().encode('source/duke3d/src/menus.cpp\0'+name);
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',input));
         const suffix = Array.from(digest.slice(0,12), byte => byte.toString(16).padStart(2,'0')).join('');
-        const binding = menus['__cxx_private_cell_'+suffix];
+        return menus['__cxx_private_cell_'+suffix];
+      };
+      for (const [name, originalId, animation] of [
+        ['MEO_NULL', -2147483648,0], ['MEO_ENTERCHEAT', 801,0],
+        ['MEO_CHEAT_WARP', 802,0], ['MEO_CHEAT_SKILL', 803,0],
+        ['MEO_EPISODE',110,2], ['MEO_EPISODE_USERMAP',101,2], ['MEO_EPISODE_SHAREWARE',20000,2],
+      ]) {
+        const binding = await privateCell(name);
         const cell = binding(), record = menus[name];
         check(cell===binding() && cell.value===record,name+' has a distinct private-storage object');
         const source = sourceSizedBytes(record,8,runtime.heap), view = new DataView(source.buffer,source.byteOffset,8);
-        check(view.getInt32(0,true)===originalId && view.getUint32(4,true)===0,name+' static fields');
+        check(view.getInt32(0,true)===originalId && view.getUint32(4,true)===animation,name+' static fields');
         cell.value.linkID=998;
         check(view.getInt32(0,true)===998 && record.linkID===998,name+' address write-through');
         cell.value.linkID=originalId;
-        privateAddresses.push({name, originalId});
+        privateAddresses.push({name, originalId, animation});
+      }
+      const keyboard = menus.MEO_KEYBOARDSETUPFUNCS_TEMPLATE;
+      const keyboardCell = (await privateCell('MEO_KEYBOARDSETUPFUNCS_TEMPLATE'))();
+      check(keyboardCell.value===keyboard,'Original keyboard template address');
+      check(sourceAddressSpace.encode(keyboard.key)===sourceAddressSpace.encode(menus.MEOSN_Keys),'Original keyboard name table alias');
+      check(sourceAddressSpace.encode(keyboard.font)===sourceAddressSpace.encode(menus.MF_Minifont),'Original keyboard font alias');
+      const storage = sourceSizedBytes(keyboard,56,runtime.heap);
+      const keyboardBytes = new DataView(storage.buffer,storage.byteOffset,storage.byteLength);
+      check(keyboardBytes.getBigUint64(32,true)===256n && keyboardBytes.getInt32(40,true)===(54<<16)
+            && keyboardBytes.getInt32(48,true)===-1,'Original keyboard template initial values');
+      for (let slot=0;slot<2;slot++) {
+        check(keyboardBytes.getBigUint64(slot*8,true)===0n,'Original keyboard pointer starts empty');
+        const marker=Uint8Array.of(65+slot,0);
+        keyboardCell.value.column[slot]=marker;
+        check(keyboardBytes.getBigUint64(slot*8,true)===sourceAddressSpace.encode(marker),'Original keyboard pointer write-through');
+        keyboardCell.value.column[slot]=null;
+        keyboardPointerSlots++;
       }
     }
     let cheatEntries = 0;
@@ -143,7 +165,8 @@ PROBE = r'''async base => {
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
             original_logo_flags_cases:[255,19],
             ...(VERIFY_LINK_RECORDS && {original_menu_link_records:recordArrays}),
-            ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses}),
+            ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses,
+                                        original_keyboard_pointer_slots:keyboardPointerSlots}),
             ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls})};
   } finally {
     releaseC();

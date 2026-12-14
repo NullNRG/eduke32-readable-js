@@ -18622,7 +18622,32 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_1ba9502df829984fe3ae9d9a",
+        "owner_source": "source/duke3d/src/menus.cpp",
+        "original_type": "struct MenuLink_t",
+        "byte_record": {
+          "size": 8,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "linkID": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "animation": {
+              "offset": 4,
+              "native": "Uint32Array",
+              "size": 4
+            }
+          },
+          "arrayAlign": 1,
+          "overlaps": false
+        }
+      }
     },
     {
       "name": "MEO_EPISODE_SHAREWARE",
@@ -18636,7 +18661,32 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_36677590de30e52ceb8762fe",
+        "owner_source": "source/duke3d/src/menus.cpp",
+        "original_type": "struct MenuLink_t",
+        "byte_record": {
+          "size": 8,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "linkID": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "animation": {
+              "offset": 4,
+              "native": "Uint32Array",
+              "size": 4
+            }
+          },
+          "arrayAlign": 1,
+          "overlaps": false
+        }
+      }
     },
     {
       "name": "MEO_EPISODE_USERMAP",
@@ -18650,7 +18700,32 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_7aefa2b91be22190cd34f052",
+        "owner_source": "source/duke3d/src/menus.cpp",
+        "original_type": "struct MenuLink_t",
+        "byte_record": {
+          "size": 8,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "linkID": {
+              "offset": 0,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "animation": {
+              "offset": 4,
+              "native": "Uint32Array",
+              "size": 4
+            }
+          },
+          "arrayAlign": 1,
+          "overlaps": false
+        }
+      }
     },
     {
       "name": "MEO_GAMESETUP_AIM_AUTO",
@@ -20135,7 +20210,60 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_c233e51201b3fb5da9ded572",
+        "owner_source": "source/duke3d/src/menus.cpp",
+        "original_type": "struct MenuCustom2Col_t",
+        "byte_record": {
+          "size": 56,
+          "align": 8,
+          "union": false,
+          "fields": {
+            "column": {
+              "offset": 0,
+              "pointerArray": true,
+              "dims": [
+                2
+              ],
+              "size": 16
+            },
+            "key": {
+              "offset": 16,
+              "pointer": true,
+              "size": 8
+            },
+            "font": {
+              "offset": 24,
+              "pointer": true,
+              "size": 8
+            },
+            "numvalid": {
+              "offset": 32,
+              "native": "BigUint64Array",
+              "size": 8
+            },
+            "columnWidth": {
+              "offset": 40,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "screenOpen": {
+              "offset": 44,
+              "native": "Int8Array",
+              "size": 1
+            },
+            "linkIndex": {
+              "offset": 48,
+              "native": "Int32Array",
+              "size": 4
+            }
+          },
+          "arrayAlign": 8,
+          "overlaps": false
+        }
+      }
     },
     {
       "name": "MEO_KEYBOARDSETUP_KEYS",
@@ -48579,12 +48707,144 @@
         "arrayAlign": 1,
         "overlaps": false
       }
+    },
+    {
+      "name": "MEO_EPISODE",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_1ba9502df829984fe3ae9d9a",
+      "owner_source": "source/duke3d/src/menus.cpp",
+      "original_type": "struct MenuLink_t",
+      "byte_record": {
+        "size": 8,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "linkID": {
+            "offset": 0,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "animation": {
+            "offset": 4,
+            "native": "Uint32Array",
+            "size": 4
+          }
+        },
+        "arrayAlign": 1,
+        "overlaps": false
+      }
+    },
+    {
+      "name": "MEO_EPISODE_USERMAP",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_7aefa2b91be22190cd34f052",
+      "owner_source": "source/duke3d/src/menus.cpp",
+      "original_type": "struct MenuLink_t",
+      "byte_record": {
+        "size": 8,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "linkID": {
+            "offset": 0,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "animation": {
+            "offset": 4,
+            "native": "Uint32Array",
+            "size": 4
+          }
+        },
+        "arrayAlign": 1,
+        "overlaps": false
+      }
+    },
+    {
+      "name": "MEO_EPISODE_SHAREWARE",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_36677590de30e52ceb8762fe",
+      "owner_source": "source/duke3d/src/menus.cpp",
+      "original_type": "struct MenuLink_t",
+      "byte_record": {
+        "size": 8,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "linkID": {
+            "offset": 0,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "animation": {
+            "offset": 4,
+            "native": "Uint32Array",
+            "size": 4
+          }
+        },
+        "arrayAlign": 1,
+        "overlaps": false
+      }
+    },
+    {
+      "name": "MEO_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_c233e51201b3fb5da9ded572",
+      "owner_source": "source/duke3d/src/menus.cpp",
+      "original_type": "struct MenuCustom2Col_t",
+      "byte_record": {
+        "size": 56,
+        "align": 8,
+        "union": false,
+        "fields": {
+          "column": {
+            "offset": 0,
+            "pointerArray": true,
+            "dims": [
+              2
+            ],
+            "size": 16
+          },
+          "key": {
+            "offset": 16,
+            "pointer": true,
+            "size": 8
+          },
+          "font": {
+            "offset": 24,
+            "pointer": true,
+            "size": 8
+          },
+          "numvalid": {
+            "offset": 32,
+            "native": "BigUint64Array",
+            "size": 8
+          },
+          "columnWidth": {
+            "offset": 40,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "screenOpen": {
+            "offset": 44,
+            "native": "Int8Array",
+            "size": 1
+          },
+          "linkIndex": {
+            "offset": 48,
+            "native": "Int32Array",
+            "size": 4
+          }
+        },
+        "arrayAlign": 8,
+        "overlaps": false
+      }
     }
   ],
   "module_fragments": [
     {
       "module": "source/duke3d/src/_source_legacy_menus_cpp_8cea802c5990.mjs",
-      "sha256": "b963cad7b6114210d96b6d73f4cb506766ef531e44ef10a23915e97b8328fe86",
+      "sha256": "eca39e1dd0e2870b0d6baa755ca0f4a33af1983e8ff3c6ecfacc15c56ceb3e5e",
       "original_source": "source/duke3d/src/menus.cpp",
       "exports": [
         "ACCESSCARD____header_global_17df8de21629846a",
@@ -49833,7 +50093,11 @@
         "__cxx_private_cell_eab4a708267f3b0b46928948",
         "__cxx_private_cell_5a6e979c19117656524b758c",
         "__cxx_private_cell_919f246016162f48425bc9af",
-        "__cxx_private_cell_12ee6ca77bf6ef7441ffc484"
+        "__cxx_private_cell_12ee6ca77bf6ef7441ffc484",
+        "__cxx_private_cell_1ba9502df829984fe3ae9d9a",
+        "__cxx_private_cell_7aefa2b91be22190cd34f052",
+        "__cxx_private_cell_36677590de30e52ceb8762fe",
+        "__cxx_private_cell_c233e51201b3fb5da9ded572"
       ],
       "reexports": [
         "ACCESSCARD____header_global_17df8de21629846a",
@@ -51304,7 +51568,11 @@
         "__cxx_private_cell_eab4a708267f3b0b46928948",
         "__cxx_private_cell_5a6e979c19117656524b758c",
         "__cxx_private_cell_919f246016162f48425bc9af",
-        "__cxx_private_cell_12ee6ca77bf6ef7441ffc484"
+        "__cxx_private_cell_12ee6ca77bf6ef7441ffc484",
+        "__cxx_private_cell_1ba9502df829984fe3ae9d9a",
+        "__cxx_private_cell_7aefa2b91be22190cd34f052",
+        "__cxx_private_cell_36677590de30e52ceb8762fe",
+        "__cxx_private_cell_c233e51201b3fb5da9ded572"
       ],
       "imports": [
         {
@@ -52334,6 +52602,128 @@
         }
       ],
       "source_initializers_executed_once": true
+    },
+    {
+      "source": "source/duke3d/src/menus.cpp",
+      "compiler_runtime_input_sha256": "6e32081bb5e8a5474e60d35fb1ec6bb80e2201e759a1aebff3aa7017efde77b6",
+      "compiler_module_sha256": "6572fc90869f5ad99f14fd0c13f70aa22e4bbc7aa50fdc3bcd26e7c89e182f80",
+      "storage_fragment": "source/duke3d/src/_source_zero_record_storage_490d79fa376560c8.mjs",
+      "storage_fragment_sha256": "490d79fa376560c870464fc6a1b503328c1219b64598d45f55779da6ddc2d2fc",
+      "records": [
+        {
+          "symbol": "MEO_EPISODE",
+          "line": 403,
+          "private_storage": {
+            "abi": "source-private-cell/1",
+            "binding": "__cxx_private_cell_1ba9502df829984fe3ae9d9a",
+            "owner_source": "source/duke3d/src/menus.cpp",
+            "original_type": "struct MenuLink_t",
+            "byte_record": {
+              "size": 8,
+              "align": 4,
+              "union": false,
+              "fields": {
+                "linkID": {
+                  "offset": 0,
+                  "native": "Int32Array",
+                  "size": 4
+                },
+                "animation": {
+                  "offset": 4,
+                  "native": "Uint32Array",
+                  "size": 4
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": false
+            }
+          },
+          "old_initializer_sha256": "afe432152ee6c56339617f545926a40b8f8d330faac053be245d9d7dc0d29317"
+        },
+        {
+          "symbol": "MEO_EPISODE_USERMAP",
+          "line": 407,
+          "private_storage": {
+            "abi": "source-private-cell/1",
+            "binding": "__cxx_private_cell_7aefa2b91be22190cd34f052",
+            "owner_source": "source/duke3d/src/menus.cpp",
+            "original_type": "struct MenuLink_t",
+            "byte_record": {
+              "size": 8,
+              "align": 4,
+              "union": false,
+              "fields": {
+                "linkID": {
+                  "offset": 0,
+                  "native": "Int32Array",
+                  "size": 4
+                },
+                "animation": {
+                  "offset": 4,
+                  "native": "Uint32Array",
+                  "size": 4
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": false
+            }
+          },
+          "old_initializer_sha256": "31a6a3c2590afbc4054adfc89d3db9e99cd7f90da1f7df38842488de708f0b82"
+        },
+        {
+          "symbol": "MEO_EPISODE_SHAREWARE",
+          "line": 404,
+          "private_storage": {
+            "abi": "source-private-cell/1",
+            "binding": "__cxx_private_cell_36677590de30e52ceb8762fe",
+            "owner_source": "source/duke3d/src/menus.cpp",
+            "original_type": "struct MenuLink_t",
+            "byte_record": {
+              "size": 8,
+              "align": 4,
+              "union": false,
+              "fields": {
+                "linkID": {
+                  "offset": 0,
+                  "native": "Int32Array",
+                  "size": 4
+                },
+                "animation": {
+                  "offset": 4,
+                  "native": "Uint32Array",
+                  "size": 4
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": false
+            }
+          },
+          "old_initializer_sha256": "34ab8c0d441322892f00c56bd28709d9bb1ffdd9d051b9a1bb041e51545aa53c"
+        }
+      ],
+      "source_initializers_executed_once": true
+    }
+  ],
+  "private_storage_upgrades": [
+    {
+      "format": "verified-private-storage-export/1",
+      "source": "source/duke3d/src/menus.cpp",
+      "proofs": [
+        {
+          "name": "MEO_KEYBOARDSETUPFUNCS_TEMPLATE",
+          "binding": "__cxx_private_cell_c233e51201b3fb5da9ded572",
+          "declaration_and_factory_sha256": "ce39b7e81edf411f6202050012d315c51dd0d86795feb64a40b524ed87d20034",
+          "implementation": "source/duke3d/src/_source_legacy_menus_cpp_8cea802c5990.mjs",
+          "record_runtime_verification": "verified-compatible-revision"
+        }
+      ],
+      "original_bytes_retained": 57504,
+      "original_definitions_recovered": 0,
+      "global_initializers_changed": false,
+      "fresh_manifest_sha256": "078c8d9a29a69100c24ca7eac90171cced15d93847e39f3d54f255fbcbf3008e",
+      "before_module_sha256": "03ba407de35d5733eaccd1a772883e0fec9bc0078e4e04527b876a57254559a0",
+      "after_module_sha256": "fab224b431adb0c12ee586d19b3110b073144ed818d8e6a95bdbec30884b0ba2",
+      "gameplay_verified": false
     }
   ]
 }

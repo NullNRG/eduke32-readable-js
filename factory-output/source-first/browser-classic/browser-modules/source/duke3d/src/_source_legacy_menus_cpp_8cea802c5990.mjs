@@ -1,3 +1,6 @@
+import { MEO_EPISODE_SHAREWARE as __original_zero_record_35e1502efe908da53c87 } from "./_source_zero_record_storage_490d79fa376560c8.mjs";
+import { MEO_EPISODE_USERMAP as __original_zero_record_5ef212a8a16cec5d56f6 } from "./_source_zero_record_storage_490d79fa376560c8.mjs";
+import { MEO_EPISODE as __original_zero_record_77f8c990cc7ae371f82f } from "./_source_zero_record_storage_490d79fa376560c8.mjs";
 import { MEO_ENTERCHEAT as __original_zero_record_00c4ca77d7c6b5bd9d4b } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
 import { MEO_CHEAT_SKILL as __original_zero_record_dff5315f0357387fcb94 } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
 import { MEO_CHEAT_WARP as __original_zero_record_085e7bdb3329317f9406 } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
@@ -9938,7 +9941,7 @@ function __cxx_static_address_fb1cc6ae49618690958f17b5() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:403
-export let MEO_EPISODE = cMarkAggregate(({"linkID": i32(110), "animation": 2}));
+export let MEO_EPISODE = __original_zero_record_77f8c990cc7ae371f82f;
 function __cxx_static_address_1ba9502df829984fe3ae9d9a() {
   return __cxx_static_address_1ba9502df829984fe3ae9d9a.reference || (__cxx_static_address_1ba9502df829984fe3ae9d9a.reference = {
     __cReference: true,
@@ -9948,7 +9951,7 @@ function __cxx_static_address_1ba9502df829984fe3ae9d9a() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:404
-export let MEO_EPISODE_SHAREWARE = cMarkAggregate(({"linkID": i32(20000), "animation": 2}));
+export let MEO_EPISODE_SHAREWARE = __original_zero_record_35e1502efe908da53c87;
 function __cxx_static_address_36677590de30e52ceb8762fe() {
   return __cxx_static_address_36677590de30e52ceb8762fe.reference || (__cxx_static_address_36677590de30e52ceb8762fe.reference = {
     __cReference: true,
@@ -9958,7 +9961,7 @@ function __cxx_static_address_36677590de30e52ceb8762fe() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:407
-export let MEO_EPISODE_USERMAP = cMarkAggregate(({"linkID": i32(101), "animation": 2}));
+export let MEO_EPISODE_USERMAP = __original_zero_record_5ef212a8a16cec5d56f6;
 function __cxx_static_address_7aefa2b91be22190cd34f052() {
   return __cxx_static_address_7aefa2b91be22190cd34f052.reference || (__cxx_static_address_7aefa2b91be22190cd34f052.reference = {
     __cReference: true,
@@ -13724,3 +13727,10 @@ export function __cxx_private_cell_eab4a708267f3b0b46928948() { return __cxx_sta
 export function __cxx_private_cell_5a6e979c19117656524b758c() { return __cxx_static_address_5a6e979c19117656524b758c(); }
 export function __cxx_private_cell_919f246016162f48425bc9af() { return __cxx_static_address_919f246016162f48425bc9af(); }
 export function __cxx_private_cell_12ee6ca77bf6ef7441ffc484() { return __cxx_static_address_12ee6ca77bf6ef7441ffc484(); }
+
+export function __cxx_private_cell_1ba9502df829984fe3ae9d9a() { return __cxx_static_address_1ba9502df829984fe3ae9d9a(); }
+export function __cxx_private_cell_7aefa2b91be22190cd34f052() { return __cxx_static_address_7aefa2b91be22190cd34f052(); }
+export function __cxx_private_cell_36677590de30e52ceb8762fe() { return __cxx_static_address_36677590de30e52ceb8762fe(); }
+
+// Verified same-original-unit fragment storage exports.
+export function __cxx_private_cell_c233e51201b3fb5da9ded572() { return __cxx_static_address_c233e51201b3fb5da9ded572(); }

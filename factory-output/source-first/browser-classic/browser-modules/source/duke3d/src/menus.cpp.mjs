@@ -13,3 +13,7 @@ export { __cxx_private_cell_eab4a708267f3b0b46928948, __cxx_private_cell_5a6e979
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { MEL_CHEATS, ME_CheatCodes, ME_ENTERCHEAT, MenuEntry_t } from "./_source_legacy_menus_cpp_1d562a71c924.mjs";
+
+export { __cxx_private_cell_1ba9502df829984fe3ae9d9a, __cxx_private_cell_7aefa2b91be22190cd34f052, __cxx_private_cell_36677590de30e52ceb8762fe } from "./_source_legacy_menus_cpp_8cea802c5990.mjs";
+
+export { __cxx_private_cell_c233e51201b3fb5da9ded572 } from "./_source_legacy_menus_cpp_8cea802c5990.mjs";

@@ -24,6 +24,10 @@ def normalized(text):
 PRIVATE_RECORD_CONSTRUCTOR_REVISIONS={
     ('96ae891a4e1159399f4236519d3c27cb213e60e009d6762740e732f820564dbe',
      'ba5d798753c294f33095163c22d69572482597e5ea691d84f046afae791abdc4'),
+    # This later pair adds a standalone pointer-array constructor and borrowed
+    # class projections. Neither changes construction of an eligible record.
+    ('b98a365b235bcd2f543736cc2c20a6b26f9e11c9dc58e43a487aab295904cf13',
+     '926be90b4f2e75a88316da4c8327ad79709bdc8720814e9af2d313d168831534'),
 }
 
 def verified_record_runtime(existing,generated,helpers):
