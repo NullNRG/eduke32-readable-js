@@ -65,8 +65,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\savegame.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 888,
-  "emitted": 888,
+  "found": 892,
+  "emitted": 892,
   "blocked": 0,
   "definitions": [
     {
@@ -28317,6 +28317,373 @@
       "status": "source-first",
       "external_imports": [],
       "unresolved_references": []
+    },
+    {
+      "name": "ReadSaveGameHeaders",
+      "source_name": "ReadSaveGameHeaders",
+      "kind": "FunctionDecl",
+      "line": 274,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/savegame.cpp",
+      "source_references": [
+        "G_DeleteSave",
+        "ReadSaveGameHeaders_Internal",
+        "g_menusaves",
+        "g_nummenusaves",
+        "ud"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_menusaves",
+          "binding": "__cxx_global_cell_8faa307367d11fa78d31d8b7",
+          "abi": "source-global-cell/2",
+          "original_type": "menusave_t *"
+        },
+        {
+          "name": "g_nummenusaves",
+          "binding": "__cxx_global_cell_27f31bbd646fabd66f6b0776",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned short"
+        },
+        {
+          "name": "ud",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "G_DeleteSave",
+        "g_menusaves",
+        "g_nummenusaves",
+        "ud"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "ReadSaveGameHeaders_Internal",
+      "source_name": "ReadSaveGameHeaders_Internal",
+      "kind": "FunctionDecl",
+      "line": 211,
+      "original_type": "void ()",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/savegame.cpp",
+        "preprocessor_sha256": "93732faa6989c16ab6c1a3b6fee713f9afb8915a610033f4097ec3e7bff3f512",
+        "mangled_name": "_ZL28ReadSaveGameHeaders_Internalv",
+        "original_type": "void ()",
+        "source_name": "ReadSaveGameHeaders_Internal",
+        "source_offset": 5884,
+        "body_sha256": "517e7005feeadfdc9ed48a9391b5c1b0a0c402a74a43ba0db7aee36cac0d2011"
+      },
+      "physical_source": "source/duke3d/src/savegame.cpp",
+      "source_references": [
+        "ReadSaveGameHeaders_CACHE1D",
+        "__source_byte_method_clear_dc2b9f63bfce8f6c9d80",
+        "atoi_safe__header_c063965dfd6f",
+        "countcache1dfind",
+        "g_internalsaves",
+        "g_menusaves",
+        "g_numinternalsaves",
+        "g_nummenusaves",
+        "isdigit",
+        "klistfree",
+        "klistpath",
+        "memcpy",
+        "savecounter",
+        "strlen",
+        "xrealloc__header_160df9e84e17"
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 1,
+      "trivial_record_assignment_proofs": [
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "menusave_t",
+          "source_record": "menusave_t",
+          "clang_method_id": "0x2673c8d9350",
+          "clang_assignment_signature": "menusave_t &(const menusave_t &) noexcept",
+          "assignment_mode": "clang-trivial-implicit-byte-copy",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "37c4d1c0873db69df1acfb08eec7bc0e7cdcbd088c0411154c505d02a56dfccf"
+          },
+          "existing_copy_spans": [
+            [
+              0,
+              32
+            ],
+            [
+              32,
+              288
+            ],
+            [
+              288,
+              289
+            ],
+            [
+              292,
+              296
+            ]
+          ]
+        }
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b20e5b99610e7ef476c21cc4",
+          "owner_source": "source/duke3d/src/savegame.cpp",
+          "original_type": "menusave_t *",
+          "name": "g_internalsaves",
+          "consumer_source": "source/duke3d/src/savegame.cpp"
+        },
+        {
+          "name": "g_menusaves",
+          "binding": "__cxx_global_cell_8faa307367d11fa78d31d8b7",
+          "abi": "source-global-cell/2",
+          "original_type": "menusave_t *"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_bb5606b431dc605ae3bb0767",
+          "owner_source": "source/duke3d/src/savegame.cpp",
+          "original_type": "unsigned short",
+          "name": "g_numinternalsaves",
+          "consumer_source": "source/duke3d/src/savegame.cpp"
+        },
+        {
+          "name": "g_nummenusaves",
+          "binding": "__cxx_global_cell_27f31bbd646fabd66f6b0776",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned short"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "g_internalsaves",
+        "g_menusaves",
+        "g_numinternalsaves",
+        "g_nummenusaves",
+        "isdigit",
+        "klistfree",
+        "klistpath",
+        "memcpy",
+        "savecounter",
+        "strlen"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_method_clear_dc2b9f63bfce8f6c9d80",
+      "source_name": "__source_byte_method_clear_dc2b9f63bfce8f6c9d80",
+      "kind": "FunctionDecl",
+      "line": 120,
+      "original_type": "void (menusave_t *)",
+      "linkage": "internal",
+      "original_byte_method": {
+        "source_header": "source/duke3d/src/savegame.h",
+        "source_offset": 2712,
+        "source_line": 120,
+        "header_sha256": "4fac4d2f8718ddccf23baa2cad02e032e420bf03e83a80c88ac8aa742ec15122",
+        "mangled_name": "_ZN10menusave_t5clearEv",
+        "original_type": "void ()",
+        "original_name": "clear",
+        "original_ast_kind": "CXXMethodDecl",
+        "translation_unit": "source/duke3d/src/savegame.cpp",
+        "abi": "source-byte-instance-method/1",
+        "receiver_schema": {
+          "size": 296,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "brief": {
+              "offset": 0,
+              "byteRecord": {
+                "size": 289,
+                "align": 1,
+                "union": false,
+                "fields": {
+                  "name": {
+                    "offset": 0,
+                    "native": "Uint8Array",
+                    "size": 32,
+                    "length": 32
+                  },
+                  "path": {
+                    "offset": 32,
+                    "native": "Uint8Array",
+                    "size": 256,
+                    "length": 256
+                  },
+                  "isExt": {
+                    "offset": 288,
+                    "native": "Uint8Array",
+                    "size": 1
+                  }
+                },
+                "arrayAlign": 1,
+                "projection": true,
+                "overlaps": false
+              }
+            },
+            "__cxx_anonymous_1": {
+              "offset": 292,
+              "byteRecord": {
+                "size": 4,
+                "align": 4,
+                "union": true,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 4,
+                      "align": 4,
+                      "union": false,
+                      "fields": {
+                        "isAutoSave": {
+                          "offset": 0,
+                          "bitfield": {
+                            "start": 0,
+                            "width": 1,
+                            "signed": false,
+                            "wide": false,
+                            "boolean": false
+                          },
+                          "size": 1
+                        },
+                        "isOldScriptVer": {
+                          "offset": 0,
+                          "bitfield": {
+                            "start": 1,
+                            "width": 1,
+                            "signed": false,
+                            "wide": false,
+                            "boolean": false
+                          },
+                          "size": 1
+                        },
+                        "isOldVer": {
+                          "offset": 0,
+                          "bitfield": {
+                            "start": 2,
+                            "width": 1,
+                            "signed": false,
+                            "wide": false,
+                            "boolean": false
+                          },
+                          "size": 1
+                        },
+                        "isUnreadable": {
+                          "offset": 0,
+                          "bitfield": {
+                            "start": 3,
+                            "width": 1,
+                            "signed": false,
+                            "wide": false,
+                            "boolean": false
+                          },
+                          "size": 1
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "projection": true,
+                      "overlaps": false
+                    }
+                  },
+                  "flags": {
+                    "offset": 0,
+                    "native": "Uint8Array",
+                    "size": 1
+                  }
+                },
+                "arrayAlign": 1,
+                "projection": true,
+                "overlaps": true
+              }
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": true
+        },
+        "receiver_schema_sha256": "37c4d1c0873db69df1acfb08eec7bc0e7cdcbd088c0411154c505d02a56dfccf",
+        "method_type": "void ()"
+      },
+      "physical_source": "source/duke3d/src/savegame.h",
+      "source_references": [
+        "__source_byte_method_reset_89b7bd78e41ff9375433"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__source_byte_method_reset_89b7bd78e41ff9375433",
+      "source_name": "__source_byte_method_reset_89b7bd78e41ff9375433",
+      "kind": "FunctionDecl",
+      "line": 92,
+      "original_type": "void (savebrief_t *)",
+      "linkage": "internal",
+      "original_byte_method": {
+        "source_header": "source/duke3d/src/savegame.h",
+        "source_offset": 2236,
+        "source_line": 92,
+        "header_sha256": "4fac4d2f8718ddccf23baa2cad02e032e420bf03e83a80c88ac8aa742ec15122",
+        "mangled_name": "_ZN11savebrief_t5resetEv",
+        "original_type": "void ()",
+        "original_name": "reset",
+        "original_ast_kind": "CXXMethodDecl",
+        "translation_unit": "source/duke3d/src/savegame.cpp",
+        "abi": "source-byte-instance-method/1",
+        "receiver_schema": {
+          "size": 289,
+          "align": 1,
+          "union": false,
+          "fields": {
+            "name": {
+              "offset": 0,
+              "native": "Uint8Array",
+              "size": 32,
+              "length": 32
+            },
+            "path": {
+              "offset": 32,
+              "native": "Uint8Array",
+              "size": 256,
+              "length": 256
+            },
+            "isExt": {
+              "offset": 288,
+              "native": "Uint8Array",
+              "size": 1
+            }
+          },
+          "arrayAlign": 1,
+          "projection": true,
+          "overlaps": false
+        },
+        "receiver_schema_sha256": "bdee10bf7a808f9be5d32a735d61c98f4f69e90ff43cde35e9ba1fb03b74c203",
+        "method_type": "void ()"
+      },
+      "physical_source": "source/duke3d/src/savegame.h",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -31361,6 +31728,180 @@
       "imports": [],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "53523e6ef7f18bf4afe2badf68c2848c7ebc868a05a9a219793ac3d9b79aebbe"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_savegame_cpp_a560d2011cae.mjs",
+      "sha256": "a560d2011caed6d05186460140f8e86ab0644cecf9fa5e22013a7d209e884487",
+      "original_source": "source/duke3d/src/savegame.cpp",
+      "exports": [
+        "ReadSaveGameHeaders",
+        "ReadSaveGameHeaders_Internal",
+        "__source_byte_method_clear_dc2b9f63bfce8f6c9d80",
+        "__source_byte_method_reset_89b7bd78e41ff9375433"
+      ],
+      "reexports": [
+        "ReadSaveGameHeaders",
+        "ReadSaveGameHeaders_Internal",
+        "__source_byte_method_clear_dc2b9f63bfce8f6c9d80",
+        "__source_byte_method_reset_89b7bd78e41ff9375433"
+      ],
+      "imports": [
+        {
+          "name": "Bstrncpyz",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "G_DeleteSave",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "Realloc__cxx_static_478d5da25b6b3923",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "_savehead",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/duke3d/src/savegame.h",
+            "source_offset": 1146,
+            "enclosing_record": "_savehead",
+            "type": "_savehead",
+            "semantic_sha256": "b5c962d409cf8f0e73defac62c40b787a72e855e29738afa3b86b51839010552",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        },
+        {
+          "name": "g_gameType",
+          "from": "source/duke3d/src/common.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c0e288040dbf9a805036c27d",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_internalsaves",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b20e5b99610e7ef476c21cc4",
+          "owner_source": "source/duke3d/src/savegame.cpp",
+          "original_type": "menusave_t *",
+          "consumer_source": "source/duke3d/src/savegame.cpp"
+        },
+        {
+          "name": "g_menusaves",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_8faa307367d11fa78d31d8b7",
+          "abi": "source-global-cell/2",
+          "original_type": "menusave_t *"
+        },
+        {
+          "name": "g_numinternalsaves",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_bb5606b431dc605ae3bb0767",
+          "owner_source": "source/duke3d/src/savegame.cpp",
+          "original_type": "unsigned short",
+          "consumer_source": "source/duke3d/src/savegame.cpp"
+        },
+        {
+          "name": "g_nummenusaves",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_27f31bbd646fabd66f6b0776",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned short"
+        },
+        {
+          "name": "g_sm_heap",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_11016d3c7177543e564ab46c",
+          "abi": "source-global-cell/2",
+          "original_type": "void *"
+        },
+        {
+          "name": "handle_memerr",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "isdigit",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "kclose",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "klistfree",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "klistpath",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "kopen4loadfrommod",
+          "from": "source/build/src/vfs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "memcpy",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "savecounter",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "snprintf",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strlen",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strtol",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sv_loadheader",
+          "from": "source/duke3d/src/savegame.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "ud",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "f9cc9efcee9e8959a302b39888e7373bdb737631620f96771eb403f796379338"
     }
   ],
   "superseded_module_fragments": [
