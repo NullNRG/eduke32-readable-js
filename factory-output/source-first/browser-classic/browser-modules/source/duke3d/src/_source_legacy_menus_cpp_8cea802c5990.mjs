@@ -1,3 +1,7 @@
+import { MEO_ENTERCHEAT as __original_zero_record_00c4ca77d7c6b5bd9d4b } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
+import { MEO_CHEAT_SKILL as __original_zero_record_dff5315f0357387fcb94 } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
+import { MEO_CHEAT_WARP as __original_zero_record_085e7bdb3329317f9406 } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
+import { MEO_NULL as __original_zero_record_9e82227cf69cc8ca371a } from "./_source_zero_record_storage_ffb1186bfc234691.mjs";
 import { MEO_NEWGAMECUSTOML3 as __original_zero_record_6d5975f1f19236977b7f } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
 import { MEO_NEWGAMECUSTOMSUB as __original_zero_record_1911e4e8ad5baaafd2b8 } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
 import { MEO_NEWGAMECUSTOM as __original_zero_record_80a45a3f629be122b991 } from "./_source_zero_record_storage_0b9b0909bca586a2.mjs";
@@ -9837,7 +9841,7 @@ function __cxx_static_address_9318b12c2253cb6afc9d7e17() {
 export function __cxx_private_cell_9318b12c2253cb6afc9d7e17() { return __cxx_static_address_9318b12c2253cb6afc9d7e17(); }
 
 // C/C++ source: source/duke3d/src/menus.cpp:312
-export let MEO_NULL = cMarkAggregate(({"linkID": i32(-2147483648), "animation": 0}));
+export let MEO_NULL = __original_zero_record_9e82227cf69cc8ca371a;
 function __cxx_static_address_eab4a708267f3b0b46928948() {
   return __cxx_static_address_eab4a708267f3b0b46928948.reference || (__cxx_static_address_eab4a708267f3b0b46928948.reference = {
     __cReference: true,
@@ -10767,7 +10771,7 @@ function __cxx_static_address_bd7f9f447e1192e375b9c1b5() {
 export function __cxx_private_cell_bd7f9f447e1192e375b9c1b5() { return __cxx_static_address_bd7f9f447e1192e375b9c1b5(); }
 
 // C/C++ source: source/duke3d/src/menus.cpp:738
-export let MEO_ENTERCHEAT = cMarkAggregate(({"linkID": i32(801), "animation": 0}));
+export let MEO_ENTERCHEAT = __original_zero_record_00c4ca77d7c6b5bd9d4b;
 function __cxx_static_address_12ee6ca77bf6ef7441ffc484() {
   return __cxx_static_address_12ee6ca77bf6ef7441ffc484.reference || (__cxx_static_address_12ee6ca77bf6ef7441ffc484.reference = {
     __cReference: true,
@@ -10777,7 +10781,7 @@ function __cxx_static_address_12ee6ca77bf6ef7441ffc484() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:741
-export let MEO_CHEAT_WARP = cMarkAggregate(({"linkID": i32(802), "animation": 0}));
+export let MEO_CHEAT_WARP = __original_zero_record_085e7bdb3329317f9406;
 function __cxx_static_address_5a6e979c19117656524b758c() {
   return __cxx_static_address_5a6e979c19117656524b758c.reference || (__cxx_static_address_5a6e979c19117656524b758c.reference = {
     __cReference: true,
@@ -10787,7 +10791,7 @@ function __cxx_static_address_5a6e979c19117656524b758c() {
 }
 
 // C/C++ source: source/duke3d/src/menus.cpp:742
-export let MEO_CHEAT_SKILL = cMarkAggregate(({"linkID": i32(803), "animation": 0}));
+export let MEO_CHEAT_SKILL = __original_zero_record_dff5315f0357387fcb94;
 function __cxx_static_address_919f246016162f48425bc9af() {
   return __cxx_static_address_919f246016162f48425bc9af.reference || (__cxx_static_address_919f246016162f48425bc9af.reference = {
     __cReference: true,
@@ -13715,3 +13719,8 @@ export function __cxx_operator_11a696315e969ab4(lhs, rhs) {
 export function __cxx_operator_9d5bfff63c86ec9c(lhs, rhs) {
   return Boolean(__cxx_operator_11a696315e969ab4(rhs, lhs));
 }
+
+export function __cxx_private_cell_eab4a708267f3b0b46928948() { return __cxx_static_address_eab4a708267f3b0b46928948(); }
+export function __cxx_private_cell_5a6e979c19117656524b758c() { return __cxx_static_address_5a6e979c19117656524b758c(); }
+export function __cxx_private_cell_919f246016162f48425bc9af() { return __cxx_static_address_919f246016162f48425bc9af(); }
+export function __cxx_private_cell_12ee6ca77bf6ef7441ffc484() { return __cxx_static_address_12ee6ca77bf6ef7441ffc484(); }

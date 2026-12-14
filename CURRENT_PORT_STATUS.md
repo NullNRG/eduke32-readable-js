@@ -1,4 +1,4 @@
-# Current EDuke32 JavaScript port status — December 7, 2026
+# Current EDuke32 JavaScript port status — December 13, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
@@ -10,13 +10,13 @@ Clang now attests inferred enum storage against the original translation unit an
 
 Chromium verified the original logo-flags callback with default and CON-defined values. The three original new-game link arrays now use contiguous storage verified by Clang and share bytes with their indexed record views. Chromium checked zero initialization, signed link IDs, unsigned animation values, field offsets and row aliasing for all three ranks. The strict release check still fails because the offline original game page is missing. [Browser menu storage](reports/dec07-original-menu-link-storage.json) [Storage migration](reports/dec07-menu-link-storage.json) [Release gate](reports/dec07-current-gameplay-gate.json)
 
-`npm run audit:active-imports` follows the classic browser profile and resolves 30,163 imports and re-exports across 289 active modules. This checks the emitted JavaScript graph. Original startup closure is reported separately. [Active module audit](reports/dec07-active-browser-imports.json)
+`npm run audit:active-imports` follows the classic browser profile and resolves 30,171 imports and re-exports across 290 active modules. This checks the emitted JavaScript graph. Original startup closure is reported separately. [Active module audit](reports/dec13-active-browser-imports.json)
 
 The original engine allocator and `enginePreInit` passed a fresh Chromium run, including all 65,532 divider records. The current focused compiler probe lowers both original menu entry points and identifies 36 direct unresolved providers for `Menu_Init` and eight for `Menu_Change` under that query budget. Static source relocations now accept Clang-proven enum indices into original arrays. The 1,026-value native parity test covers pointer identity and writes through the shared label rows. [Engine startup](reports/dec07-engine-startup.json) [Menu compiler probe](reports/dec07-menus-current-frontier.json) [Static relocation regression](tests/source_factory/verify_sourcefirst_static_relocations.py)
 
 The original renderer also loaded E1L1 from the supplied GRP and rendered a 640 × 480 frame in Chromium with zero page errors. The probe starts the Build engine directly at the map coordinates. [E1L1 render trace](reports/dec07-original-e1l1-render-summary.json)
 
-The compiler now discovers the original header methods needed by static aggregate tables, including record arrays whose fields use inferred enum storage. The native test checked 256 original method calls through the static entries. The original cheat-menu records and pointer table now lower. The strict linker rejects four missing address bindings for private menu records, so these entries have not been installed. [Menu entry link probe](reports/dec07-menu-static-prototypes-frontier.json) [Native static table test](tests/source_factory/verify_sourcefirst_header_record_project.py)
+The compiler now discovers the original header methods needed by static aggregate tables, including records whose fields use inferred enum storage. Four private menu records now have Clang-verified byte layouts and share the existing address factories in their original translation unit. Chromium checked each initial value and wrote through the private address to the original record. The linker verified that these addresses stay within their owning translation unit. [Storage migration](reports/dec13-menu-private-address-storage.json) [Chromium results](reports/dec13-original-menu-private-addresses.json) [Native static table test](tests/source_factory/verify_sourcefirst_header_record_project.py)
 
 ## December 4 startup logging and sound cache
 

@@ -88,8 +88,13 @@ def upgrade(manifest_path,target,report_path):
     Path(report_path).write_text(json.dumps(report,indent=2)+'\n');return report
 
 
-def upgrade_private_scalar_arrays(manifest_path, names, report_path):
-    """Replace proven zeroed legacy scalar-record arrays in their existing owner."""
+def scalar_initializer_values(source):
+    """Read the already lowered, side-effect-free integer fields of a legacy record."""
+    return json.loads(re.sub(rb'\b(?:i32|u32)\((-?\d+)\)',rb'\1',source))
+
+
+def upgrade_private_scalar_storage(manifest_path, names, report_path):
+    """Replace proven scalar-record storage in its existing original owner."""
     profile=json.loads((ROOT/'tools/browser_classic_profile.json').read_bytes())
     target=(ROOT/profile['boot_module_root']).resolve()
     fresh=json.loads(manifest_path.read_bytes())
@@ -113,27 +118,34 @@ def upgrade_private_scalar_arrays(manifest_path, names, report_path):
     assert first_definition
     payload=[generated[:first_definition.start()]]
     declarations=(ROOT/profile['prepared_source_root']/source).read_text(encoding='utf-8').splitlines()
-    facades=re.findall(r'^export \{([^}]+)\} from [\'"]\./([^\'"]+)[\'"];',owner.read_text(encoding='utf-8'),re.M)
+    original_owner=owner.read_bytes()
+    facades=re.findall(r'^export \{([^}]+)\} from [\'"]\./([^\'"]+)[\'"];',original_owner.decode(),re.M)
     originals={}
     rewritten={}
     witnesses=[]
+    new_bindings={}
     for name in names:
         assert re.fullmatch(r'[A-Za-z_]\w*',name)
         row=current[name]
         previous,=[item for item in old['definitions'] if item['name']==name]
         assert all(row[key]==previous[key] for key in ('source_name','kind','line','linkage','original_type','status'))
-        assert row['kind']=='VarDecl' and row['linkage']=='internal' and not previous.get('object_storage')
-        storage=row['object_storage']
-        dims=storage['dimensions']
-        assert storage['abi']=='source-byte-record-array/1'
-        assert tuple(dims)==tuple(map(int,re.findall(r'\[(\d+)\]',row['original_type'])))
-        assert re.fullmatch(r'\s*static [^;=]+\b'+name+r'(\s*\[[^\]]+\]){'+str(len(dims))+r'}\s*;\s*',declarations[row['line']-1])
+        assert row['kind']=='VarDecl' and row['linkage']=='internal'
+        storage=row.get('object_storage')
+        dims=storage['dimensions'] if storage else []
+        if dims:
+            assert not previous.get('object_storage') and storage['abi']=='source-byte-record-array/1'
+            assert tuple(dims)==tuple(map(int,re.findall(r'\[(\d+)\]',row['original_type'])))
+            assert re.fullmatch(r'\s*static [^;=]+\b'+name+r'(\s*\[[^\]]+\]){'+str(len(dims))+r'}\s*;\s*',declarations[row['line']-1])
+            shape_spec=rb'cByteRecordNDArray\((\{[^\r\n]+\}), '+re.escape(json.dumps(dims).encode())+rb', \{\}, cStaticInitializerValues\(\[\]\)\)'
+        else:
+            assert not previous.get('private_storage')
+            assert re.fullmatch(r'\s*static [\w ]+\b'+name+r'\s*=\s*\{[^;{}]*\}\s*;\s*',declarations[row['line']-1])
+            storage=row['private_storage']
+            shape_spec=rb'cInitByteRecord\((\{[^\r\n]+\}), cStaticInitializerValues\((\{[^\r\n]+\})\), null, \{\}\)'
         init,=re.finditer(rb'^// C/C\+\+ source: '+re.escape(f'{source}:{row["line"]}'.encode())+
-                         rb'\r?\nexport (?:let|const) '+name.encode()+rb' = cByteRecordNDArray\((\{[^\r\n]+\}), '
-                         +re.escape(json.dumps(dims).encode())+rb', \{\}, cStaticInitializerValues\(\[\]\)\);\r?$',generated,re.M)
+                         rb'\r?\nexport (?:let|const) '+name.encode()+rb' = '+shape_spec+rb';\r?$',generated,re.M)
         schema=json.loads(init[1])
         assert not schema['union'] and not schema['overlaps'] and 'prototype' not in schema
-        assert schema['size']==storage['stride'] and hashlib.sha256(json.dumps(schema,sort_keys=True).encode()).hexdigest()==storage['schema_sha256']
         assert schema['fields'] and all(set(field)=={'native','size','offset'} for field in schema['fields'].values())
         leaf_name,=[filename for exports,filename in facades if name in exports.strip().split(', ')]
         leaf=(owner.parent/leaf_name).resolve()
@@ -141,40 +153,72 @@ def upgrade_private_scalar_arrays(manifest_path, names, report_path):
         if leaf not in originals:
             originals[leaf]=leaf.read_bytes()
         data=rewritten.get(leaf,originals[leaf])
-        prefix=''.join(f'Array.from({{length:{length}}}, () => ' for length in dims)
-        match,=re.finditer(rb'^export (let|const) '+name.encode()+rb' = '+re.escape(prefix.encode())
-                          +rb'cZeroAggregate\((\{[^\r\n]+\})\)'+re.escape(b')'*len(dims))+rb';\r?$',data,re.M)
-        old_shape=json.loads(match[2])
-        assert set(old_shape)=={'record'} and set(old_shape['record'])==set(schema['fields'])
-        for field,shape in old_shape['record'].items():
-            assert set(shape)=={'scalar'}
-            original_type=shape['scalar']
-            info=scalar_info(original_type)
-            assert original_type=='enum' or (info and info[1]==schema['fields'][field]['size'])
+        var_prefix=rb'^export (let|const) '+name.encode()+rb' = '
+        if dims:
+            assert schema['size']==storage['stride'] and hashlib.sha256(json.dumps(schema,sort_keys=True).encode()).hexdigest()==storage['schema_sha256']
+            prefix=''.join(f'Array.from({{length:{length}}}, () => ' for length in dims)
+            match,=re.finditer(var_prefix+re.escape(prefix.encode())+rb'cZeroAggregate\((\{[^\r\n]+\})\)'
+                              +re.escape(b')'*len(dims))+rb';\r?$',data,re.M)
+            old_shape=json.loads(match[2])
+            assert set(old_shape)=={'record'} and set(old_shape['record'])==set(schema['fields'])
+            for field,shape in old_shape['record'].items():
+                assert set(shape)=={'scalar'}
+                original_type=shape['scalar']
+                info=scalar_info(original_type)
+                assert original_type=='enum' or (info and info[1]==schema['fields'][field]['size'])
+            previous['object_storage']=storage
+        else:
+            from source_ast_to_js import PRIVATE_STORAGE_ABI, private_address_binding, private_storage_binding
+            binding=private_storage_binding(source,name)
+            assert storage=={'abi':PRIVATE_STORAGE_ABI,'binding':binding,'owner_source':source,
+                             'original_type':row['original_type'],'byte_record':schema}
+            match,=re.finditer(var_prefix+rb'cMarkAggregate\(\((\{[^\r\n]+\})\)\);\r?$',data,re.M)
+            values=scalar_initializer_values(match[2])
+            assert values==scalar_initializer_values(init[2]) and set(values)==set(schema['fields'])
+            existing,=re.findall(rb'^function (__cxx_static_address_[0-9a-f]+)\(\) \{\r?\n'
+                                 rb'  return \1\.reference \|\| \(\1\.reference = \{\r?\n'
+                                 rb'    __cReference: true,\r?\n    get value\(\) \{ return '
+                                 +name.encode()+rb'; \},',data,re.M)
+            assert existing.decode()==private_address_binding(source,name)
+            assert binding.encode() not in original_owner and binding.encode() not in data
+            new_bindings.setdefault(leaf,[]).append((existing.decode(),binding))
+            previous['private_storage']=storage
+            old.setdefault('private_storage_exports',[]).append({'name':name,**storage})
         alias='__original_zero_record_'+hashlib.sha256(name.encode()).hexdigest()[:20]
         assert alias.encode() not in data
         carriage=b'\r' if match[0].endswith(b'\r') else b''
         imported=f'import {{ {name} as {alias} }} from "./__SOURCE_ZERO_RECORD_SHARD__";'.encode()+carriage+b'\n'
         new_decl=b'export '+match[1]+b' '+name.encode()+b' = '+alias.encode()+b';'+carriage
         rewritten[leaf]=imported+data[:match.start()]+new_decl+data[match.end():]
-        witnesses.append({'symbol':name,'line':row['line'],'object_storage':storage,
+        storage_key='object_storage' if dims else 'private_storage'
+        witnesses.append({'symbol':name,'line':row['line'],storage_key:storage,
                           'old_initializer_sha256':hashlib.sha256(match[0]).hexdigest()})
-        previous['object_storage']=storage
         payload.append(init[0]+b'\n')
 
     selected_code=b''.join(payload)
     digest=hashlib.sha256(selected_code).hexdigest()
     shard=owner.parent/('_source_zero_record_storage_'+digest[:16]+'.mjs')
     assert not shard.exists()
+    updated_owner=original_owner
     for leaf,data in rewritten.items():
         rewritten[leaf]=data=data.replace(b'__SOURCE_ZERO_RECORD_SHARD__',shard.name.encode())
         fragment,=[entry for entry in old['module_fragments']
                    if entry['module']==leaf.relative_to(target).as_posix()]
+        if leaf in new_bindings:
+            newline=b'\r\n' if b'\r\n' in data else b'\n'
+            factories=newline.join(f'export function {binding}() {{ return {local}(); }}'.encode()
+                                    for local,binding in new_bindings[leaf])
+            rewritten[leaf]=data=data+newline+factories+newline
+            bindings=[binding for _,binding in new_bindings[leaf]]
+            for key in ('exports','reexports'):
+                fragment[key]=[*fragment.get(key,[]),*bindings]
+            updated_owner+=newline+f'export {{ {", ".join(bindings)} }} from "./{leaf.name}";'.encode()+newline
         fragment['sha256']=hashlib.sha256(data).hexdigest()
+    record_key='records' if new_bindings else 'arrays'
     report={'source':source,'compiler_runtime_input_sha256':fresh['compiler_runtime_input_sha256'],
             'compiler_module_sha256':compiler_module_digest,
             'storage_fragment':shard.relative_to(target).as_posix(),'storage_fragment_sha256':digest,
-            'arrays':witnesses,'source_initializers_executed_once':True}
+            record_key:witnesses,'source_initializers_executed_once':True}
     old.setdefault('storage_upgrades',[]).append(report)
     bytes_manifest=(json.dumps(old,indent=2)+'\n').encode()
     if b'\r\n' in original_manifest:
@@ -186,10 +230,25 @@ def upgrade_private_scalar_arrays(manifest_path, names, report_path):
             replace(path,data)
         for path in (shard,*rewritten):
             subprocess.run(['node','--check',str(path)],check=True,capture_output=True)
+        if updated_owner!=original_owner:
+            from source_first_global_link import storage_import_error
+            replace(owner,updated_owner)
+            subprocess.run(['node','--check',str(owner)],check=True,capture_output=True)
+            providers={source:{'manifest':old,'module':owner}}
+            for witness in witnesses:
+                if 'private_storage' not in witness:
+                    continue
+                dependency={**witness['private_storage'],'name':witness['symbol'],'from':source,
+                            'consumer_source':source,'native_pointer_abi':fresh['native_pointer_abi']}
+                assert storage_import_error(dependency,providers,export_reader=active_exports) is None
+                foreign={**dependency,'consumer_source':'other.cpp'}
+                assert storage_import_error(foreign,providers,export_reader=active_exports)=='private storage cannot cross original translation-unit ownership'
         replace(manifest,bytes_manifest)
     except Exception:
         for path,data in originals.items():
             replace(path,data)
+        if updated_owner!=original_owner:
+            replace(owner,original_owner)
         replace(manifest,original_manifest)
         shard.unlink(missing_ok=True)
         raise
@@ -200,6 +259,6 @@ def upgrade_private_scalar_arrays(manifest_path, names, report_path):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--report',type=Path,required=True)
-    p.add_argument('--name',action='append',help='Select a private original scalar-record array in the active browser profile');a=p.parse_args()
-    info=upgrade_private_scalar_arrays(a.manifest,a.name,a.report) if a.name else upgrade(a.manifest,ROOT/'factory-output/source-first/oct20-engine-preinit-browser',a.report)
+    p.add_argument('--name',action='append',help='Select a private original scalar record in the active browser profile');a=p.parse_args()
+    info=upgrade_private_scalar_storage(a.manifest,a.name,a.report) if a.name else upgrade(a.manifest,ROOT/'factory-output/source-first/oct20-engine-preinit-browser',a.report)
     print(json.dumps(info,indent=2))

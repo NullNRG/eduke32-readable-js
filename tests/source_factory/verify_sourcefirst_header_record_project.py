@@ -100,6 +100,8 @@ int main() {
          '--filter','active','--exact-filter','--dependency-closure','--header-dependency-closure',
          '--require-record-layouts','--extra=-fshort-enums','--out-dir',str(root/'singleton')],root)
     singleton=root/'singleton/menu.cpp.mjs'
+    singleton_report=json.loads(singleton.with_suffix('.manifest.json').read_text())
+    assert singleton_report['full_type_closure']['inferred_enum_storage']['proven']['EntryKind']['qualType']=='unsigned char'
     driver.write_text('import {active} from '+json.dumps(singleton.as_uri())+';\nconsole.log(active.read());\n')
     assert run(['node',str(driver)],root).splitlines()==expected[:1]
 

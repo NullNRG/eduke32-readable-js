@@ -82,10 +82,51 @@ PROBE = r'''async base => {
         recordArrays.push({name, rank:indices.length, byteCount});
       }
     }
+    const privateAddresses = [];
+    if (VERIFY_LINK_ADDRESSES) {
+      for (const [name, originalId] of [
+        ['MEO_NULL', -2147483648], ['MEO_ENTERCHEAT', 801],
+        ['MEO_CHEAT_WARP', 802], ['MEO_CHEAT_SKILL', 803],
+      ]) {
+        const input = new TextEncoder().encode('source/duke3d/src/menus.cpp\0'+name);
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',input));
+        const suffix = Array.from(digest.slice(0,12), byte => byte.toString(16).padStart(2,'0')).join('');
+        const binding = menus['__cxx_private_cell_'+suffix];
+        const cell = binding(), record = menus[name];
+        check(cell===binding() && cell.value===record,name+' has a distinct private-storage object');
+        const source = sourceSizedBytes(record,8,runtime.heap), view = new DataView(source.buffer,source.byteOffset,8);
+        check(view.getInt32(0,true)===originalId && view.getUint32(4,true)===0,name+' static fields');
+        cell.value.linkID=998;
+        check(view.getInt32(0,true)===998 && record.linkID===998,name+' address write-through');
+        cell.value.linkID=originalId;
+        privateAddresses.push({name, originalId});
+      }
+    }
+    let cheatEntries = 0;
+    if (VERIFY_CHEAT_ENTRIES) {
+      const {CheatDescriptions} = await import(duke+'cheats.cpp.mjs');
+      const labelRows = [7,0,1,21,8,22,23,12,4,17,6,20,2,10,13,9,11,16,19,3,24];
+      check(menus.ME_CheatCodes.length===labelRows.length,'Original cheat menu extent');
+      check(menus.MEL_CHEATS.length===labelRows.length+1,'Original cheat menu pointer extent');
+      const address = value => sourceAddressSpace.encode(value);
+      for (const [index, row] of labelRows.entries()) {
+        const entry = menus.ME_CheatCodes[index];
+        const link = index===12 ? menus.MEO_CHEAT_WARP : index===13 ? menus.MEO_CHEAT_SKILL : menus.MEO_NULL;
+        check(address(entry.name)===address(CheatDescriptions[row]),'Original cheat label alias '+index);
+        check(address(entry.entry)===address(link),'Original cheat link alias '+index);
+        check(typeof entry.getMarginBottom==='function','Original cheat entry prototype '+index);
+        check(address(menus.MEL_CHEATS[index+1])===0n,'Original cheat list zero initialization '+index);
+        cheatEntries++;
+      }
+      check(address(menus.MEL_CHEATS[0])===address(menus.ME_ENTERCHEAT),'Original cheat menu first entry');
+      check(address(menus.ME_ENTERCHEAT.entry)===address(menus.MEO_ENTERCHEAT),'Original enter-cheat link');
+    }
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
             original_logo_flags_cases:[255,19],
-            ...(VERIFY_LINK_RECORDS && {original_menu_link_records:recordArrays})};
+            ...(VERIFY_LINK_RECORDS && {original_menu_link_records:recordArrays}),
+            ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses}),
+            ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries})};
   } finally {
     releaseC();
     releaseSDL();
@@ -97,8 +138,14 @@ PROBE = r'''async base => {
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--link-records', action='store_true')
+    parser.add_argument('--link-addresses', action='store_true')
+    parser.add_argument('--cheat-entries', action='store_true')
     args = parser.parse_args()
-    result = run_browser_probe(PROBE.replace('VERIFY_LINK_RECORDS', json.dumps(args.link_records)))
-    name = 'dec07-original-menu-link-storage' if args.link_records else 'dec07-original-menu-input-logo'
+    result = run_browser_probe(PROBE.replace('VERIFY_LINK_RECORDS', json.dumps(args.link_records))
+                               .replace('VERIFY_LINK_ADDRESSES', json.dumps(args.link_addresses))
+                               .replace('VERIFY_CHEAT_ENTRIES', json.dumps(args.cheat_entries)))
+    name = ('dec13-original-cheat-menu-entries' if args.cheat_entries else
+            'dec13-original-menu-private-addresses' if args.link_addresses else
+            'dec07-original-menu-link-storage' if args.link_records else 'dec07-original-menu-input-logo')
     (ROOT / 'reports' / f'{name}.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result))

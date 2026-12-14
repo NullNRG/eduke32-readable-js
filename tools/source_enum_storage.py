@@ -71,12 +71,19 @@ def original_scope(roots):
 
 
 def attest(scope, blocked, original, root, frontend, flags, parse_ast, attempted):
+    records, variable_types, enums = scope
     demand = set()
     variables = set()
     for row in blocked:
         array_record = array_record_name(row)
         if array_record:
             demand.add(array_record)
+        if (row.get('kind')=='VarDecl' and row.get('status')=='source-first'
+                and not row.get('global_storage',{}).get('byte_record_schema_sha256')
+                and not row.get('private_storage',{}).get('byte_record')):
+            emitted_record = re.fullmatch(r'(?:const )?(?:(?:struct|class) )?([A-Za-z_]\w*)',row.get('original_type',''))
+            if emitted_record and emitted_record[1] in records:
+                demand.add(emitted_record[1])
         reason = row.get('reason','')
         match = re.fullmatch(r'record field requires verified native storage: ([A-Za-z_]\w*)::[A-Za-z_]\w*',reason)
         if match:
@@ -95,7 +102,6 @@ def attest(scope, blocked, original, root, frontend, flags, parse_ast, attempted
     if not (demand or variables):
         return {}
 
-    records, variable_types, enums = scope
     for name in variables:
         demand.update(variable_types.get(name, ()))
     fields = set()
