@@ -9,7 +9,59 @@ const DIR=path.resolve(ROOT,profile.boot_module_root);
 const report=path.resolve(ROOT,profile.build_root,'reports/active-esm-graph.json');
 const allowed=[DIR,path.join(ROOT,'runtime'),path.join(ROOT,'tools')];
 function files(root){return fs.readdirSync(root,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(root,d.name)):(d.name.endsWith('.mjs')?[path.join(root,d.name)]:[]))}
-function source(p){const s=ts.createSourceFile(p,fs.readFileSync(p,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);if(s.parseDiagnostics.length)throw new Error('Invalid module syntax '+p);return s}
+function source(p, parents=true){const s=ts.createSourceFile(p,fs.readFileSync(p,'utf8'),ts.ScriptTarget.Latest,parents,ts.ScriptKind.JS);if(s.parseDiagnostics.length)throw new Error('Invalid module syntax '+p);return s}
+function packStaticGraph(root, entry) {
+ const realRoot = fs.realpathSync(root);
+ function resolveFile(file) {
+  const target = fs.realpathSync(file);
+  const relative = path.relative(realRoot, target);
+  if (!relative || relative === '..' || relative.startsWith('..'+path.sep) || path.isAbsolute(relative)) {
+   throw new Error('Module outside bundle root '+file);
+  }
+  return target;
+ }
+ const name = file => '@eduke/'+path.relative(realRoot, file).split(path.sep).join('/');
+ const main = resolveFile(path.resolve(realRoot, entry));
+ const pending = new Set([main]);
+ const imports = Object.create(null);
+ for (const file of pending) {
+  const ast = source(file, false);
+  function rejectDynamic(node) {
+   if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+    throw new Error('Dynamic import unsupported in '+file);
+   }
+   ts.forEachChild(node, rejectDynamic);
+  }
+  rejectDynamic(ast);
+  const replacements = [];
+  for (const statement of ast.statements) {
+   if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
+   const specifier = statement.moduleSpecifier;
+   if (!specifier) continue;
+   if (!ts.isStringLiteral(specifier) || !/^\.\.?\//.test(specifier.text)) {
+    throw new Error('Expected a relative static module in '+file+': '+specifier.getText(ast));
+   }
+   const target = resolveFile(path.resolve(path.dirname(file), specifier.text));
+   pending.add(target);
+   replacements.push({start:specifier.getStart(ast), end:specifier.end, value:JSON.stringify(name(target))});
+  }
+  const text = ast.getFullText(), pieces = [];
+  let offset = 0;
+  for (const {start,end,value} of replacements) {
+   pieces.push(text.slice(offset, start), value);
+   offset = end;
+  }
+  pieces.push(text.slice(offset));
+  imports[name(file)] = 'data:text/javascript;base64,'+Buffer.from(pieces.join('')).toString('base64');
+ }
+ return {entry:name(main),imports};
+}
+if (process.argv[2] === '--pack-static') {
+ const [, , , root, entry] = process.argv;
+ if (!root || !entry) throw new Error('Expected bundle root and entry module');
+ process.stdout.write(JSON.stringify(packStaticGraph(root, entry)));
+ return;
+}
 const cache=new Map(),transitive=new Map(),errors=[];
 function info(p){
  if(cache.has(p))return cache.get(p);
