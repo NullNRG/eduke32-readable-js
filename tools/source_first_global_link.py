@@ -104,6 +104,15 @@ def storage_import_error(dependency,units,*,export_reader=exported_names):
         metadata={key:dependency.get(key) for key in ('abi','binding','owner_source','original_type')}
         if 'scalar_array' in dependency:metadata['scalar_array']=dependency['scalar_array']
         if 'byte_record' in dependency:metadata['byte_record']=dependency['byte_record']
+        if 'atomic_scalar' in dependency:
+            atomic=dependency['atomic_scalar']
+            from source_std_atomic import ABI as STD_ATOMIC_ABI, scalar_for
+            if (atomic.get('abi')!=STD_ATOMIC_ABI or atomic.get('original_type')!=metadata['original_type']
+                    or atomic.get('native_scalar')!=scalar_for(metadata['original_type'])
+                    or (atomic.get('size'),atomic.get('align'),atomic.get('scalar_offset'))!=(4,4,0)
+                    or atomic not in rows[0].get('standard_library_adapters',[])):
+                return 'private atomic scalar lacks identical original source and storage ABI'
+            metadata['atomic_scalar']=atomic
         if rows[0].get('private_storage')!=metadata:return 'private storage provider contract differs'
         from source_std_unordered import ABI as STD_MAP_ABI, map_schema
         library_maps=[p for p in rows[0].get('standard_library_adapters',[]) if p.get('abi')==STD_MAP_ABI and p.get('kind')=='map']

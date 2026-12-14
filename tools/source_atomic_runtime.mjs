@@ -2,7 +2,7 @@
 // Operate on the original lvalue; no shadow atomic state or instruction VM.
 // Shared worker storage requires a separate concurrent backend and is rejected.
 const cAtomic = (source, Type, operation, order, value=null, expected=null, failure=0, weak=false) => {
-  const allowed={load:[0,1,2,5],store:[0,3,5],exchange:[0,1,2,3,4,5],compare:[0,1,2,3,4,5]};
+  const allowed={load:[0,1,2,5],store:[0,3,5],assign:[0,3,5],exchange:[0,1,2,3,4,5],compare:[0,1,2,3,4,5]};
   if(!(allowed[operation]??allowed.exchange).includes(Number(order)))throw new RangeError('Invalid source atomic memory order');
   if(operation==='compare'){
     // Match the selected Clang native contract: success and failure orders
@@ -28,7 +28,12 @@ const cAtomic = (source, Type, operation, order, value=null, expected=null, fail
   const reference=pointer?cPointerElementRef(source,0):cDeref(source,Type);
   const coerce=pointer?x=>x:x=>new Type([x])[0];
   if(operation==='load')return reference.value;
-  if(operation==='store'){reference.value=coerce(value);return;}
+  if(operation==='store'||operation==='assign'){
+    const stored=coerce(value);
+    reference.value=stored;
+    if(operation==='assign')return stored;
+    return;
+  }
   const previous=reference.value;
   if(operation==='compare'){
     rejectShared(expected);

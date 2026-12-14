@@ -14,6 +14,7 @@ from pathlib import Path
 from source_control_flow import SourceFlowPlan, ControlFlowUnsupported, recover_forward_if_label, recover_loop_terminal_jumps
 from source_scalar_round import recover as recover_scalar_round, RUNTIME as SCALAR_ROUND_RUNTIME
 import source_std_unordered as std_unordered
+import source_std_atomic as std_atomic
 from source_runtime_helpers import embedded as embedded_runtime
 from source_record_pointer_identity import identities as record_pointer_identities, pointer_identity
 from source_included_implementations import included_implementation_bytes
@@ -1123,9 +1124,16 @@ class Emit:
             not isinstance(alignment,int) or alignment<=0 or
             width%alignment):return None
         return width
-    def record_pointer_expr(self,t,expression):
+    def record_pointer_expr(self,t,expression,source_node=None):
         if self.record_pointer_stride(t) is None:return None
         base=normalized_record_name(t.partition('*')[0],self.type_aliases)
+        if source_node:
+            while kind(source_node) in WRAPPERS and len(kids(source_node))==1:source_node=kids(source_node)[0]
+            plan=getattr(self,'constructed_static_records',{}).get(source_node.get('referencedDecl',{}).get('id'))
+            if plan and plan['record_name']==base:
+                shape={'byteRecord':plan['schema']}
+                return ('cRecordPointer('+expression+', '+json.dumps(plan['schema'],sort_keys=True)
+                        +', '+self.byte_record_prototypes(shape)+')')
         storage=self.global_storage_records.get(base)
         if base not in getattr(self,'native_byte_classes',set()) and (
                 base in getattr(self,'managed_record_names',set()) or
@@ -1311,6 +1319,11 @@ class Emit:
                 'abi':'source-private-terminal-body-pointer-step/1',**{key:value for key,value in terminal.items() if key!='condition'}}]
             return '('+self.expr(terminal['condition'])+' ? ('+expression+') : void 0)'
         k=kind(n); a=kids(n)
+        if getattr(self,'std_atomic_proofs',None):
+            atomic=std_atomic.expression(self,n,js_cast)
+            if atomic is not None:return atomic
+            atomic=std_atomic.initializer(self,n,js_cast)
+            if atomic is not None:return atomic
         library_expression=std_unordered.expression(self,n)
         if library_expression is not None:return library_expression
         if k in ('ImplicitCastExpr','CStyleCastExpr','CXXStaticCastExpr','CXXFunctionalCastExpr') and n.get('castKind')=='FloatingToBoolean':
@@ -1657,7 +1670,7 @@ class Emit:
             if pointer_type:
                 return f'(cDeref(cPointerOffset({self.expr(a[0])}, {self.expr(a[1])}, {pointer_type}.BYTES_PER_ELEMENT), {pointer_type}).value)'
             if '*' in qual(a[0]):
-                record_pointer=self.record_pointer_expr(qual(a[0]),self.expr(a[0]))
+                record_pointer=self.record_pointer_expr(qual(a[0]),self.expr(a[0]),a[0])
                 if record_pointer:
                     return f'(cPointerElementRef({record_pointer}, {self.expr(a[1])}).value)'
                 return f'(cPointerElementRef({self.expr(a[0])}, {self.expr(a[1])}).value)'
@@ -1919,6 +1932,9 @@ class Emit:
                         local_record=short
                 if not assignment and name=='operator=' and local_record in getattr(self,'implicit_byte_assignable',set()):
                     assignment={'mode':'clang-trivial-implicit-byte-copy'}
+                if name=='operator=' and len(a)==3 and not assignment:
+                    memberwise=self.memberwise_static_record_list_assignment(n,cls,decl,a[1],a[2])
+                    if memberwise is not None:return memberwise
                 if name=='operator=' and assignment and len(a)==3:
                     receiver=normalized_record_name(qual(a[1]),self.type_aliases)
                     argument=normalized_record_name(qual(a[2]),self.type_aliases)
@@ -2647,6 +2663,137 @@ class Emit:
             fields.append(json.dumps(name)+': () => '+target+'.prototype')
         return '{'+', '.join(fields)+'}'
 
+    def constructed_static_record_schema(self,plan):
+        # Existing native allocation: retain the outer lifetime projection,
+        # but give directly owned child views the same runtime representation
+        # as the original value and borrowed-class ABI when the bytes match.
+        def native_shape(schema):
+            fields = {}
+            for name,field in schema['fields'].items():
+                fields[name]={key:native_shape(value) if key in ('byteRecord','recordArray') else value
+                              for key,value in field.items()}
+            layout={key:value for key,value in schema.items()
+                    if key not in ('projection','prototype','borrowedClass','fields')}
+            return {**layout,'fields':fields}
+        schema=plan['schema']
+        record=plan['record']
+        if not any(method.get('isImplicit') and method.get('name')=='operator='
+                   and any(kind(child)=='CompoundStmt' for child in kids(method))
+                   for method in kids(record)):
+            return schema
+        providers=self.source_class_providers|self.header_record_factories|self.project_source_symbols
+        fields=dict(schema['fields'])
+        for decl in kids(plan['record']):
+            if kind(decl)!='FieldDecl' or decl.get('name') not in fields:continue
+            name=decl['name'];field=fields[name]
+            child=field.get('byteRecord')
+            if not child:continue
+            owner=normalized_record_name(qual(decl),self.type_aliases)
+            shape=(self.native_copy_records.get(owner,{}).get('byte_schema') or
+                   self.borrowed_scalar_class_schemas.get(owner))
+            if (shape and native_shape(shape)==native_shape(child)
+                    and schema_prototypes({'byteRecord':shape})<=providers):
+                fields[name]={**field,'byteRecord':shape}
+        return {**schema,'fields':fields}
+
+    def memberwise_static_record_list_assignment(self,node,owner,decl,receiver,operand):
+        plans=getattr(self,'constructed_static_records',{})
+        if not plans:return None
+        def unwrap(value):
+            while ((kind(value) in WRAPPERS or
+                    kind(value)=='CXXStaticCastExpr' and value.get('castKind')=='NoOp')
+                   and len(kids(value))==1):
+                value=kids(value)[0]
+            return value
+        values=unwrap(operand)
+        if kind(values)!='InitListExpr' or normalized_record_name(qual(values),self.type_aliases)!=owner:
+            return None
+        # This assignment is limited to an original alias into the verified
+        # function-static array. No projected object acquires copy semantics.
+        receiver_decl=self.all_declarations.get(unwrap(receiver).get('referencedDecl',{}).get('id'),{})
+        binding=kids(receiver_decl)
+        if len(binding)!=1 or not has_outer_indirection(qual(receiver_decl),'&'):return None
+        slot=unwrap(binding[0])
+        if kind(slot)!='ArraySubscriptExpr' or len(kids(slot))!=2:return None
+        array=unwrap(kids(slot)[0])
+        plan=plans.get(array.get('referencedDecl',{}).get('id'))
+        if not plan or plan['record_name']!=owner:return None
+        record=plan['record'];traits=record.get('definitionData',{})
+        method=next((m for m in kids(record) if m.get('id')==decl.get('id')),None)
+        if not (method and method.get('isImplicit') and kind(method)=='CXXMethodDecl'
+                and traits.get('isAggregate') and traits.get('dtor',{}).get('trivial')
+                and not record.get('bases') and not any(f.get('isBitfield') for f in kids(record))):
+            return None
+        params=[p for p in kids(method) if kind(p)=='ParmVarDecl']
+        bodies=[p for p in kids(method) if kind(p)=='CompoundStmt']
+        fields=[p for p in kids(record) if kind(p)=='FieldDecl']
+        if len(params)!=1 or len(bodies)!=1 or not fields or len(fields)!=len(kids(values)):return None
+        if any(p.get('name') not in plan['schema']['fields'] or has_outer_indirection(qual(p),'&') for p in fields):
+            return None
+        body=kids(bodies[0])
+        if len(body)!=len(fields)+1 or kind(body[-1])!='ReturnStmt' or len(kids(body[-1]))!=1:return None
+        result=unwrap(kids(body[-1])[0])
+        if not (kind(result)=='UnaryOperator' and result.get('opcode')=='*'
+                and len(kids(result))==1 and kind(unwrap(kids(result)[0]))=='CXXThisExpr'):
+            return None
+        source=self.expression_temp();destination=self.expression_temp()
+        initializers=kids(values)
+        assignments=[]
+        for index,(field,write) in enumerate(zip(fields,body[:-1])):
+            operation=kids(write)
+            if len(operation)!=2:return None
+            call=kind(write)=='CXXMemberCallExpr'
+            if call:
+                callee=operation[0]
+                if kind(callee)!='MemberExpr' or callee.get('name')!='operator=' or len(kids(callee))!=1:return None
+                lhs=unwrap(kids(callee)[0])
+            elif kind(write)=='BinaryOperator' and write.get('opcode')=='=':
+                lhs=unwrap(operation[0])
+            else:return None
+            rhs=unwrap(operation[1])
+            if any(kind(member)!='MemberExpr' or member.get('referencedMemberDecl')!=field.get('id')
+                    or len(kids(member))!=1 for member in (lhs,rhs)):
+                return None
+            if (kind(unwrap(kids(lhs)[0]))!='CXXThisExpr' or
+                    unwrap(kids(rhs)[0]).get('referencedDecl',{}).get('id')!=params[0].get('id')):
+                return None
+            prop=field['name'];target=destination+'.'+prop;value=f'{source}[{index}]'
+            shape=plan['schema']['fields'][prop]
+            if not call:
+                if not shape.get('native') or 'length' in shape:return None
+                assignments.append(target+' = '+value+';')
+                continue
+            # A source field can alias its destination before the assignment.
+            # Stage a Clang-selected value construction, never a borrowed
+            # view whose bytes could change during an earlier member write.
+            initializer=unwrap(initializers[index])
+            if (initializer.get('valueCategory')!='prvalue' or
+                    kind(initializer) not in ('CXXConstructExpr','CXXTemporaryObjectExpr','InitListExpr')):
+                return None
+            selection=callee.get('_source_member_declaration',{})
+            selected=self.all_declarations.get(selection.get('id') or callee.get('referencedMemberDecl'),{})
+            child=normalized_record_name(qual(field),self.type_aliases)
+            child_shape=shape.get('byteRecord')
+            if kind(selected)!='CXXMethodDecl' or not child_shape or selected.get('name')!='operator=':
+                raise Unsupported('C++ member operator requires source-defined class/method ABI: '+str(child),
+                    required_records=(qual(field),))
+            if selected.get('isImplicit') and child in self.implicit_byte_assignable:
+                if child_shape!=self.native_copy_records.get(child,{}).get('byte_schema'):
+                    return None
+                assignments.append(f'cAssignAggregate({target}, {value}, '+json.dumps({'byteRecord':child_shape},sort_keys=True)+');')
+                continue
+            symbol=self.member_operators.get((child,'operator=',qual(selected)))
+            if (not symbol or selected.get('isImplicit') or
+                    child_shape!=self.borrowed_scalar_class_schemas.get(child)):
+                raise Unsupported('C++ member operator requires source-defined class/method ABI: '+str(child),
+                    required_records=(qual(field),))
+            assignments.append(f'{target}.{symbol}({value});')
+        initialized=', '.join(self.expr(value) for value in initializers)
+        target=self.expr(receiver)
+        self.storage_assignment_nodes=getattr(self,'storage_assignment_nodes',set())|{id(node)}
+        return (f'(() => {{ const {source} = [{initialized}]; const {destination} = {target}; '
+                +' '.join(assignments)+f' return {destination}; }})()')
+
     def byte_record_array_initializer(self,schema,node):
         def values(current,dims):
             if current is None or kind(current)=='ImplicitValueInitExpr' or (kind(current)=='CXXConstructExpr' and not kids(current)):
@@ -2888,7 +3035,7 @@ class Emit:
             typ=self.pointer_type(qual(a[0]))
             if typ:return f'cDeref(cPointerOffset({self.expr(a[0])}, {self.expr(a[1])}, {typ}.BYTES_PER_ELEMENT), {typ})'
             if '*' in qual(a[0]):
-                pointer=self.record_pointer_expr(qual(a[0]),self.expr(a[0])) or self.expr(a[0])
+                pointer=self.record_pointer_expr(qual(a[0]),self.expr(a[0]),a[0]) or self.expr(a[0])
                 return f'cPointerElementRef({pointer}, {self.expr(a[1])})'
             return f'cArrayRef({self.expr(a[0])}, {self.expr(a[1])})'
         if k=='MemberExpr' and re.fullmatch(r'[A-Za-z_$][\w$]*',n.get('name','')):
@@ -3078,12 +3225,15 @@ class Emit:
                     if byte_array:
                         helper=byte_array['name']
                         count=byte_array['count']
-                        record=byte_array['schema']
+                        record=self.constructed_static_record_schema(byte_array)
+                        self.constructed_static_records=getattr(self,'constructed_static_records',{})
+                        self.constructed_static_records[n['id']]={**byte_array,'schema':record}
+                        prototypes=self.byte_record_prototypes({'byteRecord':record})
                         self.used_byte_methods=getattr(self,'used_byte_methods',set())|{helper}
                         self.storage_constructor_nodes=getattr(self,'storage_constructor_nodes',set())|{id(a[0])}
                         value=(f'(() => {{ const records = ({static_name} ??= cByteRecordNDArray('
                             +json.dumps(record,sort_keys=True)
-                            +f', [{count}], {{}}, [], new Uint8Array({record["size"]*count}))); '
+                            +f', [{count}], {prototypes}, [], new Uint8Array({record["size"]*count}))); '
                             +f'for (let index = 0; index < {count}; index++) {helper}(records[index]); return records; }})()')
                         dynamic=True
                     else:
@@ -4353,6 +4503,11 @@ def _global_initializer(n, enum_values=None, record_layouts=None, aggregate_reco
         clean={**n,'inner':[v for v in kids(n) if kind(v)!='AlignedAttr']}
         value=global_initializer(clean,enum_values,record_layouts,aggregate_records,type_aliases,enum_types,emitter)
         return 'cAlignedStorage('+value+', '+str(alignment)+')'
+    if emitter and std_atomic.scalar_for(qual(n)):
+        initializers=[child for child in kids(n) if not kind(child).endswith('Attr') and kind(child)!='FullComment']
+        if len(initializers)==1:
+            atomic=std_atomic.initializer(emitter,initializers[0],js_cast,static=True)
+            if atomic is not None:return atomic
     t=qual(n); dims=[int(x) for x in re.findall(r'\[(\d+)\]',t)]
     base=re.sub(r'\[\s*\d+\s*\]','',t).strip()
     pointer_dims=pointer_array_dimensions(t,type_aliases or {})
@@ -5258,7 +5413,7 @@ def resolve_friend_origin(source_root, record_name, record_offset, friend_name, 
         except OSError:continue
     return matches[0] if len(matches)==1 else None
 
-def produce(ast,source,source_rel,filters=None,include_header_inlines=False,project_symbols=None,record_layouts=None,enum_constants=None,source_root=None,header_dependency_closure=False,compile_as_cpp=True,standard_heap_runtime=False,private_source_storage=None,standard_c_heap_runtime=False,header_definition_owners=None,existing_source_storage=None,header_inline_names=None,external_cpp_functions=None,std_unordered_allowed=True,tu_function_inputs=None):
+def produce(ast,source,source_rel,filters=None,include_header_inlines=False,project_symbols=None,record_layouts=None,enum_constants=None,source_root=None,header_dependency_closure=False,compile_as_cpp=True,standard_heap_runtime=False,private_source_storage=None,standard_c_heap_runtime=False,header_definition_owners=None,existing_source_storage=None,header_inline_names=None,external_cpp_functions=None,std_unordered_allowed=True,tu_function_inputs=None,std_atomic_proofs=None):
     tu_functions.annotate(ast)
     cpp_names={proof['identity']['source_name'] for proof in (external_cpp_functions or {}).values()}
     if cpp_names:rebind_cpp_functions(ast,index_cpp_functions(ast,cpp_names,external_cpp_functions),cpp_names)
@@ -6263,6 +6418,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em=Emit();em.lifetime_classes=lifetime_classes;em.header_record_factories=header_record_factories;em.header_trivial_assignments=header_trivial_assignments;em.allowed_static_prototypes=set(previous_class_prototypes)|header_record_factories;em.trivial_assignment_methods=trivial_assignments;em.implicit_byte_assignable=implicit_byte_assignable;em.enum_values=enum_values;em.record_layouts=record_layouts
         em.all_declarations=all_declarations
         em.std_unordered_types=std_unordered_types;em.std_unordered_methods=std_unordered_methods
+        em.std_atomic_proofs=std_atomic_proofs or {}
         em.std_normalize=normalized_record_name;em.std_unsupported=Unsupported
         em.constant_query_functions=constant_query_functions
         em.byte_this_parameter=n.get('_source_this_parameter')
@@ -6335,18 +6491,22 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                     opaque=std_unordered.lookup(std_unordered_types,qual(decl),aliases,normalized_record_name)
                     opaque=({'abi':std_unordered.ABI,'kind':'map','schema':opaque['schema']}
                             if opaque and opaque['kind']=='map' and not scalar and not array and not record else None)
+                    atomic=std_atomic.contract(em,std_atomic.scalar_for(qual(decl)))
                     if private.get('byte_record') and not record:
                         raise Unsupported('sizeof/alignof record layout: '+qual(decl))
                     if (private.get('abi')!=PRIVATE_STORAGE_ABI or private.get('owner_source')!=source_rel or
                             private.get('binding')!=private_storage_binding(source_rel,refname) or
-                            private.get('original_type')!=qual(decl) or (not scalar and not array and not record and not opaque) or
-                            private.get('scalar_array')!=array or private.get('byte_record')!=record):
+                            private.get('original_type')!=qual(decl) or not (scalar or array or record or opaque or atomic) or
+                            private.get('scalar_array')!=array or private.get('byte_record')!=record or
+                            private.get('atomic_scalar')!=atomic):
                         raise Unsupported('private fragment storage requires identical original owner and storage type: '+refname)
                     em.external_global_cells[refid]={**private,'name':refname,'consumer_source':source_rel}
                     if opaque:em.external_global_cells[refid]['opaque_library']=opaque
                     em.global_address_cells[refid]=em.external_global_cells[refid]
                     if array or record:em.external_aggregate_globals.add(refid)
                     continue
+                if std_atomic.scalar_for(qual(decl)) and std_atomic_proofs:
+                    raise Unsupported('std::atomic storage requires original TU private binding: '+refname)
                 array_metadata=pointer_array_metadata(decl,refname)
                 existing=(existing_source_storage or {}).get(refname,{})
                 if existing.get('linkage')=='internal' and '[' in qual(decl) and not array_metadata:
@@ -6394,7 +6554,9 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                 raise Unsupported('C++ global class address requires exact Clang layout: '+qual(n))
             code=(em.function(n,symbol=symbol) if kind(n)=='FunctionDecl' else
                   em.constant(n,symbol=symbol) if kind(n)=='VarDecl' else em.record(n,symbol=symbol))
-            if getattr(em,'used_std_unordered',None):row['standard_library_adapters']=list(em.used_std_unordered.values())
+            standard_adapters=[*getattr(em,'used_std_unordered',{}).values(),
+                               *getattr(em,'used_std_atomic',{}).values()]
+            if standard_adapters:row['standard_library_adapters']=standard_adapters
             if getattr(em,'used_parameter_bindings',None):row['source_parameter_bindings']=em.used_parameter_bindings
             if getattr(em,'used_comparison_pointer_values',None):row['address_comparison_pointer_temporaries']={'abi':'source-local-pointer-address-values/1','declarations':sorted(em.used_comparison_pointer_values),'memory_bounds_checks_retained':True}
             if getattr(em,'used_static_constants',None):row['non_odr_static_constants']=sorted(em.used_static_constants.values(),key=lambda x:(x['source_header'],x['member_offset'] or 0,x['name']))
@@ -6537,12 +6699,14 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                 array=private_scalar_array(n)
                 record=private_byte_record(n) if not array else None
                 opaque_library=std_unordered.lookup(std_unordered_types,qual(n),aliases,normalized_record_name)
-                share_private=row['linkage']=='internal' and (mutable_scalar_global(n,aliases,enum_types) or array or record or opaque_library and opaque_library['kind']=='map')
+                atomic=getattr(em,'used_std_atomic',{}).get(std_atomic.scalar_for(qual(n)))
+                share_private=row['linkage']=='internal' and (mutable_scalar_global(n,aliases,enum_types) or array or record or atomic or opaque_library and opaque_library['kind']=='map')
                 if share_private:
                     row['private_storage']={'abi':PRIVATE_STORAGE_ABI,'binding':private_storage_binding(source_rel,symbol),
                         'owner_source':source_rel,'original_type':qual(n)}
                     if array:row['private_storage']['scalar_array']=array
                     if record:row['private_storage']['byte_record']=record
+                    if atomic:row['private_storage']['atomic_scalar']=atomic
                 code+='\nfunction '+binding+'() {\n  return '+binding+'.reference || ('+binding+'.reference = {\n    __cReference: true,\n    get value() { return '+symbol+'; },\n    set value('+assigned+') { '+write+' }\n  });\n}'
                 if share_private:
                     code+='\nexport function '+row['private_storage']['binding']+'() { return '+binding+'(); }'
@@ -6725,6 +6889,7 @@ def main():
     cpp_function_selection_index={};external_cpp_functions={};std_unordered_selection_index={};std_unordered_allocator_blocked=False
     header_constant_selection_index={}
     full_enum_values={}
+    std_atomic_proofs=None
     standard_c_heap_runtime=bool(standard_heap_contract and standard_heap_contract.get('original_c_allocators_absent')) or comp is None
     def allocator_query(name,timeout=45):
         command=[frontend,*language,'-Xclang','-ast-dump=json','-Xclang','-ast-dump-filter='+name,'-fsyntax-only',*args,opt.source]
@@ -6735,7 +6900,10 @@ def main():
         declarations,decode=run_clang_ast(command,cwd=root,cache_path=cache,timeout=timeout)
         ast_decode.append(decode);return declarations
     def produce_current(*args,**kwargs):
-        nonlocal c_storage_scopes
+        nonlocal c_storage_scopes,std_atomic_proofs
+        if compile_as_cpp and std_atomic_proofs is None and any(
+                std_atomic.scalar_for(qual(node)) for tree in args[0] for node in descendants(tree)):
+            std_atomic_proofs=std_atomic.recover(allocator_query('std::atomic'))
         offset_constants.bind(args[0])
         header_constants.rebind(args[0],header_constant_selection_index)
         flex_level=0
@@ -6803,7 +6971,7 @@ def main():
                        standard_c_heap_runtime=standard_c_heap_runtime,
                        private_source_storage=private_source_storage,header_definition_owners=header_definition_owners,existing_source_storage=existing_source_storage,
                        external_cpp_functions=external_cpp_functions,
-                       tu_function_inputs=ast_cache_inputs,
+                       tu_function_inputs=ast_cache_inputs,std_atomic_proofs=std_atomic_proofs,
                        std_unordered_allowed=not std_unordered_allocator_blocked,
                        header_inline_names=set(opt.header_inline_filter.split(',')) if opt.header_inline_filter is not None else None)
     args=[]

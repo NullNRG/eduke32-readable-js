@@ -188,6 +188,7 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
                     traits=record.get('definitionData',{}) if record else {}
                     signature=construct.get('ctorType',{}).get('qualType','')
                     if (schema and 1<=count<=1000000 and schema['size']*count<=268435456
+                            and (count==1 or schema['size']%schema['arrayAlign']==0)
                             and not construct.get('inner') and function_type_parts(signature)==('void', [])
                             and traits.get('defaultCtor',{}).get('nonTrivial') is True
                             and traits.get('dtor',{}).get('trivial') is True
@@ -195,7 +196,8 @@ def recover(ast, candidates, views, aliases, normalize, source_root, source_rel,
                         helper=plan(name,signature)
                         if helper:
                             node['_source_byte_static_array_constructor']={
-                                'name':helper['name'],'record_name':name,'schema':schema,'count':count}
+                                'name':helper['name'],'record_name':name,'schema':schema,'count':count,
+                                'record':record}
                 continue
             if node.get('kind')!='CXXNewExpr' or node.get('isArray') or node.get('isPlacement'):continue
             values=node.get('inner',[])
