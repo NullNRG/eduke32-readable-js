@@ -1,6 +1,23 @@
 # Continue the canonical EDuke32 JavaScript port
 
-Work in the existing repository. Read CURRENT_PORT_STATUS.md, HANDOFF_SNAPSHOT.json and reports/nov24-vm-current-frontier.json first. These distinguish source lowering, linking, execution and gameplay. Do not assume that the rendered raw-map preview is an original game session.
+Work in the existing repository. Read [CURRENT_PORT_STATUS.md](CURRENT_PORT_STATUS.md) for the active link evidence and HANDOFF_SNAPSHOT.json for the history of the supplied handoff. The latest E1L1 capture comes from a direct invocation of the original Build renderer at the map start.
+
+## December 13 menu and save checkpoints
+
+On the configured Windows host:
+
+```powershell
+. work/session-env.ps1
+npm run audit:active-imports
+python work/verify_original_menu_open.py --link-records --link-addresses --cheat-entries --initialization-tables
+python work/verify_original_demo_snapshot_heap.py --save-headers
+python work/recover_boot_reachable.py source/duke3d/src/game.cpp app_main --query-limit 18 --probe-only
+npm run test:browser-game
+```
+
+The active branch includes the verified menu entry tables and original `ReadSaveGameHeaders`. [Browser menu results](reports/dec13-original-menu-initialization-tables.json) [Browser save-header results](reports/dec13-original-save-headers-browser.json)
+
+`Menu_Init` still awaits 27 providers in its targeted pass. The original `app_main` probe has 26 direct unresolved references. The complete application still awaits original startup closure, menu rendering and the gameplay loop. Keep `dist/index.html` gated on the original end-to-end browser test. [Menu link results](reports/dec13-menu-init-current-link.json) [Application link results](reports/dec13-app-main-link.json) [Strict release gate](reports/dec13-current-gameplay-gate.json)
 
 ## Reproduce the verified checkpoint
 

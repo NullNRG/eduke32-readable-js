@@ -7150,7 +7150,7 @@ def main():
                   'queried':[],'proven_values':{},'rejected':{},'rounds':0}
     pod_record_closure={'queried':[],'proven':[],'rejected':{}}
     full_type_closure={'attempted':False,'retained_type_roots':0}
-    enum_storage_scope=None
+    enum_storage_scope=original_enum_scope(ast) if compile_as_cpp and not opt.filter else None
     attempted_enum_storage=set()
 
     def retry_inferred_enum_storage():

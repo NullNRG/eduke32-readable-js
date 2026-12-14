@@ -2,6 +2,8 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
+The December 13 entry probe lowers `app_main` and reports 26 direct unresolved references. The original `ReadSaveGameHeaders` dependency has an executing browser provider. The 18-query probe still has unqueried transitive references. [Current application link probe](reports/dec13-app-main-link.json)
+
 ## Menu input and level pointer storage
 
 Chromium executed original `Menu_Open`. It set the menu flag, preserved all other player bytes, and cleared the pressed key. The original 7 × 64 level-name array now uses one contiguous LP64 allocation. Native parity and a browser read of the original storage verified row aliases, zero initialization, and pointer identity. [Menu input](reports/dec04-original-menu-open.json) [Native array parity](reports/dec04-menu-pointer-array-parity.json)
@@ -34,7 +36,7 @@ The original `ReadSaveGameHeaders` now links and executes in Chromium. The brows
 
 ## December 4 startup logging and sound cache
 
-The latest `app_main` probe reports 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
+The December 4 `app_main` probe reported 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
 
 Clang's original MIDI retry labels now lower to a structured JavaScript loop that preserves the branch-entry effects. The lexical jump regression compared 8,192 values with the native fixture in both Node and Chromium. Original `MUSIC_Init` now lowers and still awaits the MIDI driver dispatch and selected driver state. [Native parity](reports/dec04-retry-branch-parity.json) [Music startup dependencies](reports/dec04-music-init-retry-frontier.json)
 
