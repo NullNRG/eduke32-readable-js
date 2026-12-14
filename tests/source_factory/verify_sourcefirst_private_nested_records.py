@@ -1,5 +1,5 @@
 """Native/browser proof of source-owned nested union storage across fragments."""
-import copy, functools, json, os, subprocess, sys, tempfile, threading
+import copy, functools, hashlib, json, os, subprocess, sys, tempfile, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -8,6 +8,7 @@ from source_private_record_schema import private_record_schema_compatible
 from source_first_global_link import storage_import_error
 from source_ast_to_js import private_address_binding
 from expose_verified_private_storage import expose
+from browser_target_closure import active_exports
 
 def run(args,ok=True):
     p=subprocess.run(args,cwd=ROOT,capture_output=True,text=True,timeout=120)
@@ -28,22 +29,24 @@ template<class T> struct Coordinates {
 #include "coords.hpp"
 struct Packed {unsigned magic; unsigned char more;} __attribute__((packed));
 struct Prime {unsigned v; Packed d;};
-struct Table {union {unsigned size; Prime prime;}; unsigned short *items;};
+struct Table {union {unsigned size; Prime prime;}; unsigned short *items; unsigned short *columns[2];};
 static unsigned short state=123;
-static Table table={256,0};
+static Table table={256,0,{nullptr,nullptr}};
 static Coordinates<int> coords={7,9};
-extern "C" int owner_read(){return table.prime.v+table.prime.d.magic+table.prime.d.more+(table.items?*table.items:0);}
+extern "C" int owner_read(){return table.prime.v+table.prime.d.magic+table.prime.d.more
+    +(table.items?*table.items:0)+(table.columns[0]?*table.columns[0]:0)+(table.columns[1]?*table.columns[1]:0);}
 extern "C" Table *owner_address(){return &table;}
 extern "C" int fragment_step(int x){
   table.size+=x;
   table.prime.d.magic=x*3;
   table.prime.d.more=x;
   table.items=&state;
-  *table.items+=x;
+  table.columns[x&1]=&state;
+  *table.columns[x&1]+=x;
   coords = {x, x + 7};
   const auto scaled = coords * Coordinates<int>{2, 3};
   const int sum = table.prime.v+table.prime.d.magic+table.prime.d.more+state;
-  return &table==owner_address() ? sum + scaled.x + scaled.y : -1;
+  return &table==owner_address() && table.columns[x&1]==table.items ? sum + scaled.x + scaled.y : -1;
 }
 ''')
     compiler=[sys.executable,str(ROOT/'tools/source_ast_to_js.py'),'--root',str(source),'--source','owner.cpp']
@@ -54,12 +57,16 @@ extern "C" int fragment_step(int x){
     cells={r['name']:r for r in manifest['private_storage_exports']}
     assert set(cells)=={'state','table','coords'},cells
     schema=cells['table']['byte_record'];assert private_record_schema_compatible(schema),schema
+    assert schema['fields']['columns']['dims']==[2],schema
     coords_schema=cells['coords']['byte_record']
     assert coords_schema['prototype'].startswith('__cxx_record_Coordinates_'),coords_schema
     negatives=[{**coords_schema,'prototype':'Array'},{**coords_schema,'projection':True}]
     bad=copy.deepcopy(schema);bad['fields']['items']['size']=True;negatives.append(bad)
     bad=copy.deepcopy(schema);bad['arrayAlign']=3;negatives.append(bad)
     bad=copy.deepcopy(schema);bad['fields']['items']['offset']=0;negatives.append(bad)
+    bad=copy.deepcopy(schema);bad['fields']['columns']['offset']=schema['fields']['items']['offset'];negatives.append(bad)
+    for invalid in ([],[True],[0],[3],[2,2]):
+        bad=copy.deepcopy(schema);bad['fields']['columns']['dims']=invalid;negatives.append(bad)
     for second in ({'offset':0,'size':8,'native':'BigUint64Array'}, {'offset':0,'size':8,'pointer':True}):
         negatives.append({'size':8,'align':8,'arrayAlign':1,'union':True,'overlaps':True,
                           'fields':{'pointer':{'offset':0,'size':8,'pointer':True},'other':second}})
@@ -95,7 +102,20 @@ extern "C" int fragment_step(int x){
     assert [row.get('record_runtime_verification') for row in proof['proofs']]==[
         None,'verified-compatible-revision','verified-compatible-revision'],proof
     assert legacy_module.read_bytes().startswith(original)
-    manifest=json.loads((legacy/'owner.cpp.manifest.json').read_text());owner=legacy
+    owner=temp/'facade';owner.mkdir()
+    shard=owner/'_source_legacy_owner_cpp_fixture.mjs';shard.write_bytes(original)
+    names=sorted(active_exports(shard))
+    facade=owner/'owner.cpp.mjs'
+    facade.write_text('export { '+', '.join(names)+' } from "./'+shard.name+'";\n')
+    old['module_fragments']=[{'module':shard.name,'sha256':hashlib.sha256(original).hexdigest(),
+        'original_source':'owner.cpp','exports':names,'reexports':names}]
+    manifest_path=owner/'owner.cpp.manifest.json'
+    manifest_path.write_text(json.dumps(old))
+    expose(address_probe,owner,['state','table','coords'],temp/'facade-upgrade.json')
+    manifest=json.loads(manifest_path.read_text())
+    assert shard.read_bytes().startswith(original)
+    assert manifest['module_fragments'][0]['sha256']==hashlib.sha256(shard.read_bytes()).hexdigest()
+    assert {cell['binding'] for cell in cells.values()}<=active_exports(facade)
     index=temp/'symbols.json';index.write_text(json.dumps({name:'owner.cpp' for name in ('state','table','coords','owner_address','owner_read')}))
     run(compiler+['--filter','fragment_step','--out-dir',str(fragment),'--project-symbols',str(index),
         '--import-root',str(owner),'--dependency-closure','--header-dependency-closure','--require-record-layouts'])
@@ -124,12 +144,13 @@ extern "C" int fragment_step(int x){
     driver.write_text('#include <stdio.h>\nextern "C" int fragment_step(int);extern "C" int owner_read();\nint main(){for(int i=1;i<=256;i++){int v=fragment_step(i);printf("%d %d\\n",v,owner_read());}}\n')
     run(['clang++','-std=c++14',str(source/'owner.cpp'),str(driver),'-o',str(native)])
     expected=[[int(v) for v in line.split()] for line in run([str(native)]).splitlines()]
-    runner=temp/'runner.mjs';runner.write_text('import {fragment_step} from "./fragment/owner.cpp.mjs";\nimport {owner_read} from "./legacy/owner.cpp.mjs";\n'
+    runner=temp/'runner.mjs';runner.write_text('import {fragment_step} from "./fragment/owner.cpp.mjs";\nimport {owner_read} from "./facade/owner.cpp.mjs";\n'
         'export const actual=Array.from({length:256},(_,i)=>{const v=fragment_step(i+1);return [v,owner_read()];});\n'
         'if(typeof window==="undefined")console.log(JSON.stringify(actual));else window.actual=actual;\n')
     actual=json.loads(run(['node',str(runner)]));assert actual==expected,(actual[:4],expected[:4])
     report={'passed':True,'native_node_cases':len(expected),'private_storage_reinitialized':False,
         'original_address_identity_verified':True,'nested_union_alias_verified':True,
+        'private_pointer_array_alias_verified':True,'active_facade_private_address_verified':True,
         'private_template_prototype_assignment_verified':True,
         'cross_source_access_rejected':True,'contract_tamper_rejected':True,
         'pointer_overlap_rejected':True,'schema_negative_cases':len(negatives),'gameplay_verified':False}

@@ -1,0 +1,143 @@
+{
+  "source": "source/duke3d/src/menus.cpp",
+  "requested": [
+    "Menu_Init"
+  ],
+  "requested_resolved": {
+    "Menu_Init": false
+  },
+  "requested_lowered": {
+    "Menu_Init": true
+  },
+  "requested_compiled": {
+    "Menu_Init": false
+  },
+  "requested_still_unlinked": [
+    "Menu_Init"
+  ],
+  "blocked": [
+    {
+      "name": "ME_EPISODE_TEMPLATE",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "ME_EPISODE_USERMAP",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "ME_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "reason": "rejected source-provider import",
+      "dependencies": [],
+      "affected_by_rejected_import": true
+    },
+    {
+      "name": "MenuMouseData_t",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": [],
+      "affected_by_rejected_import": false
+    },
+    {
+      "name": "Menu_Init",
+      "reason": "unlinked identifiers: MEO_MAIN_NEWGAME, MEO_Space12, MEO_Space16, MEO_Space4, MEO_Space8, ME_MACROS_TEMPLATE, ME_MAIN_CREDITS, ME_MAIN_HELP, ME_MOUSEJOYSETUPBTNS_TEMPLATE, ME_MOUSESETUPBTNS, ME_NETOPTIONS_EPISODE, ME_NETOPTIONS_MONSTERS",
+      "dependencies": [
+        "MEO_MAIN_NEWGAME",
+        "MEO_Space12",
+        "MEO_Space16",
+        "MEO_Space4",
+        "MEO_Space8",
+        "ME_MACROS_TEMPLATE",
+        "ME_MAIN_CREDITS",
+        "ME_MAIN_HELP",
+        "ME_MOUSEJOYSETUPBTNS_TEMPLATE",
+        "ME_MOUSESETUPBTNS",
+        "ME_NETOPTIONS_EPISODE",
+        "ME_NETOPTIONS_MONSTERS",
+        "ME_NEWGAMECUSTOMENTRIES",
+        "ME_NEWGAMECUSTOML3ENTRIES",
+        "ME_NEWGAMECUSTOMSUBENTRIES",
+        "ME_SKILL",
+        "ME_SKILL_TEMPLATE",
+        "ME_SOUND_DUKETALK",
+        "ME_Space2_Redfont",
+        "ME_Space4_Redfont",
+        "ME_Space6_Redfont",
+        "ME_Space8_Redfont",
+        "M_OPTIONS",
+        "MenuEntry_DisableOnCondition",
+        "MenuEntry_HideOnCondition",
+        "Menu_AdjustForCurrentEntryAssignmentBlind",
+        "Menu_PopulateJoystick",
+        "min"
+      ],
+      "affected_by_rejected_import": true
+    }
+  ],
+  "import_rejections": [
+    {
+      "name": "MEO_EPISODE",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_EPISODE",
+      "dependency": {
+        "name": "MEO_EPISODE",
+        "binding": "__cxx_global_cell_77f8c990cc7ae371f82f072a",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "byte_record_schema_sha256": "7d844e4f7eb024c8a1916a58c7008d06b1b06f12a89cb8278bccc6cf2f6501bc",
+        "byte_record_native_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "7d844e4f7eb024c8a1916a58c7008d06b1b06f12a89cb8278bccc6cf2f6501bc"
+        },
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    },
+    {
+      "name": "MEO_EPISODE_USERMAP",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_EPISODE_USERMAP",
+      "dependency": {
+        "name": "MEO_EPISODE_USERMAP",
+        "binding": "__cxx_global_cell_5ef212a8a16cec5d56f6d022",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuLink_t",
+        "byte_record_schema_sha256": "7d844e4f7eb024c8a1916a58c7008d06b1b06f12a89cb8278bccc6cf2f6501bc",
+        "byte_record_native_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "7d844e4f7eb024c8a1916a58c7008d06b1b06f12a89cb8278bccc6cf2f6501bc"
+        },
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    },
+    {
+      "name": "MEO_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "provider": "source/duke3d/src/menus.cpp",
+      "category": "implementation",
+      "reason": "Fragment import has no actual implementation: MEO_KEYBOARDSETUPFUNCS_TEMPLATE",
+      "dependency": {
+        "name": "MEO_KEYBOARDSETUPFUNCS_TEMPLATE",
+        "binding": "__cxx_global_cell_c66709d62ab1bf810a141694",
+        "abi": "source-global-cell/2",
+        "original_type": "struct MenuCustom2Col_t",
+        "byte_record_schema_sha256": "804d54a3946354e3f804ad35c0b17d2a72fcb90c405c89fbb05c618e729ee328",
+        "byte_record_native_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "804d54a3946354e3f804ad35c0b17d2a72fcb90c405c89fbb05c618e729ee328"
+        },
+        "from": "source/duke3d/src/menus.cpp",
+        "native_pointer_abi": "source-lp64-addresses/2"
+      }
+    }
+  ],
+  "rejected_import_catalog": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_menus.cpp/reachable-def0cb39b34dbb6e/source/duke3d/src/menus.cpp.rejected-imports.json",
+  "compiler_runtime_input_sha256": "e930918a29624b3f0fff7bcc848d21fbd3a8d9a3e63a30f6c819b7ea39168459",
+  "probe_only": false,
+  "installed": false,
+  "original_gameplay_verified": false
+}

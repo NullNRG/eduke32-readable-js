@@ -103,6 +103,7 @@ PROBE = r'''async base => {
       }
     }
     let cheatEntries = 0;
+    let cheatLayoutCalls = 0;
     if (VERIFY_CHEAT_ENTRIES) {
       const {CheatDescriptions} = await import(duke+'cheats.cpp.mjs');
       const labelRows = [7,0,1,21,8,22,23,12,4,17,6,20,2,10,13,9,11,16,19,3,24];
@@ -120,13 +121,30 @@ PROBE = r'''async base => {
       }
       check(address(menus.MEL_CHEATS[0])===address(menus.ME_ENTERCHEAT),'Original cheat menu first entry');
       check(address(menus.ME_ENTERCHEAT.entry)===address(menus.MEO_ENTERCHEAT),'Original enter-cheat link');
+      const scaled = (value,zoom) => Number(BigInt.asIntN(32,BigInt(value)*BigInt(zoom)>>16n));
+      const format = menus.MEF_Cheats, font = menus.MF_Bluefont;
+      const initial = [format.marginBottom,format.indent,font.zoom];
+      try {
+        for (const [margin,indent,zoom] of [initial, [933,-110,98765], [-711,202,40960]]) {
+          format.marginBottom=margin;
+          format.indent=indent;
+          font.zoom=zoom;
+          for (const entry of menus.ME_CheatCodes) {
+            check(entry.getMarginBottom()===scaled(margin,zoom),'Original cheat entry margin');
+            check(entry.getIndent()===scaled(indent,zoom),'Original cheat entry indent');
+            cheatLayoutCalls+=2;
+          }
+        }
+      } finally {
+        [format.marginBottom,format.indent,font.zoom]=initial;
+      }
     }
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
             original_logo_flags_cases:[255,19],
             ...(VERIFY_LINK_RECORDS && {original_menu_link_records:recordArrays}),
             ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses}),
-            ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries})};
+            ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls})};
   } finally {
     releaseC();
     releaseSDL();

@@ -5,6 +5,7 @@ an ABI export upgrade for saved source modules, not a recovered definition.
 """
 import argparse,hashlib,json,re,subprocess
 from pathlib import Path
+from browser_target_closure import active_exports
 from source_runtime_helpers import embedded as embedded_runtime
 from source_ast_to_js import PRIVATE_STORAGE_ABI,private_storage_binding,private_address_binding
 from source_private_record_schema import private_record_schema_compatible
@@ -60,9 +61,10 @@ def expose(manifest_path,target,names,report_path):
     before=module.read_bytes();before_mf=mf.read_bytes();owner=json.loads(before_mf)
     candidate=Path(fresh['output'])
     if not candidate.is_absolute():candidate=Path.cwd()/candidate
-    generated=normalized(candidate.read_text());existing=normalized(before.decode('utf-8'))
+    generated=normalized(candidate.read_text())
     if owner.get('source')!=source or fresh.get('imports'):raise ValueError('Not an independent original owner declaration')
-    additions=[];proofs=[]
+    originals={module:before};additions={};fragments={};proofs=[]
+    available=active_exports(module)
     for name in names:
         if not re.fullmatch(r'[A-Za-z_$][\w$]*',name):raise ValueError('Invalid source binding')
         rows=[r for r in fresh['definitions'] if r['name']==name and r['status']=='source-first']
@@ -72,10 +74,28 @@ def expose(manifest_path,target,names,report_path):
         binding=private_storage_binding(source,name)
         address=private_address_binding(source,name)
         if (row.get('kind')!='VarDecl' or row.get('linkage')!='internal' or old.get('linkage')!='internal'
-                or old.get('original_type')!=row.get('original_type') or contract.get('abi')!=PRIVATE_STORAGE_ABI
+                or old.get('original_type')!=row.get('original_type') or old.get('line')!=row.get('line')
+                or contract.get('abi')!=PRIVATE_STORAGE_ABI
                 or contract.get('binding')!=binding or contract.get('owner_source')!=source):
             raise ValueError('Private original storage contract unproven')
         if old.get('private_storage'):raise ValueError('Storage already exposed')
+        if name not in available or binding in available:raise ValueError('Original active export differs: '+name)
+        providers=[f for f in owner.get('module_fragments',[]) if name in f.get('reexports',f.get('exports',[]))]
+        if len(providers)>1:raise ValueError('Original fragment is not unique: '+name)
+        implementation=module
+        if providers:
+            fragment=providers[0]
+            implementation=(target/fragment['module']).resolve()
+            if (implementation==module or implementation.parent!=module.parent
+                    or fragment.get('original_source')!=source or name not in active_exports(implementation)):
+                raise ValueError('Original fragment ownership differs: '+name)
+            if implementation not in originals:
+                data=implementation.read_bytes()
+                if hashlib.sha256(data).hexdigest()!=fragment.get('sha256'):
+                    raise ValueError('Original fragment bytes differ: '+name)
+                originals[implementation]=data
+            fragments[implementation]=fragment
+        existing=normalized(originals[implementation].decode('utf-8'))
         # The compiler emits this declaration and its lazy factory together.
         pattern=r'export (?:let|const) '+re.escape(name)+r' = [^\n]+;\nfunction '+re.escape(address)+r'\(\) \{\n.*?\n\}'
         matches=re.findall(pattern,generated,re.S)
@@ -115,30 +135,55 @@ def expose(manifest_path,target,names,report_path):
         owner.setdefault('private_storage_exports',[]).append({'name':name,**contract})
         wrapper='export function '+binding+'() { return '+address+'(); }'
         if generated.count(wrapper)!=1:raise ValueError('Fresh address forwarder differs')
-        additions.append(wrapper)
+        additions.setdefault(implementation,[]).append((binding,wrapper))
         proof={'name':name,'binding':binding,
-               'declaration_and_factory_sha256':hashlib.sha256(original.encode()).hexdigest()}
+               'declaration_and_factory_sha256':hashlib.sha256(original.encode()).hexdigest(),
+               'implementation':implementation.relative_to(target).as_posix()}
         if runtime_proof:
             proof['record_runtime_verification']=runtime_proof
         proofs.append(proof)
-    rendered=before+b'\n// Verified same-original-unit fragment storage exports.\n'+('\n'.join(additions)+'\n').encode()
-    temp=module.with_suffix('.candidate.mjs');temp.write_bytes(rendered)
-    try:subprocess.run(['node','--check',str(temp)],check=True,capture_output=True)
-    finally:temp.unlink(missing_ok=True)
+    replacements={module:before};facade_reexports=[]
+    for implementation,exports in additions.items():
+        rendered=originals[implementation]+b'\n// Verified same-original-unit fragment storage exports.\n'
+        rendered+=('\n'.join(wrapper for _,wrapper in exports)+'\n').encode()
+        replacements[implementation]=rendered
+        if implementation in fragments:
+            fragment=fragments[implementation]
+            bindings=[binding for binding,_ in exports]
+            fragment['sha256']=hashlib.sha256(rendered).hexdigest()
+            declared=fragment.get('exports',[])
+            forwarded=fragment.get('reexports',declared)
+            fragment['exports']=[*declared,*bindings]
+            fragment['reexports']=[*forwarded,*bindings]
+            reexports='export { '+', '.join(bindings)+' } from "./'+implementation.name+'";'
+            facade_reexports.append(reexports)
+    if facade_reexports:
+        replacements[module]+=('\n'+'\n'.join(facade_reexports)+'\n').encode()
+    for path,data in replacements.items():
+        temp=path.with_suffix('.candidate.mjs');temp.write_bytes(data)
+        try:subprocess.run(['node','--check',str(temp)],check=True,capture_output=True)
+        finally:temp.unlink(missing_ok=True)
     backup=target.parent/'private-storage-backup'/hashlib.sha256(before).hexdigest()[:16]
     backup.mkdir(parents=True,exist_ok=True)
-    (backup/module.name).write_bytes(before);(backup/mf.name).write_bytes(before_mf)
-    if module.read_bytes()!=before or mf.read_bytes()!=before_mf:raise RuntimeError('Original owner changed during upgrade')
+    for path,data in originals.items():(backup/path.name).write_bytes(data)
+    (backup/mf.name).write_bytes(before_mf)
+    if mf.read_bytes()!=before_mf or any(path.read_bytes()!=data for path,data in originals.items()):
+        raise RuntimeError('Original owner changed during upgrade')
     report={'format':'verified-private-storage-export/1','source':source,'proofs':proofs,
         'original_bytes_retained':len(before),'original_definitions_recovered':0,'global_initializers_changed':False,
         'fresh_manifest_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-        'before_module_sha256':hashlib.sha256(before).hexdigest(),'after_module_sha256':hashlib.sha256(rendered).hexdigest(),
+        'before_module_sha256':hashlib.sha256(before).hexdigest(),
+        'after_module_sha256':hashlib.sha256(replacements[module]).hexdigest(),
         'gameplay_verified':False}
     owner.setdefault('private_storage_upgrades',[]).append(report)
     try:
-        module.write_bytes(rendered);mf.write_text(json.dumps(owner,indent=2)+'\n')
+        for path,data in replacements.items():path.write_bytes(data)
+        if not {binding for exports in additions.values() for binding,_ in exports}<=active_exports(module):
+            raise RuntimeError('Original address exports are missing from the active facade')
+        mf.write_text(json.dumps(owner,indent=2)+'\n')
     except Exception:
-        module.write_bytes(before);mf.write_bytes(before_mf);raise
+        for path,data in originals.items():path.write_bytes(data)
+        mf.write_bytes(before_mf);raise
     report_path=Path(report_path);report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(report,indent=2)+'\n')
     return report

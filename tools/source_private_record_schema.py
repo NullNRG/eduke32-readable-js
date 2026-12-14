@@ -4,6 +4,7 @@ This is not an ABI layout extractor. The canonical compiler supplies every
 offset, extent and field type from Clang; this gate only restricts the runtime
 operations which may share an existing owner's private address factory.
 """
+import math
 import re
 
 NATIVE_WIDTHS={'Int8Array':1,'Uint8Array':1,'Int16Array':2,'Uint16Array':2,
@@ -17,7 +18,8 @@ def private_record_schema_compatible(schema):
     alternative. Such type-punning needs a separate verified pointer ABI.
     A compiler-generated template prototype can decorate an otherwise
     eligible view. The owner keeps that prototype and the linker compares the
-    entire schema. Arrays, bitfields and nontrivial projections stay out.
+    entire schema. Fixed pointer arrays cover their full span for alias
+    checks. Other arrays, bitfields and nontrivial projections stay out.
     """
     leaves=[];seen=set();count=0
     def integer(value):return type(value) is int
@@ -63,6 +65,14 @@ def private_record_schema_compatible(schema):
                 elif field.get('pointer') is True:
                     if set(field)!={'offset','size','pointer'} or not integer(field['size']) or field['size']!=8:return False
                     width=8
+                    leaves.append((base+offset,base+offset+width,True))
+                elif field.get('pointerArray') is True:
+                    dims=field.get('dims')
+                    if (set(field)!={'offset','size','pointerArray','dims'} or not isinstance(dims,list)
+                            or not 1<=len(dims)<=16 or any(not integer(extent) or not 1<=extent<=size//8 for extent in dims)):
+                        return False
+                    width=math.prod(dims)*8
+                    if not integer(field['size']) or field['size']!=width:return False
                     leaves.append((base+offset,base+offset+width,True))
                 else:return False
                 if not integer(width) or width<1 or offset+width>size:return False
