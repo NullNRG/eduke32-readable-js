@@ -10,3 +10,6 @@ export { Menu_Open } from "./_source_legacy_menus_cpp_5f79b77d236b.mjs";
 export { G_GetLogoFlags__header_90cc3c201591 } from "./_source_legacy_menus_cpp_4fe3162c00cf.mjs";
 
 export { __cxx_private_cell_eab4a708267f3b0b46928948, __cxx_private_cell_5a6e979c19117656524b758c, __cxx_private_cell_919f246016162f48425bc9af, __cxx_private_cell_12ee6ca77bf6ef7441ffc484 } from "./_source_legacy_menus_cpp_8cea802c5990.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { MEL_CHEATS, ME_CheatCodes, ME_ENTERCHEAT, MenuEntry_t } from "./_source_legacy_menus_cpp_1d562a71c924.mjs";

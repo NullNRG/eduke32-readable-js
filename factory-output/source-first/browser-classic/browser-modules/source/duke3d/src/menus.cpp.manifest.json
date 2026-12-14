@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\menus.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1245,
-  "emitted": 1245,
+  "found": 1249,
+  "emitted": 1249,
   "blocked": 0,
   "definitions": [
     {
@@ -41650,6 +41650,355 @@
         "Gv_GetVarByLabel"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "MEL_CHEATS",
+      "source_name": "MEL_CHEATS",
+      "kind": "VarDecl",
+      "line": 808,
+      "original_type": "MenuEntry_t *[22]",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/menus.cpp",
+      "source_references": [
+        "ME_ENTERCHEAT"
+      ],
+      "external_reference_imports": [],
+      "object_storage": {
+        "name": "MEL_CHEATS",
+        "abi": "source-pointer-array/1",
+        "stride": 8,
+        "extent": 22,
+        "element_declaration": "MenuEntry_t *[]",
+        "original_type": "MenuEntry_t *[22]"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "ME_CheatCodes",
+      "source_name": "ME_CheatCodes",
+      "kind": "VarDecl",
+      "line": 746,
+      "original_type": "MenuEntry_t[21]",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/menus.cpp",
+      "source_references": [
+        "CheatDescriptions",
+        "MEF_Cheats",
+        "MEO_CHEAT_SKILL",
+        "MEO_CHEAT_WARP",
+        "MEO_NULL",
+        "MF_Bluefont",
+        "MenuEntry_t"
+      ],
+      "external_reference_imports": [],
+      "object_storage": {
+        "name": "ME_CheatCodes",
+        "abi": "source-byte-record-array/1",
+        "stride": 48,
+        "dimensions": [
+          21
+        ],
+        "schema_sha256": "884e021e28514b30f3f8d555e2c52339ac18ca27207408cebf5e8e9d321d570b",
+        "original_type": "MenuEntry_t[21]",
+        "native_element_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "a19861cd9504aa1abf3650223d6744bb99c5c1650a559f55cca7803347c191b9"
+        },
+        "native_nested_layout": {
+          "abi": "source-native-record-array-layout/2",
+          "sha256": "a19861cd9504aa1abf3650223d6744bb99c5c1650a559f55cca7803347c191b9"
+        },
+        "record_array_method_view_storage": "source-native-record-array-method-view/1"
+      },
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_8a8cde3a1ebf0109bfa49334",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuEntryFormat_t",
+          "byte_record": {
+            "size": 12,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "marginBottom": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "indent": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "width": {
+                "offset": 8,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEF_Cheats",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_919f246016162f48425bc9af",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEO_CHEAT_SKILL",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_5a6e979c19117656524b758c",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEO_CHEAT_WARP",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_eab4a708267f3b0b46928948",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEO_NULL",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MF_Bluefont",
+          "binding": "__cxx_global_cell_5efadf8c3ac8c3f646e8a150",
+          "abi": "source-global-cell/2",
+          "original_type": "struct MenuFont_t",
+          "byte_record_schema_sha256": "9bbabeacbcf446346c50aee63de6ff79ec4f0e4cf6023f0ebec41c3d7236cfb7",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "b4e24658e3fb9db4b767d1b1ea146c1cd86404e28dae0c8b682cdb36191e5a4d"
+          }
+        },
+        {
+          "name": "CheatDescriptions",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            27,
+            64
+          ],
+          "original_type": "char[27][64]",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "CheatDescriptions",
+        "MEF_Cheats",
+        "MEO_CHEAT_SKILL",
+        "MEO_CHEAT_WARP",
+        "MEO_NULL",
+        "MF_Bluefont"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "ME_ENTERCHEAT",
+      "source_name": "ME_ENTERCHEAT",
+      "kind": "VarDecl",
+      "line": 739,
+      "original_type": "struct MenuEntry_t",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/menus.cpp",
+      "source_references": [
+        "MEF_BigCheats",
+        "MEO_ENTERCHEAT",
+        "MF_Redfont",
+        "MenuEntry_t"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_ff295e1374fc3f0888c647da",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuEntryFormat_t",
+          "byte_record": {
+            "size": 12,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "marginBottom": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "indent": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "width": {
+                "offset": 8,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEF_BigCheats",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_12ee6ca77bf6ef7441ffc484",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "name": "MEO_ENTERCHEAT",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MF_Redfont",
+          "binding": "__cxx_global_cell_4b62716bda68649a2b393452",
+          "abi": "source-global-cell/2",
+          "original_type": "struct MenuFont_t",
+          "byte_record_schema_sha256": "9bbabeacbcf446346c50aee63de6ff79ec4f0e4cf6023f0ebec41c3d7236cfb7",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "b4e24658e3fb9db4b767d1b1ea146c1cd86404e28dae0c8b682cdb36191e5a4d"
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "MEF_BigCheats",
+        "MEO_ENTERCHEAT",
+        "MF_Redfont"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "MenuEntry_t",
+      "source_name": "MenuEntry_t",
+      "kind": "CXXRecordDecl",
+      "line": 344,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/duke3d/src/menus.h",
+        "source_offset": 8384,
+        "enclosing_record": "MenuEntry_t",
+        "type": "MenuEntry_t",
+        "semantic_sha256": "3b6d43f01426af87b894dbbceb1a0df1dafeb33b44c6d8c37468328817ffa94b",
+        "prototype_factory_abi": "source-header-record-factory/1"
+      },
+      "header_record_factory": true,
+      "physical_source": "source/duke3d/src/menus.h",
+      "source_references": [
+        "MenuEntry_t",
+        "MenuFont_t",
+        "mulscale16__header_e9b60e1c2642"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [
+        {
+          "name": "MenuFont_t",
+          "header_record_proof": {
+            "source_header": "source/duke3d/src/menus.h",
+            "source_offset": 4161,
+            "enclosing_record": "MenuFont_t",
+            "type": "MenuFont_t",
+            "semantic_sha256": "7ef9125fbc7929d2236a7545669524b187b8112036a587eb92de141aa439f306",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        }
+      ],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "MenuFont_t"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -51483,6 +51832,263 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "94d0a3bae0cc875e9e50415a3bbfd3688a9f41cae038c91e17a513963034d35c"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_menus_cpp_1d562a71c924.mjs",
+      "sha256": "1d562a71c924e9a2c09fe55fd0086402108f727b162d5a0a95a0ea1e9a361fc6",
+      "original_source": "source/duke3d/src/menus.cpp",
+      "exports": [
+        "MEL_CHEATS",
+        "ME_CheatCodes",
+        "ME_ENTERCHEAT",
+        "MenuEntry_t"
+      ],
+      "reexports": [
+        "MEL_CHEATS",
+        "ME_CheatCodes",
+        "ME_ENTERCHEAT",
+        "MenuEntry_t"
+      ],
+      "imports": [
+        {
+          "name": "CheatDescriptions",
+          "from": "source/duke3d/src/cheats.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            27,
+            64
+          ],
+          "original_type": "char[27][64]",
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEF_BigCheats",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_ff295e1374fc3f0888c647da",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuEntryFormat_t",
+          "byte_record": {
+            "size": 12,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "marginBottom": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "indent": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "width": {
+                "offset": 8,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEF_Cheats",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_8a8cde3a1ebf0109bfa49334",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuEntryFormat_t",
+          "byte_record": {
+            "size": 12,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "marginBottom": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "indent": {
+                "offset": 4,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "width": {
+                "offset": 8,
+                "native": "Int32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEO_CHEAT_SKILL",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_919f246016162f48425bc9af",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEO_CHEAT_WARP",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_5a6e979c19117656524b758c",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEO_ENTERCHEAT",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_12ee6ca77bf6ef7441ffc484",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MEO_NULL",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_eab4a708267f3b0b46928948",
+          "owner_source": "source/duke3d/src/menus.cpp",
+          "original_type": "struct MenuLink_t",
+          "byte_record": {
+            "size": 8,
+            "align": 4,
+            "union": false,
+            "fields": {
+              "linkID": {
+                "offset": 0,
+                "native": "Int32Array",
+                "size": 4
+              },
+              "animation": {
+                "offset": 4,
+                "native": "Uint32Array",
+                "size": 4
+              }
+            },
+            "arrayAlign": 1,
+            "overlaps": false
+          },
+          "consumer_source": "source/duke3d/src/menus.cpp"
+        },
+        {
+          "name": "MF_Bluefont",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_5efadf8c3ac8c3f646e8a150",
+          "abi": "source-global-cell/2",
+          "original_type": "struct MenuFont_t",
+          "byte_record_schema_sha256": "9bbabeacbcf446346c50aee63de6ff79ec4f0e4cf6023f0ebec41c3d7236cfb7",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "b4e24658e3fb9db4b767d1b1ea146c1cd86404e28dae0c8b682cdb36191e5a4d"
+          }
+        },
+        {
+          "name": "MF_Redfont",
+          "from": "source/duke3d/src/menus.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4b62716bda68649a2b393452",
+          "abi": "source-global-cell/2",
+          "original_type": "struct MenuFont_t",
+          "byte_record_schema_sha256": "9bbabeacbcf446346c50aee63de6ff79ec4f0e4cf6023f0ebec41c3d7236cfb7",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "b4e24658e3fb9db4b767d1b1ea146c1cd86404e28dae0c8b682cdb36191e5a4d"
+          }
+        },
+        {
+          "name": "MenuFont_t",
+          "from": "source/duke3d/src/text.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/duke3d/src/menus.h",
+            "source_offset": 4161,
+            "enclosing_record": "MenuFont_t",
+            "type": "MenuFont_t",
+            "semantic_sha256": "7ef9125fbc7929d2236a7545669524b187b8112036a587eb92de141aa439f306",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "40c2545c2d872d5782866490c76e358d31249f115d3594537c75029df8be7549"
     }
   ],
   "storage_upgrades": [
