@@ -1,0 +1,55 @@
+{
+  "source": "source/duke3d/src/savegame.cpp",
+  "requested": [
+    "ReadSaveGameHeaders"
+  ],
+  "requested_resolved": {
+    "ReadSaveGameHeaders": false
+  },
+  "requested_lowered": {
+    "ReadSaveGameHeaders": true
+  },
+  "requested_compiled": {
+    "ReadSaveGameHeaders": false
+  },
+  "requested_still_unlinked": [
+    "ReadSaveGameHeaders"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_savegame.cpp/reachable-1090d72bf99cf60f/source/duke3d/src/savegame.cpp.manifest.json",
+  "blocked": [
+    {
+      "name": "ReadSaveGameHeaders_Internal",
+      "reason": "trivial assignment requires matching Clang-proven pointer-free storage: ('menusave_t', 'operator=', 'menusave_t &(const menusave_t &) noexcept')",
+      "dependencies": []
+    },
+    {
+      "name": "ReadSaveGameHeaders",
+      "reason": "unlinked identifiers: ReadSaveGameHeaders_Internal",
+      "dependencies": [
+        "ReadSaveGameHeaders_Internal"
+      ]
+    },
+    {
+      "name": "<anonymous>",
+      "reason": "ambiguous/overloaded source definitions require type-qualified JS identifiers",
+      "dependencies": []
+    },
+    {
+      "name": "dataspec_",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    },
+    {
+      "name": "dataspec_gv_",
+      "reason": "class pointer/reference field requires ownership/alias lowering",
+      "dependencies": []
+    }
+  ],
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "6e32081bb5e8a5474e60d35fb1ec6bb80e2201e759a1aebff3aa7017efde77b6",
+  "provider_index_sha256": "8aa1a97dac7aefd5d90a8ff6b7d272e048d99d6bec68b2fde64edc677be02561",
+  "query_limit": 8,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
+}

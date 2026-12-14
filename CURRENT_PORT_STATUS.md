@@ -26,6 +26,8 @@ The three private addresses from that retry are now available, along with the sh
 
 The subsequent strict link installed seven original definitions. Chromium verified the four template pointers and the initial bytes and native strides of all 80 episode, keyboard and chat-macro entries. The same link still reports 27 unresolved references for `Menu_Init`. [Current menu link](reports/dec13-menu-init-current-link.json) [Chromium table verification](reports/dec13-original-menu-initialization-tables.json)
 
+The fresh `ReadSaveGameHeaders` probe lowers the public function and stops inside `ReadSaveGameHeaders_Internal` at Clang's selected `menusave_t::operator=`. The compiler must verify assignment into existing native record storage containing the original save brief and overlapping status bits. [Save-header link probe](reports/dec13-save-headers-link.json)
+
 ## December 4 startup logging and sound cache
 
 The latest `app_main` probe reports 27 direct unresolved references, down from 29. Chromium ran the original `engineSetLogFile`, replaced the existing engine callback, applied its original verbosity cutoff, and verified both the VFS log and original console text. The original `cacheAllSounds` read `PISTOL.VOC` and `KICKHIT.VOC` byte-for-byte from the supplied GRP and retained the original cached pointers on a second pass. [Startup probe](reports/dec04-app-main-after-log-and-sound.json) [Logging evidence](reports/dec04-original-engine-log-file.json) [Sound cache evidence](reports/dec04-original-sound-cache.json) [Remaining sound startup dependencies](reports/dec04-sound-startup-frontier.json)
