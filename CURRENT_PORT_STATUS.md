@@ -1,8 +1,12 @@
-# Current EDuke32 JavaScript port status — December 13, 2026
+# Current EDuke32 JavaScript port status — December 15, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
 The December 13 entry probe lowers `app_main` and reports 26 direct unresolved references. The original `ReadSaveGameHeaders` dependency has an executing browser provider. The 18-query probe still has unqueried transitive references. [Current application link probe](reports/dec13-app-main-link.json)
+
+## Audio completion queue
+
+The original `S_Callback` now runs in Chromium. All 300 native C++ comparisons matched the queue contents, including wraparound, music callback rejection, and 64-bit argument narrowing. Both original atomic indexes retain one address each. Audio startup and playback still require their original mixer and driver providers. [Original audio callback parity](reports/dec15-original-sound-queue.json)
 
 ## Menu input and level pointer storage
 

@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sounds.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 847,
-  "emitted": 847,
+  "found": 850,
+  "emitted": 850,
   "blocked": 0,
   "definitions": [
     {
@@ -26391,6 +26391,146 @@
         "handleevents"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "S_Callback",
+      "source_name": "S_Callback",
+      "kind": "FunctionDecl",
+      "line": 1170,
+      "original_type": "void (intptr_t)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [
+        "freeSlotQueue",
+        "freeSlotReadIndex",
+        "freeSlotWriteIndex"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b444be3849d00ab4eeb864c2",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "uint32_t[128]",
+          "scalar_array": {
+            "array": "Uint32Array",
+            "dims": [
+              128
+            ]
+          },
+          "name": "freeSlotQueue",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "freeSlotQueue"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "freeSlotReadIndex",
+      "source_name": "freeSlotReadIndex",
+      "kind": "VarDecl",
+      "line": 48,
+      "original_type": "std::atomic<unsigned int>",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [],
+      "standard_library_adapters": [
+        {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_95bb6379dea608a71f06615b",
+        "owner_source": "source/duke3d/src/sounds.cpp",
+        "original_type": "std::atomic<unsigned int>",
+        "atomic_scalar": {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "freeSlotWriteIndex",
+      "source_name": "freeSlotWriteIndex",
+      "kind": "VarDecl",
+      "line": 48,
+      "original_type": "std::atomic<unsigned int>",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [],
+      "standard_library_adapters": [
+        {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_3eb76904e51c36c67af184f3",
+        "owner_source": "source/duke3d/src/sounds.cpp",
+        "original_type": "std::atomic<unsigned int>",
+        "atomic_scalar": {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -26692,6 +26832,40 @@
         "dims": [
           64
         ]
+      }
+    },
+    {
+      "name": "freeSlotReadIndex",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_95bb6379dea608a71f06615b",
+      "owner_source": "source/duke3d/src/sounds.cpp",
+      "original_type": "std::atomic<unsigned int>",
+      "atomic_scalar": {
+        "abi": "source-std-atomic-i32/1",
+        "source_header": "atomic",
+        "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+        "original_type": "std::atomic<unsigned int>",
+        "native_scalar": "unsigned int",
+        "size": 4,
+        "align": 4,
+        "scalar_offset": 0
+      }
+    },
+    {
+      "name": "freeSlotWriteIndex",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_3eb76904e51c36c67af184f3",
+      "owner_source": "source/duke3d/src/sounds.cpp",
+      "original_type": "std::atomic<unsigned int>",
+      "atomic_scalar": {
+        "abi": "source-std-atomic-i32/1",
+        "source_header": "atomic",
+        "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+        "original_type": "std::atomic<unsigned int>",
+        "native_scalar": "unsigned int",
+        "size": 4,
+        "align": 4,
+        "scalar_offset": 0
       }
     }
   ],
@@ -29296,6 +29470,43 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "d3ab44032032fa42a043bb1769e3b0354381a845a46d4357b069c325b3d637f9"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sounds_cpp_e7ca29ab4908.mjs",
+      "sha256": "e7ca29ab4908f6e4aeaedefe95e73b59a20d65d9257f5993216cab7dccb1e103",
+      "original_source": "source/duke3d/src/sounds.cpp",
+      "exports": [
+        "S_Callback",
+        "freeSlotReadIndex",
+        "freeSlotWriteIndex"
+      ],
+      "reexports": [
+        "S_Callback",
+        "freeSlotReadIndex",
+        "freeSlotWriteIndex",
+        "__cxx_private_cell_95bb6379dea608a71f06615b",
+        "__cxx_private_cell_3eb76904e51c36c67af184f3"
+      ],
+      "imports": [
+        {
+          "name": "freeSlotQueue",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b444be3849d00ab4eeb864c2",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "uint32_t[128]",
+          "scalar_array": {
+            "array": "Uint32Array",
+            "dims": [
+              128
+            ]
+          },
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "4e96c2bc1105ab69eb940d28acef18f2f50537443e8be055b3221fb667556a61"
     }
   ]
 }
