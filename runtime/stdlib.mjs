@@ -1,5 +1,5 @@
 import { ABIHeap } from './abi.mjs';
-import { sourceHeapAddress, sourceCString, sourceSizedBytes, sourceInputBytes } from './source_bytes.mjs';
+import { sourceByteView, sourceHeapAddress, sourceCString, sourceSizedBytes, sourceInputBytes } from './source_bytes.mjs';
 import { VirtualFS } from './filesystem.mjs';
 import { createCPrintf } from './c_printf.mjs';
 import { createCIntegerParse } from './c_integer_parse.mjs';
@@ -114,6 +114,17 @@ export function createStdlib({ heap = new ABIHeap(), fs = new VirtualFS(), stdou
     memset: (dst, value, n) => heap.memset(dst, value, n),
     memcmp: (a, b, n) => heap.memcmp(a, b, n),
     strlen: ptr => heap.strlen(ptr),
+    strdup: source => {
+      const bytes = sourceByteView(source);
+      const address = bytes ? null : sourceHeapAddress(source,heap);
+      const end = bytes ? bytes.indexOf(0) : heap.strlen(address);
+      if (end<0) throw new RangeError('Source strdup string lacks a terminating NUL');
+      const ptr = allocate(end+1);
+      if (!ptr) return 0;
+      if (bytes) heap.u8.set(bytes.subarray(0,end+1),ptr);
+      else heap.memmove(ptr,address,end+1);
+      return ptr;
+    },
     strcmp: (a, b) => {
       const as = heap.readCString(a), bs = heap.readCString(b);
       return as < bs ? -1 : as > bs ? 1 : 0;

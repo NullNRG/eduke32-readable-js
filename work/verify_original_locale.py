@@ -95,12 +95,12 @@ BROWSER = r'''async base => {
     const address = value => sourceHeapAddress(value, runtime.heap);
     const lines = [];
     function status(phase) {
-      const count = new Int32Array([-1]);
+      const count = {__cReference: true, value: -1};
       const keys = address(lang.localeGetKeys(count));
       const current = lang.localeGetCurrent();
       let identity = !current;
       const names = [];
-      for (let i = 0; i < count[0]; ++i) {
+      for (let i = 0; i < count.value; ++i) {
         const key = runtime.heap.read(keys + 8 * i, 'u64');
         identity ||= current && Number(key) === address(current);
         names.push(string(key));
@@ -109,7 +109,7 @@ BROWSER = r'''async base => {
       const missing = encode('missing');
       const result = lang.localeLookup(missing);
       const sameMissing = missing === result || result?.buffer === missing.buffer;
-      lines.push([phase, current ? string(current) : '-', count[0], +identity,
+      lines.push([phase, current ? string(current) : '-', count.value, +identity,
                   +sameMissing, string(lang.localeLookup(encode('Start'))),
                   string(lang.localeLookup(encode('start'))), ...names].join('|'));
       if (keys) runtime.heap.free(keys);

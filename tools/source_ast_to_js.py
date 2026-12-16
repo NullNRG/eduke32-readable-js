@@ -3896,8 +3896,10 @@ class Emit:
         name=symbol or js_ident(n.get('name',''))
         library_type=std_unordered.lookup(getattr(self,'std_unordered_types',{}),qual(n),self.type_aliases,normalized_record_name)
         if library_type and library_type['kind']=='map' and not has_outer_indirection(qual(n),'*&') and '[' not in qual(n):
+            self.current_function=name
             value=global_initializer(n,self.enum_values,self.record_layouts,self.global_storage_records,self.type_aliases,self.enum_types,self)
-            return f'export {"const" if immutable_global(n) else "let"} {name} = cStdUnordered.global({value});'
+            code=f'export {"const" if immutable_global(n) else "let"} {name} = cStdUnordered.global({value});'
+            return '\n'.join([*self.static_defs,code])
         base=re.sub(r'\[\s*\d+\s*\]','',qual(n)).strip()
         schema=aggregate_type_schema(base,self.global_storage_records,self.type_aliases,self.record_layouts,allow_pointer_storage=True,enum_types=self.enum_types)
         if schema_prototypes(schema)-getattr(self,'allowed_static_prototypes',set()):
@@ -4054,7 +4056,8 @@ class Emit:
             raise Unsupported('virtual C++ method or interface')
         if any('*' in qual(v) or '&' in qual(v) for v in fields):
             traits=n.get('definitionData',{})
-            if not lifetime and (n.get('name') not in getattr(self,'header_record_factories',set()) or
+            approved_opaque_string_record=n.get('name') in getattr(self,'std_unordered_string_records',{})
+            if not lifetime and not approved_opaque_string_record and (n.get('name') not in getattr(self,'header_record_factories',set()) or
                     not traits.get('isStandardLayout') or
                     not (traits.get('isAggregate') and traits.get('defaultCtor',{}).get('trivial')
                          or safe_zero_default_member_record(n)) or
@@ -4173,6 +4176,9 @@ class Emit:
             if safe_scalar_default_member_record(n):
                 field_inits=['    this.'+f['name']+' = '+js_cast(self.expr(kids(f)[0]),qual(f))+';' for f in fields]
                 body.append('  constructor() {\n'+'\n'.join(field_inits)+'\n  }')
+            elif n.get('name') in getattr(self,'std_unordered_string_records',{}):
+                field=self.std_unordered_string_records[n['name']]['field']
+                body.append('  constructor() { this.'+field+' = null; }')
             elif safe_zero_default_member_record(n):
                 def zero(f):
                     t=qual(f)
@@ -5418,8 +5424,10 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
     cpp_names={proof['identity']['source_name'] for proof in (external_cpp_functions or {}).values()}
     if cpp_names:rebind_cpp_functions(ast,index_cpp_functions(ast,cpp_names,external_cpp_functions),cpp_names)
     normalize_specializations(ast)
-    std_unordered_types,std_unordered_methods=std_unordered.recover(ast) if standard_heap_runtime and std_unordered_allowed else ({},{})
-    if std_unordered_types:std_unordered.rebind(ast,std_unordered.index(ast))
+    from source_std_unordered_string_records import recover_string_record_keys
+    std_records=recover_string_record_keys(ast) if standard_heap_runtime and std_unordered_allowed else {}
+    std_unordered_types,std_unordered_methods=std_unordered.recover(ast,std_records) if standard_heap_runtime and std_unordered_allowed else ({},{})
+    if std_unordered_types:std_unordered.rebind(ast,std_unordered.index(ast,std_records))
     instance_member_definitions,instance_method_bindings=recover_out_of_line_instance_members(ast,source_root,source_rel,header_proof)
     lifetime_classes,lifetime_aliases=recover_lifetime_classes(ast)
     static_member_definitions,external_static_members=recover_out_of_line_static_members(ast,source_root,source_rel,header_proof)
@@ -6418,6 +6426,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em=Emit();em.lifetime_classes=lifetime_classes;em.header_record_factories=header_record_factories;em.header_trivial_assignments=header_trivial_assignments;em.allowed_static_prototypes=set(previous_class_prototypes)|header_record_factories;em.trivial_assignment_methods=trivial_assignments;em.implicit_byte_assignable=implicit_byte_assignable;em.enum_values=enum_values;em.record_layouts=record_layouts
         em.all_declarations=all_declarations
         em.std_unordered_types=std_unordered_types;em.std_unordered_methods=std_unordered_methods
+        em.std_unordered_string_records=std_records
         em.std_atomic_proofs=std_atomic_proofs or {}
         em.std_normalize=normalized_record_name;em.std_unsupported=Unsupported
         em.constant_query_functions=constant_query_functions
@@ -8189,7 +8198,7 @@ const cStackAlloc = amount => {
 ''') if 'cStackAlloc(' in body else ''
     heap_helpers=(HERE/'tools/source_cpp_heap_runtime.mjs').read_text(encoding='utf-8')+'\n' if 'cxxHeap.' in body else ''
     atomic_helpers=(HERE/'tools/source_atomic_runtime.mjs').read_text(encoding='utf-8')+'\n' if 'cAtomic(' in body else ''
-    pointer_helpers=embedded_runtime(HERE/'tools/source_pointer_runtime.mjs')+'\n' if atomic_helpers or any(x in body for x in ('cArrayDecay(', 'cTypedPointer(', 'cPointerOffset(', 'cDeref(', 'cPointerCompare(', 'cPointerDiff(', 'cStaticPointer(', 'cPointerElementRef(', 'cUMullOverflow(', 'cRecordPointer(', 'cScalarStorage(', 'cScalarLValueIO(', 'cAlignedStorage(')) else ''
+    pointer_helpers=embedded_runtime(HERE/'tools/source_pointer_runtime.mjs')+'\n' if atomic_helpers or any(x in body for x in ('cPointer,', 'cPointer)', 'cArrayDecay(', 'cTypedPointer(', 'cPointerOffset(', 'cDeref(', 'cPointerCompare(', 'cPointerDiff(', 'cStaticPointer(', 'cPointerElementRef(', 'cUMullOverflow(', 'cRecordPointer(', 'cScalarStorage(', 'cScalarLValueIO(', 'cAlignedStorage(')) else ''
     reference_helpers=('const cRecordObject = source => {\n'
                       +'  if (source?.__cDeferredPointer === true || source?.__cDeferredReference === true) return cRecordObject(source.resolve());\n'
                       +'  if (source?.__cReference === true) return source.value;\n'
