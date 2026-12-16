@@ -89,6 +89,7 @@ BROWSER = r'''async base => {
   const release = (await import(root + '/browser-abi/libc_provider.mjs')).bindBrowserC(runtime);
   try {
     (await import(root + '/source/build/src/baselayer.cpp.mjs')).engineSetupAllocator();
+    const { xfree } = await import(root + '/source/build/src/compat.cpp.mjs');
     const lang = await import(root + '/source/build/src/screentext.cpp.mjs');
     const encode = value => Uint8Array.from([...new TextEncoder().encode(value), 0]);
     const string = value => sourceCString(value, runtime.heap);
@@ -96,7 +97,8 @@ BROWSER = r'''async base => {
     const lines = [];
     function status(phase) {
       const count = {__cReference: true, value: -1};
-      const keys = address(lang.localeGetKeys(count));
+      const keyList = lang.localeGetKeys(count);
+      const keys = address(keyList);
       const current = lang.localeGetCurrent();
       let identity = !current;
       const names = [];
@@ -112,7 +114,7 @@ BROWSER = r'''async base => {
       lines.push([phase, current ? string(current) : '-', count.value, +identity,
                   +sameMissing, string(lang.localeLookup(encode('Start'))),
                   string(lang.localeLookup(encode('start'))), ...names].join('|'));
-      if (keys) runtime.heap.free(keys);
+      if (keyList) xfree(keyList);
     }
     status('initial');
     lang.localeSetCurrent(encode('EN'));

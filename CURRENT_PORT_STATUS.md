@@ -1,8 +1,12 @@
-# Current EDuke32 JavaScript port status — December 15, 2026
+# Current EDuke32 JavaScript port status — December 16, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
 The December 13 entry probe lowers `app_main` and reports 26 direct unresolved references. The original `ReadSaveGameHeaders` dependency has an executing browser provider. The 18-query probe still has unqueried transitive references. [Current application link probe](reports/dec13-app-main-link.json)
+
+## Locale selection
+
+The seven original locale functions now run through the production browser modules. Five native C++ state comparisons matched in Node and Chromium, including UTF-8 lookup, key pointer identity through map growth, and mapping replacement. The browser C ABI returns `strdup` allocations as bounded pointers into the original heap. The configuration startup and shutdown callers still need to link. [Original locale parity test](work/verify_original_locale.py)
 
 ## Audio completion queue
 

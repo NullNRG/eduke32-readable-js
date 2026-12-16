@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\build\\src\\screentext.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 49,
-  "emitted": 49,
+  "found": 58,
+  "emitted": 58,
   "blocked": 0,
   "definitions": [
     {
@@ -1682,6 +1682,1530 @@
       "status": "source-first",
       "external_imports": [],
       "unresolved_references": []
+    },
+    {
+      "name": "LocaleCharWrapper_t",
+      "source_name": "LocaleCharWrapper_t",
+      "kind": "CXXRecordDecl",
+      "line": 481,
+      "original_type": "",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t",
+        "free",
+        "strdup"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "free",
+        "strdup"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeDefineMapping",
+      "source_name": "localeDefineMapping",
+      "kind": "FunctionDecl",
+      "line": 546,
+      "original_type": "void (LocalePtr_t, const char *, const char *)",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "find",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE4findERS5_",
+          "original_type": "iterator (const key_type &)",
+          "parameters": [
+            "const key_type &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator!=",
+          "mangled_name": "_ZNSt8__detailneERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tS2_ELb0EEES7_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tS2_ELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "operator[]",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEEixEOS0_",
+          "original_type": "mapped_type &(key_type &&)",
+          "parameters": [
+            "key_type &&"
+          ]
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 2,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeGetCurrent",
+      "source_name": "localeGetCurrent",
+      "kind": "FunctionDecl",
+      "line": 590,
+      "original_type": "const char *()",
+      "linkage": "external",
+      "source_references": [
+        "currentLocale",
+        "localeList"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "begin",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE5beginEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator!=",
+          "mangled_name": "_ZNSt8__detailneERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0EEESE_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator++",
+          "mangled_name": "_ZNSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEppEv",
+          "original_type": "_Node_iterator<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false, false> &() noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_2b42a90386f30fe469ca376f",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "locale_map_t *",
+          "name": "currentLocale",
+          "consumer_source": "source/build/src/screentext.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "currentLocale"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeGetKeys",
+      "source_name": "localeGetKeys",
+      "kind": "FunctionDecl",
+      "line": 603,
+      "original_type": "const char **(int32_t &)",
+      "linkage": "external",
+      "source_references": [
+        "currentLocale",
+        "localeList",
+        "xmalloc__header_55a2e7b7f06f"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "size",
+          "mangled_name": "_ZNKSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE4sizeEv",
+          "original_type": "size_type () const noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "begin",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE5beginEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator!=",
+          "mangled_name": "_ZNSt8__detailneERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0EEESE_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator++",
+          "mangled_name": "_ZNSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEppEv",
+          "original_type": "_Node_iterator<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false, false> &() noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "cpp_reference_contract": {
+        "abi": "source-cpp-lvalue-reference/1",
+        "parameters": [
+          {
+            "index": 0,
+            "type": "int",
+            "const": false
+          }
+        ],
+        "result": null
+      },
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_2b42a90386f30fe469ca376f",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "locale_map_t *",
+          "name": "currentLocale",
+          "consumer_source": "source/build/src/screentext.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "currentLocale"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeGetPtr",
+      "source_name": "localeGetPtr",
+      "kind": "FunctionDecl",
+      "line": 528,
+      "original_type": "LocalePtr_t (const char *)",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t",
+        "localeList"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "find",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE4findERS5_",
+          "original_type": "iterator (const key_type &)",
+          "parameters": [
+            "const key_type &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator==",
+          "mangled_name": "_ZNSt8__detaileqERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0EEESE_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "operator[]",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEEixEOS0_",
+          "original_type": "mapped_type &(key_type &&)",
+          "parameters": [
+            "key_type &&"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        }
+      ],
+      "storage_constructor_count": 2,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeList",
+      "source_name": "localeList",
+      "kind": "VarDecl",
+      "line": 525,
+      "original_type": "std::unordered_map<LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>, LocaleCharWrapper_hash>",
+      "linkage": "internal",
+      "source_references": [
+        "LocaleCharWrapper_hash",
+        "LocaleCharWrapper_t"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_a28bcb04e38bb6f3478c93f3",
+        "owner_source": "source/build/src/screentext.cpp",
+        "original_type": "std::unordered_map<LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>, LocaleCharWrapper_hash>"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeLookup",
+      "source_name": "localeLookup",
+      "kind": "FunctionDecl",
+      "line": 621,
+      "original_type": "const char *(const char *)",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t",
+        "currentLocale"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "find",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE4findERS5_",
+          "original_type": "iterator (const key_type &)",
+          "parameters": [
+            "const key_type &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator==",
+          "mangled_name": "_ZNSt8__detaileqERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tS2_ELb0EEES7_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tS2_ELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_2b42a90386f30fe469ca376f",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "locale_map_t *",
+          "name": "currentLocale",
+          "consumer_source": "source/build/src/screentext.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "currentLocale"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeMaybeDefineMapping",
+      "source_name": "localeMaybeDefineMapping",
+      "kind": "FunctionDecl",
+      "line": 565,
+      "original_type": "void (LocalePtr_t, const char *, const char *)",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "find",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE4findERS5_",
+          "original_type": "iterator (const key_type &)",
+          "parameters": [
+            "const key_type &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator!=",
+          "mangled_name": "_ZNSt8__detailneERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tS2_ELb0EEES7_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, LocaleCharWrapper_t>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "operator[]",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEEixEOS0_",
+          "original_type": "mapped_type &(key_type &&)",
+          "parameters": [
+            "key_type &&"
+          ]
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 1,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "localeSetCurrent",
+      "source_name": "localeSetCurrent",
+      "kind": "FunctionDecl",
+      "line": 578,
+      "original_type": "void (const char *)",
+      "linkage": "external",
+      "source_references": [
+        "LocaleCharWrapper_t",
+        "currentLocale",
+        "localeList"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h"
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "find",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE4findERS5_",
+          "original_type": "iterator (const key_type &)",
+          "parameters": [
+            "const key_type &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator==",
+          "mangled_name": "_ZNSt8__detaileqERKNS_19_Node_iterator_baseISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0EEESE_",
+          "original_type": "bool (const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &, const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &) noexcept",
+          "parameters": [
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &",
+            "const _Node_iterator_base<std::pair<const LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>>, false> &"
+          ]
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h",
+          "name": "end",
+          "mangled_name": "_ZNSt13unordered_mapI19LocaleCharWrapper_tS_IS0_S0_22LocaleCharWrapper_hashSt8equal_toIS0_ESaISt4pairIKS0_S0_EEES1_S3_SaIS4_IS5_S8_EEE3endEv",
+          "original_type": "iterator () noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "iterator",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "key": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str",
+                "hasher": "LocaleCharWrapper_hash"
+              },
+              "value": {
+                "kind": "c-string-record",
+                "name": "LocaleCharWrapper_t",
+                "field": "str"
+              }
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\hashtable_policy.h",
+          "name": "operator->",
+          "mangled_name": "_ZNKSt8__detail14_Node_iteratorISt4pairIK19LocaleCharWrapper_tSt13unordered_mapIS2_S2_22LocaleCharWrapper_hashSt8equal_toIS2_ESaIS1_IS3_S2_EEEELb0ELb0EEptEv",
+          "original_type": "pointer () const noexcept",
+          "parameters": []
+        },
+        {
+          "abi": "source-opaque-std-unordered-map/1",
+          "kind": "map",
+          "schema": {
+            "key": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str",
+              "hasher": "LocaleCharWrapper_hash"
+            },
+            "value": {
+              "kind": "c-string-record",
+              "name": "LocaleCharWrapper_t",
+              "field": "str"
+            }
+          },
+          "header": "C:\\Users\\andre\\Documents\\Codex\\2026-10-13\\master-execution-prompt-complete-eduke32-readable\\work\\toolchains\\linux-sysroot\\usr\\include\\c++\\12\\bits\\unordered_map.h"
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "emitted_constructor_providers": [
+        "LocaleCharWrapper_t"
+      ],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_2b42a90386f30fe469ca376f",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "locale_map_t *",
+          "name": "currentLocale",
+          "consumer_source": "source/build/src/screentext.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "currentLocale"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -1897,6 +3421,13 @@
       "binding": "__cxx_private_cell_f078be680907301181198fad",
       "owner_source": "source/build/src/screentext.cpp",
       "original_type": "std::unordered_map<unsigned short, std::unordered_map<unsigned int, unsigned short>>"
+    },
+    {
+      "name": "localeList",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_a28bcb04e38bb6f3478c93f3",
+      "owner_source": "source/build/src/screentext.cpp",
+      "original_type": "std::unordered_map<LocaleCharWrapper_t, std::unordered_map<LocaleCharWrapper_t, LocaleCharWrapper_t, LocaleCharWrapper_hash>, LocaleCharWrapper_hash>"
     }
   ],
   "module_fragments": [
@@ -2204,6 +3735,126 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "4af330ee5f3486aacc8aeca2cb5f5889c2aa09a081c25c371c66896f615baf18"
+    },
+    {
+      "module": "source/build/src/_source_legacy_screentext_cpp_e3937a5f1b00.mjs",
+      "sha256": "e3937a5f1b00e60db11f021dde78e13c89f9c9ba4daf918264672b2eddfa42c0",
+      "original_source": "source/build/src/screentext.cpp",
+      "exports": [
+        "LocaleCharWrapper_t",
+        "localeDefineMapping",
+        "localeGetCurrent",
+        "localeGetKeys",
+        "localeGetPtr",
+        "localeList",
+        "localeLookup",
+        "localeMaybeDefineMapping",
+        "localeSetCurrent"
+      ],
+      "reexports": [
+        "LocaleCharWrapper_t",
+        "localeDefineMapping",
+        "localeGetCurrent",
+        "localeGetKeys",
+        "localeGetPtr",
+        "localeList",
+        "localeLookup",
+        "localeMaybeDefineMapping",
+        "localeSetCurrent",
+        "__cxx_private_cell_a28bcb04e38bb6f3478c93f3"
+      ],
+      "imports": [
+        {
+          "name": "Alloc__cxx_static_e0036cfb06bcfe42",
+          "from": "source/build/src/smmalloc_generic.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "currentLocale",
+          "from": "source/build/src/screentext.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_2b42a90386f30fe469ca376f",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "locale_map_t *",
+          "consumer_source": "source/build/src/screentext.cpp"
+        },
+        {
+          "name": "free",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_sm_heap",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_11016d3c7177543e564ab46c",
+          "abi": "source-global-cell/2",
+          "original_type": "void *"
+        },
+        {
+          "name": "handle_memerr",
+          "from": "source/build/src/compat.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strcmp",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "strdup",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "tilefontList",
+          "from": "source/build/src/screentext.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_f078be680907301181198fad",
+          "owner_source": "source/build/src/screentext.cpp",
+          "original_type": "std::unordered_map<unsigned short, std::unordered_map<unsigned int, unsigned short>>",
+          "consumer_source": "source/build/src/screentext.cpp",
+          "opaque_library": {
+            "abi": "source-opaque-std-unordered-map/1",
+            "kind": "map",
+            "schema": {
+              "key": 16,
+              "value": {
+                "key": 32,
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "name": "tilesiz",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b",
+          "original_type": "vec2_16_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/screentext.cpp"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "a4085fdadedfd1b291ca31eb41600e8f71f3717f05e9dd18f3da2d739dc99fec"
     }
   ],
   "superseded_module_fragments": [

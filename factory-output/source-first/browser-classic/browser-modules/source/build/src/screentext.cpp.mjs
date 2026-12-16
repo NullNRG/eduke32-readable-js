@@ -6,3 +6,6 @@ export { AddCoordsFromRotation, FIX16_MAX__header_global_724d9edcd52a84ca, FIX16
 // Original Clang-generated fragment; imports existing owner storage.
 export { tilefontList, __cxx_private_cell_f078be680907301181198fad } from "./_source_legacy_screentext_cpp_b4f2f0779128.mjs";
 export { tilefontDefineMapping, tilefontFind, tilefontGetPtr, tilefontLookup, tilefontMaybeDefineMapping } from "./_source_legacy_screentext_cpp_633db16ce76e.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { LocaleCharWrapper_t, localeDefineMapping, localeGetCurrent, localeGetKeys, localeGetPtr, localeList, localeLookup, localeMaybeDefineMapping, localeSetCurrent, __cxx_private_cell_a28bcb04e38bb6f3478c93f3 } from "./_source_legacy_screentext_cpp_e3937a5f1b00.mjs";

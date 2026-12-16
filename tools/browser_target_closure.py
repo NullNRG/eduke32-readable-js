@@ -125,13 +125,13 @@ const withCStrings=(args,indexes,fn)=>{
     return fn(copied);
   } finally {for(const p of owned)active.heap.free(p);}
 };
-// Directory handles and dirent results are borrowed ORIGINAL host-heap
-// allocations. Source pointer fields must store their real LP64 addresses;
+// Host services return addresses in the original C heap. Source pointer
+// fields must store their real LP64 addresses;
 // raw host numbers cannot be treated as unrelated source address tokens.
 const sourceAllocatedPointer=ptr=>{
   if(!ptr)return null;
   const size=active.heap.allocations.get(ptr);
-  if(!Number.isSafeInteger(size)||size<1)throw new TypeError('Directory service returned no live allocation');
+  if(!Number.isSafeInteger(size)||size<1)throw new TypeError('C service returned no live allocation');
   return active.heap.borrow(ptr,size);
 };
 const call=(name,args)=>{
@@ -147,6 +147,7 @@ const call=(name,args)=>{
   if(name==='opendir')return withCStrings(args,[0],a=>sourceAllocatedPointer(fn(...a)));
   if(name==='readdir')return sourceAllocatedPointer(fn(sourceHeapAddress(args[0],active.heap)));
   if(name==='closedir')return fn(sourceHeapAddress(args[0],active.heap));
+  if(name==='strdup')return sourceAllocatedPointer(fn(...args));
   if ((name==='chdir'||name==='mkdir'||name==='stat'||name==='open'||name==='unlink') && args[0] instanceof Uint8Array)
     return withCStrings(args,[0],a=>fn(...a));
   if (name==='getcwd' && args[0] instanceof Uint8Array){
