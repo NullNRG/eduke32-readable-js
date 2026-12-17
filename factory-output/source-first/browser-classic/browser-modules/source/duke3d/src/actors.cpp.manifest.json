@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\actors.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 4,
-  "emitted": 4,
+  "found": 7,
+  "emitted": 7,
   "blocked": 0,
   "definitions": [
     {
@@ -149,6 +149,128 @@
         "abi": "source-global-cell/2",
         "original_type": "int"
       },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "G_DoInterpolations",
+      "source_name": "G_DoInterpolations",
+      "kind": "FunctionDecl",
+      "line": 74,
+      "original_type": "void (int)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/actors.cpp",
+      "source_references": [
+        "bakipos",
+        "curipos",
+        "g_interpolationCnt",
+        "g_interpolationLock",
+        "mulscale16__header_a321ce264d3a",
+        "oldipos"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_interpolationCnt",
+          "binding": "__cxx_global_cell_f51bebc92810fbbcedc191bf",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_interpolationLock",
+          "binding": "__cxx_global_cell_4c2e99926c93297eef1857b2",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "curipos",
+          "abi": "source-pointer-array/1",
+          "stride": 8,
+          "extent": 16384,
+          "element_declaration": "int32_t *[]",
+          "original_type": "int32_t *[16384]",
+          "consumer_source": "source/duke3d/src/actors.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "bakipos",
+        "curipos",
+        "g_interpolationCnt",
+        "g_interpolationLock",
+        "oldipos"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "G_InterpolateLights",
+      "source_name": "G_InterpolateLights",
+      "kind": "FunctionDecl",
+      "line": 1089,
+      "original_type": "void (int)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/actors.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "mulscale16__header_a321ce264d3a",
+      "source_name": "mulscale16",
+      "kind": "FunctionDecl",
+      "line": 228,
+      "original_type": "int32_t (int32_t, int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/actors.cpp",
+        "preprocessor_sha256": "841734cc1a0dd4ff9803188f9d3f3eb983b7bad0d34a3e6121cffdd4b6970911",
+        "mangled_name": "_ZL10mulscale16ii",
+        "original_type": "int32_t (int32_t, int32_t)",
+        "source_name": "mulscale16",
+        "source_offset": 8063,
+        "body_sha256": "7c86411193aff227818f7533df32ff22290161390f6df8e6a4bc8ed6957f5018",
+        "original_definition": {
+          "source_header": "source/build/include/pragmas.h",
+          "source_offset": 8063,
+          "source_line": 228,
+          "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+          "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+          "clang_spelling_location": {
+            "offset": 1445,
+            "file": "<scratch space>",
+            "line": 101,
+            "col": 1,
+            "tokLen": 10
+          },
+          "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+          "expanded_body_sha256": "5768914ff298188ebab3bb4e1e9b2966503224786e8f201cbc2ef5eafc6024d5"
+        }
+      },
+      "macro_header_definition": {
+        "source_header": "source/build/include/pragmas.h",
+        "source_offset": 8063,
+        "source_line": 228,
+        "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+        "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+        "clang_spelling_location": {
+          "offset": 1445,
+          "file": "<scratch space>",
+          "line": 101,
+          "col": 1,
+          "tokLen": 10
+        },
+        "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+        "expanded_body_sha256": "5768914ff298188ebab3bb4e1e9b2966503224786e8f201cbc2ef5eafc6024d5"
+      },
+      "physical_source": "source/build/include/pragmas.h",
+      "source_references": [],
+      "external_reference_imports": [],
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
@@ -323,6 +445,62 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "053c138674e295fce2d8f04747703a385208f9cff3c8514ed90fb595a6056998"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_actors_cpp_cccae009802e.mjs",
+      "sha256": "cccae009802e96a433682f81f63603b78f134c9b56e6f5e10cd399487296b1eb",
+      "original_source": "source/duke3d/src/actors.cpp",
+      "exports": [
+        "G_DoInterpolations",
+        "G_InterpolateLights",
+        "mulscale16__header_a321ce264d3a"
+      ],
+      "reexports": [
+        "G_DoInterpolations",
+        "G_InterpolateLights",
+        "mulscale16__header_a321ce264d3a"
+      ],
+      "imports": [
+        {
+          "name": "bakipos",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "curipos",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-pointer-array/1",
+          "stride": 8,
+          "extent": 16384,
+          "element_declaration": "int32_t *[]",
+          "original_type": "int32_t *[16384]",
+          "consumer_source": "source/duke3d/src/actors.cpp"
+        },
+        {
+          "name": "g_interpolationCnt",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f51bebc92810fbbcedc191bf",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_interpolationLock",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4c2e99926c93297eef1857b2",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "oldipos",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "ce294bf4b2dbd7e54628882fd02cd5e40ea533b5490e5b4067db6939a9f683e0"
     }
   ]
 }
