@@ -64,7 +64,9 @@ def emitted_owners(folder):
                   and row['status']=='source-first' and row.get('header_record_factory')]
             if len(rows)!=1:break
             proof=rows[0].get('odr_inline',{})
-            if proof.get('prototype_factory_abi')!='source-header-record-factory/1':break
+            if (proof.get('prototype_factory_abi')!='source-header-record-factory/1'
+                    or not proof.get('source_header') or not isinstance(proof.get('source_offset'),int)
+                    or not re.fullmatch(r'[0-9a-f]{64}',proof.get('semantic_sha256',''))):break
             proofs.append(proof)
         if len(proofs)!=len(owners) or any(proof!=proofs[0] for proof in proofs):
             continue
@@ -75,7 +77,10 @@ def emitted_owners(folder):
                 if (row.get('status')!='source-first' or row.get('kind')!='VarDecl'
                         or row.get('original_type')!=name):continue
                 fragments=[f for f in manifest.get('module_fragments',[]) if row['name'] in f['exports']]
-                imports=fragments[0]['imports'] if len(fragments)==1 else manifest.get('imports',[])
+                if len(fragments)>1:
+                    complete=False
+                    continue
+                imports=fragments[0].get('imports',[]) if fragments else manifest.get('imports',[])
                 matching=[dep for dep in imports if dep['name']==name
                           and dep.get('header_record_proof')==proofs[0]]
                 if len(matching)==1 and matching[0]['from'] in owners:
