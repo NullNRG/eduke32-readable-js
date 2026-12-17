@@ -6876,6 +6876,8 @@ def main():
     parser.add_argument('--header-inlines',action='store_true',help='lower selected static inline header definitions as source JS')
     parser.add_argument('--header-inline-filter',help='Explicit header inline names to retain in a whole-unit pass; referenced header closure remains automatic')
     parser.add_argument('--exact-filter',action='store_true',help='select exact initial declaration names; dependency closure still follows original references')
+    parser.add_argument('--group-filter',action='append',default=[],
+        help='Share a Clang extraction for exact requested names with this prefix')
     parser.add_argument('--header-dependency-closure',action='store_true',
                         help='recover only Clang-resolved, source-defined original header inline dependencies')
     parser.add_argument('--dependency-closure',action='store_true',help='extend a filtered Clang AST with proven source declaration dependencies')
@@ -7052,7 +7054,10 @@ def main():
     cmd+=['-fsyntax-only',*args,opt.source]
     ast=[];ast_decode=[]
     filter_names=opt.filter.split(',') if opt.filter else [None]
-    for filter_name in filter_names:
+    if opt.group_filter and not (opt.filter and opt.exact_filter):
+        parser.error('--group-filter requires --filter and --exact-filter')
+
+    def initial_ast(filter_name):
         one=[frontend,*language,'-Xclang','-ast-dump=json']
         if filter_name:one+=['-Xclang','-ast-dump-filter='+filter_name]
         one+=['-fsyntax-only',*args,opt.source]
@@ -7068,8 +7073,31 @@ def main():
         try:
             decoded,decode_report=run_clang_ast(one,cwd=root,cache_path=cache_path)
             if not filter_name:annotate_typedef_assignment_names(decoded)
-            ast.extend(decoded);ast_decode.append(decode_report)
+            ast_decode.append(decode_report)
+            return decoded
         except Exception as e:raise SystemExit('Clang AST extraction failed: '+str(e))
+
+    grouped = {}
+    for prefix in opt.group_filter:
+        if not re.fullmatch(r'[A-Za-z_]\w{2,}', prefix):
+            parser.error('--group-filter needs an identifier prefix of at least three characters')
+        wanted = {name for name in filter_names if name.startswith(prefix)} - grouped.keys()
+        if len(wanted)<2:
+            parser.error('--group-filter must cover at least two exact requested names: '+prefix)
+        found = {}
+        nested = set()
+        for node in initial_ast(prefix):
+            name = node.get('name')
+            if name in wanted:
+                found.setdefault(name, []).append(node)
+            else:
+                # A wider substring dump can stop at an enclosing namespace
+                # or record. Query such names independently to retain every
+                # original Clang declaration and overload.
+                nested.update(child.get('name') for child in descendants(node) if child.get('name') in wanted)
+        grouped.update((name, roots) for name, roots in found.items() if name not in nested)
+    for filter_name in filter_names:
+        ast.extend(grouped[filter_name] if filter_name in grouped else initial_ast(filter_name))
     if opt.exact_filter:
         if not opt.filter:parser.error('--exact-filter requires --filter')
         ast=[node for node in ast if node.get('name') in set(filter_names)]

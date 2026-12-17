@@ -38,6 +38,8 @@ def retryable_roots(requested, definitions, affected, existing, source=None):
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('source');parser.add_argument('names')
     parser.add_argument('--query-limit',type=int,default=256)
+    parser.add_argument('--group-filter',action='append',default=[],
+        help='Share one exact Clang extraction across requested names with this prefix')
     parser.add_argument('--probe-only',action='store_true',help='Save a separate targeted frontier without installing partial work')
     parser.add_argument('--included-functions',action='store_true',help='Explicitly select requested static/inline functions from Clang-proven included files')
     parser.add_argument('--whole-unit',action='store_true',help='Extract an original unit once; reuse existing storage and install only ABI-verified new definitions')
@@ -45,6 +47,7 @@ def main(argv=None):
     parser.add_argument('--reuse-manifest',type=Path,help='Require current compiler and preprocessor content fingerprints before reusing an emission')
     args=parser.parse_args(argv);source,names=args.source,args.names;out=component.OUT;base=component.BASE
     if args.query_limit<1:parser.error('--query-limit must be positive')
+    if args.group_filter and args.whole_unit:parser.error('--group-filter requires filtered recovery')
     suffix=''
     if args.probe_only:
         label=re.sub(r'[^A-Za-z0-9_]','_',names)
@@ -96,6 +99,7 @@ def main(argv=None):
         'owner_manifest':hashlib.sha256(owner_manifest.read_bytes()).hexdigest() if owner_manifest.is_file() else None,
         'component_manifest':hashlib.sha256(component_manifest.read_bytes()).hexdigest() if component_manifest.is_file() else None,
     }
+    if args.group_filter:inputs['group_filters']=args.group_filter
     key=hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()[:16]
     stage=base/'boot-probes'/source.replace('/','_')/('reachable-'+key);stage.mkdir(parents=True,exist_ok=True)
     command=[sys.executable,ROOT/'tools/source_ast_to_js.py','--root',component.SOURCE,'--source',source,
@@ -105,6 +109,7 @@ def main(argv=None):
         '--project-symbols',providers,'--import-root',out,'--ast-cache-dir',component.CACHE]
     if args.included_functions:command+=['--header-inlines','--header-inline-filter',names]
     if not args.whole_unit:command+=['--filter',names,'--exact-filter']
+    for group in args.group_filter:command+=['--group-filter',group]
     if args.reuse_manifest:
         from source_ast_cache_paths import source_ast_input_fingerprint
         from source_first_toolchain import frontend_config
