@@ -44,6 +44,7 @@ export default async ({base,archiveBytes,mapName,consoleOnly=false})=>{
       await enter('OSD_Init',()=>consoleModule.OSD_Init());
       if(await enter('enginePostInit',()=>engine.enginePostInit())!==0)throw Error('Original enginePostInit failed');
       const videoPlatform=await import(base+'/source/build/src/sdlayer.cpp.mjs');
+      if(await enter('initsystem',()=>videoPlatform.initsystem())!==0)throw Error('Original initsystem failed');
       if(await enter('videoSetGameMode',()=>engine.videoSetGameMode(0,640,480,8,1))!==0)throw Error('Original videoSetGameMode failed: '+JSON.stringify({validmodecnt:engine.validmodecnt,novideo:videoPlatform.novideo,mode:videoPlatform.bpp,xres:videoPlatform.xres,yres:videoPlatform.yres,sdlError:(await import('/runtime/source_bytes.mjs')).sourceCString((await import(base+'/browser-abi/sdl_provider.mjs')).SDL_GetError(),runtime.heap)}));
       engineInitialization.original_enginePostInit_executed=true;
       engineInitialization.original_videoSetGameMode_executed=true;

@@ -1,8 +1,14 @@
-# Current EDuke32 JavaScript port status — December 16, 2026
+# Current EDuke32 JavaScript port status — December 17, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
 The December 13 entry probe lowers `app_main` and reports 26 direct unresolved references. The original `ReadSaveGameHeaders` dependency has an executing browser provider. The 18-query probe still has unqueried transitive references. [Current application link probe](reports/dec13-app-main-link.json)
+
+## Sprite and console rendering
+
+The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, and `dukeConsolePrintString` now link with verified tile storage and callable identities. The actual Chromium sprite probe reaches the HUD sprite code and stops on a C++ class-copy type mismatch. The `ClockTicks` factories in the engine and OSD modules have identical original header identities and generated class bodies, but create separate JavaScript constructors. The cursor callback still awaits `BGetTime`, which references the shared class. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py)
+
+Compiler regressions for ABI-backed boolean fields and array-row decay into variadic calls passed, preparing the menu input and console command registration paths.
 
 ## Locale selection
 
