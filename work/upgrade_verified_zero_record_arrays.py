@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 from browser_target_closure import active_exports
 from source_scalar_types import scalar_info
+from source_private_record_schema import private_record_schema_compatible
 from upgrade_zero_pointer_nd_array import replace
 
 def upgrade(manifest_path,target,report_path):
@@ -114,6 +115,7 @@ def upgrade_private_scalar_storage(manifest_path, names, report_path):
     generated=module.read_bytes()
     compiler_module_digest=hashlib.sha256(generated).hexdigest()
     assert compiler_module_digest==fresh['emitted_module_sha256']
+    assert not re.search(rb'^import\s',generated,re.M)
     first_definition=re.search(rb'^// C/C\+\+ source:',generated,re.M)
     assert first_definition
     payload=[generated[:first_definition.start()]]
@@ -132,6 +134,7 @@ def upgrade_private_scalar_storage(manifest_path, names, report_path):
         assert row['kind']=='VarDecl' and row['linkage']=='internal'
         storage=row.get('object_storage')
         dims=storage['dimensions'] if storage else []
+        implicit_zero=False
         if dims:
             assert not previous.get('object_storage') and storage['abi']=='source-byte-record-array/1'
             assert tuple(dims)==tuple(map(int,re.findall(r'\[(\d+)\]',row['original_type'])))
@@ -139,14 +142,19 @@ def upgrade_private_scalar_storage(manifest_path, names, report_path):
             shape_spec=rb'cByteRecordNDArray\((\{[^\r\n]+\}), '+re.escape(json.dumps(dims).encode())+rb', \{\}, cStaticInitializerValues\(\[\]\)\)'
         else:
             assert not previous.get('private_storage')
-            assert re.fullmatch(r'\s*static [\w ]+\b'+name+r'\s*=\s*\{[^;{}]*\}\s*;\s*',declarations[row['line']-1])
             storage=row['private_storage']
-            shape_spec=rb'cInitByteRecord\((\{[^\r\n]+\}), cStaticInitializerValues\((\{[^\r\n]+\})\), null, \{\}\)'
+            declaration=declarations[row['line']-1]
+            implicit_zero=bool(re.fullmatch(r'\s*static [\w ]+\b'+name+r'\s*;\s*',declaration))
+            if implicit_zero:
+                shape_spec=rb'cZeroAggregate\(\{"byteRecord": (\{[^\r\n]+\})\}, \{\}\)'
+            else:
+                assert re.fullmatch(r'\s*static [\w ]+\b'+name+r'\s*=\s*\{[^;{}]*\}\s*;\s*',declaration)
+                shape_spec=rb'cInitByteRecord\((\{[^\r\n]+\}), cStaticInitializerValues\((\{[^\r\n]+\})\), null, \{\}\)'
         init,=re.finditer(rb'^// C/C\+\+ source: '+re.escape(f'{source}:{row["line"]}'.encode())+
                          rb'\r?\nexport (?:let|const) '+name.encode()+rb' = '+shape_spec+rb';\r?$',generated,re.M)
         schema=json.loads(init[1])
-        assert not schema['union'] and not schema['overlaps'] and 'prototype' not in schema
-        assert schema['fields'] and all(set(field)=={'native','size','offset'} for field in schema['fields'].values())
+        assert not schema['union'] and 'prototype' not in schema and schema['fields']
+        assert private_record_schema_compatible(schema)
         leaf_name,=[filename for exports,filename in facades if name in exports.strip().split(', ')]
         leaf=(owner.parent/leaf_name).resolve()
         assert leaf.is_relative_to(target)
@@ -162,19 +170,38 @@ def upgrade_private_scalar_storage(manifest_path, names, report_path):
             old_shape=json.loads(match[2])
             assert set(old_shape)=={'record'} and set(old_shape['record'])==set(schema['fields'])
             for field,shape in old_shape['record'].items():
-                assert set(shape)=={'scalar'}
-                original_type=shape['scalar']
-                info=scalar_info(original_type)
-                assert original_type=='enum' or (info and info[1]==schema['fields'][field]['size'])
+                native_field=schema['fields'][field]
+                if set(shape)=={'byteRecord'}:
+                    assert shape['byteRecord']==native_field['byteRecord']
+                else:
+                    assert set(shape)=={'scalar'}
+                    original_type=shape['scalar']
+                    info=scalar_info(original_type)
+                    assert original_type=='enum' or (info and info[1]==native_field['size'])
+                    assert bool(native_field.get('boolean'))==(original_type in ('bool','_Bool'))
             previous['object_storage']=storage
         else:
             from source_ast_to_js import PRIVATE_STORAGE_ABI, private_address_binding, private_storage_binding
             binding=private_storage_binding(source,name)
             assert storage=={'abi':PRIVATE_STORAGE_ABI,'binding':binding,'owner_source':source,
                              'original_type':row['original_type'],'byte_record':schema}
-            match,=re.finditer(var_prefix+rb'cMarkAggregate\(\((\{[^\r\n]+\})\)\);\r?$',data,re.M)
-            values=scalar_initializer_values(match[2])
-            assert values==scalar_initializer_values(init[2]) and set(values)==set(schema['fields'])
+            if implicit_zero:
+                original_type=re.fullmatch(r'(?:struct )?([A-Za-z_]\w*)',row['original_type'])
+                assert original_type
+                factory=original_type[1].encode()
+                match,=re.finditer(var_prefix+rb'new \('+factory+rb'\(\)\)\(\);\r?$',data,re.M)
+                legacy_factory,=re.findall(
+                    rb'^export function '+factory+rb'\(\) \{\r?\n  return '+factory+
+                    rb'\.type \|\| \('+factory+rb'\.type = class '+factory+
+                    rb'__implementation \{\r?\n  constructor\(\) \{\r?\n'
+                    rb'((?:    this\.[A-Za-z_]\w* = undefined;\r?\n)+)  \}\r?\n\}\);\r?\n\}',
+                    data,re.M)
+                fields=re.findall(rb'this\.([A-Za-z_]\w*) = undefined;',legacy_factory)
+                assert len(fields)==len(schema['fields']) and {field.decode() for field in fields}==set(schema['fields'])
+            else:
+                match,=re.finditer(var_prefix+rb'cMarkAggregate\(\((\{[^\r\n]+\})\)\);\r?$',data,re.M)
+                values=scalar_initializer_values(match[2])
+                assert values==scalar_initializer_values(init[2]) and set(values)==set(schema['fields'])
             existing,=re.findall(rb'^function (__cxx_static_address_[0-9a-f]+)\(\) \{\r?\n'
                                  rb'  return \1\.reference \|\| \(\1\.reference = \{\r?\n'
                                  rb'    __cReference: true,\r?\n    get value\(\) \{ return '
@@ -204,6 +231,7 @@ def upgrade_private_scalar_storage(manifest_path, names, report_path):
         rewritten[leaf]=data=data.replace(b'__SOURCE_ZERO_RECORD_SHARD__',shard.name.encode())
         fragment,=[entry for entry in old['module_fragments']
                    if entry['module']==leaf.relative_to(target).as_posix()]
+        assert fragment['sha256']==hashlib.sha256(originals[leaf]).hexdigest()
         if leaf in new_bindings:
             newline=b'\r\n' if b'\r\n' in data else b'\n'
             factories=newline.join(f'export function {binding}() {{ return {local}(); }}'.encode()

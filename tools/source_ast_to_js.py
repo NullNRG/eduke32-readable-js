@@ -3601,6 +3601,18 @@ class Emit:
             record_layout=target_type_layout(base,self.record_layouts,self.type_aliases) if record_schema else None
             borrowed_record=bool(record_layout and record_schema and
                 ('record' in record_schema or 'byteRecord' in record_schema))
+            # A fixed scalar row remains an alias into the original enclosing
+            # array. Keep Clang's row extent and allow only a proved decay to
+            # an element pointer when passing the row into a call.
+            row_init=kids(ref)[0] if len(kids(ref))==1 else {}
+            row_reference=re.fullmatch(r'([^()\[\]&*]+?)\s*\[\s*(\d+)\s*\]',qual(row_init))
+            source_rows=re.fullmatch(r'([^()\[\]&*]+?)\s*\[\s*(\d+)\s*\]\s*\[\s*(\d+)\s*\]',source_type)
+            row_native=None
+            if (kind(row_init)=='UnaryOperator' and row_init.get('opcode')=='*'
+                    and row_init.get('valueCategory')=='lvalue'
+                    and row_reference and source_rows and row_reference[1].strip()==source_rows[1].strip()
+                    and int(row_reference[2])==int(source_rows[3])):
+                row_native=self.pointer_type(row_reference[1].strip()+' *')
             uses_write=False
             def used_alias(node):
                 return any(kind(v)=='DeclRefExpr' and
@@ -3686,7 +3698,23 @@ class Emit:
                         if kind(root)=='DeclRefExpr' and root.get('referencedDecl',{}).get('id')==refid:return False
                         if kind(root)=='UnaryOperator' and root.get('opcode')=='&' and used_alias(root):return False
                         return all(pointer_by_value(v) for v in kids(root))
-                    if '&' in signature or (not pointer_by_value(child) if pointer_element else scalar or not member_value_only(child)):
+                    def row_decay_only(node):
+                        if kind(node)=='DeclRefExpr' and node.get('referencedDecl',{}).get('id')==refid:
+                            return False
+                        if (kind(node)=='ImplicitCastExpr' and node.get('castKind')=='ArrayToPointerDecay'
+                                and len(kids(node))==1 and self.pointer_type(qual(node))==row_native):
+                            value=kids(node)[0]
+                            while kind(value)=='ParenExpr' and len(kids(value))==1:value=kids(value)[0]
+                            if (kind(value)=='DeclRefExpr' and value.get('referencedDecl',{}).get('id')==refid):
+                                return True
+                        return all(row_decay_only(node) for node in kids(node))
+                    if pointer_element:
+                        safe_argument=pointer_by_value(child)
+                    elif row_native:
+                        safe_argument=row_decay_only(child)
+                    else:
+                        safe_argument=not scalar and member_value_only(child)
+                    if '&' in signature or not safe_argument:
                         raise Unsupported('C++ range reference escapes through call/constructor')
                 if kind(child)=='VarDecl' and '&' in qual(child) and any(used_alias(v) for v in kids(child)):
                     # Borrowing an element through an original pointer field
@@ -3716,13 +3744,18 @@ class Emit:
             if uses_write and not (scalar or pointer_element):
                 raise Unsupported('non-scalar mutable range reference requires proven object alias')
             array=self.expr(original[0]);self.local_types[loopname]=qual(ref)
-            if scalar or borrowed_record or pointer_element:
+            if scalar or borrowed_record or pointer_element or row_native:
                 match=re.search(r'\[(\d+)\]',qual(original[0]))
                 if not match:raise Unsupported('scalar range iteration without fixed C array extent')
                 length=int(match.group(1))
                 seq=self.range_sequence;self.range_sequence+=1
                 array_var=f'__cxx_range_array_{seq}'
                 position=f'__cxx_range_index_{seq}'
+                native_check=''
+                if row_native:
+                    shape=json.dumps({'array':row_native,'dims':[length,int(source_rows[3])]},separators=(',',':'))
+                    native_check=(pad+f'  if ({array_var}[Symbol.for("source-first.native-array-layout/1")] !== '
+                                  +json.dumps(shape)+') throw new TypeError("C array row storage ABI missing");\n')
                 self.range_aliases[refid]=f'{array_var}[{position}]'
                 if not hasattr(self,'range_addresses'):self.range_addresses={}
                 if borrowed_record:
@@ -3737,6 +3770,7 @@ class Emit:
                     self.range_addresses.pop(refid,None)
                 return (pad+'{\n'+pad+f'  const {array_var} = {array};\n'
                     +pad+f'  if ({array_var}.length !== {length}) throw new RangeError("C array extent mismatch");\n'
+                    +native_check
                     +(pad+f'  if (!{array_var}[Symbol.for("source-first.clang-pointer-array/1")]) throw new TypeError("C pointer array storage ABI missing");\n' if pointer_element else '')
                     +pad+'  '+control+f'for (let {position} = 0; {position} < {length}; ++{position}) {{\n'
                     +body+'\n'+pad+'  }\n'+pad+'}')

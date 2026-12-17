@@ -18,8 +18,9 @@ def private_record_schema_compatible(schema):
     alternative. Such type-punning needs a separate verified pointer ABI.
     A compiler-generated template prototype can decorate an otherwise
     eligible view. The owner keeps that prototype and the linker compares the
-    entire schema. Fixed pointer arrays cover their full span for alias
-    checks. Other arrays, bitfields and nontrivial projections stay out.
+    entire schema. Fixed pointer arrays and one-dimensional boolean arrays
+    cover their full span for alias checks. Bitfields and nontrivial
+    projections stay out.
     """
     leaves=[];seen=set();count=0
     def integer(value):return type(value) is int
@@ -58,8 +59,16 @@ def private_record_schema_compatible(schema):
                     if not visit(child,base+offset,depth+1):return False
                     if child['overlaps'] and not record['overlaps']:return False
                 elif 'native' in field:
-                    if set(field)!={'offset','size','native'}:return False
+                    keys={'offset','size','native'}
                     width=NATIVE_WIDTHS.get(field['native'])
+                    if 'boolean' in field:
+                        if field['boolean'] is not True or field['native']!='Uint8Array':return False
+                        keys.add('boolean')
+                        if 'length' in field:
+                            if not integer(field['length']) or field['length']<1:return False
+                            keys.add('length')
+                            width=field['length']
+                    if set(field)!=keys:return False
                     if not width or not integer(field['size']) or field['size']!=width:return False
                     leaves.append((base+offset,base+offset+width,False))
                 elif field.get('pointer') is True:

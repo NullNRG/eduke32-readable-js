@@ -577,6 +577,7 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
     for name, identity in unique.items():
         by_id_names.setdefault(identity, []).append(name)
     native = {
+        'bool': ('Uint8Array', 1),
         'char': ('Uint8Array', 1), 'unsigned char': ('Uint8Array', 1),
         'signed char': ('Int8Array', 1), 'short': ('Int16Array', 2),
         'unsigned short': ('Uint16Array', 2), 'int': ('Int32Array', 4),
@@ -843,6 +844,7 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                     valid = False
                     break
                 item = {'native': ctor, 'size': size}
+                if base=='bool':item['boolean']=True
                 if dims:
                     if len(dims)==1:item['length'] = length
                     else:item['nativeArray']=ctor;item['dims']=dims

@@ -26,19 +26,40 @@ extern "C" int nested_field(int n){
  return values[0]+2*values[1];
 }
 struct Record{int n;};int reject(){Record r[2]{};int s=0;for(Record x:r)s+=x.n;return s;}
+static void modify_row(int delta,...){
+ __builtin_va_list args;
+ __builtin_va_start(args,delta);
+ auto *row=__builtin_va_arg(args,char*);
+ __builtin_va_end(args);
+ row[1]+=delta;
+}
+static char labels[3][6]={"Al","","Bee"};
+extern "C" int row_range(int n){
+ int result=0;
+ for(auto &label:labels){
+  if(!label[0])continue;
+  modify_row(n,label);
+  result=result*17+label[1];
+  label[1]-=n;
+ }
+ return result;
+}
+static int borrow_row(char (&label)[6]){return label[0];}
+int rejected_row_reference(){int result=0;for(auto &label:labels)result+=borrow_row(label);return result;}
 ''')
     (root/'main.cpp').write_text('''#include <cstdio>
-extern "C" int scalar(int),pointers(int),patterns(),nested_field(int);
-int main(){printf("%d\\n",patterns());for(int n=-128;n<128;n++)printf("%d,%d,%d\\n",scalar(n),pointers(n),nested_field(n));}
+extern "C" int scalar(int),pointers(int),patterns(),nested_field(int),row_range(int);
+int main(){printf("%d\\n",patterns());for(int n=-128;n<128;n++)printf("%d,%d,%d,%d\\n",scalar(n),pointers(n),nested_field(n),row_range(n%19));}
 ''')
     exe=root/'oracle.exe';run(['clang++','-std=c++14',root/'unit.cpp',root/'main.cpp','-o',exe])
     expected=run([exe]).splitlines();out=root/'out'
     run([sys.executable,ROOT/'tools/source_ast_to_js.py','--root',root,'--source','unit.cpp','--out-dir',out,'--require-record-layouts'])
     module=out/'unit.cpp.mjs';doc=json.loads(module.with_suffix('.manifest.json').read_text())
     rows={r['name']:r for r in doc['definitions']}
-    for n in ('scalar','pointers','patterns','nested_field'):assert rows[n]['status']=='source-first',rows[n]
+    for n in ('scalar','pointers','patterns','nested_field','row_range'):assert rows[n]['status']=='source-first',rows[n]
     assert rows['reject']['status']=='blocked' and 'by-value requires' in rows['reject']['reason'],rows['reject']
-    js='async url=>{const m=await import(url);return [String(m.patterns()),...Array.from({length:256},(_,i)=>{const n=i-128;return [m.scalar(n),m.pointers(n),m.nested_field(n)].join(",");})];}'
+    assert rows['rejected_row_reference']['status']=='blocked' and 'range reference escapes' in rows['rejected_row_reference']['reason'],rows['rejected_row_reference']
+    js='async url=>{const m=await import(url);return [String(m.patterns()),...Array.from({length:256},(_,i)=>{const n=i-128;return [m.scalar(n),m.pointers(n),m.nested_field(n),m.row_range(n%19)].join(",");})];}'
     runner=root/'run.mjs';runner.write_text('console.log(JSON.stringify(await ('+js+')('+json.dumps(module.as_uri())+')));')
     assert json.loads(run(['node',runner]))==expected
     if os.environ.get('EDUKE_CHROMIUM_EXECUTABLE'):
@@ -50,4 +71,4 @@ int main(){printf("%d\\n",patterns());for(int n=-128;n<128;n++)printf("%d,%d,%d\
                 actual=page.evaluate(js,'data:text/javascript;base64,'+base64.b64encode(module.read_bytes()).decode())
                 assert actual==expected and not errors,(actual[:4],errors)
             finally:browser.close()
-print('PASS native/Node/Chromium: 768 scalar/pointer results plus original-style GRP search patterns; pointer values from nested fields retain source identity; record copies stay blocked')
+print('PASS native/Node/Chromium: 1024 value and reference cases plus GRP search patterns, including variadic row decay')
