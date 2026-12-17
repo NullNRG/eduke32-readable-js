@@ -6,7 +6,7 @@ The December 13 entry probe lowers `app_main` and reports 26 direct unresolved r
 
 ## Sprite and console rendering
 
-The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, and `dukeConsolePrintString` now link with verified tile storage and callable identities. The actual Chromium sprite probe reaches the HUD sprite code and stops on a C++ class-copy type mismatch. The `ClockTicks` factories in the engine and OSD modules have identical original header identities and generated class bodies, but create separate JavaScript constructors. The cursor callback still awaits `BGetTime`, which references the shared class. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py)
+The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, and `dukeConsolePrintString` now link with verified tile storage and callable identities. The linker selects the original OSD `ClockTicks` class factory already used by the global clocks, and the refreshed sprite renderer passed in Chromium. It changed 234 indexed pixels for an upright sprite and 164 for a rotated sprite, respected the clip bounds and left pixels unchanged for two invisible draws. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py) · [Browser evidence](reports/dec16-original-rotated-sprite-frame.json)
 
 Compiler regressions for ABI-backed boolean fields and array-row decay into variadic calls passed, preparing the menu input and console command registration paths.
 
