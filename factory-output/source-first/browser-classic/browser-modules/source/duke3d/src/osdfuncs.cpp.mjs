@@ -11,3 +11,6 @@ export { ACCESSCARD____header_global_543ab04959fd1bdd, ACCESSSWITCH2____header_g
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { dukeConsolePrintChar, dukeConsolePrintString, rotatesprite_fs__header_1b9992fe4311 } from "./_source_legacy_osdfuncs_cpp_5d8737313095.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { BGetTime__header_71123973dd9e, dukeConsolePrintCursor } from "./_source_legacy_osdfuncs_cpp_800e977cd077.mjs";
