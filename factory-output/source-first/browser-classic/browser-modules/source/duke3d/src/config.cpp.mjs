@@ -17,3 +17,6 @@ export { CONFIG_SetGameControllerAxesModern, CONFIG_SetGameControllerDefaults } 
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { VM_HaveEvent__header_ba688cb33ca2 } from "./_source_legacy_config_cpp_bbfd1e78c50e.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { CONFIG_WriteSetup } from "./_source_legacy_config_cpp_27535da73011.mjs";

@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\config.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 850,
-  "emitted": 850,
+  "found": 851,
+  "emitted": 851,
   "blocked": 0,
   "definitions": [
     {
@@ -25821,6 +25821,178 @@
         "apScriptEvents"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "CONFIG_WriteSetup",
+      "source_name": "CONFIG_WriteSetup",
+      "kind": "FunctionDecl",
+      "line": 911,
+      "original_type": "void (uint32_t)",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z17CONFIG_WriteSetupj",
+        "original_type": "void (uint32_t)",
+        "source_name": "CONFIG_WriteSetup"
+      },
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/config.cpp",
+      "source_references": [
+        "CONFIG_AnalogNumToName",
+        "CONFIG_FunctionNumToName",
+        "CONFIG_WriteSettings",
+        "CommandName",
+        "MAXCACHE1DSIZE",
+        "SCRIPT_Free",
+        "SCRIPT_Init",
+        "SCRIPT_PutDouble",
+        "SCRIPT_PutNumber",
+        "SCRIPT_PutString",
+        "SCRIPT_Save",
+        "buf",
+        "current_verbosity_cutoff",
+        "fflush",
+        "g_addonNum",
+        "g_gameType",
+        "g_grpNamePtr",
+        "g_setupFileName",
+        "g_windowPos",
+        "g_windowPosValid",
+        "localeGetCurrent",
+        "loguru_log",
+        "maxrefreshfreq",
+        "r_displayindex",
+        "sprintf",
+        "szPlayerName",
+        "ud"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "CommandName",
+          "binding": "__cxx_global_cell_ad89a438a2202d5a29d0d26d",
+          "abi": "source-global-cell/2",
+          "original_type": "const char *"
+        },
+        {
+          "name": "MAXCACHE1DSIZE",
+          "binding": "__cxx_global_cell_8405b1e60e6765b2469532f3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_addonNum",
+          "binding": "__cxx_global_cell_e52bb48b6936f3f6004987dc",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_gameType",
+          "binding": "__cxx_global_cell_c0e288040dbf9a805036c27d",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_grpNamePtr",
+          "binding": "__cxx_global_cell_27587671eaba76ec3d4a0ad1",
+          "abi": "source-global-cell/2",
+          "original_type": "char *"
+        },
+        {
+          "name": "g_windowPos",
+          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 2,
+            "accesses": [
+              {
+                "clang_reference_id": "0x2420392b818",
+                "fields": [
+                  {
+                    "id": "0x2c5830b1bf0",
+                    "name": "y"
+                  }
+                ],
+                "result_type": "int"
+              },
+              {
+                "clang_reference_id": "0x2420392b818",
+                "fields": [
+                  {
+                    "id": "0x2c5830b1b90",
+                    "name": "x"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        },
+        {
+          "name": "g_windowPosValid",
+          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "maxrefreshfreq",
+          "binding": "__cxx_global_cell_bbb4a9ec7fb6f0c4ded01621",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "r_displayindex",
+          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ud",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "CONFIG_WriteSettings",
+        "CommandName",
+        "MAXCACHE1DSIZE",
+        "SCRIPT_Free",
+        "SCRIPT_Init",
+        "SCRIPT_PutDouble",
+        "SCRIPT_PutNumber",
+        "SCRIPT_PutString",
+        "SCRIPT_Save",
+        "buf",
+        "current_verbosity_cutoff",
+        "fflush",
+        "g_addonNum",
+        "g_gameType",
+        "g_grpNamePtr",
+        "g_setupFileName",
+        "g_windowPos",
+        "g_windowPosValid",
+        "localeGetCurrent",
+        "loguru_log",
+        "maxrefreshfreq",
+        "r_displayindex",
+        "sprintf",
+        "szPlayerName",
+        "ud"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -29811,6 +29983,235 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "80d4167e546c8e9ff7736872890cb3ba064c60b2498bac57dcde2f3ea249d1d5"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_config_cpp_27535da73011.mjs",
+      "sha256": "27535da73011a30f20e88d71ca58693d175aed4639fb91df4dc3367b5eca7729",
+      "original_source": "source/duke3d/src/config.cpp",
+      "exports": [
+        "CONFIG_WriteSetup"
+      ],
+      "reexports": [
+        "CONFIG_WriteSetup"
+      ],
+      "imports": [
+        {
+          "name": "CONFIG_WriteSettings",
+          "from": "source/duke3d/src/config.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "CONTROL_MapAnalogAxis",
+          "from": "source/mact/src/control.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "CONTROL_MapButton",
+          "from": "source/mact/src/control.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "CommandName",
+          "from": "source/duke3d/src/cmdline.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ad89a438a2202d5a29d0d26d",
+          "abi": "source-global-cell/2",
+          "original_type": "const char *"
+        },
+        {
+          "name": "MAXCACHE1DSIZE",
+          "from": "source/duke3d/src/game.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_8405b1e60e6765b2469532f3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "SCRIPT_Free",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SCRIPT_Init",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SCRIPT_PutDouble",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SCRIPT_PutNumber",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SCRIPT_PutString",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "SCRIPT_Save",
+          "from": "source/mact/src/scriplib.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "buf",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "current_verbosity_cutoff",
+          "from": "source/build/src/loguru.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "fflush",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_addonNum",
+          "from": "source/duke3d/src/common.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e52bb48b6936f3f6004987dc",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_gameType",
+          "from": "source/duke3d/src/common.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c0e288040dbf9a805036c27d",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_grpNamePtr",
+          "from": "source/duke3d/src/common.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_27587671eaba76ec3d4a0ad1",
+          "abi": "source-global-cell/2",
+          "original_type": "char *"
+        },
+        {
+          "name": "g_setupFileName",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_windowPos",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_b9268bcd54dec167c4a7cf60",
+          "abi": "source-global-cell/2",
+          "original_type": "vec2<int>",
+          "byte_record_schema_sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          },
+          "byte_record_data_access": {
+            "abi": "source-record-field-access/1",
+            "reference_count": 2,
+            "accesses": [
+              {
+                "clang_reference_id": "0x2420392b818",
+                "fields": [
+                  {
+                    "id": "0x2c5830b1bf0",
+                    "name": "y"
+                  }
+                ],
+                "result_type": "int"
+              },
+              {
+                "clang_reference_id": "0x2420392b818",
+                "fields": [
+                  {
+                    "id": "0x2c5830b1b90",
+                    "name": "x"
+                  }
+                ],
+                "result_type": "int"
+              }
+            ]
+          }
+        },
+        {
+          "name": "g_windowPosValid",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_e262794d9997adc8dcfb5b2d",
+          "abi": "source-global-cell/2",
+          "original_type": "bool"
+        },
+        {
+          "name": "gamefunctions",
+          "from": "source/duke3d/src/config.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Uint8Array",
+          "dimensions": [
+            63,
+            32
+          ],
+          "original_type": "char[63][32]",
+          "consumer_source": "source/duke3d/src/config.cpp"
+        },
+        {
+          "name": "localeGetCurrent",
+          "from": "source/build/src/screentext.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "loguru_log",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "maxrefreshfreq",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_bbb4a9ec7fb6f0c4ded01621",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "r_displayindex",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a69b3d47547d48eac82bcf95",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sprintf",
+          "from": "browser-abi/libc_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "szPlayerName",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "ud",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba",
+          "abi": "source-global-cell/2",
+          "original_type": "struct user_defs",
+          "byte_record_schema_sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "c6ffb91dd3ddbc7ebf3bdd27c7656d766480dca15665db949423ececb12a32b3"
+          }
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "4b8f83544cc6ee7ab5b7b5cc02b7c36c4b72bf6c7831b562533527707bc0ee48"
     }
   ]
 }

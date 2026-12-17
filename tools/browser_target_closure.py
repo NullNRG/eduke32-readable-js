@@ -34,12 +34,14 @@ def libc_symbols():
 def emitted_owners(folder):
     candidates=defaultdict(list)
     blocked=defaultdict(list)
+    manifests={}
     for manifest_path in sorted(folder.rglob('*.manifest.json')):
         m=json.loads(manifest_path.read_text(encoding='utf-8'))
         source=m.get('source')
         if not source or not isinstance(source,str):continue
         module=folder/(source+'.mjs')
         if not module.is_file():continue
+        manifests[source]=m
         exported=active_exports(module)
         for row in m.get('definitions',[]):
             name=row.get('name')
@@ -52,6 +54,37 @@ def emitted_owners(folder):
             if name in exported:candidates[name].append(source)
     unique={name:paths[0] for name,paths in candidates.items() if len(set(paths))==1}
     ambiguous={name:sorted(set(paths)) for name,paths in candidates.items() if len(set(paths))>1}
+    # A native header class can appear in several TUs with the same ODR
+    # identity. New consumers must use the factory that constructed shared
+    # original globals, or their by-value class copies fail prototype checks.
+    for name, owners in list(ambiguous.items()):
+        proofs=[]
+        for source in owners:
+            rows=[row for row in manifests[source]['definitions'] if row['name']==name
+                  and row['status']=='source-first' and row.get('header_record_factory')]
+            if len(rows)!=1:break
+            proof=rows[0].get('odr_inline',{})
+            if proof.get('prototype_factory_abi')!='source-header-record-factory/1':break
+            proofs.append(proof)
+        if len(proofs)!=len(owners) or any(proof!=proofs[0] for proof in proofs):
+            continue
+        providers=set()
+        complete=True
+        for source, manifest in manifests.items():
+            for row in manifest.get('definitions',[]):
+                if (row.get('status')!='source-first' or row.get('kind')!='VarDecl'
+                        or row.get('original_type')!=name):continue
+                fragments=[f for f in manifest.get('module_fragments',[]) if row['name'] in f['exports']]
+                imports=fragments[0]['imports'] if len(fragments)==1 else manifest.get('imports',[])
+                matching=[dep for dep in imports if dep['name']==name
+                          and dep.get('header_record_proof')==proofs[0]]
+                if len(matching)==1 and matching[0]['from'] in owners:
+                    providers.add(matching[0]['from'])
+                else:
+                    complete=False
+        if complete and len(providers)==1:
+            unique[name]=providers.pop()
+            del ambiguous[name]
     return unique,ambiguous,blocked
 
 def loguru_callback_storage(out):
