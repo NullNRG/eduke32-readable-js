@@ -1091,3 +1091,6 @@ export { yax_getzsofslope } from "./_source_legacy_engine_cpp_002181bfe8eb.mjs";
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { __source_byte_ctor_3134190d4cfdf8cc0eaa, __source_byte_ctor_8f2976896be85687caef, __source_byte_ctor_fe93580455878c39fce7, __source_byte_method_set_99ec1772afcb75c5f040, __source_byte_method_update_e6998b0ae8aa326e2b0e } from "./_source_legacy_engine_cpp_be48d252218b.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { dorotatesprite, rotatesprite_ } from "./_source_legacy_engine_cpp_a44bb9625f4e.mjs";
