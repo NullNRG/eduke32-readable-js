@@ -389,8 +389,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\osdfuncs.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 794,
-  "emitted": 794,
+  "found": 797,
+  "emitted": 797,
   "blocked": 0,
   "definitions": [
     {
@@ -25275,6 +25275,320 @@
       "status": "source-first",
       "external_imports": [],
       "unresolved_references": []
+    },
+    {
+      "name": "dukeConsolePrintChar",
+      "source_name": "dukeConsolePrintChar",
+      "kind": "FunctionDecl",
+      "line": 56,
+      "original_type": "void (int, int, char, int, int)",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z20dukeConsolePrintChariicii",
+        "original_type": "void (int, int, char, int, int)",
+        "source_name": "dukeConsolePrintChar"
+      },
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/osdfuncs.cpp",
+      "source_references": [
+        "Blrintf__header_a04b7f8e7d8c",
+        "GAME_getchartile",
+        "GAME_isspace",
+        "STARTALPHANUM",
+        "osdhightile",
+        "osdscale",
+        "rotatesprite_fs__header_1b9992fe4311",
+        "tilesiz"
+      ],
+      "external_reference_imports": [
+        {
+          "name": "Blrintf__header_a04b7f8e7d8c",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL7Blrintff",
+            "original_type": "int32_t (const float)",
+            "source_name": "Blrintf",
+            "source_offset": 17604,
+            "body_sha256": "68c5dfa6ac71f54c93c4251db8764c2c93e40d0dca29c5870a8f4257a977fd5d",
+            "original_definition": {
+              "source_header": "source/build/include/compat.h",
+              "source_offset": 17604,
+              "source_line": 706,
+              "header_sha256": "fa2c2edaa016f334f4f5fd3cefb77de323201407b5dfefe240927d456783a0bf"
+            }
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "44e20cd74b2f7aeb3d249ad406b2008503b1a62b44f23fe6dec19be4ee6cf115"
+        },
+        {
+          "name": "GAME_getchartile",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL16GAME_getchartilei",
+            "original_type": "int (int)",
+            "source_name": "GAME_getchartile",
+            "source_offset": 1491,
+            "body_sha256": "c9e429ea583bedbd1a9ce2416a3d40ad03b34ab7318be4b30940d50073ba7b16"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        },
+        {
+          "name": "GAME_isspace",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL12GAME_isspacei",
+            "original_type": "int (int)",
+            "source_name": "GAME_isspace",
+            "source_offset": 1417,
+            "body_sha256": "7d1729157218e46dc999816e69fe7cba2b11b352895f58425b2f8ad1014ad83b"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        }
+      ],
+      "external_storage_imports": [
+        {
+          "name": "STARTALPHANUM",
+          "binding": "__cxx_global_cell_422622c8cb49e6e2f50691e9",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "osdhightile",
+          "binding": "__cxx_global_cell_83bb4ed8abf068673e649a53",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "osdscale",
+          "binding": "__cxx_global_cell_c050ad972e45044e662a1262",
+          "abi": "source-global-cell/2",
+          "original_type": "float"
+        },
+        {
+          "name": "tilesiz",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b",
+          "original_type": "vec2_16_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "Blrintf__header_a04b7f8e7d8c",
+        "GAME_getchartile",
+        "GAME_isspace",
+        "STARTALPHANUM",
+        "osdhightile",
+        "osdscale",
+        "tilesiz"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "dukeConsolePrintString",
+      "source_name": "dukeConsolePrintString",
+      "kind": "FunctionDecl",
+      "line": 75,
+      "original_type": "void (int, int, const char *, int, int, int)",
+      "cpp_function_identity": {
+        "abi": "source-clang-cpp-function-identity/1",
+        "mangled_name": "_Z22dukeConsolePrintStringiiPKciii",
+        "original_type": "void (int, int, const char *, int, int, int)",
+        "source_name": "dukeConsolePrintString"
+      },
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/osdfuncs.cpp",
+      "source_references": [
+        "Blrintf__header_a04b7f8e7d8c",
+        "GAME_getchartile",
+        "GAME_isspace",
+        "OSD_GetShadePal",
+        "STARTALPHANUM",
+        "osdscale",
+        "rotatesprite_fs__header_1b9992fe4311",
+        "tilesiz"
+      ],
+      "external_reference_imports": [
+        {
+          "name": "Blrintf__header_a04b7f8e7d8c",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL7Blrintff",
+            "original_type": "int32_t (const float)",
+            "source_name": "Blrintf",
+            "source_offset": 17604,
+            "body_sha256": "68c5dfa6ac71f54c93c4251db8764c2c93e40d0dca29c5870a8f4257a977fd5d",
+            "original_definition": {
+              "source_header": "source/build/include/compat.h",
+              "source_offset": 17604,
+              "source_line": 706,
+              "header_sha256": "fa2c2edaa016f334f4f5fd3cefb77de323201407b5dfefe240927d456783a0bf"
+            }
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "44e20cd74b2f7aeb3d249ad406b2008503b1a62b44f23fe6dec19be4ee6cf115"
+        },
+        {
+          "name": "GAME_getchartile",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL16GAME_getchartilei",
+            "original_type": "int (int)",
+            "source_name": "GAME_getchartile",
+            "source_offset": 1491,
+            "body_sha256": "c9e429ea583bedbd1a9ce2416a3d40ad03b34ab7318be4b30940d50073ba7b16"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        },
+        {
+          "name": "GAME_isspace",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL12GAME_isspacei",
+            "original_type": "int (int)",
+            "source_name": "GAME_isspace",
+            "source_offset": 1417,
+            "body_sha256": "7d1729157218e46dc999816e69fe7cba2b11b352895f58425b2f8ad1014ad83b"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        }
+      ],
+      "external_storage_imports": [
+        {
+          "name": "STARTALPHANUM",
+          "binding": "__cxx_global_cell_422622c8cb49e6e2f50691e9",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "osdscale",
+          "binding": "__cxx_global_cell_c050ad972e45044e662a1262",
+          "abi": "source-global-cell/2",
+          "original_type": "float"
+        },
+        {
+          "name": "tilesiz",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b",
+          "original_type": "vec2_16_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "Blrintf__header_a04b7f8e7d8c",
+        "GAME_getchartile",
+        "GAME_isspace",
+        "OSD_GetShadePal",
+        "STARTALPHANUM",
+        "osdscale",
+        "tilesiz"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "rotatesprite_fs__header_1b9992fe4311",
+      "source_name": "rotatesprite_fs",
+      "kind": "FunctionDecl",
+      "line": 1315,
+      "original_type": "void (int32_t, int32_t, int32_t, int16_t, int16_t, int8_t, char, int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+        "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+        "mangled_name": "_ZL15rotatesprite_fsiiissaci",
+        "original_type": "void (int32_t, int32_t, int32_t, int16_t, int16_t, int8_t, char, int32_t)",
+        "source_name": "rotatesprite_fs",
+        "source_offset": 41717,
+        "body_sha256": "2922f9fa4f85603e9ef38a506ca4aece8e4a76e5c2ae8e75c6a751c550605c6e",
+        "original_definition": {
+          "source_header": "source/build/include/build.h",
+          "source_offset": 41717,
+          "source_line": 1315,
+          "header_sha256": "9a25a129b23e1c9c5af440332c4fd0773fbede296fe900ca6b7c22c1a843099d"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/build.h",
+        "source_offset": 41717,
+        "source_line": 1315,
+        "header_sha256": "9a25a129b23e1c9c5af440332c4fd0773fbede296fe900ca6b7c22c1a843099d"
+      },
+      "physical_source": "source/build/include/build.h",
+      "source_references": [
+        "rotatesprite_",
+        "xdim",
+        "ydim"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "xdim",
+          "binding": "__cxx_global_cell_22f848239c12c0d9f2b6f9e3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ydim",
+          "binding": "__cxx_global_cell_ce636929c03d679219ea2982",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "rotatesprite_",
+        "xdim",
+        "ydim"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -27793,6 +28107,156 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "92d3c9f1882b8b68da0b23432afc1eebc5951033504c23034b47886fb699ecf8"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_osdfuncs_cpp_5d8737313095.mjs",
+      "sha256": "5d8737313095bad2a01e5d35f7da1f91b4663012c14f1d0ae1aa4701f5830cb9",
+      "original_source": "source/duke3d/src/osdfuncs.cpp",
+      "exports": [
+        "dukeConsolePrintChar",
+        "dukeConsolePrintString",
+        "rotatesprite_fs__header_1b9992fe4311"
+      ],
+      "reexports": [
+        "dukeConsolePrintChar",
+        "dukeConsolePrintString",
+        "rotatesprite_fs__header_1b9992fe4311"
+      ],
+      "imports": [
+        {
+          "name": "Blrintf__header_a04b7f8e7d8c",
+          "from": "source/duke3d/src/osdfuncs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL7Blrintff",
+            "original_type": "int32_t (const float)",
+            "source_name": "Blrintf",
+            "source_offset": 17604,
+            "body_sha256": "68c5dfa6ac71f54c93c4251db8764c2c93e40d0dca29c5870a8f4257a977fd5d",
+            "original_definition": {
+              "source_header": "source/build/include/compat.h",
+              "source_offset": 17604,
+              "source_line": 706,
+              "header_sha256": "fa2c2edaa016f334f4f5fd3cefb77de323201407b5dfefe240927d456783a0bf"
+            }
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "44e20cd74b2f7aeb3d249ad406b2008503b1a62b44f23fe6dec19be4ee6cf115"
+        },
+        {
+          "name": "GAME_getchartile",
+          "from": "source/duke3d/src/osdfuncs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL16GAME_getchartilei",
+            "original_type": "int (int)",
+            "source_name": "GAME_getchartile",
+            "source_offset": 1491,
+            "body_sha256": "c9e429ea583bedbd1a9ce2416a3d40ad03b34ab7318be4b30940d50073ba7b16"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        },
+        {
+          "name": "GAME_isspace",
+          "from": "source/duke3d/src/osdfuncs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/duke3d/src/osdfuncs.cpp",
+            "preprocessor_sha256": "690652b4ecd61a421b5b1f45d8d42ccaac9415e8dbb467c2a44bd160a4a19efa",
+            "mangled_name": "_ZL12GAME_isspacei",
+            "original_type": "int (int)",
+            "source_name": "GAME_isspace",
+            "source_offset": 1417,
+            "body_sha256": "7d1729157218e46dc999816e69fe7cba2b11b352895f58425b2f8ad1014ad83b"
+          },
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp",
+          "implementation_sha256": "7fc562235fb88661f7130450a68efd125802bb777f3b28f227817dcee8dd4f74"
+        },
+        {
+          "name": "OSD_GetShadePal",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "STARTALPHANUM",
+          "from": "source/duke3d/src/dnames.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_422622c8cb49e6e2f50691e9",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "osdhightile",
+          "from": "source/duke3d/src/osdfuncs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_83bb4ed8abf068673e649a53",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "osdscale",
+          "from": "source/duke3d/src/osdfuncs.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_c050ad972e45044e662a1262",
+          "abi": "source-global-cell/2",
+          "original_type": "float"
+        },
+        {
+          "name": "rotatesprite_",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "tilesiz",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b",
+          "original_type": "vec2_16_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/osdfuncs.cpp"
+        },
+        {
+          "name": "xdim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_22f848239c12c0d9f2b6f9e3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ydim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ce636929c03d679219ea2982",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "535cbc2a0ec0be846e7810acc78457308dc96bed638d5ff8358d0c2edd239776"
     }
   ]
 }
