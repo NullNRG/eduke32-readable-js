@@ -35,11 +35,67 @@ def retryable_roots(requested, definitions, affected, existing, source=None):
     return roots
 
 
+def recover_local_header_symbols(catalog, source, requested, symbols, provider_root):
+    """Permit the compiler to emit a Clang-selected local class after a real import rejection."""
+    from source_header_records import compatible_factory_proof
+
+    if (catalog.get('source') != source or catalog.get('module_written') is not False
+            or catalog.get('link_verified') is not False):
+        raise ValueError('Local header recovery requires a rejected original TU import catalog')
+    selected = [row for row in catalog.get('candidate_definitions', [])
+                if row.get('source_name') in requested and row.get('status') == 'source-first'
+                and row.get('name') in catalog.get('affected_definitions', [])]
+    required = {(dep['name'], json.dumps(dep['header_record_proof'], sort_keys=True))
+                for row in selected for dep in row.get('external_reference_imports', [])
+                if dep.get('header_record_proof')}
+    result = dict(symbols)
+    omitted = []
+    local_module = provider_root/(source+'.mjs')
+    local_exports = active_exports(local_module) if local_module.is_file() else set()
+    anchors = ('source_header', 'source_offset', 'enclosing_record', 'type', 'prototype_factory_abi')
+    for rejection in catalog.get('rejected_imports', []):
+        dep = rejection.get('dependency', {})
+        name = dep.get('name')
+        expected = dep.get('header_record_proof')
+        owner = dep.get('from')
+        if (not expected or not isinstance(name, str) or not re.fullmatch(r'[A-Za-z_]\w*', name)
+                or (name, json.dumps(expected, sort_keys=True)) not in required
+                or rejection.get('category') != 'storage-or-reference-abi'):
+            continue
+        if name != rejection.get('name') or owner != rejection.get('provider'):
+            raise ValueError('Rejected header factory has inconsistent recorded owner')
+        if not owner or symbols.get(name) != owner or owner == source or name in local_exports:
+            raise ValueError('Rejected external header factory no longer has its recorded owner: '+name)
+        module = (provider_root/(owner+'.mjs')).resolve()
+        if not module.is_relative_to(provider_root.resolve()) or name not in active_exports(module):
+            raise ValueError('Rejected header factory is not an actual source provider: '+name)
+        manifest = json.loads(module.with_suffix('.manifest.json').read_text())
+        rows = [row for row in manifest['definitions'] if row.get('name') == name
+                and row.get('kind') == 'CXXRecordDecl' and row.get('status') == 'source-first'
+                and row.get('header_record_factory')]
+        if len(rows) != 1:
+            raise ValueError('Rejected provider lacks an exact original class factory: '+name)
+        actual = rows[0].get('odr_inline', {})
+        if (expected.get('prototype_factory_abi') != 'source-header-record-factory/1'
+                or any(expected.get(k) is None or expected.get(k) != actual.get(k) for k in anchors)
+                or any(not re.fullmatch(r'[0-9a-f]{64}', proof.get('semantic_sha256',''))
+                       for proof in (expected, actual))
+                or compatible_factory_proof(expected, actual)):
+            raise ValueError('Rejected header factory is not a current incompatible specialization: '+name)
+        result.pop(name)
+        omitted.append(name)
+    if not omitted:
+        raise ValueError('No original requested header factories qualify for local recovery')
+    return result, sorted(omitted)
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('source');parser.add_argument('names')
     parser.add_argument('--query-limit',type=int,default=256)
     parser.add_argument('--group-filter',action='append',default=[],
         help='Share one exact Clang extraction across requested names with this prefix')
+    parser.add_argument('--recover-local-header',type=Path,
+        help='Retry an exact rejected external header factory using a Clang-selected local definition')
     parser.add_argument('--probe-only',action='store_true',help='Save a separate targeted frontier without installing partial work')
     parser.add_argument('--included-functions',action='store_true',help='Explicitly select requested static/inline functions from Clang-proven included files')
     parser.add_argument('--whole-unit',action='store_true',help='Extract an original unit once; reuse existing storage and install only ABI-verified new definitions')
@@ -48,6 +104,7 @@ def main(argv=None):
     args=parser.parse_args(argv);source,names=args.source,args.names;out=component.OUT;base=component.BASE
     if args.query_limit<1:parser.error('--query-limit must be positive')
     if args.group_filter and args.whole_unit:parser.error('--group-filter requires filtered recovery')
+    if args.recover_local_header and args.reuse_manifest:parser.error('--recover-local-header requires fresh source compilation')
     suffix=''
     if args.probe_only:
         label=re.sub(r'[^A-Za-z0-9_]','_',names)
@@ -86,6 +143,13 @@ def main(argv=None):
         if local:
             providers=base/'reports'/('local-factory-providers-'+source.replace('/','_')+'.json')
             providers.write_text(json.dumps({**symbols,**local},indent=2)+'\n')
+    if args.recover_local_header:
+        catalog=json.loads(args.recover_local_header.read_text())
+        symbols=json.loads(providers.read_text())
+        reduced,omitted=recover_local_header_symbols(catalog,source,set(names.split(',')),symbols,out)
+        providers=base/'reports'/('local-recovery-providers-'+source.replace('/','_')+'.json')
+        providers.write_text(json.dumps(reduced,indent=2)+'\n')
+        print('Recompile exact original header factories locally: '+', '.join(omitted),flush=True)
     from source_ast_to_js import compiler_runtime_revision
     owner_manifest=owner.with_suffix('.manifest.json')
     component_manifest=base/'component-manifest.json'
