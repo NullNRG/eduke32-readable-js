@@ -214,10 +214,18 @@ const cPointerCompare = (left,right,op) => {
   const equal=addressA.buffer===addressB.buffer && addressA.offset===addressB.offset;
   if (op==='==') return equal;
   if (op==='!=') return !equal;
-  if (addressA.buffer!==addressB.buffer || addressA.lower!==addressB.lower || addressA.upper!==addressB.upper)
-    throw new TypeError('Cannot order pointers to different source array bounds');
-  switch(op){case '<':return addressA.offset<addressB.offset;case '<=':return addressA.offset<=addressB.offset;
-    case '>':return addressA.offset>addressB.offset;case '>=':return addressA.offset>=addressB.offset;}
+  let first=addressA.offset, second=addressB.offset;
+  if (addressA.buffer!==addressB.buffer || addressA.lower!==addressB.lower || addressA.upper!==addressB.upper) {
+    if (!(addressA.buffer instanceof ArrayBuffer) || !(addressB.buffer instanceof ArrayBuffer))
+      throw new TypeError('Cannot order nonbyte pointers to different source arrays');
+    // The selected native LP64 target compares data addresses. Keep the
+    // actual offsets and original allocation regions when code checks whether
+    // an arbitrary data pointer belongs to a known byte interval.
+    first=cSourceAddresses.encode(a);
+    second=cSourceAddresses.encode(b);
+  }
+  switch(op){case '<':return first<second;case '<=':return first<=second;
+    case '>':return first>second;case '>=':return first>=second;}
   throw new TypeError('Invalid C pointer comparison');
 };
 const cPointerDiff = (left,right,stride) => {

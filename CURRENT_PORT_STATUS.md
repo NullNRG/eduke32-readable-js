@@ -2,11 +2,11 @@
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
-The December 13 entry probe lowers `app_main` and reports 26 direct unresolved references. The original `ReadSaveGameHeaders` dependency has an executing browser provider. The 18-query probe still has unqueried transitive references. [Current application link probe](reports/dec13-app-main-link.json)
+The December 17 entry probe lowers `app_main` and reports 22 direct unresolved references, down from 26 on December 13. The configuration writer and three console callbacks have gained original JavaScript providers. The bounded 18-query probe still leaves transitive dependencies unresolved. [Current application link probe](reports/dec17-app-main-link.json)
 
 ## Sprite and console rendering
 
-The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, and `dukeConsolePrintString` now link with verified tile storage and callable identities. The linker selects the original OSD `ClockTicks` class factory already used by the global clocks, and the refreshed sprite renderer passed in Chromium. It changed 234 indexed pixels for an upright sprite and 164 for a rotated sprite, respected the clip bounds and left pixels unchanged for two invisible draws. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py) · [Browser evidence](reports/dec16-original-rotated-sprite-frame.json)
+The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, `dukeConsolePrintString`, and `dukeConsolePrintCursor` now link with verified tile storage and callable identities. The linker selects the original OSD `ClockTicks` class factory already used by the global clocks, and the refreshed sprite renderer passed in Chromium. It changed 234 indexed pixels for an upright sprite and 164 for a rotated sprite, respected the clip bounds and left pixels unchanged for two invisible draws. The console rendering probe reached `OSD_GetShadePal` and stopped when its text-buffer membership check compared pointers from separate byte allocations. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py) · [Browser evidence](reports/dec16-original-rotated-sprite-frame.json)
 
 Compiler regressions for ABI-backed boolean fields and array-row decay into variadic calls passed, preparing the menu input and console command registration paths.
 
