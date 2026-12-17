@@ -10,6 +10,8 @@ The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, `dukeCon
 
 Compiler regressions for ABI-backed boolean fields and array-row decay into variadic calls passed, preparing the menu input and console command registration paths.
 
+Original `G_DoInterpolations` and classic `G_InterpolateLights` now link. Their geometry-only browser probe passed 72 native C++ state snapshots, including nested interpolation restoration. Conveyor interpolation still requires the original vector-specialization constructor contracts. [Interpolation browser evidence](reports/dec17-original-actor-interpolation.json)
+
 ## Locale selection
 
 The seven original locale functions now run through the production browser modules. Five native C++ state comparisons matched in Node and Chromium, including UTF-8 lookup, key pointer identity through map growth, and mapping replacement. The browser C ABI returns `strdup` allocations as bounded pointers into the original heap. The original `CONFIG_WriteSetup(1)` startup call also links and saved seven original configuration values which the original settings parser read back in Node and Chromium. [Original locale parity test](work/verify_original_locale.py) · [Configuration write test](work/verify_original_setup_write.py)
