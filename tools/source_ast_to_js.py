@@ -7533,7 +7533,7 @@ def main():
                                           r'(?:(?:struct|class) )?([A-Za-z_]\w*)',reason)
             if static_prototype:unresolved_types.add(static_prototype.group(1))
             local_match=re.fullmatch(
-                r'C aggregate list requires verified storage shape: (?:(?:struct|class|union) )?'
+                r'C aggregate list requires verified storage shape: (?:(?:const|volatile|struct|class|union)\s+)*'
                 r'([A-Za-z_]\w*(?:<[^<>]+>)?)',reason)
             if local_match:unresolved_types.add(local_match.group(1))
         # A filtered global `static Record pool[N];` carries an implicit
