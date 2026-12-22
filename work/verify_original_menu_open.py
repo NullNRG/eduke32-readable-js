@@ -185,6 +185,7 @@ PROBE = r'''async base => {
       }
     }
     const expandedTables = [];
+    const macroMenuLinks = [];
     if (VERIFY_EXPANDED_TABLES) {
       const tables = [
         ['ME_SKILL',[7]], ['ME_MOUSESETUPBTNS',[12]], ['ME_JOYSTICKBTNS',[36]],
@@ -206,6 +207,21 @@ PROBE = r'''async base => {
         last.flags=0;
         expandedTables.push({name,dimensions,stride:48,count});
       }
+      for (const value of [2,4,6,8,12,16]) {
+        const name='MEO_Space'+value, record=menus[name];
+        check(record.height===(value<<16),name+' original fixed point height');
+        if (value<=8) check(sourceAddressSpace.encode(menus['ME_Space'+value+'_Redfont'].entry)
+          ===sourceAddressSpace.encode(record),name+' original spacer pointer');
+        macroMenuLinks.push({name,height:record.height});
+      }
+      for (const [name,linkID] of [['MAIN_NEWGAME',100],['MAIN_HELP',400],['MAIN_CREDITS',990]]) {
+        const record=menus['MEO_'+name];
+        check(record.linkID===linkID,name+' original menu link');
+        if (name!=='MAIN_NEWGAME')
+          check(sourceAddressSpace.encode(menus['ME_'+name].entry)===sourceAddressSpace.encode(record),
+                name+' original entry link pointer');
+        macroMenuLinks.push({name,linkID:record.linkID});
+      }
     }
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
@@ -215,7 +231,8 @@ PROBE = r'''async base => {
                                         original_keyboard_pointer_slots:keyboardPointerSlots}),
             ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls}),
             ...(VERIFY_INITIALIZATION_TABLES && {original_menu_initialization_tables:initializationTables}),
-            ...(VERIFY_EXPANDED_TABLES && {original_expanded_menu_tables:expandedTables})};
+            ...(VERIFY_EXPANDED_TABLES && {original_expanded_menu_tables:expandedTables,
+                                           original_macro_menu_links:macroMenuLinks})};
   } finally {
     releaseC();
     releaseSDL();
