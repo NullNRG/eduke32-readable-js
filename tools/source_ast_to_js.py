@@ -5718,6 +5718,29 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
             loc=node.get('loc',{});file=loc.get('file','')
             if not file and 'offset' in loc and 'includedFrom' not in loc: file=source_rel
             in_source=file==source_rel or file.endswith('/'+source_rel)
+            if not in_source and k=='VarDecl' and loc.get('spellingLoc'):
+                expansion=loc.get('expansionLoc',{})
+                physical=expansion.get('file')
+                offset,length=expansion.get('offset'),expansion.get('tokLen')
+                if isinstance(offset,int) and isinstance(length,int) and length>0:
+                    original=Path(source).read_bytes()
+                    token=original[offset:offset+length]
+                    same_file=(physical==source_rel or bool(physical and
+                        physical.replace('\\','/').endswith('/'+source_rel)))
+                    # Clang can elide a repeated filename in grouped dumps.
+                    # In that case require the actual TU's macro declaration
+                    # and byte-exact expansion line/column.
+                    local_macro=not physical and not expansion.get('includedFrom') and bool(
+                        re.search(rb'(?m)^\s*#\s*define\s+'+re.escape(token)+rb'\b',original))
+                    if ((same_file or local_macro) and re.fullmatch(rb'[A-Za-z_]\w*',token)
+                            and expansion.get('line')==original[:offset].count(b'\n')+1
+                            and expansion.get('col')==offset-original.rfind(b'\n',0,offset)
+                            and all(node.get('range',{}).get(edge,{}).get('expansionLoc',{}).get('offset')==offset
+                                    for edge in ('begin','end'))):
+                        in_source=True
+                        node['_source_macro_primary']={'source_file':source_rel,'source_offset':offset,
+                            'source_line':expansion['line'],'source_sha256':hashlib.sha256(original).hexdigest(),
+                            'expansion_token':token.decode('ascii'),'expanded_ast_sha256':odr_body_digest(node)}
             # Explicitly requested header functions may be materialized in this
             # translation unit when proven static/inline. This preserves their
             # source bodies rather than inserting handwritten replacements.
@@ -5954,7 +5977,7 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
     unique=[];seen=set()
     previous_class_prototypes=set()
     for n in candidates:
-        key=(kind(n),n.get('name'),n.get('loc',{}).get('offset'),qual(n),
+        key=(kind(n),n.get('name'),n.get('loc',{}).get('offset',n.get('_source_macro_primary',{}).get('source_offset')),qual(n),
              template_arguments_key(n) if id(n) in header_templates or
                 kind(n)=='FunctionDecl' and any(kind(arg)=='TemplateArgument' for arg in kids(n)) else None)
         if key not in seen:unique.append(n);seen.add(key)
@@ -5970,12 +5993,12 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
     original_positions=[]
     for position,node in enumerate(candidates):
         loc=node.get('loc',{});physical=loc.get('file','')
-        if ((physical==source_rel or physical.endswith('/'+source_rel)) or
+        if (node.get('_source_macro_primary') or (physical==source_rel or physical.endswith('/'+source_rel)) or
                 not physical and 'includedFrom' not in loc and 'offset' in loc):
             if node.get('name') not in header_record_factories:
                 original_positions.append(position)
     ordered=sorted((candidates[position] for position in original_positions),
-                   key=lambda node:node.get('loc',{}).get('offset',0))
+                   key=lambda node:node.get('loc',{}).get('offset',node.get('_source_macro_primary',{}).get('source_offset',0)))
     for position,node in zip(original_positions,ordered):candidates[position]=node
     value_names={n.get('name') for n in candidates if kind(n)=='VarDecl'}
     # A filtered AST can contain a proven header record factory and a call
@@ -6455,6 +6478,10 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
             row['macro_header_definition']=n['_source_macro_header']
             row['line']=n['_source_macro_header']['source_line']
             source_path=n['_source_macro_header']['source_header']
+        if n.get('_source_macro_primary'):
+            row['macro_source_definition']=n['_source_macro_primary']
+            row['line']=n['_source_macro_primary']['source_line']
+            source_path=n['_source_macro_primary']['source_file']
         if source_path and name not in header_record_proofs:row['physical_source']=source_path
         if row.get('cpp_function_identity',{}).get('abi')==tu_functions.ABI:
             origin=row.get('macro_header_definition') or row.get('original_header_function')
