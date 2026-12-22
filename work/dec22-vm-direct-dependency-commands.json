@@ -1,0 +1,244 @@
+{
+  "schema": "vm-actual-frontier-commands/1",
+  "current_blocked_direct_count": 84,
+  "current_rejected_catalog": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_gameexec.cpp/reachable-bbed6b768fba6a5a/source/duke3d/src/gameexec.cpp.rejected-imports.json",
+  "note": "Run serially only after current canonical compiler process exits. Dependencies are actual source references, but grouped commands have not yet been run under this revision. Root order is a suggested attempt, not verified completion. Every unresolved direct name is included.",
+  "immediate_guarded_local_retry": "python work/recover_boot_reachable.py source/duke3d/src/gameexec.cpp dummy_actor,dummy_sprite --query-limit 10 --install-closed-leaves --recover-local-header factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_gameexec.cpp/reachable-bbed6b768fba6a5a/source/duke3d/src/gameexec.cpp.rejected-imports.json",
+  "scc": {
+    "edges": [
+      "gameexec.cpp:VM_DeleteSprite -> actors.cpp:A_DeleteSprite",
+      "actors.cpp:A_DeleteSprite -> gameexec.cpp:VM_ExecuteEvent (EVENT_KILLIT, four-argument overload)",
+      "gameexec.cpp:VM_ExecuteEvent -> gameexec.cpp:VM_EventInlineInternal__",
+      "gameexec.cpp:VM_EventInlineInternal__ -> gameexec.cpp:VM_DeleteSprite and VM_Execute"
+    ],
+    "missing_external_leaf_for_A_DeleteSprite": "S_StopEnvSound",
+    "candidate_stage_order": [
+      "gameexec.cpp first, defer A_DeleteSprite only; real overload definitions required",
+      "actors.cpp second, resolve actual Clang-selected overload from staged exports",
+      "full strict import/ABI/ownership audit before canonical publication"
+    ]
+  },
+  "groups": [
+    {
+      "priority": 0,
+      "source": "source/duke3d/src/sounds.cpp",
+      "roots": [
+        "S_Cleanup",
+        "S_StopEnvSound"
+      ],
+      "reason": "SCC prerequisite: A_DeleteSprite stops ambient sounds. S_Cleanup prior lowering has only import blockers.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sounds.cpp S_Cleanup,S_StopEnvSound --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/gameexec.cpp",
+      "roots": [
+        "A_Dodge",
+        "A_FurthestVisiblePoint",
+        "G_RestoreMapState",
+        "G_SaveMapState",
+        "Screen_Play",
+        "VM_DrawTile",
+        "VM_DrawTileSmall",
+        "P_ForceAngle",
+        "VM_AddWeapon",
+        "VM_AddAmmo",
+        "VM_AddInventory",
+        "VM_CheckSquished",
+        "VM_Fall",
+        "VM_ResetPlayer",
+        "G_StartTrackSlotWrap",
+        "G_ShowView",
+        "SetArray",
+        "ResizeArray"
+      ],
+      "reason": "Original same-TU functions directly called by VM_Execute. Keep state and static helpers in their original TU.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/gameexec.cpp A_Dodge,A_FurthestVisiblePoint,G_RestoreMapState,G_SaveMapState,Screen_Play,VM_DrawTile,VM_DrawTileSmall,P_ForceAngle,VM_AddWeapon,VM_AddAmmo,VM_AddInventory,VM_CheckSquished,VM_Fall,VM_ResetPlayer,G_StartTrackSlotWrap,G_ShowView,SetArray,ResizeArray --query-limit 30 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/gameexec.cpp",
+      "roots": [
+        "A_MoveSprite",
+        "A_SetSprite",
+        "FX_StopAllSounds",
+        "G_HaveUserMap",
+        "G_ScreenText",
+        "G_ScreenTextSize",
+        "C_GetFileForOffset",
+        "A_Shoot",
+        "P_PalFrom",
+        "Sect_ClearInterpolation",
+        "Sect_SetInterpolation",
+        "VM_DrawTilePal",
+        "VM_DrawTilePalSmall",
+        "dukeMaybeDrawFrame",
+        "Gv_FillWithVars",
+        "clamp2",
+        "min",
+        "swap"
+      ],
+      "reason": "Header definitions selected in the original gameexec TU; templates may need exact Clang selection rather than independent root emission. Original sources actors.h, fx_man.h, game.h, text.h, gamedef.h, player.h, gameexec.h, gamevars.h, compat.h and pragmas.h.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/gameexec.cpp A_MoveSprite,A_SetSprite,FX_StopAllSounds,G_HaveUserMap,G_ScreenText,G_ScreenTextSize,C_GetFileForOffset,A_Shoot,P_PalFrom,Sect_ClearInterpolation,Sect_SetInterpolation,VM_DrawTilePal,VM_DrawTilePalSmall,dukeMaybeDrawFrame,Gv_FillWithVars,clamp2,min,swap --query-limit 30 --install-closed-leaves --included-functions"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/actors.cpp",
+      "roots": [
+        "A_AddToDeleteQueue",
+        "A_DoGuts",
+        "A_IncurDamage",
+        "A_MoveSector",
+        "A_RadiusDamage",
+        "A_SpawnMultiple",
+        "G_ClearCameraView",
+        "otherp"
+      ],
+      "reason": "Actor execution depends on event and deletion SCC; preserve independently closed leaves.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/actors.cpp A_AddToDeleteQueue,A_DoGuts,A_IncurDamage,A_MoveSector,A_RadiusDamage,A_SpawnMultiple,G_ClearCameraView,otherp --query-limit 24 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/game.cpp",
+      "roots": [
+        "A_InsertSprite",
+        "A_Spawn",
+        "A_SpawnCeilingGlass",
+        "A_SpawnGlass",
+        "A_SpawnRandomGlass",
+        "A_SpawnWallGlass",
+        "G_GameExit",
+        "G_InitTimer"
+      ],
+      "reason": "Original spawn and startup timers.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/game.cpp A_InsertSprite,A_Spawn,A_SpawnCeilingGlass,A_SpawnGlass,A_SpawnRandomGlass,A_SpawnWallGlass,G_GameExit,G_InitTimer --query-limit 24 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/sector.cpp",
+      "roots": [
+        "A_CheckHitSprite",
+        "G_ActivateBySector",
+        "G_CheckActivatorMotion",
+        "G_OperateActivators",
+        "G_OperateMasterSwitches",
+        "G_OperateRespawns",
+        "G_OperateSectors"
+      ],
+      "reason": "Original collision, activators and level interactions.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sector.cpp A_CheckHitSprite,G_ActivateBySector,G_CheckActivatorMotion,G_OperateActivators,G_OperateMasterSwitches,G_OperateRespawns,G_OperateSectors --query-limit 24 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/sounds.cpp",
+      "roots": [
+        "A_PlaySound",
+        "S_ChangeSoundPitch",
+        "S_GetMusicPosition",
+        "S_PlaySound",
+        "S_SetMusicPosition",
+        "S_StopMusic"
+      ],
+      "reason": "Original sound and music operations.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sounds.cpp A_PlaySound,S_ChangeSoundPitch,S_GetMusicPosition,S_PlaySound,S_SetMusicPosition,S_StopMusic --query-limit 24 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/player.cpp",
+      "roots": [
+        "A_ShootWithZvel",
+        "P_CheckWeapon",
+        "P_DropWeapon",
+        "P_FindOtherPlayer"
+      ],
+      "reason": "Original weapon firing and player inventory.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/player.cpp A_ShootWithZvel,P_CheckWeapon,P_DropWeapon,P_FindOtherPlayer --query-limit 24 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/gamestructures.cpp",
+      "roots": [
+        "VM_SetPlayer",
+        "VM_SetSector",
+        "VM_SetUserdef"
+      ],
+      "reason": "CON native struct setters.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/gamestructures.cpp VM_SetPlayer,VM_SetSector,VM_SetUserdef --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/menus.cpp",
+      "roots": [
+        "Menu_Change"
+      ],
+      "reason": "Original menu operations.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/menus.cpp Menu_Change --query-limit 15 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/text.cpp",
+      "roots": [
+        "G_PrintGameText",
+        "minitext_"
+      ],
+      "reason": "Original text rendering.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/text.cpp G_PrintGameText,minitext_ --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/build/src/clip.cpp",
+      "roots": [
+        "getzrange"
+      ],
+      "reason": "Build collision Z-range.",
+      "command": "python work/recover_boot_reachable.py source/build/src/clip.cpp getzrange --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/build/src/2d.cpp",
+      "roots": [
+        "drawlinergb",
+        "renderDrawLine"
+      ],
+      "reason": "Build 2D drawing operations.",
+      "command": "python work/recover_boot_reachable.py source/build/src/2d.cpp drawlinergb,renderDrawLine --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/duke3d/src/anim.cpp",
+      "roots": [
+        "Anim_Play"
+      ],
+      "reason": "Original animations.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/anim.cpp Anim_Play --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/duke3d/src/sbar.cpp",
+      "roots": [
+        "G_DrawTXDigiNumZ"
+      ],
+      "reason": "Original HUD numbers.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sbar.cpp G_DrawTXDigiNumZ --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/duke3d/src/osdcmds.cpp",
+      "roots": [
+        "osdcmd_cheatsinfo_stat"
+      ],
+      "reason": "Original cheat information.",
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/osdcmds.cpp osdcmd_cheatsinfo_stat --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 4,
+      "source": "source/build/src/communityapi.cpp",
+      "roots": [
+        "communityapiSetStat",
+        "communityapiUnlockAchievement"
+      ],
+      "reason": "Inspect selected browser profile original source: retain native behavior if compiled, no remote paid service required.",
+      "command": "python work/recover_boot_reachable.py source/build/src/communityapi.cpp communityapiSetStat,communityapiUnlockAchievement --query-limit 10 --install-closed-leaves"
+    }
+  ]
+}
