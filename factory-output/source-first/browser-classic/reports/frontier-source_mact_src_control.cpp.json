@@ -1,126 +1,43 @@
 {
   "source": "source/mact/src/control.cpp",
   "requested": [
-    "CONTROL_Shutdown"
+    "CONTROL_GetUserInput",
+    "CONTROL_ClearUserInput"
   ],
   "requested_resolved": {
-    "CONTROL_Shutdown": true
+    "CONTROL_GetUserInput": false,
+    "CONTROL_ClearUserInput": false
   },
-  "requested_export_bindings": {
-    "CONTROL_Shutdown": [
-      "CONTROL_Shutdown"
-    ]
+  "requested_lowered": {
+    "CONTROL_GetUserInput": false,
+    "CONTROL_ClearUserInput": false
   },
-  "requested_still_unlinked": [],
-  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_mact_src_control.cpp/reachable-c1c3dab4cbc81018/source/mact/src/control.cpp.manifest.json",
+  "requested_compiled": {
+    "CONTROL_GetUserInput": false,
+    "CONTROL_ClearUserInput": false
+  },
+  "requested_still_unlinked": [
+    "CONTROL_GetUserInput",
+    "CONTROL_ClearUserInput"
+  ],
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_mact_src_control.cpp/reachable-c41b570c63cfece6/source/mact/src/control.cpp.manifest.json",
   "blocked": [
     {
-      "name": "controlUpdateMouseState",
-      "reason": "unlinked identifiers: mouseReadPos",
-      "dependencies": [
-        "mouseReadPos"
-      ]
-    },
-    {
-      "name": "CONTROL_MapAnalogAxis",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "JOYSTICK_SetDeadZone",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "CONTROL_SetAnalogAxisScale",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "CONTROL_SetAnalogAxisSensitivity",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "CONTROL_SetAnalogAxisInvert",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "CONTROL_MapDigitalAxis",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "CONTROL_ClearAssignments",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "controlUpdateButtonStates",
-      "reason": "unlinked identifiers: JOYSTICK_GetButtons",
-      "dependencies": [
-        "JOYSTICK_GetButtons"
-      ]
-    },
-    {
-      "name": "controllerDigitizeAxis",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "controlUpdateAxisState",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "controlPollDevices",
-      "reason": "unlinked identifiers: controlUpdateAxisState, controlUpdateButtonStates, controlUpdateMouseState, handleevents",
-      "dependencies": [
-        "controlUpdateAxisState",
-        "controlUpdateButtonStates",
-        "controlUpdateMouseState",
-        "handleevents"
-      ]
-    },
-    {
-      "name": "controlUpdateFlagsFromAxes",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
-      "dependencies": []
-    },
-    {
-      "name": "controlUpdateGameFunctions",
-      "reason": "unlinked identifiers: controlUpdateFlagsFromAxes",
-      "dependencies": [
-        "controlUpdateFlagsFromAxes"
-      ]
-    },
-    {
-      "name": "CONTROL_GetInput",
-      "reason": "unlinked identifiers: controlPollDevices, controlUpdateGameFunctions",
-      "dependencies": [
-        "controlPollDevices",
-        "controlUpdateGameFunctions"
-      ]
-    },
-    {
       "name": "CONTROL_GetUserInput",
-      "reason": "private array storage requires verified owner ABI: joyAxes",
+      "reason": "sizeof/alignof record layout: struct UserInputState",
       "dependencies": []
     },
     {
       "name": "CONTROL_ClearUserInput",
-      "reason": "record field requires verified native storage: UserInput::dir",
+      "reason": "sizeof/alignof record layout: struct UserInputState",
       "dependencies": []
-    },
-    {
-      "name": "MOUSE_GetButtons__header_44c92e2c7630",
-      "reason": "unlinked identifiers: mouseReadButtons",
-      "dependencies": [
-        "mouseReadButtons"
-      ]
     }
   ],
-  "installed_closed_definitions": 3,
-  "original_gameplay_verified": false
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "32a8d45e7fa38ef09f564e07cba61dde0c59acdf481ff455fab298a5a02d8f18",
+  "provider_index_sha256": "e338f751c1cfff04f55d8b8d66ef0a4aa8b38a7a189db96e609fa37afe9ef2da",
+  "query_limit": 8,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
 }
