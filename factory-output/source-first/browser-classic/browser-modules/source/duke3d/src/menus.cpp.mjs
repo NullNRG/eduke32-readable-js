@@ -23,3 +23,6 @@ export { ME_EPISODE, ME_EPISODE_TEMPLATE, ME_EPISODE_USERMAP, ME_KEYBOARDSETUPFU
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { ME_JOYSTICKAXES, ME_JOYSTICKBTNS, ME_MOUSEJOYSETUPBTNS_TEMPLATE, ME_MOUSESETUPBTNS, ME_NETOPTIONS_EPISODE, ME_NETOPTIONS_MONSTERS, ME_NEWGAMECUSTOMENTRIES, ME_NEWGAMECUSTOML3ENTRIES, ME_NEWGAMECUSTOMSUBENTRIES, ME_SKILL, ME_SKILL_TEMPLATE, ME_SOUND_DUKETALK } from "./_source_legacy_menus_cpp_d4155ae69f4a.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { MEO_MAIN_CREDITS, MEO_MAIN_HELP, MEO_MAIN_NEWGAME, MEO_Space12, MEO_Space16, MEO_Space2, MEO_Space4, MEO_Space6, MEO_Space8, ME_MAIN_CREDITS, ME_MAIN_HELP, ME_Space2_Redfont, ME_Space4_Redfont, ME_Space6_Redfont, ME_Space8_Redfont, __cxx_private_cell_3a5a74a4f4de5d03d3b082ce, __cxx_private_cell_6eb817c4d2e91ec4d6080bb8, __cxx_private_cell_5ff5dfd385493961cf0ecd80, __cxx_private_cell_77ef6442e6ef4f57c1c9ebac, __cxx_private_cell_32b5b8b74017431589348ad9, __cxx_private_cell_05bbc7ebda4423cb0f686e04, __cxx_private_cell_dcc36a34b333db9c48c77dcd, __cxx_private_cell_3d292ef150824852361e6d1f, __cxx_private_cell_f10a28984e022b974aabbf5b } from "./_source_legacy_menus_cpp_93d32e5ea992.mjs";
