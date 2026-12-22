@@ -1,4 +1,4 @@
-# Current EDuke32 JavaScript port status — December 17, 2026
+# Current EDuke32 JavaScript port status — December 22, 2026
 
 The original Build engine renders a raw E1L1 scene in Chromium through readable JavaScript. **Original `app_main`, game menus and playable simulation have not been verified. A playable `dist/index.html` has not been produced.** The strict release gate continues to reject delivery.
 
@@ -9,6 +9,8 @@ The December 17 entry probe lowers `app_main` and reports 22 direct unresolved r
 The original `rotatesprite_`, `dorotatesprite`, `dukeConsolePrintChar`, `dukeConsolePrintString`, and `dukeConsolePrintCursor` now link with verified tile storage and callable identities. The linker selects the original OSD `ClockTicks` class factory already used by the global clocks, and the refreshed sprite renderer passed in Chromium. It changed 234 indexed pixels for an upright sprite and 164 for a rotated sprite, respected the clip bounds and left pixels unchanged for two invisible draws. The console probe also passed after the original byte-buffer membership check in `OSD_GetShadePal` began comparing verified LP64 data addresses. The character, string and visible cursor changed 52, 105 and 80 indexed pixels respectively. [Sprite renderer probe](work/verify_original_rotated_sprite_frame.py) · [Console browser evidence](reports/dec16-original-console-sprite-frame.json)
 
 Compiler regressions for ABI-backed boolean fields and array-row decay into variadic calls passed, preparing the menu input and console command registration paths.
+
+Seven newly linked original menu tables passed Chromium tests for all 463 entries, including two- and three-dimensional record arrays, zero initialization and write-through at the original 48-byte stride. Original VM logging and source SDL audio callback fixtures also pass. [Menu table browser evidence](reports/dec22-original-expanded-menu-tables.json)
 
 Original `G_DoInterpolations` and classic `G_InterpolateLights` now link. Their geometry-only browser probe passed 72 native C++ state snapshots, including nested interpolation restoration. Conveyor interpolation still requires the original vector-specialization constructor contracts. [Interpolation browser evidence](reports/dec17-original-actor-interpolation.json)
 

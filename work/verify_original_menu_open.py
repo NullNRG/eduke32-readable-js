@@ -184,6 +184,29 @@ PROBE = r'''async base => {
         initializationTables.push({name,length,stride:48});
       }
     }
+    const expandedTables = [];
+    if (VERIFY_EXPANDED_TABLES) {
+      const tables = [
+        ['ME_SKILL',[7]], ['ME_MOUSESETUPBTNS',[12]], ['ME_JOYSTICKBTNS',[36]],
+        ['ME_JOYSTICKAXES',[9]], ['ME_NEWGAMECUSTOMENTRIES',[7]],
+        ['ME_NEWGAMECUSTOMSUBENTRIES',[7,7]], ['ME_NEWGAMECUSTOML3ENTRIES',[7,7,7]],
+      ];
+      for (const [name,dimensions] of tables) {
+        const rows=menus[name], count=dimensions.reduce((a,b)=>a*b,1);
+        const bytes=sourceSizedBytes(rows,count*48,runtime.heap);
+        const last=dimensions.reduce((entry,length)=>{
+          check(entry.length===length,name+' original dimension');
+          return entry[length-1];
+        },rows);
+        check(bytes.every(byte=>byte===0),name+' original static zero initialization');
+        last.flags=43;
+        const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+        check(view.getInt32((count-1)*48+36,true)===43 && view.getInt32(36,true)===0,
+              name+' original contiguous nested record stride');
+        last.flags=0;
+        expandedTables.push({name,dimensions,stride:48,count});
+      }
+    }
     return {original_menu_open_executed:true,player_mode_cases:4,pressed_key_cleared:true,
             original_level_array_dimensions:[7,64],shared_level_pointer_slot_verified:true,
             original_logo_flags_cases:[255,19],
@@ -191,7 +214,8 @@ PROBE = r'''async base => {
             ...(VERIFY_LINK_ADDRESSES && {original_menu_private_addresses:privateAddresses,
                                         original_keyboard_pointer_slots:keyboardPointerSlots}),
             ...(VERIFY_CHEAT_ENTRIES && {original_cheat_entries_verified:cheatEntries,cheat_layout_calls:cheatLayoutCalls}),
-            ...(VERIFY_INITIALIZATION_TABLES && {original_menu_initialization_tables:initializationTables})};
+            ...(VERIFY_INITIALIZATION_TABLES && {original_menu_initialization_tables:initializationTables}),
+            ...(VERIFY_EXPANDED_TABLES && {original_expanded_menu_tables:expandedTables})};
   } finally {
     releaseC();
     releaseSDL();
@@ -206,12 +230,15 @@ if __name__ == '__main__':
     parser.add_argument('--link-addresses', action='store_true')
     parser.add_argument('--cheat-entries', action='store_true')
     parser.add_argument('--initialization-tables', action='store_true')
+    parser.add_argument('--expanded-tables', action='store_true')
     args = parser.parse_args()
     result = run_browser_probe(PROBE.replace('VERIFY_LINK_RECORDS', json.dumps(args.link_records))
                                .replace('VERIFY_LINK_ADDRESSES', json.dumps(args.link_addresses))
                                .replace('VERIFY_CHEAT_ENTRIES', json.dumps(args.cheat_entries))
-                               .replace('VERIFY_INITIALIZATION_TABLES', json.dumps(args.initialization_tables)))
-    name = ('dec13-original-menu-initialization-tables' if args.initialization_tables else
+                               .replace('VERIFY_INITIALIZATION_TABLES', json.dumps(args.initialization_tables))
+                               .replace('VERIFY_EXPANDED_TABLES', json.dumps(args.expanded_tables)))
+    name = ('dec22-original-expanded-menu-tables' if args.expanded_tables else
+            'dec13-original-menu-initialization-tables' if args.initialization_tables else
             'dec13-original-cheat-menu-entries' if args.cheat_entries else
             'dec13-original-menu-private-addresses' if args.link_addresses else
             'dec07-original-menu-link-storage' if args.link_records else 'dec07-original-menu-input-logo')
