@@ -12,6 +12,8 @@ Compiler regressions for ABI-backed boolean fields and array-row decay into vari
 
 Seven newly linked original menu tables passed Chromium tests for all 463 entries, including two- and three-dimensional record arrays, zero initialization and write-through at the original 48-byte stride. Original VM logging and source SDL audio callback fixtures also pass. [Menu table browser evidence](reports/dec22-original-expanded-menu-tables.json)
 
+The latest VM compiler retry lowers the original event wrappers and discovers the original CON interpreter. Strict fragment linking rejects the two vector specialization factories used by the original dummy sprite and actor storage. The event/deletion cycle and the interpreter’s transitive references remain open. [Current VM frontier](factory-output/source-first/browser-classic/reports/frontier-source_duke3d_src_gameexec.cpp.json)
+
 Original `G_DoInterpolations` and classic `G_InterpolateLights` now link. Their geometry-only browser probe passed 72 native C++ state snapshots, including nested interpolation restoration. Conveyor interpolation still requires the original vector-specialization constructor contracts. [Interpolation browser evidence](reports/dec17-original-actor-interpolation.json)
 
 ## Locale selection
