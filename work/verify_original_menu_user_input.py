@@ -177,7 +177,8 @@ def browser_probe():
             const info=c.CONTROL_GetUserInput(null);
             const local=state.local;
             const row=[bool(address.encode(info)===address.encode(local)),number(local.dir),
-                bool(local.b_advance),bool(local.b_return),bool(local.b_escape)];
+                bool(local.__cxx_anonymous_0.b_advance),bool(local.__cxx_anonymous_1.b_return),
+                bool(local.__cxx_anonymous_2.b_escape)];
             if(clear)c.CONTROL_ClearUserInput(null);
             row.push(number(state.clock),number(state.repeat));
             for(let i=0;i<4;i++)row.push(bool(state.buttonCleared[i]));
