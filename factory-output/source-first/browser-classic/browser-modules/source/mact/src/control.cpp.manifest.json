@@ -1358,7 +1358,28 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "object_storage": {
+        "name": "joyAxes",
+        "abi": "source-byte-record-array/1",
+        "stride": 32,
+        "dimensions": [
+          9
+        ],
+        "schema_sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b",
+        "original_type": "ControllerAxis_t[9]",
+        "native_element_layout": {
+          "abi": "source-record-field-storage/1",
+          "sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b"
+        },
+        "native_nested_layout": {
+          "abi": "source-native-record-array-layout/2",
+          "sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b"
+        },
+        "record_array_nested_data_view": "source-native-record-array-data-view/2",
+        "record_array_method_view_storage": "source-native-record-array-method-view/1",
+        "record_array_data_view": "source-native-record-array-data-view/1"
+      }
     },
     {
       "name": "joyButtons",
@@ -1747,7 +1768,128 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
-      "unresolved_references": []
+      "unresolved_references": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_aad7432c993395237bdcba8f",
+        "owner_source": "source/mact/src/control.cpp",
+        "original_type": "struct UserInputState",
+        "byte_record": {
+          "size": 20,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "local": {
+              "offset": 0,
+              "byteRecord": {
+                "size": 8,
+                "align": 4,
+                "union": false,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 1,
+                      "align": 1,
+                      "union": true,
+                      "fields": {
+                        "button0": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        },
+                        "b_advance": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": true
+                    }
+                  },
+                  "__cxx_anonymous_1": {
+                    "offset": 1,
+                    "byteRecord": {
+                      "size": 1,
+                      "align": 1,
+                      "union": true,
+                      "fields": {
+                        "button1": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        },
+                        "b_return": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": true
+                    }
+                  },
+                  "__cxx_anonymous_2": {
+                    "offset": 2,
+                    "byteRecord": {
+                      "size": 1,
+                      "align": 1,
+                      "union": true,
+                      "fields": {
+                        "button2": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        },
+                        "b_escape": {
+                          "offset": 0,
+                          "native": "Uint8Array",
+                          "size": 1,
+                          "boolean": true
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": true
+                    }
+                  },
+                  "dir": {
+                    "offset": 4,
+                    "native": "Uint32Array",
+                    "size": 4
+                  }
+                },
+                "arrayAlign": 1,
+                "overlaps": true
+              }
+            },
+            "clock": {
+              "offset": 8,
+              "native": "Int32Array",
+              "size": 4
+            },
+            "repeat": {
+              "offset": 12,
+              "native": "Uint32Array",
+              "size": 4
+            },
+            "buttonCleared": {
+              "offset": 16,
+              "native": "Uint8Array",
+              "size": 4,
+              "boolean": true,
+              "length": 4
+            }
+          },
+          "arrayAlign": 1,
+          "overlaps": true
+        }
+      }
     },
     {
       "name": "xfree__header_d80c6822a623",
@@ -2714,12 +2856,134 @@
           64
         ]
       }
+    },
+    {
+      "name": "userInput",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_aad7432c993395237bdcba8f",
+      "owner_source": "source/mact/src/control.cpp",
+      "original_type": "struct UserInputState",
+      "byte_record": {
+        "size": 20,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "local": {
+            "offset": 0,
+            "byteRecord": {
+              "size": 8,
+              "align": 4,
+              "union": false,
+              "fields": {
+                "__cxx_anonymous_0": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 1,
+                    "align": 1,
+                    "union": true,
+                    "fields": {
+                      "button0": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      },
+                      "b_advance": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": true
+                  }
+                },
+                "__cxx_anonymous_1": {
+                  "offset": 1,
+                  "byteRecord": {
+                    "size": 1,
+                    "align": 1,
+                    "union": true,
+                    "fields": {
+                      "button1": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      },
+                      "b_return": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": true
+                  }
+                },
+                "__cxx_anonymous_2": {
+                  "offset": 2,
+                  "byteRecord": {
+                    "size": 1,
+                    "align": 1,
+                    "union": true,
+                    "fields": {
+                      "button2": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      },
+                      "b_escape": {
+                        "offset": 0,
+                        "native": "Uint8Array",
+                        "size": 1,
+                        "boolean": true
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": true
+                  }
+                },
+                "dir": {
+                  "offset": 4,
+                  "native": "Uint32Array",
+                  "size": 4
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": true
+            }
+          },
+          "clock": {
+            "offset": 8,
+            "native": "Int32Array",
+            "size": 4
+          },
+          "repeat": {
+            "offset": 12,
+            "native": "Uint32Array",
+            "size": 4
+          },
+          "buttonCleared": {
+            "offset": 16,
+            "native": "Uint8Array",
+            "size": 4,
+            "boolean": true,
+            "length": 4
+          }
+        },
+        "arrayAlign": 1,
+        "overlaps": true
+      }
     }
   ],
   "module_fragments": [
     {
       "module": "source/mact/src/_source_legacy_control_cpp_b212d6f1c9fa.mjs",
-      "sha256": "b212d6f1c9faf15ab17e9737b242257acb9ab077d7ddb70fb5a443db18ee141c",
+      "sha256": "aba6b18165d39f66e1188e245eaf1ae39934c51678b499f699bf103f41c7414e",
       "original_source": "source/mact/src/control.cpp",
       "exports": [
         "ARRAY_SIZE__header_106279cee3be",
@@ -2796,7 +3060,8 @@
         "ticrate",
         "userInput",
         "xfree__header_d80c6822a623",
-        "xstrdup__header_79c9466b293b"
+        "xstrdup__header_79c9466b293b",
+        "__cxx_private_cell_aad7432c993395237bdcba8f"
       ],
       "reexports": [
         "ARRAY_SIZE__header_106279cee3be",
@@ -2897,7 +3162,8 @@
         "__cxx_private_cell_fc267edcd91a1bd64803fc9e",
         "__cxx_private_cell_a0b217710d0e8f66ef9f649e",
         "__cxx_private_cell_4326b10511633296cc0ebd41",
-        "__cxx_private_cell_2cb0b96bc87c3c66bc327f51"
+        "__cxx_private_cell_2cb0b96bc87c3c66bc327f51",
+        "__cxx_private_cell_aad7432c993395237bdcba8f"
       ],
       "imports": [
         {
@@ -4051,6 +4317,170 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "db1f05de237ad3cfeaa9e14efcb982bcafc8516e7cda246b1963f171d5e5d266"
+    }
+  ],
+  "storage_upgrades": [
+    {
+      "source": "source/mact/src/control.cpp",
+      "compiler_runtime_input_sha256": "32a8d45e7fa38ef09f564e07cba61dde0c59acdf481ff455fab298a5a02d8f18",
+      "compiler_module_sha256": "546261477a5d0c9ae2371e4438e38fbd47901ecbcd4946e4801a4d5a729cd1c5",
+      "storage_fragment": "source/mact/src/_source_zero_record_storage_852d16f8fa6029a9.mjs",
+      "storage_fragment_sha256": "852d16f8fa6029a963ede0b3030a624786145ae2768454478641533ae8f97d01",
+      "records": [
+        {
+          "symbol": "joyAxes",
+          "line": 54,
+          "object_storage": {
+            "name": "joyAxes",
+            "abi": "source-byte-record-array/1",
+            "stride": 32,
+            "dimensions": [
+              9
+            ],
+            "schema_sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b",
+            "original_type": "ControllerAxis_t[9]",
+            "native_element_layout": {
+              "abi": "source-record-field-storage/1",
+              "sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b"
+            },
+            "native_nested_layout": {
+              "abi": "source-native-record-array-layout/2",
+              "sha256": "b8364cc1a78d59959594e06dd3a10415517eb3aa7a37e12f0bb1e7c64071ea1b"
+            },
+            "record_array_nested_data_view": "source-native-record-array-data-view/2",
+            "record_array_method_view_storage": "source-native-record-array-method-view/1",
+            "record_array_data_view": "source-native-record-array-data-view/1"
+          },
+          "old_initializer_sha256": "276bef080df84707d64e1d4733c2f9a3eae0dc81eae1b804e2104f5887f34849"
+        },
+        {
+          "symbol": "userInput",
+          "line": 59,
+          "private_storage": {
+            "abi": "source-private-cell/1",
+            "binding": "__cxx_private_cell_aad7432c993395237bdcba8f",
+            "owner_source": "source/mact/src/control.cpp",
+            "original_type": "struct UserInputState",
+            "byte_record": {
+              "size": 20,
+              "align": 4,
+              "union": false,
+              "fields": {
+                "local": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 8,
+                    "align": 4,
+                    "union": false,
+                    "fields": {
+                      "__cxx_anonymous_0": {
+                        "offset": 0,
+                        "byteRecord": {
+                          "size": 1,
+                          "align": 1,
+                          "union": true,
+                          "fields": {
+                            "button0": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            },
+                            "b_advance": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            }
+                          },
+                          "arrayAlign": 1,
+                          "overlaps": true
+                        }
+                      },
+                      "__cxx_anonymous_1": {
+                        "offset": 1,
+                        "byteRecord": {
+                          "size": 1,
+                          "align": 1,
+                          "union": true,
+                          "fields": {
+                            "button1": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            },
+                            "b_return": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            }
+                          },
+                          "arrayAlign": 1,
+                          "overlaps": true
+                        }
+                      },
+                      "__cxx_anonymous_2": {
+                        "offset": 2,
+                        "byteRecord": {
+                          "size": 1,
+                          "align": 1,
+                          "union": true,
+                          "fields": {
+                            "button2": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            },
+                            "b_escape": {
+                              "offset": 0,
+                              "native": "Uint8Array",
+                              "size": 1,
+                              "boolean": true
+                            }
+                          },
+                          "arrayAlign": 1,
+                          "overlaps": true
+                        }
+                      },
+                      "dir": {
+                        "offset": 4,
+                        "native": "Uint32Array",
+                        "size": 4
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": true
+                  }
+                },
+                "clock": {
+                  "offset": 8,
+                  "native": "Int32Array",
+                  "size": 4
+                },
+                "repeat": {
+                  "offset": 12,
+                  "native": "Uint32Array",
+                  "size": 4
+                },
+                "buttonCleared": {
+                  "offset": 16,
+                  "native": "Uint8Array",
+                  "size": 4,
+                  "boolean": true,
+                  "length": 4
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": true
+            }
+          },
+          "old_initializer_sha256": "0547108a3204a7fe35d59a74978b248a1d8a23dfdc5eeb7bdf77e2e4cda2c3fe"
+        }
+      ],
+      "source_initializers_executed_once": true
     }
   ]
 }
