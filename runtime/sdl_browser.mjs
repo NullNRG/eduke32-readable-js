@@ -1,5 +1,6 @@
 import { WebGL2Renderer } from './renderers.mjs';
 import { sourceByteView, sourceSizedBytes, sourceHeapAddress } from './source_bytes.mjs';
+import { sourceAddressSpace } from '../tools/source_address_runtime.mjs';
 
 /** Partial SDL2 ABI backed by an actual HTML canvas and monotonic host clock.
  * No fabricated input, audio, GPU, or filesystem services. Unsupported SDL
@@ -333,25 +334,48 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
   };
   const audioCtxType=globalThis.AudioContext??globalThis.webkitAudioContext;
   let audioContext=null;const audioDevices=new Map();let nextAudioDevice=1;
-  const audioSpec=(ptr)=>({freq:heap.read(ptr,'i32'),format:heap.read(ptr+4,'u16'),channels:heap.read(ptr+6,'u8'),samples:heap.read(ptr+8,'u16'),callback:Number(heap.read(ptr+16,'u64')),userdata:Number(heap.read(ptr+24,'u64'))});
+  const audioSpec=(ptr)=>{
+    const bytes=sourceSizedBytes(ptr,32,heap),view=new DataView(bytes.buffer,bytes.byteOffset,32);
+    return {freq:view.getInt32(0,true),format:view.getUint16(4,true),channels:view.getUint8(6),
+      samples:view.getUint16(8,true),callback:view.getBigUint64(16,true),userdata:view.getBigUint64(24,true)};
+  };
   const writeAudioSpec=(ptr,s)=>{
-    heap.check(ptr,32);heap.memset(ptr,0,32);
-    heap.write(ptr,'i32',s.freq);heap.write(ptr+4,'u16',s.format);
-    heap.write(ptr+6,'u8',s.channels);heap.write(ptr+8,'u16',s.samples);
-    heap.write(ptr+12,'u32',s.samples*s.channels*(s.format===0x8010?2:4));
-    heap.write(ptr+16,'u64',BigInt(s.callback));heap.write(ptr+24,'u64',BigInt(s.userdata));
+    const bytes=sourceSizedBytes(ptr,32,heap),view=new DataView(bytes.buffer,bytes.byteOffset,32);
+    bytes.fill(0);
+    view.setInt32(0,s.freq,true);view.setUint16(4,s.format,true);
+    view.setUint8(6,s.channels);view.setUint16(8,s.samples,true);
+    view.setUint32(12,s.samples*s.channels*(s.format===0x8010?2:4),true);
+    view.setBigUint64(16,s.callback,true);view.setBigUint64(24,s.userdata,true);
+  };
+  const closeAudioDevices=()=>{
+    for(const d of audioDevices.values()){
+      d.node.onaudioprocess=null;d.node.disconnect();heap.free(d.buffer);
+    }
+    audioDevices.clear();
   };
   const openAudio=(name,isCapture,want,got,allowed)=>{
     if(!(initialized&0x10)||!audioCtxType){setError('WebAudio unavailable/not initialized');return 0;}
     if(isCapture){setError('Browser microphone capture needs asynchronous permission');return 0;}
     if(name){setError('Only the browser default audio device is supported');return 0;}
-    heap.check(want,32);const spec=audioSpec(want);
+    const spec=audioSpec(want);
     if(spec.freq<8000||spec.freq>192000||![1,2].includes(spec.channels)||![0x8010,0x8120].includes(spec.format)||!spec.callback){
       setError('Unsupported SDL audio callback format/configuration');return 0;
     }
     // ScriptProcessor callback is synchronous on browser main thread and can
     // call the genuine compiled C audio callback. No fabricated samples.
-    if(typeof callIndirect!=='function'){setError('Compiled audio callback bridge unavailable');return 0;}
+    let invoke;
+    try {
+      if(spec.callback>BigInt(Number.MAX_SAFE_INTEGER)){
+        const callback=sourceAddressSpace.decode(spec.callback);
+        if(typeof callback!=='function')throw new TypeError('SDL audio callback address is not callable');
+        const userdata=sourceAddressSpace.decode(spec.userdata);
+        invoke=(buffer,size)=>callback(userdata,heap.borrow(buffer,size),size);
+      } else {
+        if(typeof callIndirect!=='function'||spec.userdata>BigInt(Number.MAX_SAFE_INTEGER))
+          throw new TypeError('Compiled audio callback bridge unavailable');
+        invoke=(buffer,size)=>callIndirect(Number(spec.callback),[Number(spec.userdata),buffer,size]);
+      }
+    } catch(error){setError(error.message);return 0;}
     if(!audioContext)audioContext=new audioCtxType({sampleRate:spec.freq});
     if(!audioContext.createScriptProcessor){setError('Synchronous callback bridge unavailable');return 0;}
     const size=2**Math.max(8,Math.min(14,Math.ceil(Math.log2(spec.samples||1024))));
@@ -359,10 +383,10 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     const sampleBytes=spec.format===0x8010?2:4,buffer=heap.malloc(size*spec.channels*sampleBytes);
     const id=nextAudioDevice++;const entry={node,buffer,spec:{...spec,samples:size},paused:true};
     node.onaudioprocess=event=>{
-      if(entry.paused)return;const out=event.outputBuffer;
+      if(entry.paused||entry.locked)return;const out=event.outputBuffer;
       const n=out.length*spec.channels*sampleBytes;
       heap.memset(buffer,0,n);
-      try{callIndirect(spec.callback,[spec.userdata,buffer,n]);}
+      try{invoke(buffer,n);}
       catch(e){entry.paused=true;console.error('Original SDL audio callback failed',e);return;}
       for(let c=0;c<spec.channels;c++){
         const ch=out.getChannelData(c);
@@ -396,13 +420,14 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     SDL_Init:begin,
     SDL_InitSubSystem:begin,
     SDL_WasInit:flags=> (flags===0?initialized:(initialized & (flags>>>0)))>>>0,
-    SDL_QuitSubSystem:flags=>{initialized &= ~(flags>>>0);if(!(initialized&EVENTS))detach();},
+    SDL_QuitSubSystem:flags=>{initialized &= ~(flags>>>0);if(!(initialized&EVENTS))detach();
+      if(flags&AUDIO){closeAudioDevices();audioContext?.close?.();audioContext=null;}},
     SDL_Quit:()=>{detach();if(windowSurface){destroySurface(windowSurface);windowSurface=0;}
       if(originalFramePresenter && originalFramePresenter!==framePresenter)originalFramePresenter.destroy();
       originalFramePresenter=framePresenter?.backend==='webgl2'?framePresenter:null;displayAttempted=!!originalFramePresenter;
       for(const handle of rwHandles.keys())heap.free(handle);rwHandles.clear();
       for(const [ptr,win] of windows){win.observer?.disconnect();heap.free(ptr);}
-      windows.clear();previousControllers.clear();for(const d of audioDevices.values()){d.node.disconnect();heap.free(d.buffer);}audioDevices.clear();audioContext?.close?.();audioContext=null;initialized=0;},
+      windows.clear();previousControllers.clear();closeAudioDevices();audioContext?.close?.();audioContext=null;initialized=0;},
     SDL_PumpEvents:pumpControllers, // DOM listeners plus live gamepad state deltas.
     SDL_PollEvent:ptr=>{
       pumpControllers();
@@ -843,7 +868,7 @@ export function createSDLBrowser({ heap, canvas=null, callIndirect=null, clock=(
     SDL_UnlockAudioDevice:id=>{
       const d=audioDevices.get(Number(id));if(!d?.locked)throw Error('Unlock of unlocked audio device');d.locked=false;
     },
-    SDL_CloseAudio:()=>{for(const d of audioDevices.values()){d.node.disconnect();heap.free(d.buffer);}audioDevices.clear();},
+    SDL_CloseAudio:closeAudioDevices,
     SDL_OpenURL:ptr=>{
       const url=inputPtr(ptr);let u;
       try{u=new URL(url,canvas?.ownerDocument?.location?.href??'https://example.invalid/');}catch{return setError('Invalid URL');}

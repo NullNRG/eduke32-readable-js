@@ -402,6 +402,7 @@ def build(snapshot,out,report_path,entry_source='source/duke3d/src/game.cpp',ent
     if not re.search(r'^export function loguru_log\(',logger_target.read_text(),re.M):
         raise RuntimeError('No concrete browser Loguru implementation')
     host['loguru_log']='browser-abi/loguru_provider'
+    host['loguru_error_context_enter']='browser-abi/loguru_provider'
     if loguru_storage:
         for name in ('loguru_add_callback','loguru_remove_callback','loguru_add_file'):
             host[name]='browser-abi/loguru_provider'

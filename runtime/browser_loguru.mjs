@@ -10,7 +10,7 @@ let active = null;
 export function bindLoguruHeap(heap, services = null) {
   if (active) throw Error('Loguru heap already bound');
   if (typeof heap?.readCString !== 'function') throw TypeError('Loguru requires the engine ABI heap');
-  const context = {heap, services, callbacks: []};
+  const context = {heap, services, callbacks: [], errorContexts: []};
   active = context;
   return () => {
     if (active !== context) return;
@@ -37,6 +37,40 @@ function decodeCString(value) {
   const end = value.indexOf(0);
   if (end < 0) throw new TypeError('Unterminated Loguru C string');
   return decoder.decode(value.slice(0, end));
+}
+
+// The original EcEntryBase pushes onto a per-thread linked stack and restores
+// the previous head on destruction. The classic browser is single-threaded;
+// retaining pointer values until formatting preserves original char* semantics.
+export function loguru_error_context_enter(file, line, description, value, type) {
+  if (!active) throw Error('Loguru error context requires the browser C ABI');
+  if (!Number.isInteger(line) || line < 0 || !['const char *', 'int', 'unsigned int'].includes(type))
+    throw TypeError('Invalid original Loguru error context');
+  const owner = active;
+  const entry = {file, line, description, value, type};
+  owner.errorContexts.push(entry);
+  return {
+    __sourceLoguruContextDestroy() {
+      if (active !== owner || owner.errorContexts.at(-1) !== entry)
+        throw Error('Original Loguru context destruction order violated');
+      owner.errorContexts.pop();
+    }
+  };
+}
+
+export function loguru_error_context_text() {
+  if (!active) throw Error('Loguru error context requires the browser C ABI');
+  const rows = active.errorContexts.map(({file, line, description, value, type}) => {
+    const name = decodeCString(file).split(/[/\\]/).at(-1);
+    const prefix = '[ErrorContext] '+name.padStart(23)+':'+String(line).padEnd(5)+' '+
+      (decodeCString(description)+':').padEnd(20)+' ';
+    let text;
+    if (type === 'const char *') text = '"'+decodeCString(value)+'"';
+    else text = String(type === 'unsigned int' ? value >>> 0 : value | 0);
+    return prefix + text;
+  });
+  return rows.length ? ['------------------------------------------------', ...rows,
+    '------------------------------------------------'].join('\n') : '';
 }
 
 function syncCallbackCutoff(context) {
@@ -114,6 +148,8 @@ export function loguru_add_file(id, mode, verbosity) {
 export function loguru_log(verbosity, file, line, format, ...arguments_) {
   if (!Number.isInteger(verbosity) || !Number.isInteger(line) || line < 0)
     throw new TypeError('Invalid original Loguru message metadata');
+  if (verbosity === -3 && active?.errorContexts.length)
+    loguru_log(-2, file, line, '%s', loguru_error_context_text());
   const chunks = [];
   const formatter = createCPrintf(heap, {streams: new Map([['stdout', bytes => chunks.push(bytes)]])});
   formatter.printf(cString(format), ...arguments_.map(cString));

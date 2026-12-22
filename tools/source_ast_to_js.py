@@ -15,6 +15,7 @@ from source_control_flow import SourceFlowPlan, ControlFlowUnsupported, recover_
 from source_scalar_round import recover as recover_scalar_round, RUNTIME as SCALAR_ROUND_RUNTIME
 import source_std_unordered as std_unordered
 import source_std_atomic as std_atomic
+import source_loguru_context as loguru_context
 from source_runtime_helpers import embedded as embedded_runtime
 from source_record_pointer_identity import identities as record_pointer_identities, pointer_identity
 from source_included_implementations import included_implementation_bytes
@@ -827,6 +828,10 @@ class Emit:
             return {'destroy_symbol':'__sourceStdDestroy','library_adapter':std_unordered.ABI}
         name=normalized_record_name(typ,self.type_aliases)
         return getattr(self,'lifetime_classes',{}).get(name)
+    def loguru_context(self,node):
+        if (not getattr(self,'loguru_context_enabled',False)
+                or node.get('id') in self.loguru_context_observed):return None
+        return loguru_context.recover(node)
     def scalar_reference(self,typ):
         base=lvalue_referent(typ)
         if base is None:return None
@@ -3086,7 +3091,7 @@ class Emit:
         control=self.goto_plan.control_prefix(n) if self.goto_plan else ''
         if k=='CompoundStmt':
             owned=[node for child in a for node in (kids(child) if kind(child)=='DeclStmt' else [child])
-                   if kind(node)=='VarDecl' and self.lifetime_class(qual(node))]
+                   if kind(node)=='VarDecl' and (self.lifetime_class(qual(node)) or self.loguru_context(node))]
             if owned:
                 if self.goto_plan:raise Unsupported('nontrivial C++ automatic lifetime across goto requires proven cleanup edges')
                 scope=self.expression_temp();previous=getattr(self,'automatic_lifetime_scopes',[])
@@ -3161,6 +3166,16 @@ class Emit:
                 name=self.goto_plan.alpha_locals[n['id']]
             if not name:raise Unsupported('unnamed local variable')
             self.local_types[name]=t
+            context=self.loguru_context(n)
+            if context:
+                scopes=getattr(self,'automatic_lifetime_scopes',[])
+                if not scopes or n.get('id') not in self.automatic_lifetime_owner_ids[-1]:
+                    raise Unsupported('original Loguru context requires lexical destruction scope')
+                constructor,arguments,printer,value_type=context
+                self.library_service_nodes=getattr(self,'library_service_nodes',set())|{id(constructor),id(printer)}
+                self.used_loguru_context=True
+                call=loguru_context.SERVICE+'('+', '.join([*(self.expr(arg) for arg in arguments),json.dumps(value_type)])+')'
+                return pad+'let '+name+' = cLifetime.own('+scopes[-1]+', '+call+', '+json.dumps(loguru_context.DESTROY)+');'
             library_type=std_unordered.lookup(getattr(self,'std_unordered_types',{}),t,self.type_aliases,normalized_record_name)
             if library_type and library_type['kind']=='map' and re.search(r'&\s*$',t):
                 if len(a)!=1 or n.get('storageClass')=='static':raise Unsupported('library container reference needs one original initializer')
@@ -6496,6 +6511,11 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         em.static_source_owners=source_owners
         em.static_source_signature_owners=source_signature_owners
         em.project_source_symbols=set(project_symbols)
+        em.loguru_context_enabled=(project_symbols.get(loguru_context.SERVICE)=='browser-abi/loguru_provider'
+                                  and loguru_context.source_proven(source_root))
+        em.loguru_context_observed={part.get('referencedDecl',{}).get('id') for part in descendants(n)
+                                   if kind(part)=='DeclRefExpr'} if em.loguru_context_enabled else set()
+
         em.uses_browser_c_time=project_symbols.get('time')=='browser-abi/libc_provider' and 'time' not in source_owned_names
         em.global_binding_collisions=reserved_bindings
         em.expression_bindings=reserved_bindings|{js_ident(v['name']) for v in descendants(n) if v.get('name')}
@@ -6664,6 +6684,9 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
             resolved_references-=set(BUILTIN_HELPERS)&em.used
             resolved_references-=getattr(em,'used_runtime_queries',set())
             resolved_references-=getattr(em,'used_scalar_sse_wrappers',set())
+            if getattr(em,'used_loguru_context',False):
+                resolved_references.add(loguru_context.SERVICE)
+                row['original_loguru_context_adapter']='source-loguru-error-context/1'
             if getattr(em,'used_scalar_sse_round',None):row['source_scalar_sse_round']=em.used_scalar_sse_round
             row['source_references']=sorted(resolved_references)
             row['source_references']=sorted(set(row['source_references'])|getattr(em,'used_class_constructors',set())|getattr(em,'used_reference_classes',set())|getattr(em,'used_static_method_owners',set())|getattr(em,'used_byte_methods',set())|set(getattr(em,'used_instance_methods',{})))
