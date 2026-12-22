@@ -20,3 +20,6 @@ export { __cxx_private_cell_c233e51201b3fb5da9ded572 } from "./_source_legacy_me
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { ME_EPISODE, ME_EPISODE_TEMPLATE, ME_EPISODE_USERMAP, ME_KEYBOARDSETUPFUNCS, ME_KEYBOARDSETUPFUNCS_TEMPLATE, ME_MACROS, ME_MACROS_TEMPLATE } from "./_source_legacy_menus_cpp_7f84b16c1a70.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { ME_JOYSTICKAXES, ME_JOYSTICKBTNS, ME_MOUSEJOYSETUPBTNS_TEMPLATE, ME_MOUSESETUPBTNS, ME_NETOPTIONS_EPISODE, ME_NETOPTIONS_MONSTERS, ME_NEWGAMECUSTOMENTRIES, ME_NEWGAMECUSTOML3ENTRIES, ME_NEWGAMECUSTOMSUBENTRIES, ME_SKILL, ME_SKILL_TEMPLATE, ME_SOUND_DUKETALK } from "./_source_legacy_menus_cpp_d4155ae69f4a.mjs";
