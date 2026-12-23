@@ -48,13 +48,44 @@ def compile_entry(source, name):
         ], cwd=ROOT, check=True)
 
 
+def index_tile_labels(source):
+    """Batch the immutable LABEL_ANY lookups at the end of C_Compile."""
+    if 'export function C_Compile(fileName)' not in source:
+        return source
+    pattern = (r'(?m)^  (?:__source_control_\d+: )?for \((\w+) = i32\(0\); '
+               r'\(\1 < 30720\); [^\n]+\{\n'
+               r'    index = i32\(C_GetLabelIndex\(\1, i32\(-1\)\)\);')
+    match, = re.finditer(pattern, source)
+    # gamedef.cpp C_GetLabelIndex searches in declaration order, then
+    # retries without the type test. Keep the first match for each pass.
+    prefix = """
+  const typedLabels = new Map(), fallbackLabels = new Map();
+  const labelCount = __cxx_global_cell_6742302ef915e025d82bcd36().value;
+  const codes = __cxx_global_cell_bb1aad227706ae6ec200fcf0().value;
+  const types = __cxx_global_cell_ca786e7ce472b03dc90a2ec6().value;
+  for (let j = 0; j < labelCount; ++j) {
+    const code = cDeref(cPointerOffset(codes, j, 4), Int32Array).value;
+    if (code < 0 || code >= 30720) continue;
+    if (!fallbackLabels.has(code)) fallbackLabels.set(code, j);
+    if (!typedLabels.has(code) && cDeref(cPointerOffset(types, j, 1), Uint8Array).value)
+      typedLabels.set(code, j);
+  }
+"""
+    for symbol in re.findall(r'__cxx_global_cell_\w+', prefix):
+        if 'import { ' + symbol + ' }' not in source:
+            raise ValueError('Missing original label storage: ' + symbol)
+    loop = match[0].splitlines()[0]
+    lookup = f'    index = typedLabels.get({match[1]}) ?? fallbackLabels.get({match[1]}) ?? -1;'
+    return source[:match.start()] + prefix + loop + '\n' + lookup + source[match.end():]
+
+
 def fold_offset_chains(source):
     """Fold intptr_t -> pointer -> intptr_t when only truth and the bits are observed.
 
     The original event/state break chains temporarily store a script word
     index in a pointer local. Only the rebased pointer designates storage.
     """
-    if 'cSourceAddresses.decode(' not in source:
+    if ' = cTypedPointer(cSourceAddresses.decode((cDeref(' not in source:
         return source
     lines = source.splitlines(keepends=True)
     cast = r'cTypedPointer\(cSourceAddresses\.decode\((\(cDeref\(.+?, BigInt64Array\)\.value\))\), BigInt64Array\)'
@@ -204,7 +235,7 @@ def package():
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
             source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
-            modules[key] = imports.sub(relocate, fold_offset_chains(source))
+            modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
 
     names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
@@ -262,7 +293,7 @@ def package():
 # counts include calls that threw and do not attest successful returns.
 WATCH = {'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
-         'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand',
+         'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
          'G_DrawRooms', 'G_DoMoveThings', 'drawframe_do'}
 
@@ -286,18 +317,28 @@ def verify(grp):
         try:
             page = browser.new_page(offline=True)
             page.on('pageerror', lambda error: events.append(str(error)))
-            page.on('console', lambda msg: events.append(msg.text[:1500]))
+            def record_console(msg):
+                events.append(msg.text[:1500])
+                print(msg.text[:300], flush=True)
+
+            page.on('console', record_console)
             page.goto(PAGE.as_uri(), timeout=120000)
             page.locator('#archive').set_input_files(grp)
             session = page.context.new_cdp_session(page)
             session.send('Profiler.enable')
             session.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
-            session.send('Profiler.start')
+            # V8 coverage already captures invocation counts. CPU sampling
+            # is optional because collecting profiles slows script startup.
+            sampling = os.getenv('EDUKE_ENTRY_CPU_PROFILE') == '1'
+            if sampling:
+                session.send('Profiler.start')
             try:
                 page.locator('#start').click(timeout=240000)
                 page.wait_for_function('window.entryRun.finished', timeout=240000)
             except PlaywrightTimeout:
                 result['timeout'] = True
+                if not sampling:
+                    return 1
                 profile = session.send('Profiler.stop')['profile']
                 nodes = {n['id']: n for n in profile['nodes']}
                 parents = {c: n['id'] for n in nodes.values() for c in n.get('children', [])}
@@ -310,7 +351,8 @@ def verify(grp):
                 result['sampled_stack'] = stack
                 print('Startup timed out', stack[:20], flush=True)
                 return 1
-            session.send('Profiler.stop')
+            if sampling:
+                session.send('Profiler.stop')
             result.update(page.evaluate('window.entryRun'))
             result['v8_entries'] = entered_functions(session)
             session.send('Profiler.stopPreciseCoverage')

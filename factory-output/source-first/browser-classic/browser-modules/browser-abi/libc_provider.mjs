@@ -71,6 +71,8 @@ const call=(name,args)=>{
     const [quot,rem]=fn(...args);
     return {quot,rem};
   }
+  // Translate the source null pointer to the libc flush-all sentinel.
+  if(name==='fflush' && args[0]===null)return fn(0);
   if(name==='opendir')return withCStrings(args,[0],a=>sourceAllocatedPointer(fn(...a)));
   if(name==='readdir')return sourceAllocatedPointer(fn(sourceHeapAddress(args[0],active.heap)));
   if(name==='closedir')return fn(sourceHeapAddress(args[0],active.heap));

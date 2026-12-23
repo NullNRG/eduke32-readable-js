@@ -1,6 +1,6 @@
 # Current EDuke32 JavaScript port status â€” December 23, 2026
 
-Chromium entered the original app_main, loaded DUKE3D.GRP and initialized weapon pointers. The CON parser processed GAME.CON, DEFS.CON and USER.CON and reported four warnings and zero script errors. The run stopped while resolving script offsets. The offline test stopped at `RangeError: C pointer addresses freed or unallocated heap storage`. [Dated handoff](HANDOFF_2026-12-23.md) and [browser trace](reports/browser-entry-run.json).
+Offline Chromium ran the original app_main through G_Startup and returned to game.cpp. The engine selected the local GRP, compiled 145,216 bytes of CON with four warnings and zero script errors, initialized the engine, loaded ART and initialized the 96 MB cache. The offline test stopped at `ReferenceError: loaddefinitionsfile is not defined`. [Dated handoff](HANDOFF_2026-12-23.md) and [browser trace](reports/browser-entry-run.json).
 
 The December 17 entry probe lowers `app_main` and reports 22 direct unresolved references, down from 26 on December 13. The configuration writer and three console callbacks have gained original JavaScript providers. The bounded 18-query probe still leaves transitive dependencies unresolved. [Current application link probe](reports/dec17-app-main-link.json)
 
