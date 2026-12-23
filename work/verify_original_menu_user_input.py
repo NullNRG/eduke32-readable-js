@@ -157,7 +157,7 @@ def browser_probe():
         set(b,bc,'g_mouseEnabled',true);set(b,bc,'g_mouseInsideWindow',true);
         set(s,sc,'appactive',1);
         const joystick=get(b,bc,'joystick'),keys=b.keystatus;
-        joystick.isGameController=true;
+        joystick.__cxx_anonymous_12.__cxx_anonymous_1.isGameController=true;
         const state=get(c,cc,'userInput'),axes=get(c,cc,'joyAxes');
         axes[0].saturation=axes[1].saturation=7500;
         let time=0;
@@ -169,7 +169,7 @@ def browser_probe():
             time=tick;joystick.bits=buttons;
             set(s,sc,'appactive',Number(Boolean(gates&1)));
             set(b,bc,'g_mouseEnabled',Boolean(gates&2));set(b,bc,'g_mouseInsideWindow',Boolean(gates&4));
-            joystick.isGameController=Boolean(gates&8);
+            joystick.__cxx_anonymous_12.__cxx_anonymous_1.isGameController=Boolean(gates&8);
             axes[0].axis.digital=dx;axes[0].axis.analog=ax;
             axes[1].axis.digital=dy;axes[1].axis.analog=ay;
             for(const code of codes)keys[code]=0;for(const code of keyCodes)keys[code]=1;
