@@ -18,7 +18,9 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'CONFIG_ReadSetup': 'source/duke3d/src/config.cpp',
+CALLABLES = {'Gv_Init': 'source/duke3d/src/gamevars.cpp',
+             'C_Compile': 'source/duke3d/src/gamedef.cpp',
+             'CONFIG_ReadSetup': 'source/duke3d/src/config.cpp',
              'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
 
 
@@ -130,12 +132,13 @@ def package():
         visited.add(consumer)
         missing = {ref for row in proof['definitions'] if row.get('diagnostic_only')
                    for ref in row.get('unresolved_references', [])}
-        for name, source in CALLABLES.items():
+        providers = {**CALLABLES, 'G_GameExit': SOURCE}
+        for name, source in providers.items():
             if name not in missing or proof['source'] == source:
                 continue
             provider = BUILD / (source + '.entry.mjs')
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
-            if (info['source'] != source or info['diagnostic_entry'] != name
+            if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if source == SOURCE else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)

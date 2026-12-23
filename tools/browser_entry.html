@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>EDuke32 Â· Original startup test</title>
+<title>EDuke32 &middot; Original startup test</title>
 <style>
 body{color:#eee;background:#181819;font:16px system-ui;max-width:800px;margin:4vh auto;padding:0 16px}
 canvas{display:block;width:100%;background:black;margin:1rem 0;image-rendering:pixelated}
 button,input::file-selector-button{background:#fac661;color:#161516;border:0;padding:.65rem 1rem;font-weight:bold;cursor:pointer}
+input:disabled{color:#ccc}button:disabled{cursor:default;opacity:.75}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
-<h1>EDuke32 Â· Original startup test</h1>
+<h1>EDuke32 &middot; Original startup test</h1>
 <label>Game archive <input type="file" id="archive" accept=".grp"></label>
 <button id="start" disabled>Run app_main</button>
 <pre id="log" role="status">Select your DUKE3D.GRP to start.</pre>
@@ -69,7 +70,7 @@ start.onclick = async () => {
         state.returned = true;
         log.textContent += 'app_main returned ' + state.code;
     } catch (error) {
-        state.error = String(error.stack || error);
+        state.error = String(error.stack || error).replaceAll(location.href, 'index.html');
         log.textContent += state.error;
         console.error(state.error);
     } finally {

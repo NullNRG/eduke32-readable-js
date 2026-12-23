@@ -3582,18 +3582,22 @@ class Emit:
                 name=js_ident(ref.get('name',''))
                 if not ref.get('id') or not re.fullmatch(r'[A-Za-z_$][\w$]*',name):
                     raise Unsupported('C++ range value lacks original declaration identity')
+                # Goto plans hoist all locals, including each distinct loop
+                # variable. Match the declaration identity used by DeclRefExpr.
+                if self.goto_plan:
+                    name=self.goto_plan.alpha_locals.get(ref['id'], name)
                 self.local_types[name]=qual(ref)
                 seq=self.range_sequence;self.range_sequence+=1
                 array=f'__cxx_range_array_{seq}';position=f'__cxx_range_index_{seq}'
                 source=self.expr(original[0]);local_ref=self.local_reference_declaration(ref,name)
                 body=self.statements(raw[7],level+2)
-                declaration='var' if self.goto_plan else 'let'
+                declaration='' if self.goto_plan else 'let '
                 return (pad+'{\n'+pad+f'  const {array} = {source};\n'
                     +pad+f'  if ({array}.length !== {int(extent[1])}) throw new RangeError("C array extent mismatch");\n'
                     +(pad+f'  if (!{array}[Symbol.for("source-first.clang-pointer-array/1")]) throw new TypeError("C pointer array storage ABI missing");\n' if pointer_value else '')
                     +pad+'  '+control+f'for (let {position} = 0; {position} < {int(extent[1])}; ++{position}) {{\n'
-                    +pad+f'    {declaration} {name} = {array}[{position}];\n'
-                    +(pad+'    '+declaration+' '+local_ref+';\n' if local_ref else '')
+                    +pad+f'    {declaration}{name} = {array}[{position}];\n'
+                    +(pad+'    '+declaration+local_ref+';\n' if local_ref else '')
                     +body+'\n'+pad+'  }\n'+pad+'}')
             loopname=js_ident(ref.get('name',''))
             if not re.fullmatch(r'[A-Za-z_$][\w$]*',loopname):
