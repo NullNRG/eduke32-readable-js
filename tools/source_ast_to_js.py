@@ -5468,7 +5468,7 @@ def resolve_friend_origin(source_root, record_name, record_offset, friend_name, 
         except OSError:continue
     return matches[0] if len(matches)==1 else None
 
-def produce(ast,source,source_rel,filters=None,include_header_inlines=False,project_symbols=None,record_layouts=None,enum_constants=None,source_root=None,header_dependency_closure=False,compile_as_cpp=True,standard_heap_runtime=False,private_source_storage=None,standard_c_heap_runtime=False,header_definition_owners=None,existing_source_storage=None,header_inline_names=None,external_cpp_functions=None,std_unordered_allowed=True,tu_function_inputs=None,std_atomic_proofs=None):
+def produce(ast,source,source_rel,filters=None,include_header_inlines=False,project_symbols=None,record_layouts=None,enum_constants=None,source_root=None,header_dependency_closure=False,compile_as_cpp=True,standard_heap_runtime=False,private_source_storage=None,standard_c_heap_runtime=False,header_definition_owners=None,existing_source_storage=None,header_inline_names=None,external_cpp_functions=None,std_unordered_allowed=True,tu_function_inputs=None,std_atomic_proofs=None,diagnostic_entry=None):
     tu_functions.annotate(ast)
     cpp_names={proof['identity']['source_name'] for proof in (external_cpp_functions or {}).values()}
     if cpp_names:rebind_cpp_functions(ast,index_cpp_functions(ast,cpp_names,external_cpp_functions),cpp_names)
@@ -6890,6 +6890,11 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         early_ids={id(item) for item in early}
         source=early+[item for item in source if id(item) not in early_ids]
     units=[code for _,code,row in source if row['status']=='source-first']
+    if diagnostic_entry:
+        for node,code,row in source:
+            if (row['name']==diagnostic_entry and kind(node)=='FunctionDecl' and code
+                    and row.get('reason','').startswith('unlinked identifiers:')):
+                row['diagnostic_body']=code
     manifest=[row for _,_,row in source]
     return units,manifest
 
@@ -6924,6 +6929,7 @@ def main():
     parser.add_argument('--extra',nargs='*',default=[])
     parser.add_argument('--project-symbols',type=Path,help='verified symbol-to-source index for exact ES imports')
     parser.add_argument('--import-root',type=Path,help='verified existing provider root for a separate source-module fragment')
+    parser.add_argument('--diagnostic-entry', help='Retain a lowered entry in an isolated browser test module')
     parser.add_argument('--quarantine-function-catalog',type=Path,help='Prior original declarations for staged SCC callable imports only')
     parser.add_argument('--rebuild-owner-sha256',help='Exact existing owner hash; rebuild all original storage for a fresh runtime instead of importing it')
     parser.add_argument('--ast-cache-dir',type=Path,help='ephemeral shared Clang AST cache for repeated project link passes')
@@ -7000,7 +7006,10 @@ def main():
             cache=opt.ast_cache_dir/(hashlib.sha256(identity.encode()).hexdigest()+'.json')
         declarations,decode=run_clang_ast(command,cwd=root,cache_path=cache,timeout=timeout)
         ast_decode.append(decode);return declarations
+    if opt.diagnostic_entry and (not opt.import_root or opt.quarantine_function_catalog):
+        parser.error('Entry diagnostics require a verified provider tree')
     def produce_current(*args,**kwargs):
+        kwargs['diagnostic_entry']=opt.diagnostic_entry
         nonlocal c_storage_scopes,std_atomic_proofs
         if compile_as_cpp and std_atomic_proofs is None and any(
                 std_atomic.scalar_for(qual(node)) for tree in args[0] for node in descendants(tree)):
@@ -8250,14 +8259,22 @@ def main():
                 project_symbols=index,record_layouts=layouts,enum_constants=enum_closure['proven_values'],
                 source_root=root,header_dependency_closure=opt.header_dependency_closure,compile_as_cpp=compile_as_cpp)
     outfile=opt.out_dir/Path(opt.source+'.mjs');outfile.parent.mkdir(parents=True,exist_ok=True)
+    if opt.diagnostic_entry:
+        outfile=outfile.with_suffix('.entry.mjs')
+        for row in report:
+            code=row.pop('diagnostic_body',None)
+            if code:
+                emitted.append(code)
+                row['diagnostic_only']=True
+                row['external_imports']=sorted(set(row['source_references']).intersection(index))
     body='\n\n'.join(emitted)
-    used_imports=sorted({dep for item in report if item['status']=='source-first' for dep in item.get('external_imports',[])})
+    imported_rows=[r for r in report if r['status']=='source-first' or r.get('diagnostic_only')]
+    used_imports=sorted({dep for item in imported_rows for dep in item.get('external_imports',[])})
     module_imports=[]
-    storage_imports={item['name']:item for definition in report if definition['status']=='source-first'
+    storage_imports={item['name']:item for definition in imported_rows
                      for item in definition.get('external_storage_imports',[])}
     reference_imports={}
-    for definition in report:
-        if definition['status']!='source-first':continue
+    for definition in imported_rows:
         for item in definition.get('external_reference_imports',[]):
             metadata=reference_imports.setdefault(item['name'],{})
             for key,value in item.items():
@@ -8400,7 +8417,10 @@ const cStackAlloc = amount => {
         dep['native_pointer_abi']=NATIVE_POINTER_ABI
         if dep['name'] in storage_imports:dep.update(storage_imports[dep['name']])
         if dep['name'] in reference_imports:dep.update(reference_imports[dep['name']])
-    if result['emitted']==0:
+    if opt.diagnostic_entry:
+        result['diagnostic_entry']=opt.diagnostic_entry
+        result['module_fragment']['provider_exports_and_storage_abi_verified']=False
+    if result['emitted']==0 and not any(row.get('diagnostic_only') for row in report):
         outfile.unlink(missing_ok=True)
         result['output']=None
     mf=outfile.with_suffix('.manifest.json');mf.write_text(json.dumps(result,indent=2))

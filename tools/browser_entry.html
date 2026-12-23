@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>EDuke32 · Original startup test</title>
+<style>
+body{color:#eee;background:#181819;font:16px system-ui;max-width:800px;margin:4vh auto;padding:0 16px}
+canvas{display:block;width:100%;background:black;margin:1rem 0;image-rendering:pixelated}
+button,input::file-selector-button{background:#fac661;color:#161516;border:0;padding:.65rem 1rem;font-weight:bold;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>EDuke32 · Original startup test</h1>
+<label>Game archive <input type="file" id="archive" accept=".grp"></label>
+<button id="start" disabled>Run app_main</button>
+<pre id="log" role="status">Select your DUKE3D.GRP to start.</pre>
+<canvas width="640" height="480" tabindex="0"></canvas>
+<script>
+const [names, modules] = /*MODULE_DATA*/;
+const imports = {};
+for (const [key, source] of Object.entries(modules)) {
+    imports[key] = URL.createObjectURL(new Blob([source, '\n//# sourceURL=', key], {type:'text/javascript'}));
+}
+const map = document.createElement('script');
+map.type = 'importmap';
+map.textContent = JSON.stringify({imports});
+document.head.append(map);
+const state = window.entryRun = {finished:false, returned:false, invoked:false};
+const archive = document.querySelector('#archive');
+const start = document.querySelector('#start');
+const log = document.querySelector('#log');
+archive.onchange = () => { start.disabled = !archive.files.length; };
+start.onclick = async () => {
+    start.disabled = archive.disabled = true;
+    log.textContent = '';
+    try {
+        const {NativeRuntime} = await import(names.runtime);
+        const runtime = new NativeRuntime({canvas:document.querySelector('canvas'), renderer:'canvas2d', memoryBytes:16<<20});
+        runtime.bindSourceMemory();
+        (await import(names.libc)).bindBrowserC(runtime);
+        (await import(names.sdl)).bindBrowserSDL(runtime);
+        const bytes = new Uint8Array(await archive.files[0].arrayBuffer());
+        runtime.fs.mountBytes('DUKE3D.GRP', bytes);
+        state.archiveBytes = bytes.length;
+        const game = await import(names.entry);
+        if (typeof game.app_main !== 'function') throw Error('Original app_main missing from entry module');
+        const addresses = globalThis[Symbol.for('source-lp64-addresses/2')];
+        const argv = new Uint8Array(24);
+        const view = new DataView(argv.buffer);
+        for (const [index, arg] of ['eduke32','-usecwd'].entries()) {
+            view.setBigUint64(index*8, addresses.encode(new TextEncoder().encode(arg+'\0')), true);
+        }
+        state.invoked = true;
+        console.info('Entering game.cpp app_main');
+        state.code = await game.app_main(2, argv);
+        state.returned = true;
+        log.textContent = 'app_main returned ' + state.code;
+    } catch (error) {
+        state.error = String(error.stack || error);
+        log.textContent = state.error;
+        console.error(state.error);
+    } finally {
+        state.finished = true;
+    }
+};
+</script>
+</html>
