@@ -49,3 +49,33 @@ def rejected_import_report(source, revision, definitions, failures):
             'link_verified': False, 'rejected_imports': failures,
             'affected_definitions': sorted(affected),
             'candidate_definitions': definitions}
+
+
+def defer_declared_functions(failures, catalog_path):
+    """Quarantine ordinary functions proven previously by original Clang lowering.
+
+    Storage, selected reference/overload contracts and incorrect ABI always fail
+    immediately. The caller must re-audit the complete staged graph before commit.
+    """
+    from pathlib import Path
+    catalog = json.loads(Path(catalog_path).read_text(encoding='utf-8'))
+    by_name = {}
+    for document in catalog:
+        source = document['source']
+        for row in document['definitions']:
+            name = row.get('name')
+            if (row.get('kind') == 'FunctionDecl' and row.get('linkage') == 'external'
+                    and row.get('original_type') and (row.get('status') == 'source-first'
+                    or row.get('status') == 'blocked' and row.get('reason', '').startswith('unlinked identifiers:'))):
+                by_name.setdefault(name, []).append(source)
+    remaining = []
+    deferred = []
+    for failure in failures:
+        dependency = failure['dependency']
+        if (failure['category'] == 'implementation'
+                and set(dependency) == {'name', 'from', 'native_pointer_abi'}
+                and by_name.get(failure['name']) == [failure['provider']]):
+            deferred.append(failure)
+        else:
+            remaining.append(failure)
+    return remaining, deferred

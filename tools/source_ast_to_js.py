@@ -6921,6 +6921,7 @@ def main():
     parser.add_argument('--extra',nargs='*',default=[])
     parser.add_argument('--project-symbols',type=Path,help='verified symbol-to-source index for exact ES imports')
     parser.add_argument('--import-root',type=Path,help='verified existing provider root for a separate source-module fragment')
+    parser.add_argument('--quarantine-function-catalog',type=Path,help='Prior original declarations for staged SCC callable imports only')
     parser.add_argument('--rebuild-owner-sha256',help='Exact existing owner hash; rebuild all original storage for a fresh runtime instead of importing it')
     parser.add_argument('--ast-cache-dir',type=Path,help='ephemeral shared Clang AST cache for repeated project link passes')
     parser.add_argument('--header-inlines',action='store_true',help='lower selected static inline header definitions as source JS')
@@ -6940,6 +6941,8 @@ def main():
     if opt.dependency_query_limit<1:parser.error('--dependency-query-limit must be positive')
     if opt.import_root and opt.import_root.resolve()==opt.out_dir.resolve():
         parser.error('a module fragment must have a distinct existing import root')
+    if opt.quarantine_function_catalog and not opt.import_root:
+        parser.error('quarantined source candidates require an existing provider graph')
     if not src.is_file():parser.error('missing source '+str(src))
     commands=json.loads(opt.compile_commands.read_text()) if opt.compile_commands.exists() else []
     comp=next((v for v in commands if v['file']==opt.source),None)
@@ -8259,10 +8262,13 @@ def main():
                     raise ValueError('Conflicting original reference/class import proof: '+item['name'])
                 metadata[key]=value
     rejected_import_path=outfile.with_suffix('.rejected-imports.json')
+    deferred_failures=[]
     if opt.import_root:
-        from source_fragment_imports import audit_fragment_imports,rejected_import_report
+        from source_fragment_imports import audit_fragment_imports,rejected_import_report,defer_declared_functions
         failures=audit_fragment_imports(used_imports,index,storage_imports,reference_imports,
             opt.import_root,NATIVE_POINTER_ABI,js_ident)
+        if opt.quarantine_function_catalog:
+            failures,deferred_failures=defer_declared_functions(failures,opt.quarantine_function_catalog)
         if failures:
             if compiler_runtime_revision()!=compiler_revision:
                 raise SystemExit('Compiler/runtime inputs changed during source emission; previous output preserved. Retry under one frozen revision.')
@@ -8374,7 +8380,10 @@ const cStackAlloc = amount => {
     result['record_layout_extraction']={'explicitly_required':opt.require_record_layouts,
         'records':len(layouts),'sha256':hashlib.sha256(json.dumps(layouts,sort_keys=True).encode()).hexdigest(),
         'attempts':layout_extraction_attempts}
-    if opt.import_root:result['module_fragment']={'import_root':str(opt.import_root.resolve()),'provider_exports_and_storage_abi_verified':True}
+    if opt.import_root:
+        result['module_fragment']={'import_root':str(opt.import_root.resolve()),
+            'provider_exports_and_storage_abi_verified':not deferred_failures}
+        if deferred_failures:result['module_fragment']['deferred_function_imports']=deferred_failures
     result['full_type_closure']=full_type_closure
     result['dependency_layout_closure']=dependency_layout_closure
     result['ast_cache_inputs']=ast_cache_inputs

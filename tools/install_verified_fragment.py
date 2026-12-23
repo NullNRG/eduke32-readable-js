@@ -9,7 +9,7 @@ from browser_target_closure import active_exports
 from source_first_global_link import storage_import_error
 from source_fragment_storage import header_storage_identity
 ROOT=Path(__file__).resolve().parents[1]
-def main():
+def main(*,quarantine_deferred=False):
     p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True)
     p.add_argument('--target',type=Path,default=ROOT/'factory-output/source-first/browser-target')
     p.add_argument('--exports',nargs='+',required=True)
@@ -21,6 +21,11 @@ def main():
     target=a.target.resolve();manifest=json.loads(a.manifest.read_text());source=manifest['source']
     if Path(manifest.get('module_fragment',{}).get('import_root','')).resolve()!=target:
         raise ValueError('Fragment lacks this exact verified provider root')
+    fragment_contract=manifest['module_fragment']
+    deferred=fragment_contract.get('deferred_function_imports',[])
+    if fragment_contract.get('provider_exports_and_storage_abi_verified') is False and not (quarantine_deferred and deferred):
+        raise ValueError('Fragment imports still require transaction verification')
+    if deferred and not quarantine_deferred:raise ValueError('Deferred callable imports require quarantined transaction')
     original=target/(source+'.mjs');owner_manifest=original.with_suffix('.manifest.json')
     if not original.resolve().is_relative_to(target):raise ValueError('Original source owner escapes target')
     before=original.read_bytes();before_manifest=owner_manifest.read_bytes();owner=json.loads(before_manifest)
@@ -100,7 +105,10 @@ def main():
     reexports=list(dict.fromkeys([*a.exports,*storage_bindings]))
     for dep in manifest['imports']:
         provider=target/(dep['from']+'.mjs');binding=dep.get('binding',dep['name'])
-        if not provider.resolve().is_relative_to(target) or binding not in active_exports(provider):
+        if not provider.resolve().is_relative_to(target):raise ValueError('Fragment provider escapes target')
+        if binding not in active_exports(provider):
+            if quarantine_deferred and any(item['dependency']==dep and item['category']=='implementation' for item in deferred):
+                continue
             raise ValueError('Missing fragment provider '+binding)
         if dep.get('native_pointer_abi') or dep.get('binding') or dep.get('abi') in ('source-pointer-array/1','source-byte-record-array/1','source-native-array/1'):
             doc=json.loads(provider.with_suffix('.manifest.json').read_text())
