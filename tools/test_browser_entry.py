@@ -18,26 +18,71 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
+CALLABLES = {'CONFIG_ReadSetup': 'source/duke3d/src/config.cpp',
+             'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
 
 
 def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
+    # Select same-file static callees explicitly, before the bounded search.
+    filters = {'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
+                             'C_GetManyVarsType', 'C_GetStructureIndexes', 'C_CountCaseStatements',
+                             'C_Include', 'C_SetCfgName', 'C_ParseCommand'],
+               'CONFIG_ReadSetup': ['CONFIG_SetDefaults'],
+               'app_main': ['G_Startup', 'G_CompileScripts', 'gameTimerHandler']}
+    selected = ','.join([name, *filters.get(name, [])])
+    queries = {'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
     with component_lock():
         subprocess.run([
             sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
-            '--compile-commands', COMMANDS, '--source', source, '--filter', name,
+            '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
             '--exact-filter', '--dependency-closure', '--header-dependency-closure',
-            '--enum-closure', '--require-record-layouts', '--dependency-query-limit', '1',
+            '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
             '--project-symbols', MODULES / 'browser-combined-symbol-owners.json',
             '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
 
 
+def specialize_crc(source):
+    """Hoist bounds checks and typed reads for the original slicing-by-eight loop."""
+    marker = "export function Bcrc32(data, length, crc) {"
+    if marker not in source:
+        return source
+    start = source.index("  while ((length >= 8)) {", source.index(marker))
+    end = source.index("  (currentChar =", start)
+    loop = source[start:end]
+    # Reuse the emitted polynomial/table expression verbatim apart from the
+    # eight fixed row lookups. Preserve the general pointer path for arrays.
+    expression, = [line for line in loop.splitlines() if line.startswith("    (crc = ")]
+    expression, count = re.subn(r"\(cPointerElementRef\(crc32table, ([0-7])\)\.value\)",
+                                r"crc32table[\1]", expression)
+    if count != 8 or "cPointerOffset(current, 2, Uint32Array.BYTES_PER_ELEMENT)" not in loop:
+        raise ValueError('Unexpected Bcrc32 slice layout')
+    fast = """  if (length >= 8 && !current.array && current.buffer instanceof ArrayBuffer &&
+      current.offset >= current.lower && current.offset + length <= current.upper) {
+    const bytes = new DataView(current.buffer, current.offset, length);
+    let offset = 0;
+    while (length >= 8) {
+      const one = (bytes.getUint32(offset, true) ^ crc) >>> 0;
+      const two = bytes.getUint32(offset + 4, true);
+  """ + expression + """
+      offset += 8;
+      length -= 8;
+    }
+    current = cPointerOffset(current, offset, 1);
+  }
+"""
+    return source[:start] + fast + source[start:]
+
+
 def package():
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from source_ast_to_js import compiler_runtime_revision
     manifest = json.loads(ENTRY.with_suffix('.manifest.json').read_bytes())
+    if manifest['compiler_runtime_input_sha256'] != compiler_runtime_revision():
+        raise ValueError('Entry compiler or runtime changed. Rebuild without --reuse-entry.')
     if manifest.get('diagnostic_entry') != 'app_main' or manifest['source'] != SOURCE:
         raise ValueError('Expected an isolated original entry module')
     if hashlib.sha256(ENTRY.read_bytes()).hexdigest() != manifest['emitted_module_sha256']:
@@ -56,30 +101,43 @@ def package():
             def relocate(match):
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
-            modules[key] = imports.sub(relocate, path.read_text(encoding='utf-8'))
+            modules[key] = imports.sub(relocate, specialize_crc(path.read_text(encoding='utf-8')))
         return key
 
     names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
              'osd': include(MODULES / 'source/build/src/osd.cpp.mjs'),
              'platform': include(MODULES / 'source/build/src/sdlayer.cpp.mjs'),
              'entry': include(ENTRY), 'runtime': include(ROOT / 'runtime/index.mjs'),
+             'logging': include(MODULES / 'browser-abi/loguru_provider.mjs'),
              'libc': include(MODULES / 'browser-abi/libc_provider.mjs'),
              'sdl': include(MODULES / 'browser-abi/sdl_provider.mjs')}
     # Include only real source bodies. Downstream missing calls still throw.
-    entry_row = next(row for row in manifest['definitions'] if row['name'] == 'app_main')
-    for name, source in CALLABLES.items():
-        if name not in entry_row.get('unresolved_references', []):
+    pending = [(names['entry'], manifest)]
+    visited = set()
+    while pending:
+        consumer, proof = pending.pop()
+        if consumer in visited:
             continue
-        provider = BUILD / (source + '.entry.mjs')
-        proof = json.loads(provider.with_suffix('.manifest.json').read_bytes())
-        if (proof['source'] != source or proof['diagnostic_entry'] != name
-                or proof['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
-                or proof['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
-            raise ValueError('Stale entry provider ' + name)
-        row, = [r for r in proof['definitions'] if r['name'] == name]
-        if row['kind'] != 'FunctionDecl' or row['linkage'] != 'external' or row['physical_source'] != source:
-            raise ValueError('Unexpected entry provider ' + name)
-        modules[names['entry']] = f'import {{ {name} }} from "{include(provider)}";\n' + modules[names['entry']]
+        visited.add(consumer)
+        missing = {ref for row in proof['definitions'] if row.get('diagnostic_only')
+                   for ref in row.get('unresolved_references', [])}
+        for name, source in CALLABLES.items():
+            if name not in missing or proof['source'] == source:
+                continue
+            provider = BUILD / (source + '.entry.mjs')
+            info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
+            if (info['source'] != source or info['diagnostic_entry'] != name
+                    or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
+                    or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
+                raise ValueError('Stale entry provider ' + name)
+            row, = [r for r in info['definitions'] if r['name'] == name]
+            if (row['kind'] != 'FunctionDecl' or row['linkage'] != 'external'
+                    or row['physical_source'] != source
+                    or not (row.get('diagnostic_only') or row['status'] == 'source-first')):
+                raise ValueError('Unexpected entry provider ' + name)
+            key = include(provider)
+            modules[consumer] = f'import {{ {name} }} from "{key}";\n' + modules[consumer]
+            pending.append((key, info))
     template = (ROOT / 'tools/browser_entry.html').read_text(encoding='utf-8')
     data = json.dumps([names, modules], ensure_ascii=True).replace('<', r'\u003c')
     temporary = PAGE.with_suffix('.tmp')
@@ -88,8 +146,26 @@ def package():
     print('Built', PAGE, len(modules), 'modules', flush=True)
 
 
+# V8 records calls independently of the page's own progress flags. These
+# counts include calls that threw and do not attest successful returns.
+WATCH = {'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+         'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
+         'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile',
+         'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
+         'G_DrawRooms', 'G_DoMoveThings', 'drawframe_do'}
+
+
+def entered_functions(session):
+    scripts = session.send('Profiler.takePreciseCoverage')['result']
+    return [{'module': script['url'], 'function': fn['functionName'],
+             'calls': fn['ranges'][0]['count']}
+            for script in scripts if script['url'].startswith('source/')
+            for fn in script['functions']
+            if fn['functionName'].split('__header_')[0] in WATCH and fn['ranges'][0]['count']]
+
+
 def verify(grp):
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     events = []
     result = {'gameplay_verified': False, 'html_sha256': hashlib.sha256(PAGE.read_bytes()).hexdigest(),
               'events': events, 'offline': True}
@@ -101,16 +177,41 @@ def verify(grp):
             page.on('console', lambda msg: events.append(msg.text[:1500]))
             page.goto(PAGE.as_uri(), timeout=120000)
             page.locator('#archive').set_input_files(grp)
-            page.locator('#start').click()
-            page.wait_for_function('window.entryRun.finished', timeout=90000)
+            session = page.context.new_cdp_session(page)
+            session.send('Profiler.enable')
+            session.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
+            session.send('Profiler.start')
+            try:
+                page.locator('#start').click(timeout=60000)
+                page.wait_for_function('window.entryRun.finished', timeout=60000)
+            except PlaywrightTimeout:
+                result['timeout'] = True
+                profile = session.send('Profiler.stop')['profile']
+                nodes = {n['id']: n for n in profile['nodes']}
+                parents = {c: n['id'] for n in nodes.values() for c in n.get('children', [])}
+                stack = []
+                current = (profile.get('samples') or [None])[-1]
+                while current in nodes:
+                    frame = nodes[current]['callFrame']
+                    stack.append([frame['functionName'], frame['url'], frame['lineNumber'] + 1])
+                    current = parents.get(current)
+                result['sampled_stack'] = stack
+                print('Startup timed out', stack[:20], flush=True)
+                return 1
+            session.send('Profiler.stop')
             result.update(page.evaluate('window.entryRun'))
-            page.screenshot(path=BUILD / 'entry.png')
+            result['v8_entries'] = entered_functions(session)
+            session.send('Profiler.stopPreciseCoverage')
+            page.screenshot(path=BUILD / 'entry.png', full_page=True)
+            result['screenshot_sha256'] = hashlib.sha256((BUILD / 'entry.png').read_bytes()).hexdigest()
         finally:
             browser.close()
             text = json.dumps(result, indent=2).replace(PAGE.as_uri(), 'index.html')
             REPORT.write_bytes((text+'\n').encode())
     print(json.dumps(result, indent=2))
-    return 0 if result.get('returned') and result.get('code') == 0 else 1
+    entered = any(row['function'] == 'app_main' and row['module'].endswith('/game.cpp.entry.mjs')
+                  for row in result['v8_entries'])
+    return 0 if entered and result.get('returned') and result.get('code') == 0 else 1
 
 
 if __name__ == '__main__':

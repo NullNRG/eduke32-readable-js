@@ -44,6 +44,14 @@ start.onclick = async () => {
         base.engineSetupAllocator();
         // The browser has no native startup window. Logging needs the original OSD.
         (await import(names.osd)).OSD_Init();
+        // Match baselayer.cpp engineSetupLogging (LOG_ENGINE_MAX = 9).
+        const {loguru_add_callback} = await import(names.logging);
+        loguru_add_callback('engine', base.engineLogCallback, null, 9);
+        const decoder = new TextDecoder();
+        loguru_add_callback('browser', (_data, message) => {
+            const bytes = message.message;
+            log.append(decoder.decode(bytes.subarray(0, bytes.length - 1)) + '\n');
+        }, null, 9);
         const platform = await import(names.platform);
         platform.sdlayer_sethints();
         platform.buildkeytranslationtable__header_0624c58d148e();
@@ -59,10 +67,10 @@ start.onclick = async () => {
         console.info('Entering game.cpp app_main');
         state.code = await game.app_main(2, argv);
         state.returned = true;
-        log.textContent = 'app_main returned ' + state.code;
+        log.textContent += 'app_main returned ' + state.code;
     } catch (error) {
         state.error = String(error.stack || error);
-        log.textContent = state.error;
+        log.textContent += state.error;
         console.error(state.error);
     } finally {
         state.finished = true;
