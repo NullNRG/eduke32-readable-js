@@ -572,7 +572,13 @@ def recover_byte_records(ast, layouts, aliases, source_root=None, layout_aliases
                 and len({physical_proofs[identity] for identity in ordered})==1
                 and all(identity_shape(records[identity])==identity_shape(records[ordered[0]])
                         for identity in ordered[1:])):
-            unique[name]=ordered[0]
+            # Independent Clang queries assign different typedef IDs. Prefer
+            # the equivalent declaration whose fields retain owned enum proof.
+            def enum_evidence(identity):
+                return sum(field.get('type', {}).get('typeAliasDeclId') in enum_aliases
+                           for field in descendants(records[identity])
+                           if field.get('kind') == 'FieldDecl')
+            unique[name] = max(ordered, key=enum_evidence) if enum_aliases else ordered[0]
     by_id_names = {}
     for name, identity in unique.items():
         by_id_names.setdefault(identity, []).append(name)

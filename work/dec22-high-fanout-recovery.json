@@ -362,6 +362,98 @@
         }
       ],
       "command": "python work/recover_boot_reachable.py source/duke3d/src/osdfuncs.cpp dukeConsoleOnShowCallback --query-limit 10 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/gamedef.cpp",
+      "requested": [
+        "C_Compile"
+      ],
+      "impact": "Original CON compiler, startup critical. Historical side-entry error may be stale because actual destination ends in G_GameExit Clang noreturn and current compiler supports direct noreturn terminal suffixes.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/gamedef.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "C_Compile",
+          "definition": "C_Compile",
+          "historical_status": "blocked",
+          "prior_reason": "source control flow: goto enters a different lexical scope",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/gamedef.cpp C_Compile --query-limit 22 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/build/src/engine.cpp",
+      "requested": [
+        "videoNextPage",
+        "dorotatesprite",
+        "videoCaptureScreen"
+      ],
+      "impact": "Original framebuffer page flip required by rendered logo, fades, frame loop, screenshots. Includes its two previously missing leaves.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/build/src/engine.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "dorotatesprite",
+          "definition": "dorotatesprite",
+          "historical_status": "blocked",
+          "prior_reason": "global aggregate array requires verified storage shape: struct sm",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "videoNextPage",
+          "definition": "videoNextPage",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: OSD_Draw, dorotatesprite, faketimerhandler, g_cache, videoBeginDrawing, videoCaptureScreen, videoEndDrawing, videoShowFrame",
+          "currently_missing_prior_imports": [
+            "dorotatesprite",
+            "videoCaptureScreen"
+          ]
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/build/src/engine.cpp videoNextPage,dorotatesprite,videoCaptureScreen --query-limit 23 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/game.cpp",
+      "requested": [
+        "G_Cleanup"
+      ],
+      "impact": "Original shutdown and failure exit path. All historical imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/game.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "G_Cleanup",
+          "definition": "G_Cleanup",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: Duke_CommonCleanup, G_FreeMapState, Gv_Clear, apScript, apStrings, apXStrings, bitptr, g_MenuGameplayEntries, g_highestSoundIdx, g_mapInfo, g_player, g_sounds",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/game.cpp G_Cleanup --query-limit 12 --install-closed-leaves"
+    },
+    {
+      "priority": 3,
+      "source": "source/build/src/defs.cpp",
+      "requested": [
+        "defsparser_include"
+      ],
+      "impact": "Original definitions loading. Prior imports already owned; required for defsparser and loaddefinitionsfile.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/build/src/defs.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "defsparser_include",
+          "definition": "defsparser_include",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: current_verbosity_cutoff, log, scriptfile_close, scriptfile_fromfile, scriptfile_getlinum",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/build/src/defs.cpp defsparser_include --query-limit 12 --install-closed-leaves"
     }
   ]
 }
