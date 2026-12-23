@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'Gv_Init': 'source/duke3d/src/gamevars.cpp',
+CALLABLES = {'loaddefinitionsfile': 'source/build/src/defs.cpp',
+             'Gv_Init': 'source/duke3d/src/gamevars.cpp',
              'C_Compile': 'source/duke3d/src/gamedef.cpp',
              'CONFIG_ReadSetup': 'source/duke3d/src/config.cpp',
              'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
@@ -28,19 +29,23 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'Gv_Init': ['Gv_InitWeaponPointers'],
+    filters = {'loaddefinitionsfile': ['faketilebuffersiz', 'xfree'],
+               'Gv_Init': ['Gv_InitWeaponPointers'],
                'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
                              'C_GetManyVarsType', 'C_GetStructureIndexes', 'C_CountCaseStatements',
                              'C_Include', 'C_SetCfgName', 'C_ParseCommand'],
                'CONFIG_ReadSetup': ['CONFIG_SetDefaults'],
                'app_main': ['G_Startup', 'G_CompileScripts', 'gameTimerHandler']}
     selected = ','.join([name, *filters.get(name, [])])
-    queries = {'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
+    queries = {'registerosdcommands': 32, 'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
+    # The optional DEF parser still needs scoped static storage. Keep its
+    # calls explicit while compiling the loader and its private storage.
+    closure = [] if name == 'loaddefinitionsfile' else ['--dependency-closure']
     with component_lock():
         subprocess.run([
             sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
             '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
-            '--exact-filter', '--dependency-closure', '--header-dependency-closure',
+            '--exact-filter', *closure, '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
             '--project-symbols', MODULES / 'browser-combined-symbol-owners.json',
             '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
@@ -291,7 +296,7 @@ def package():
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
