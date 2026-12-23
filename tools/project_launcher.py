@@ -8,6 +8,7 @@ from project_workspace import ROOT, cleanup_plan, save, sha
 from browser_engine_probe import fresh_engine_probe
 
 JOBS = {
+    'browser-entry': ('Build and test original app_main in Chromium', ['tools/test_browser_entry.py']),
     'engine-startup': ('Verify original engine startup in Chromium', ['work/verify_fresh_engine_startup.py']),
     'resume-app-main': ('Recover original app_main dependency closure', ['work/recover_boot_reachable.py','source/duke3d/src/game.cpp','app_main','--whole-unit','--install-closed-leaves']),
     'build': ('Compile original game', ['tools/build_browser_classic.py']),
@@ -83,6 +84,8 @@ class Project:
             'failed_checks':acceptance.get('failed_checks',[]),'unverified_checks':acceptance.get('unverified_checks',[]),
             'handoff':read('reports/project-handoff.json'),'cleanup':read('reports/project-cleanup.json'),
             'job':job,'token':self.token}
+        entry='work/browser-entry/index.html'
+        result['entry_url']='/'+entry if (self.root/entry).is_file() else None
         result['engine']={'available':engine_available,'verified':engine_verified,
             'url':'/engine-startup.html' if engine_available else None,
             'report_url':'/'+proof_path.as_posix() if proof else None,
@@ -128,7 +131,7 @@ class Handler(SimpleHTTPRequestHandler):
         parts=Path(path.lstrip('/')).parts
         browser_helpers = ('/tools/source_address_runtime.mjs', '/tools/source_aggregate_runtime.mjs',
                            '/tools/source_pointer_runtime.mjs')
-        allowed=not parts or path in ('/index.html','/engine-startup.html','/engine-player.html','/engine-level.html','/engine-level-runner.mjs','/grp-launcher.mjs') or path in browser_helpers or parts[0] in ('runtime','factory-output','reports','dist','handoffs') or path in ('/CONTINUE_HERE.md','/CURRENT_PORT_STATUS.md','/BUILD_PORTABILITY.md','/ENGINEERING_CHECKPOINT.md','/PORT_GUIDE.md')
+        allowed=not parts or path in ('/index.html','/work/browser-entry/index.html','/engine-startup.html','/engine-player.html','/engine-level.html','/engine-level-runner.mjs','/grp-launcher.mjs') or path in browser_helpers or parts[0] in ('runtime','factory-output','reports','dist','handoffs') or path in ('/CONTINUE_HERE.md','/CURRENT_PORT_STATUS.md','/BUILD_PORTABILITY.md','/ENGINEERING_CHECKPOINT.md','/PORT_GUIDE.md')
         if not allowed or any(p.startswith('.') for p in parts):return self.json(404,{'error':'Not a public project artifact'})
         if resolved.is_dir() and path not in ('/','/index.html'):return self.json(404,{'error':'Directory listing disabled'})
         return super().do_GET()
