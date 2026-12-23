@@ -1,9 +1,9 @@
 {
   "gameplay_verified": false,
-  "html_sha256": "8e8448583ec0f6789932c2a580f1f2d1d80245a6337924112c28607d6332d447",
+  "html_sha256": "64aed6d94fbdeb7f6dad157c85d5775e0c2d71e3d2e65c5d3f1890a40f267858",
   "events": [
     "Entering game.cpp app_main",
-    "source/build/src/loguru.cpp:901 Started at 2026-12-23 06:26:11.486",
+    "source/build/src/loguru.cpp:901 Started at 2026-12-23 11:26:57.557",
     "source/duke3d/src/game.cpp:6639 EDuke32 r(?)",
     "source/build/include/print.h:196 Built Dec  3 2026 21:57:31, clang 23.1.3, 64-bit",
     "source/duke3d/src/cmdline.cpp:195 Application parameters: -usecwd",
@@ -13,14 +13,24 @@
     "source/duke3d/src/grpscan.cpp:474 Searching for game data...",
     "source/duke3d/src/grpscan.cpp:442  duke3d.grp has checksum 0xfd3dcff1",
     "source/duke3d/src/common.cpp:367 Using duke3d.grp as main data file.",
-    "ReferenceError: C_Compile is not defined\n    at G_CompileScripts (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1480:3)\n    at G_Startup (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1512:3)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1699:3)\n    at start.onclick (index.html:68:33)"
+    "source/duke3d/src/gamedef.cpp:6709 Compiling: GAME.CON (151190 bytes)",
+    "source/duke3d/src/gamedef.cpp:2053 Including: DEFS.CON (35992 bytes)",
+    "source/duke3d/src/gamedef.cpp:2053 Including: USER.CON (45482 bytes)",
+    "source/duke3d/src/gamedef.cpp:6042 USER.CON:844: overwriting existing definition for sound #261 (hydro43.voc)",
+    "source/duke3d/src/gamedef.cpp:6042 USER.CON:873: overwriting existing definition for sound #323 (aisle402.voc)",
+    "source/duke3d/src/gamedef.cpp:6920 GAME.CON: In actor 'ORGANTIC':",
+    "source/duke3d/src/gamedef.cpp:3473 GAME.CON:3967: found 'else' with no 'if'",
+    "source/duke3d/src/gamedef.cpp:6920 GAME.CON: In state 'pigshootenemystate':",
+    "source/duke3d/src/gamedef.cpp:3473 GAME.CON:5890: found 'else' with no 'if'",
+    "source/duke3d/src/gamedef.cpp:6756 Found 4 warning(s), 0 error(s).",
+    "RangeError: C pointer addresses freed or unallocated heap storage\n    at liveBounds (source/tools/source_address_runtime.mjs:58:13)\n    at Object.decode (source/tools/source_address_runtime.mjs:132:20)\n    at C_Compile (source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs:5347:62)\n    at G_CompileScripts (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1493:3)\n    at G_Startup (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1525:3)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1712:3)\n    at start.onclick (index.html:69:33)"
   ],
   "offline": true,
   "finished": true,
   "returned": false,
   "invoked": true,
   "archiveBytes": 44356548,
-  "error": "ReferenceError: C_Compile is not defined\n    at G_CompileScripts (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1480:3)\n    at G_Startup (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1512:3)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1699:3)\n    at start.onclick (index.html:68:33)",
+  "error": "RangeError: C pointer addresses freed or unallocated heap storage\n    at liveBounds (source/tools/source_address_runtime.mjs:58:13)\n    at Object.decode (source/tools/source_address_runtime.mjs:132:20)\n    at C_Compile (source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs:5347:62)\n    at G_CompileScripts (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1493:3)\n    at G_Startup (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1525:3)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1712:3)\n    at start.onclick (index.html:69:33)",
   "v8_entries": [
     {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/baselayer.cpp.mjs",
@@ -28,13 +38,13 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_1a801ee25ce2.mjs",
-      "function": "enginePreInit",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
+      "function": "OSD_Init",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
-      "function": "OSD_Init",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_1a801ee25ce2.mjs",
+      "function": "enginePreInit",
       "calls": 1
     },
     {
@@ -96,7 +106,27 @@
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "VM_OnEvent__header_113b22de5320",
       "calls": 1
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
+      "function": "C_ParseCommand",
+      "calls": 3445
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
+      "function": "C_Compile",
+      "calls": 1
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/gamevars.cpp.entry.mjs",
+      "function": "Gv_Init",
+      "calls": 1
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/gamevars.cpp.entry.mjs",
+      "function": "Gv_InitWeaponPointers",
+      "calls": 1
     }
   ],
-  "screenshot_sha256": "eefeb1c56405fa912c27f3acfc07003f01970213291df8e990a9534b0c92dcb5"
+  "screenshot_sha256": "196d82a5e5718ba221ccca1ecb52d1fd9f49dd8ea869016542e7127b1ee85fa0"
 }

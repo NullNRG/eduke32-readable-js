@@ -48,6 +48,68 @@ def compile_entry(source, name):
         ], cwd=ROOT, check=True)
 
 
+def fold_offset_chains(source):
+    """Fold intptr_t -> pointer -> intptr_t when only truth and the bits are observed.
+
+    The original event/state break chains temporarily store a script word
+    index in a pointer local. Only the rebased pointer designates storage.
+    """
+    if 'cSourceAddresses.decode(' not in source:
+        return source
+    lines = source.splitlines(keepends=True)
+    cast = r'cTypedPointer\(cSourceAddresses\.decode\((\(cDeref\(.+?, BigInt64Array\)\.value\))\), BigInt64Array\)'
+    for i, line in enumerate(lines[:-5]):
+        begin = re.fullmatch(r'(\w+) = ' + cast + ';', line.strip())
+        if not begin:
+            continue
+        local, initial = begin.groups()
+        if not re.fullmatch(r'(?:\w+: )?while \(' + local + r'\) \{', lines[i+1].strip()):
+            continue
+        encoded = 'i64(cSourceAddresses.encode(' + local + '))'
+        if not (lines[i+2].strip().startswith('(' + local + ' = cPointerOffset(')
+                and lines[i+2].strip().endswith(', ' + encoded + ', BigInt64Array.BYTES_PER_ELEMENT));')
+                and lines[i+5].strip() == '}'):
+            continue
+        step = re.fullmatch(r'\(' + local + ' = ' + cast + r'\);', lines[i+4].strip())
+        if not step or step[1] != '(cDeref(' + local + ', BigInt64Array).value)':
+            continue
+        # Keep the raw offset in a distinct local. The original pointer
+        # variable is null after the loop, also when the first index is 0.
+        index = '__word_offset_' + local
+        pad = line[:len(line)-len(line.lstrip())]
+        lines[i] = pad + 'let ' + index + ' = ' + initial + ';\n'
+        lines[i+1] = lines[i+1].replace('(' + local + ')', '(' + index + ')')
+        lines[i+2] = lines[i+2].replace(encoded, index)
+        lines[i+4] = pad + '  ' + index + ' = ' + step[1] + ';\n'
+        lines[i+5] += pad + local + ' = null;\n'
+    return ''.join(lines)
+
+
+def complete_grow_array(source):
+    """Restore collections.h clear on the shared LP64 GrowArray owner."""
+    if 'class __cxx_record_GrowArray_' not in source:
+        return source
+    start = source.index('class __cxx_record_GrowArray_')
+    end = source.index('\n});', start)
+    body = source[start:end]
+    if '  clear()' in body:
+        return source
+    if not all(field in body for field in ('this.data_ = null;', 'this.size_ = u64(0n);',
+                                           'this.capacity_ = u64(0n);', '  reallocate(newcapacity)')):
+        raise ValueError('Unexpected GrowArray layout')
+    free, = re.findall(r'export function (xfree__header_\w+)\(ptr\)', source)
+    return source[:end] + """
+  // source/build/include/collections.h, GrowArray<T>::clear
+  clear() {
+    this.size_ = 0n;
+    this.capacity_ = 0n;
+    if (this.data_ !== null) {
+      """ + free + """(this.data_);
+      this.data_ = null;
+    }
+  }""" + source[end:]
+
+
 def narrow_compound_bits(source):
     """Preserve low 32 bits when an installed LP64 fragment mixes int and intptr_t."""
     # For &=, |= and ^= the final narrowing commutes with each bit. Convert
@@ -140,7 +202,9 @@ def package():
             def relocate(match):
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
-            modules[key] = imports.sub(relocate, narrow_compound_bits(specialize_bounds(specialize_crc(path.read_text(encoding='utf-8')))))
+            source = complete_grow_array(path.read_text(encoding='utf-8'))
+            source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
+            modules[key] = imports.sub(relocate, fold_offset_chains(source))
         return key
 
     names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
@@ -196,7 +260,7 @@ def package():
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
