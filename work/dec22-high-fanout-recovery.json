@@ -1,0 +1,367 @@
+{
+  "format": "eduke-prior-lowering-current-owner-intersection/1",
+  "source_owner_index_sha256": "ca831d69cf8f2dd06d9321fff67101bf35e5faad212dd139e12f9a8d66dc27c7",
+  "provenance": "Historical original Clang manifests plus current actual browser owner index. Rows indicate only prior semantic lowering/imports and must be freshly verified. Serial command queue; no current job started.",
+  "groups": [
+    {
+      "priority": 0,
+      "source": "source/duke3d/src/premap.cpp",
+      "requested": [
+        "G_UpdateScreenArea"
+      ],
+      "impact": "Direct app_main; G_EndOfLevel; Menu_Change; VM_RestoreMapState, G_ShowView, VM_SetUserdef; console and osdcmds",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/premap.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "G_UpdateScreenArea",
+          "definition": "G_UpdateScreenArea",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: CrosshairColors, G_GetCrosshairColor, G_SetCrosshairColor, fragbarheight, g_player, pub, pus, qsetmode, renderFlushPerms, screenpeek, tilesiz, ud",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/premap.cpp G_UpdateScreenArea --query-limit 14 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/config.cpp",
+      "requested": [
+        "CONFIG_SetDefaults",
+        "CONFIG_ReadSetup"
+      ],
+      "impact": "Direct app_main. Defaults imports now all owned; ReadSetup prior missing defaults only.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/config.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "CONFIG_SetDefaults",
+          "definition": "CONFIG_SetDefaults",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: CONFIG_FunctionNameToNum, CONFIG_SetDefaultKeys, CONFIG_SetGameControllerDefaults, CONTROL_MapButton, CONTROL_MouseSensitivity, CommandName, G_DefaultRtsFile, SDL_GetDesktopDisplayMode, SDL_Init, SDL_InitSubSystem, SDL_WasInit, g_myAimMode",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "CONFIG_ReadSetup",
+          "definition": "CONFIG_ReadSetup",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: CONFIG_SetDefaults, CONTROL_ClearAssignments, CommandName, G_DefaultGrpFile, MAXCACHE1DSIZE, OSD_StripColors, SCRIPT_GetNumber, SCRIPT_GetString, SCRIPT_GetStringPtr, SCRIPT_Load, __cxx_record_vec2_2150e186aab2ebda, current_verbosity_cutoff",
+          "currently_missing_prior_imports": [
+            "CONFIG_SetDefaults"
+          ]
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/config.cpp CONFIG_SetDefaults,CONFIG_ReadSetup --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/game.cpp",
+      "requested": [
+        "gameTimerHandler",
+        "G_InitTimer",
+        "G_InitActor"
+      ],
+      "impact": "Original clock update and actor initialization. Timer handler and actor init prior imports now all owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/game.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "gameTimerHandler",
+          "definition": "gameTimerHandler",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: MUSIC_Update",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_InitTimer",
+          "definition": "G_InitTimer",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: connectpoint2, g_lastInputTicks, g_player, g_timerTicsPerSecond, gameTimerHandler, timerInit, timerSetCallback",
+          "currently_missing_prior_imports": [
+            "gameTimerHandler"
+          ]
+        },
+        {
+          "requested": "G_InitActor",
+          "definition": "G_InitActor",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: actor, g_tile, sprite",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/game.cpp gameTimerHandler,G_InitTimer,G_InitActor --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/actors.cpp",
+      "requested": [
+        "A_MoveCyclers",
+        "A_MoveSector",
+        "G_ClearCameraView"
+      ],
+      "impact": "Direct G_DoMoveThings plus two VM roots; all prior external imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/actors.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "A_MoveCyclers",
+          "definition": "A_MoveCyclers",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: g_cyclerCnt, g_cyclers, sector, sintable, wall",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "A_MoveSector",
+          "definition": "A_MoveSector",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: A_FindPlayer, actor, dragpoint, g_origins, sector, sintable, sprite",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_ClearCameraView",
+          "definition": "G_ClearCameraView",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: CAMERA1, P_UpdateScreenPal, headspritestat, nextspritestat, sprite, updatesector",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/actors.cpp A_MoveCyclers,A_MoveSector,G_ClearCameraView --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/sector.cpp",
+      "requested": [
+        "A_CheckHitSprite",
+        "G_CheckActivatorMotion",
+        "G_OperateMasterSwitches",
+        "G_AnimateWalls"
+      ],
+      "impact": "Original collision/activator and G_DoMoveThings; all prior external imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/sector.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "A_CheckHitSprite",
+          "definition": "A_CheckHitSprite",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: APLAYER, FindDistance2D, hitscan, sintable, sprite, wall",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_CheckActivatorMotion",
+          "definition": "G_CheckActivatorMotion",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: actor, g_animateCnt, g_animateSect, headspritestat, nextspritestat, sprite",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_OperateMasterSwitches",
+          "definition": "G_OperateMasterSwitches",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: MASTERSWITCH, headspritestat, nextspritestat, sprite",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_AnimateWalls",
+          "definition": "G_AnimateWalls",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: FEMPIC2, FEMPIC3, SCREENBREAK6, W_FORCEFIELD, animwall, g_animWallCnt, wall",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sector.cpp A_CheckHitSprite,G_CheckActivatorMotion,G_OperateMasterSwitches,G_AnimateWalls --query-limit 20 --install-closed-leaves"
+    },
+    {
+      "priority": 1,
+      "source": "source/duke3d/src/sbar.cpp",
+      "requested": [
+        "G_DrawBackground"
+      ],
+      "impact": "Direct G_DrawRooms rendering, prior external imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/sbar.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "G_DrawBackground",
+          "definition": "G_DrawBackground",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: BIGHOLE, Gv_GetVarByLabel, MENUSCREEN, VIEWBORDER, fragbarheight, g_player, myconnectindex, pub, pus, renderFlushPerms, screenpeek, tilesiz",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sbar.cpp G_DrawBackground --query-limit 12 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/gameexec.cpp",
+      "requested": [
+        "A_Dodge",
+        "A_FurthestVisiblePoint",
+        "VM_DrawTile",
+        "VM_DrawTileSmall",
+        "SetArray",
+        "ResizeArray"
+      ],
+      "impact": "Six direct original VM_Execute roots with prior imports owned. Verify exact class prototype for A_FurthestVisiblePoint.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/gameexec.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "A_Dodge",
+          "definition": "A_Dodge",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: headspritestat, nextspritestat, sintable, sprite",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "A_FurthestVisiblePoint",
+          "definition": "A_FurthestVisiblePoint",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: FindDistance2D, __cxx_record_vec3_82cfac1168cb3a1b, actor, cansee, hitscan, sintable, sprite",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "VM_DrawTile",
+          "definition": "VM_DrawTile",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: g_player, screenpeek, sector",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "VM_DrawTileSmall",
+          "definition": "VM_DrawTileSmall",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: g_player, screenpeek, sector",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "SetArray",
+          "definition": "SetArray",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: aGameArrays",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "ResizeArray",
+          "definition": "ResizeArray",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: Gv_GetArrayAllocSizeForCount, aGameArrays",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/gameexec.cpp A_Dodge,A_FurthestVisiblePoint,VM_DrawTile,VM_DrawTileSmall,SetArray,ResizeArray --query-limit 18 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/premap.cpp",
+      "requested": [
+        "G_ResetTimers",
+        "G_ClearFIFO"
+      ],
+      "impact": "Reset-map source behavior; G_ResetTimers prior imports now all owned, G_ClearFIFO needs CONTROL_GetInput whose independent frontier is active.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/premap.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "G_ResetTimers",
+          "definition": "G_ResetTimers",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: ClockTicks, g_cloudClock, g_lastInputTicks, g_levelTextTime, g_moveThingsCount, lockclock, ototalclock, ready2send, totalclock",
+          "currently_missing_prior_imports": []
+        },
+        {
+          "requested": "G_ClearFIFO",
+          "definition": "G_ClearFIFO",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: CONTROL_GetInput, g_lastInputTicks, g_player, inputfifo, localInput",
+          "currently_missing_prior_imports": [
+            "CONTROL_GetInput"
+          ]
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/premap.cpp G_ResetTimers,G_ClearFIFO --query-limit 16 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/player.cpp",
+      "requested": [
+        "P_FindOtherPlayer"
+      ],
+      "impact": "Direct original VM root, all prior external imports owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/player.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "P_FindOtherPlayer",
+          "definition": "P_FindOtherPlayer",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: connectpoint2, g_player, sprite",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/player.cpp P_FindOtherPlayer --query-limit 10 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/sounds.cpp",
+      "requested": [
+        "S_ChangeSoundPitch"
+      ],
+      "impact": "Direct original VM root and playable audio, prior imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/sounds.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "S_ChangeSoundPitch",
+          "definition": "S_ChangeSoundPitch",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: current_verbosity_cutoff, log",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/sounds.cpp S_ChangeSoundPitch --query-limit 10 --install-closed-leaves"
+    },
+    {
+      "priority": 2,
+      "source": "source/duke3d/src/game.cpp",
+      "requested": [
+        "G_GetCameraPosition"
+      ],
+      "impact": "Direct rendering camera; original header def may need explicitly selected included body. Prior external imports now owned.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/game.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "G_GetCameraPosition",
+          "definition": "G_GetCameraPosition__header_ce3adb642de7",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: actor, sprite",
+          "currently_missing_prior_imports": []
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/game.cpp G_GetCameraPosition --query-limit 10 --install-closed-leaves --included-functions"
+    },
+    {
+      "priority": 3,
+      "source": "source/duke3d/src/osdfuncs.cpp",
+      "requested": [
+        "dukeConsoleOnShowCallback"
+      ],
+      "impact": "Startup callback has G_UpdateScreenArea as only missing prior import. Run after first group.",
+      "status": "pending current-revision verification",
+      "definition_provenance": "factory-output/source-first/browser-classic/globally-linked/source/duke3d/src/osdfuncs.cpp.manifest.json",
+      "prior_records": [
+        {
+          "requested": "dukeConsoleOnShowCallback",
+          "definition": "dukeConsoleOnShowCallback",
+          "historical_status": "blocked",
+          "prior_reason": "unlinked identifiers: G_UpdateScreenArea, g_player, mouseLockToWindow, myconnectindex",
+          "currently_missing_prior_imports": [
+            "G_UpdateScreenArea"
+          ]
+        }
+      ],
+      "command": "python work/recover_boot_reachable.py source/duke3d/src/osdfuncs.cpp dukeConsoleOnShowCallback --query-limit 10 --install-closed-leaves"
+    }
+  ]
+}
