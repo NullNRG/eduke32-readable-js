@@ -107,7 +107,21 @@ def browser_con_dispatch(data):
         b'#if defined __GNUC__ || defined __clang__\n# define CON_USE_COMPUTED_GOTO',
         b'#if (defined __GNUC__ || defined __clang__) && !defined(EDUKE32_BROWSER)\n# define CON_USE_COMPUTED_GOTO')
 
+def browser_window_position(data):
+    # Browser windows are placed by the host. Preserve the original video
+    # settings and physical source lines around both desktop-only blocks.
+    for start, end in [(b'    vec2_t windowPos;', b'    if (ud.setup.bpp < 8)'),
+                       (b'    if (g_windowPosValid)', b'    if (!NAM_WW2GI)')]:
+        begin=data.index(start)
+        block=data[begin:data.index(end,begin)]
+        if block.count(b'WindowPosX')!=1 or block.count(b'WindowPosY')!=1:
+            raise ValueError('Unexpected desktop window placement code')
+        data=replace_once(data,block,b'\n'*block.count(b'\n'))
+    return data
+
 ADAPTATIONS=(
+    ('source/duke3d/src/config.cpp',browser_window_position,
+     'Browser controls window position. Preserve the original viewport, display and gameplay settings.'),
     (DRIVERS,browser_drivers,'Exclude ALSA backend; retain original SDL, OPL and mixer behavior'),
     (COMPAT,browser_allocator_compat,'Select original GenericAllocator for browser allocation wrappers; preserve original error handling'),
     (COMPAT_SOURCE,browser_allocator_storage,'Declare the browser allocator instance with its actual original GenericAllocator type'),

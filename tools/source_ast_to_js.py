@@ -6891,10 +6891,18 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
         source=early+[item for item in source if id(item) not in early_ids]
     units=[code for _,code,row in source if row['status']=='source-first']
     if diagnostic_entry:
-        for node,code,row in source:
-            if (row['name']==diagnostic_entry and kind(node)=='FunctionDecl' and code
-                    and row.get('reason','').startswith('unlinked identifiers:')):
+        # Retain only function bodies reachable from this diagnostic root.
+        # Their original manifest status and missing provider lists stay intact.
+        candidates={row['name']:(code,row) for node,code,row in source
+                    if kind(node)=='FunctionDecl' and code
+                    and row.get('reason','').startswith('unlinked identifiers:')}
+        pending=[diagnostic_entry]
+        while pending:
+            candidate=candidates.pop(pending.pop(),None)
+            if candidate:
+                code,row=candidate
                 row['diagnostic_body']=code
+                pending.extend(row['source_references'])
     manifest=[row for _,_,row in source]
     return units,manifest
 
