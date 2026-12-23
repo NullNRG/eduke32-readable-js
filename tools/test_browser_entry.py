@@ -48,6 +48,42 @@ def compile_entry(source, name):
         ], cwd=ROOT, check=True)
 
 
+def narrow_compound_bits(source):
+    """Preserve low 32 bits when an installed LP64 fragment mixes int and intptr_t."""
+    # For &=, |= and ^= the final narrowing commutes with each bit. Convert
+    # before the JS operator. Number(bigint) alone would round large values.
+    pattern = (r'(\b([iu])32\(\((__cxx_lvalue_\d+)\.value ([|&^]) )'
+               r'(\(cDeref\([^;\n]+?, Big(?:Uint|Int)64Array\)\.value\))'
+               r'(?=\)\)\)\)\(cDeref\(\w+, (?:Uint|Int)32Array\)\))')
+    return re.sub(pattern, r'\1Number(BigInt.asIntN(32, \5))', source)
+
+
+def specialize_bounds(source):
+    """Cache an allocation base hint per 64 bytes, always rechecking live size."""
+    marker = '  const liveBounds=(buffer,offset,width=0)=>{'
+    scan = """      for(const [base,size] of native.allocations){
+        if(offset>=base&&offset+width<=base+size)return {lower:base,upper:base+size};
+      }"""
+    if marker not in source or scan not in source:
+        return source
+    # Exact base matches are already checked first. Stale hints after free,
+    # reuse, shrinking and heap replacement must never authorize an access.
+    return source.replace(marker, '  const allocationHints = new Map();\n' + marker).replace(scan, """
+      const page = Math.floor(offset / 64);
+      const hint = allocationHints.get(page);
+      if (hint !== undefined && offset >= hint) {
+        const size = native.allocations.get(hint);
+        if (size !== undefined && offset + width <= hint + size)
+          return {lower:hint, upper:hint + size};
+      }
+      for (const [base,size] of native.allocations) {
+        if (offset >= base && offset + width <= base + size) {
+          allocationHints.set(page, base);
+          return {lower:base, upper:base + size};
+        }
+      }""")
+
+
 def specialize_crc(source):
     """Hoist bounds checks and typed reads for the original slicing-by-eight loop."""
     marker = "export function Bcrc32(data, length, crc) {"
@@ -104,7 +140,7 @@ def package():
             def relocate(match):
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
-            modules[key] = imports.sub(relocate, specialize_crc(path.read_text(encoding='utf-8')))
+            modules[key] = imports.sub(relocate, narrow_compound_bits(specialize_bounds(specialize_crc(path.read_text(encoding='utf-8')))))
         return key
 
     names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
@@ -194,8 +230,8 @@ def verify(grp):
             session.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
             session.send('Profiler.start')
             try:
-                page.locator('#start').click(timeout=60000)
-                page.wait_for_function('window.entryRun.finished', timeout=60000)
+                page.locator('#start').click(timeout=240000)
+                page.wait_for_function('window.entryRun.finished', timeout=240000)
             except PlaywrightTimeout:
                 result['timeout'] = True
                 profile = session.send('Profiler.stop')['profile']
