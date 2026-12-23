@@ -48,3 +48,6 @@ export { P_SetupMiscInputSettings, idle } from "./_source_legacy_game_cpp_070169
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { gameHandleEvents } from "./_source_legacy_game_cpp_b35b19194f12.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { G_GetCameraPosition } from "./_source_legacy_game_cpp_41ab51e81839.mjs";

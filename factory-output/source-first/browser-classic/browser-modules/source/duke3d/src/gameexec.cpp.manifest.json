@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\gameexec.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 95,
-  "emitted": 95,
+  "found": 99,
+  "emitted": 99,
   "blocked": 0,
   "definitions": [
     {
@@ -4316,6 +4316,509 @@
         "time"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "__cxx_record_vec2_2150e186aab2ebda",
+      "source_name": "vec2<int>",
+      "kind": "CXXRecordDecl",
+      "line": 9,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/build/include/vec.h",
+        "source_offset": 116,
+        "enclosing_record": "vec2<int>",
+        "type": "vec2<int>",
+        "semantic_sha256": "7b23898892f27acdf692ce807117cbeeea4fa610dd189ce5a04719249a844da8",
+        "prototype_factory_abi": "source-header-record-factory/1",
+        "leaf_prototype": {
+          "format": "source-leaf-record-prototype/1",
+          "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+          "method_bodies": {
+            "[232,\"operator!=\",\"bool (const vec2<int>)\"]": "bf3fef33a0af3c6d633fe66cca9bbe1e40d757068c2fcbdd667b324fe649d2c0"
+          }
+        }
+      },
+      "header_record_factory": true,
+      "physical_source": "source/build/include/vec.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__cxx_record_vec3_82cfac1168cb3a1b",
+      "source_name": "vec3<int>",
+      "kind": "CXXRecordDecl",
+      "line": 25,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/build/include/vec.h",
+        "source_offset": 886,
+        "enclosing_record": "vec3<int>",
+        "type": "vec3<int>",
+        "semantic_sha256": "ca21aa616656d0bd3633ab6e99b46e6e65268895f596b64d0bc0621b597a4e36",
+        "prototype_factory_abi": "source-header-record-factory/1"
+      },
+      "header_record_factory": true,
+      "physical_source": "source/build/include/vec.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "dummy_actor",
+      "source_name": "dummy_actor",
+      "kind": "VarDecl",
+      "line": 145,
+      "original_type": "struct actor_t",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/gameexec.cpp",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "dummy_sprite",
+      "source_name": "dummy_sprite",
+      "kind": "VarDecl",
+      "line": 144,
+      "original_type": "struct uspritetypev7",
+      "linkage": "internal",
+      "physical_source": "source/duke3d/src/gameexec.cpp",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b"
+      ],
+      "external_reference_imports": [],
+      "private_storage": {
+        "abi": "source-private-cell/1",
+        "binding": "__cxx_private_cell_879d6d6a5bc25dd24dd22c4c",
+        "owner_source": "source/duke3d/src/gameexec.cpp",
+        "original_type": "struct uspritetypev7",
+        "byte_record": {
+          "size": 44,
+          "align": 4,
+          "union": false,
+          "fields": {
+            "__cxx_anonymous_0": {
+              "offset": 0,
+              "byteRecord": {
+                "size": 12,
+                "align": 4,
+                "union": true,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 12,
+                      "align": 4,
+                      "union": false,
+                      "fields": {
+                        "x": {
+                          "offset": 0,
+                          "native": "Int32Array",
+                          "size": 4
+                        },
+                        "y": {
+                          "offset": 4,
+                          "native": "Int32Array",
+                          "size": 4
+                        },
+                        "z": {
+                          "offset": 8,
+                          "native": "Int32Array",
+                          "size": 4
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": false
+                    }
+                  },
+                  "xyz": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 12,
+                      "align": 4,
+                      "union": false,
+                      "fields": {
+                        "__cxx_anonymous_0": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 12,
+                            "align": 4,
+                            "union": true,
+                            "fields": {
+                              "__cxx_anonymous_0": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 12,
+                                  "align": 4,
+                                  "union": false,
+                                  "fields": {
+                                    "x": {
+                                      "offset": 0,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    },
+                                    "y": {
+                                      "offset": 4,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    },
+                                    "z": {
+                                      "offset": 8,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "overlaps": false
+                                }
+                              },
+                              "__cxx_anonymous_1": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 12,
+                                  "align": 4,
+                                  "union": false,
+                                  "fields": {
+                                    "d": {
+                                      "offset": 0,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    },
+                                    "u": {
+                                      "offset": 4,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    },
+                                    "v": {
+                                      "offset": 8,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "overlaps": false
+                                }
+                              },
+                              "xy": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 8,
+                                  "align": 4,
+                                  "union": false,
+                                  "fields": {
+                                    "x": {
+                                      "offset": 0,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    },
+                                    "y": {
+                                      "offset": 4,
+                                      "native": "Int32Array",
+                                      "size": 4
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+                                  "overlaps": false
+                                }
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "overlaps": true
+                          }
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "prototype": "__cxx_record_vec3_82cfac1168cb3a1b",
+                      "overlaps": true
+                    }
+                  },
+                  "xy": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 8,
+                      "align": 4,
+                      "union": false,
+                      "fields": {
+                        "x": {
+                          "offset": 0,
+                          "native": "Int32Array",
+                          "size": 4
+                        },
+                        "y": {
+                          "offset": 4,
+                          "native": "Int32Array",
+                          "size": 4
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+                      "overlaps": false
+                    }
+                  }
+                },
+                "arrayAlign": 1,
+                "overlaps": true
+              }
+            },
+            "cstat": {
+              "offset": 12,
+              "native": "Uint16Array",
+              "size": 2
+            },
+            "picnum": {
+              "offset": 14,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "shade": {
+              "offset": 16,
+              "native": "Int8Array",
+              "size": 1
+            },
+            "pal": {
+              "offset": 17,
+              "native": "Uint8Array",
+              "size": 1
+            },
+            "clipdist": {
+              "offset": 18,
+              "native": "Uint8Array",
+              "size": 1
+            },
+            "blend": {
+              "offset": 19,
+              "native": "Uint8Array",
+              "size": 1
+            },
+            "xrepeat": {
+              "offset": 20,
+              "native": "Uint8Array",
+              "size": 1
+            },
+            "yrepeat": {
+              "offset": 21,
+              "native": "Uint8Array",
+              "size": 1
+            },
+            "xoffset": {
+              "offset": 22,
+              "native": "Int8Array",
+              "size": 1
+            },
+            "yoffset": {
+              "offset": 23,
+              "native": "Int8Array",
+              "size": 1
+            },
+            "sectnum": {
+              "offset": 24,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "statnum": {
+              "offset": 26,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "ang": {
+              "offset": 28,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "owner": {
+              "offset": 30,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "__cxx_anonymous_15": {
+              "offset": 32,
+              "byteRecord": {
+                "size": 6,
+                "align": 2,
+                "union": true,
+                "fields": {
+                  "__cxx_anonymous_0": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 6,
+                      "align": 2,
+                      "union": false,
+                      "fields": {
+                        "xvel": {
+                          "offset": 0,
+                          "native": "Int16Array",
+                          "size": 2
+                        },
+                        "yvel": {
+                          "offset": 2,
+                          "native": "Int16Array",
+                          "size": 2
+                        },
+                        "zvel": {
+                          "offset": 4,
+                          "native": "Int16Array",
+                          "size": 2
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": false
+                    }
+                  },
+                  "vel": {
+                    "offset": 0,
+                    "byteRecord": {
+                      "size": 6,
+                      "align": 2,
+                      "union": false,
+                      "fields": {
+                        "__cxx_anonymous_0": {
+                          "offset": 0,
+                          "byteRecord": {
+                            "size": 6,
+                            "align": 2,
+                            "union": true,
+                            "fields": {
+                              "__cxx_anonymous_0": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 6,
+                                  "align": 2,
+                                  "union": false,
+                                  "fields": {
+                                    "x": {
+                                      "offset": 0,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    },
+                                    "y": {
+                                      "offset": 2,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    },
+                                    "z": {
+                                      "offset": 4,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "overlaps": false
+                                }
+                              },
+                              "__cxx_anonymous_1": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 6,
+                                  "align": 2,
+                                  "union": false,
+                                  "fields": {
+                                    "d": {
+                                      "offset": 0,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    },
+                                    "u": {
+                                      "offset": 2,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    },
+                                    "v": {
+                                      "offset": 4,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "overlaps": false
+                                }
+                              },
+                              "xy": {
+                                "offset": 0,
+                                "byteRecord": {
+                                  "size": 4,
+                                  "align": 2,
+                                  "union": false,
+                                  "fields": {
+                                    "x": {
+                                      "offset": 0,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    },
+                                    "y": {
+                                      "offset": 2,
+                                      "native": "Int16Array",
+                                      "size": 2
+                                    }
+                                  },
+                                  "arrayAlign": 1,
+                                  "overlaps": false
+                                }
+                              }
+                            },
+                            "arrayAlign": 1,
+                            "overlaps": true
+                          }
+                        }
+                      },
+                      "arrayAlign": 1,
+                      "overlaps": true
+                    }
+                  }
+                },
+                "arrayAlign": 1,
+                "overlaps": true
+              }
+            },
+            "lotag": {
+              "offset": 38,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "hitag": {
+              "offset": 40,
+              "native": "Int16Array",
+              "size": 2
+            },
+            "extra": {
+              "offset": 42,
+              "native": "Int16Array",
+              "size": 2
+            }
+          },
+          "arrayAlign": 1,
+          "overlaps": true
+        }
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -4590,6 +5093,410 @@
         "dims": [
           8
         ]
+      }
+    },
+    {
+      "name": "dummy_sprite",
+      "abi": "source-private-cell/1",
+      "binding": "__cxx_private_cell_879d6d6a5bc25dd24dd22c4c",
+      "owner_source": "source/duke3d/src/gameexec.cpp",
+      "original_type": "struct uspritetypev7",
+      "byte_record": {
+        "size": 44,
+        "align": 4,
+        "union": false,
+        "fields": {
+          "__cxx_anonymous_0": {
+            "offset": 0,
+            "byteRecord": {
+              "size": 12,
+              "align": 4,
+              "union": true,
+              "fields": {
+                "__cxx_anonymous_0": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 12,
+                    "align": 4,
+                    "union": false,
+                    "fields": {
+                      "x": {
+                        "offset": 0,
+                        "native": "Int32Array",
+                        "size": 4
+                      },
+                      "y": {
+                        "offset": 4,
+                        "native": "Int32Array",
+                        "size": 4
+                      },
+                      "z": {
+                        "offset": 8,
+                        "native": "Int32Array",
+                        "size": 4
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": false
+                  }
+                },
+                "xyz": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 12,
+                    "align": 4,
+                    "union": false,
+                    "fields": {
+                      "__cxx_anonymous_0": {
+                        "offset": 0,
+                        "byteRecord": {
+                          "size": 12,
+                          "align": 4,
+                          "union": true,
+                          "fields": {
+                            "__cxx_anonymous_0": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 12,
+                                "align": 4,
+                                "union": false,
+                                "fields": {
+                                  "x": {
+                                    "offset": 0,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  },
+                                  "y": {
+                                    "offset": 4,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  },
+                                  "z": {
+                                    "offset": 8,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "overlaps": false
+                              }
+                            },
+                            "__cxx_anonymous_1": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 12,
+                                "align": 4,
+                                "union": false,
+                                "fields": {
+                                  "d": {
+                                    "offset": 0,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  },
+                                  "u": {
+                                    "offset": 4,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  },
+                                  "v": {
+                                    "offset": 8,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "overlaps": false
+                              }
+                            },
+                            "xy": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 8,
+                                "align": 4,
+                                "union": false,
+                                "fields": {
+                                  "x": {
+                                    "offset": 0,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  },
+                                  "y": {
+                                    "offset": 4,
+                                    "native": "Int32Array",
+                                    "size": 4
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+                                "overlaps": false
+                              }
+                            }
+                          },
+                          "arrayAlign": 1,
+                          "overlaps": true
+                        }
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "prototype": "__cxx_record_vec3_82cfac1168cb3a1b",
+                    "overlaps": true
+                  }
+                },
+                "xy": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 8,
+                    "align": 4,
+                    "union": false,
+                    "fields": {
+                      "x": {
+                        "offset": 0,
+                        "native": "Int32Array",
+                        "size": 4
+                      },
+                      "y": {
+                        "offset": 4,
+                        "native": "Int32Array",
+                        "size": 4
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "prototype": "__cxx_record_vec2_2150e186aab2ebda",
+                    "overlaps": false
+                  }
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": true
+            }
+          },
+          "cstat": {
+            "offset": 12,
+            "native": "Uint16Array",
+            "size": 2
+          },
+          "picnum": {
+            "offset": 14,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "shade": {
+            "offset": 16,
+            "native": "Int8Array",
+            "size": 1
+          },
+          "pal": {
+            "offset": 17,
+            "native": "Uint8Array",
+            "size": 1
+          },
+          "clipdist": {
+            "offset": 18,
+            "native": "Uint8Array",
+            "size": 1
+          },
+          "blend": {
+            "offset": 19,
+            "native": "Uint8Array",
+            "size": 1
+          },
+          "xrepeat": {
+            "offset": 20,
+            "native": "Uint8Array",
+            "size": 1
+          },
+          "yrepeat": {
+            "offset": 21,
+            "native": "Uint8Array",
+            "size": 1
+          },
+          "xoffset": {
+            "offset": 22,
+            "native": "Int8Array",
+            "size": 1
+          },
+          "yoffset": {
+            "offset": 23,
+            "native": "Int8Array",
+            "size": 1
+          },
+          "sectnum": {
+            "offset": 24,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "statnum": {
+            "offset": 26,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "ang": {
+            "offset": 28,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "owner": {
+            "offset": 30,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "__cxx_anonymous_15": {
+            "offset": 32,
+            "byteRecord": {
+              "size": 6,
+              "align": 2,
+              "union": true,
+              "fields": {
+                "__cxx_anonymous_0": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 6,
+                    "align": 2,
+                    "union": false,
+                    "fields": {
+                      "xvel": {
+                        "offset": 0,
+                        "native": "Int16Array",
+                        "size": 2
+                      },
+                      "yvel": {
+                        "offset": 2,
+                        "native": "Int16Array",
+                        "size": 2
+                      },
+                      "zvel": {
+                        "offset": 4,
+                        "native": "Int16Array",
+                        "size": 2
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": false
+                  }
+                },
+                "vel": {
+                  "offset": 0,
+                  "byteRecord": {
+                    "size": 6,
+                    "align": 2,
+                    "union": false,
+                    "fields": {
+                      "__cxx_anonymous_0": {
+                        "offset": 0,
+                        "byteRecord": {
+                          "size": 6,
+                          "align": 2,
+                          "union": true,
+                          "fields": {
+                            "__cxx_anonymous_0": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 6,
+                                "align": 2,
+                                "union": false,
+                                "fields": {
+                                  "x": {
+                                    "offset": 0,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  },
+                                  "y": {
+                                    "offset": 2,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  },
+                                  "z": {
+                                    "offset": 4,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "overlaps": false
+                              }
+                            },
+                            "__cxx_anonymous_1": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 6,
+                                "align": 2,
+                                "union": false,
+                                "fields": {
+                                  "d": {
+                                    "offset": 0,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  },
+                                  "u": {
+                                    "offset": 2,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  },
+                                  "v": {
+                                    "offset": 4,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "overlaps": false
+                              }
+                            },
+                            "xy": {
+                              "offset": 0,
+                              "byteRecord": {
+                                "size": 4,
+                                "align": 2,
+                                "union": false,
+                                "fields": {
+                                  "x": {
+                                    "offset": 0,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  },
+                                  "y": {
+                                    "offset": 2,
+                                    "native": "Int16Array",
+                                    "size": 2
+                                  }
+                                },
+                                "arrayAlign": 1,
+                                "overlaps": false
+                              }
+                            }
+                          },
+                          "arrayAlign": 1,
+                          "overlaps": true
+                        }
+                      }
+                    },
+                    "arrayAlign": 1,
+                    "overlaps": true
+                  }
+                }
+              },
+              "arrayAlign": 1,
+              "overlaps": true
+            }
+          },
+          "lotag": {
+            "offset": 38,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "hitag": {
+            "offset": 40,
+            "native": "Int16Array",
+            "size": 2
+          },
+          "extra": {
+            "offset": 42,
+            "native": "Int16Array",
+            "size": 2
+          }
+        },
+        "arrayAlign": 1,
+        "overlaps": true
       }
     }
   ],
@@ -5892,6 +6799,27 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "6ce534cf37d571959e2936224c0bd6ae0e26ac22710c46b3e1500d1675c2b4e5"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_gameexec_cpp_ca69064665f2.mjs",
+      "sha256": "ca69064665f21d65a31f3996ff735cca1ce3bf748bce193520b26b9b4fe9f283",
+      "original_source": "source/duke3d/src/gameexec.cpp",
+      "exports": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b",
+        "dummy_actor",
+        "dummy_sprite"
+      ],
+      "reexports": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b",
+        "dummy_actor",
+        "dummy_sprite",
+        "__cxx_private_cell_879d6d6a5bc25dd24dd22c4c"
+      ],
+      "imports": [],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "a18ba762cbccc26475cfdc45a454b1d62b0dd7d8ca5bf2d1906e2bd44b201638"
     }
   ],
   "superseded_module_fragments": [

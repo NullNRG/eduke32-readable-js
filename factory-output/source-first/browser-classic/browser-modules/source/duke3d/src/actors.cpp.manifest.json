@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\actors.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 7,
-  "emitted": 7,
+  "found": 14,
+  "emitted": 14,
   "blocked": 0,
   "definitions": [
     {
@@ -274,6 +274,355 @@
       "external_storage_imports": [],
       "status": "source-first",
       "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "A_MoveCyclers",
+      "source_name": "A_MoveCyclers",
+      "kind": "FunctionDecl",
+      "line": 1396,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/actors.cpp",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "clamp__header_121770548bd0",
+        "g_cyclerCnt",
+        "g_cyclers",
+        "sector",
+        "sintable",
+        "wall"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "g_cyclerCnt",
+          "binding": "__cxx_global_cell_9d4c552790d42137522a354f",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "sector",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        },
+        {
+          "name": "wall",
+          "binding": "__cxx_global_cell_4d8aaa64f68587b18e27604c",
+          "abi": "source-global-cell/2",
+          "original_type": "walltype *"
+        },
+        {
+          "name": "g_cyclers",
+          "abi": "source-native-array/1",
+          "array": "Int16Array",
+          "dimensions": [
+            1024,
+            6
+          ],
+          "original_type": "int16_t[1024][6]",
+          "consumer_source": "source/duke3d/src/actors.cpp"
+        }
+      ],
+      "status": "source-first",
+      "terminal_pointer_steps": [
+        {
+          "abi": "source-private-terminal-pointer-step/1",
+          "pointer_declaration": "0x29cac0a82a0",
+          "counter_declaration": "0x29cac0a8480",
+          "pointer_name": "pWall"
+        }
+      ],
+      "external_imports": [
+        "g_cyclerCnt",
+        "g_cyclers",
+        "sector",
+        "sintable",
+        "wall"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "G_ClearCameraView",
+      "source_name": "G_ClearCameraView",
+      "kind": "FunctionDecl",
+      "line": 126,
+      "original_type": "void (DukePlayer_t *)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/actors.cpp",
+      "source_references": [
+        "CAMERA1",
+        "P_UpdateScreenPal",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b",
+        "headspritestat",
+        "nextspritestat",
+        "sprite",
+        "updatesector"
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 1,
+      "trivial_record_assignment_proofs": [
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "__cxx_record_vec3_82cfac1168cb3a1b",
+          "source_record": "__cxx_record_vec3_82cfac1168cb3a1b",
+          "clang_method_id": "0x169956d2990",
+          "clang_assignment_signature": "vec3<int> &(const vec3<int> &) noexcept",
+          "assignment_mode": "copyAssign",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "a63fd743cd4c43041833a7a829aea186775a9f48e4229ea784a20eca7c80b3bd"
+          }
+        }
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "CAMERA1",
+          "binding": "__cxx_global_cell_a2f8541199898de655194309",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "sprite",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "CAMERA1",
+        "P_UpdateScreenPal",
+        "headspritestat",
+        "nextspritestat",
+        "sprite",
+        "updatesector"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "__cxx_record_vec2_2150e186aab2ebda",
+      "source_name": "vec2<int>",
+      "kind": "CXXRecordDecl",
+      "line": 9,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/build/include/vec.h",
+        "source_offset": 116,
+        "enclosing_record": "vec2<int>",
+        "type": "vec2<int>",
+        "semantic_sha256": "48078b0a94fedae2a332b4e5f16122e7c8e276bb1952f2c48bc979f69221dfd6",
+        "prototype_factory_abi": "source-header-record-factory/1",
+        "leaf_prototype": {
+          "format": "source-leaf-record-prototype/1",
+          "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+          "method_bodies": {
+            "[310,\"operator+=\",\"vec2<int> &(const vec2<int>)\"]": "4eee168cd01545e1d85e8588870efa003ba8336435782bc8711fc6c3a98f8a53",
+            "[395,\"operator-=\",\"vec2<int> &(const vec2<int>)\"]": "7faa0395e0507244f00216a0ca4b61f99020ed404fd01a7adbe6cee25c8dff72",
+            "[671,\"operator-\",\"const vec2<int> (const vec2<int>) const\"]": "4e3904580d3e7313f2d456a5d17c760e615eef8ae938c3098cfb2d08cdf71427"
+          }
+        }
+      },
+      "header_record_factory": true,
+      "physical_source": "source/build/include/vec.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "__cxx_record_vec3_82cfac1168cb3a1b",
+      "source_name": "vec3<int>",
+      "kind": "CXXRecordDecl",
+      "line": 25,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/build/include/vec.h",
+        "source_offset": 886,
+        "enclosing_record": "vec3<int>",
+        "type": "vec3<int>",
+        "semantic_sha256": "63cb2e9d0ec562d6603c5daa647e177b8903850f75d703a5ec2a4897c500b08e",
+        "prototype_factory_abi": "source-header-record-factory/1"
+      },
+      "header_record_factory": true,
+      "physical_source": "source/build/include/vec.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b"
+      ],
+      "storage_constructor_count": 1,
+      "storage_assignment_count": 0,
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "clamp__header_121770548bd0",
+      "source_name": "clamp",
+      "kind": "FunctionDecl",
+      "line": 1093,
+      "original_type": "int (int, int, int)",
+      "clang_template_mangled_name": "_ZL5clampIiiiET_S0_T0_T1_",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/actors.cpp",
+        "preprocessor_sha256": "841734cc1a0dd4ff9803188f9d3f3eb983b7bad0d34a3e6121cffdd4b6970911",
+        "mangled_name": "_ZL5clampIiiiET_S0_T0_T1_",
+        "original_type": "int (int, int, int)",
+        "source_name": "clamp",
+        "source_offset": 29810,
+        "body_sha256": "0b9c406a8a8e4be919c475b1337b9964e0f7321503d631733a0d66d4ef87b7ea",
+        "original_definition": {
+          "source_header": "source/build/include/compat.h",
+          "source_offset": 29810,
+          "source_line": 1093,
+          "header_sha256": "fa2c2edaa016f334f4f5fd3cefb77de323201407b5dfefe240927d456783a0bf"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/compat.h",
+        "source_offset": 29810,
+        "source_line": 1093,
+        "header_sha256": "fa2c2edaa016f334f4f5fd3cefb77de323201407b5dfefe240927d456783a0bf"
+      },
+      "physical_source": "source/build/include/compat.h",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "dmulscale14__header_098947984b15",
+      "source_name": "dmulscale14",
+      "kind": "FunctionDecl",
+      "line": 228,
+      "original_type": "int32_t (int32_t, int32_t, int32_t, int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/actors.cpp",
+        "preprocessor_sha256": "841734cc1a0dd4ff9803188f9d3f3eb983b7bad0d34a3e6121cffdd4b6970911",
+        "mangled_name": "_ZL11dmulscale14iiii",
+        "original_type": "int32_t (int32_t, int32_t, int32_t, int32_t)",
+        "source_name": "dmulscale14",
+        "source_offset": 8063,
+        "body_sha256": "02b77e787233da90ab45d2243846a314351cd8b00887a1e89afd7bbc9ffb17ca",
+        "original_definition": {
+          "source_header": "source/build/include/pragmas.h",
+          "source_offset": 8063,
+          "source_line": 228,
+          "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+          "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+          "clang_spelling_location": {
+            "offset": 1381,
+            "file": "<scratch space>",
+            "line": 96,
+            "col": 1,
+            "tokLen": 11
+          },
+          "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+          "expanded_body_sha256": "b753c3fefa4ee4a2e2bbe57dd26cfb58da9648ca136c4ca3a6a28d3b03b7b3d0"
+        }
+      },
+      "macro_header_definition": {
+        "source_header": "source/build/include/pragmas.h",
+        "source_offset": 8063,
+        "source_line": 228,
+        "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+        "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+        "clang_spelling_location": {
+          "offset": 1381,
+          "file": "<scratch space>",
+          "line": 96,
+          "col": 1,
+          "tokLen": 11
+        },
+        "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+        "expanded_body_sha256": "b753c3fefa4ee4a2e2bbe57dd26cfb58da9648ca136c4ca3a6a28d3b03b7b3d0"
+      },
+      "physical_source": "source/build/include/pragmas.h",
+      "source_references": [],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "rotatevec__header_462cfc72e9f5",
+      "source_name": "rotatevec",
+      "kind": "FunctionDecl",
+      "line": 1404,
+      "original_type": "void (vec2_t, const int16_t, vec2_t *const)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/actors.cpp",
+        "preprocessor_sha256": "841734cc1a0dd4ff9803188f9d3f3eb983b7bad0d34a3e6121cffdd4b6970911",
+        "mangled_name": "_ZL9rotatevec4vec2IiEsPS0_",
+        "original_type": "void (vec2_t, const int16_t, vec2_t *const)",
+        "source_name": "rotatevec",
+        "source_offset": 46790,
+        "body_sha256": "122298579f66f3f673d0abaf361d60ee6f181562932f6a3642b5b06baa9b48eb",
+        "original_definition": {
+          "source_header": "source/build/include/build.h",
+          "source_offset": 46790,
+          "source_line": 1404,
+          "header_sha256": "9a25a129b23e1c9c5af440332c4fd0773fbede296fe900ca6b7c22c1a843099d"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/build.h",
+        "source_offset": 46790,
+        "source_line": 1404,
+        "header_sha256": "9a25a129b23e1c9c5af440332c4fd0773fbede296fe900ca6b7c22c1a843099d"
+      },
+      "physical_source": "source/build/include/build.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "dmulscale14__header_098947984b15",
+        "sintable"
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 1,
+      "trivial_record_assignment_proofs": [
+        {
+          "abi": "source-clang-trivial-record-assignment/1",
+          "record_name": "__cxx_record_vec2_2150e186aab2ebda",
+          "source_record": "__cxx_record_vec2_2150e186aab2ebda",
+          "clang_method_id": "0x28fc460a4b0",
+          "clang_assignment_signature": "vec2<int> &(vec2<int> &&) noexcept",
+          "assignment_mode": "moveAssign",
+          "native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "be8e7ec9f94d97a848715fdb533b628ffa751dae128850ad4ebc96ac6ae4e01d"
+          }
+        }
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "sintable"
+      ],
       "unresolved_references": []
     }
   ],
@@ -501,6 +850,111 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "ce294bf4b2dbd7e54628882fd02cd5e40ea533b5490e5b4067db6939a9f683e0"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_actors_cpp_64e2112fe90b.mjs",
+      "sha256": "64e2112fe90b9845424a24750b3a04c16a597129638bf2e6528631a15fe47f78",
+      "original_source": "source/duke3d/src/actors.cpp",
+      "exports": [
+        "A_MoveCyclers",
+        "G_ClearCameraView",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b",
+        "clamp__header_121770548bd0",
+        "dmulscale14__header_098947984b15",
+        "rotatevec__header_462cfc72e9f5"
+      ],
+      "reexports": [
+        "A_MoveCyclers",
+        "G_ClearCameraView",
+        "__cxx_record_vec2_2150e186aab2ebda",
+        "__cxx_record_vec3_82cfac1168cb3a1b",
+        "clamp__header_121770548bd0",
+        "dmulscale14__header_098947984b15",
+        "rotatevec__header_462cfc72e9f5"
+      ],
+      "imports": [
+        {
+          "name": "CAMERA1",
+          "from": "source/duke3d/src/dnames.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_a2f8541199898de655194309",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "P_UpdateScreenPal",
+          "from": "source/duke3d/src/player.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_cyclerCnt",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9d4c552790d42137522a354f",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_cyclers",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-native-array/1",
+          "array": "Int16Array",
+          "dimensions": [
+            1024,
+            6
+          ],
+          "original_type": "int16_t[1024][6]",
+          "consumer_source": "source/duke3d/src/actors.cpp"
+        },
+        {
+          "name": "headspritestat",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "nextspritestat",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sector",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        },
+        {
+          "name": "sintable",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sprite",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        },
+        {
+          "name": "updatesector",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "wall",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4d8aaa64f68587b18e27604c",
+          "abi": "source-global-cell/2",
+          "original_type": "walltype *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "a5ba75bc9c251f650425469c92e65c426e75cd3969abc6b5b2f9c03394120d07"
     }
   ]
 }

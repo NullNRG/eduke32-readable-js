@@ -20,3 +20,6 @@ export { g_lastInputTicks, __cxx_global_cell_579cbee071346f2d65498ce0 } from "./
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { P_AddKills, P_SelectNextInvItem, P_UpdateScreenPal } from "./_source_legacy_player_cpp_a58dbf4a46ff.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { P_FindOtherPlayer, klabs__header_2bfa84cb4841 } from "./_source_legacy_player_cpp_41a580fabf4f.mjs";

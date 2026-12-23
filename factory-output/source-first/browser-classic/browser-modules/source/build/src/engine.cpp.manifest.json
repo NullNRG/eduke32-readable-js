@@ -94,8 +94,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\oct29-browser-startup-leaf-project\\source\\build\\src\\engine.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 827,
-  "emitted": 825,
+  "found": 828,
+  "emitted": 826,
   "blocked": 2,
   "definitions": [
     {
@@ -35806,6 +35806,42 @@
         "ydim"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "__cxx_record_vec2_2150e186aab2ebda",
+      "source_name": "vec2<int>",
+      "kind": "CXXRecordDecl",
+      "line": 9,
+      "original_type": "",
+      "linkage": "external",
+      "odr_inline": {
+        "source_header": "source/build/include/vec.h",
+        "source_offset": 116,
+        "enclosing_record": "vec2<int>",
+        "type": "vec2<int>",
+        "semantic_sha256": "fcd30f0e3dcfc078203cf01d0972cbd023d9490e9c10975d693dd33350582b1a",
+        "prototype_factory_abi": "source-header-record-factory/1",
+        "leaf_prototype": {
+          "format": "source-leaf-record-prototype/1",
+          "storage_and_declarations_sha256": "0aceda36135356db8c018a73f39b4e2aa39ceb311c8d2934e876f1893b986f2f",
+          "method_bodies": {
+            "[671,\"operator-\",\"const vec2<int> (const vec2<int>) const\"]": "4e3904580d3e7313f2d456a5d17c760e615eef8ae938c3098cfb2d08cdf71427",
+            "[771,\"operator*\",\"const vec2<int> (const vec2<int>) const\"]": "7dcbc093d7de0199cfb5b00e7f71df8fcadd8cd0d8d722f32d5d43dd4920d215"
+          }
+        }
+      },
+      "header_record_factory": true,
+      "physical_source": "source/build/include/vec.h",
+      "source_references": [
+        "__cxx_record_vec2_2150e186aab2ebda"
+      ],
+      "cpp_reference_abi": "source-cpp-lvalue-reference/1",
+      "cpp_reference_required": false,
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
     }
   ],
   "imports": [
@@ -64694,6 +64730,660 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "809b2058b8b38131e70baa2ab537c3c0c4830f630b3cfe7c418c6a64f2708f74"
+    },
+    {
+      "module": "source/build/src/_source_legacy_engine_cpp_40b936722290.mjs",
+      "sha256": "40b9367222903259068d69f5788ba798b5fc481ab2c9588affd38bc8efbd9ba4",
+      "original_source": "source/build/src/engine.cpp",
+      "exports": [
+        "__cxx_record_vec2_2150e186aab2ebda"
+      ],
+      "reexports": [
+        "__cxx_record_vec2_2150e186aab2ebda"
+      ],
+      "imports": [
+        {
+          "name": "ClockTicks",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/clockticks.hpp",
+            "source_offset": 573,
+            "enclosing_record": "ClockTicks",
+            "type": "ClockTicks",
+            "semantic_sha256": "de8913d6a1d35fb59b02152d43d4905df13b8762f523c78ba320d82e6269cb17",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        },
+        {
+          "name": "__cxx_record_vec2_8ca824f0ac397ec5",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 116,
+            "enclosing_record": "vec2<short>",
+            "type": "vec2<short>",
+            "semantic_sha256": "0fc2ecf24391b123c5c97e89cb06a290402d387f798c84c795b328ac66523233",
+            "prototype_factory_abi": "source-header-record-factory/1",
+            "leaf_prototype": {
+              "format": "source-leaf-record-prototype/1",
+              "storage_and_declarations_sha256": "2a40edecb07c5f649497a782576bb3abf115589310733109a56319e170d735a5",
+              "method_bodies": {
+                "[232,\"operator!=\",\"bool (const vec2<short>)\"]": "ae3b9a21781c770c171a5c5213b6eb6b9a04f379d50e568780aa175f34386a20"
+              }
+            }
+          }
+        },
+        {
+          "name": "__cxx_record_vec4_6f720c065427e7b3",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/vec.h",
+            "source_offset": 2079,
+            "enclosing_record": "vec4<int>",
+            "type": "vec4<int>",
+            "semantic_sha256": "a89bfba1a8f62b2d0e33c98e718ed439c612089207769e9c9c8646ec77e255c1",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        },
+        {
+          "name": "bufplce",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "clippoly4",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL9clippoly4iiii",
+            "original_type": "int32_t (int32_t, int32_t, int32_t, int32_t)",
+            "source_name": "clippoly4",
+            "source_offset": 256345,
+            "body_sha256": "407a4c9e5f27d6d8bc0832992f2dc943aa96b9725874a7f4eda4539b07618b61"
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "divscale16__header_bf3fe3f68516",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL10divscale16ii",
+            "original_type": "int32_t (int32_t, int32_t)",
+            "source_name": "divscale16",
+            "source_offset": 5838,
+            "body_sha256": "7e82978f1178a607df801c3e2b2c2f002d472190ca22ae1886ef6b05d791b6e7",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 5838,
+              "source_line": 171,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+              "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+              "clang_spelling_location": {
+                "offset": 636,
+                "file": "<scratch space>",
+                "line": 37,
+                "col": 1,
+                "tokLen": 10
+              },
+              "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+              "expanded_body_sha256": "ade35d1154590d12aa4db222ba5a6fd5318b72338503a4be7ba346a9ae5afd32"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "divscale32__header_d249c6950b93",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL10divscale32ii",
+            "original_type": "int32_t (int32_t, int32_t)",
+            "source_name": "divscale32",
+            "source_offset": 5863,
+            "body_sha256": "ced6b00fcedea72865cda39bd4c557df5c99a788c34ccde63fc13e6661a1dda1",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 5863,
+              "source_line": 171,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+              "expansion_token": "EDUKE32_SCALER_PRAGMA",
+              "clang_spelling_location": {
+                "offset": 828,
+                "file": "<scratch space>",
+                "line": 53,
+                "col": 1,
+                "tokLen": 10
+              },
+              "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+              "expanded_body_sha256": "4628c46848b6828a3ba3dc46bf0830b873ce0211e3c82352f7fb307a7e49adc0"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "dmulscale16__header_3b05ae8142b5",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL11dmulscale16iiii",
+            "original_type": "int32_t (int32_t, int32_t, int32_t, int32_t)",
+            "source_name": "dmulscale16",
+            "source_offset": 8063,
+            "body_sha256": "962f3af4c51ef41a23092332151415b77055a2c857c68d8295d5b5c6db564d61",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 8063,
+              "source_line": 228,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+              "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+              "clang_spelling_location": {
+                "offset": 1395,
+                "file": "<scratch space>",
+                "line": 100,
+                "col": 1,
+                "tokLen": 11
+              },
+              "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+              "expanded_body_sha256": "4d97b070dc4ebe3b7bdbd39558fdf39071537c6b215079ad81bc37ae4ba2c37a"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "dorotspr_handle_bit2",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "dplc",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_030dea20292b8ccfb253f2f2",
+          "owner_source": "source/build/src/engine.cpp",
+          "original_type": "int16_t *",
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "faketimerhandler",
+          "from": "source/duke3d/src/network.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "falpha_to_blend",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL15falpha_to_blendfPiPhii",
+            "original_type": "size_t (float, int32_t *, uint8_t *, int32_t, int32_t)",
+            "source_name": "falpha_to_blend",
+            "source_offset": 172130,
+            "body_sha256": "165070ebf8ca5e42240c5cf2c1eda4d1e2663789460ce96ee14f1288a6dc76ff"
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "edc8d0b413d0638312e056db89b6b05454f78a782db7dce873a125fd68d12ef6"
+        },
+        {
+          "name": "frameplace",
+          "from": "source/build/src/sdlayer.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f0c9c3446e396d6353338d7e",
+          "abi": "source-global-cell/2",
+          "original_type": "long"
+        },
+        {
+          "name": "g_rotatespriteNoWidescreen",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_7dc6e906fd58688c90792303",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "getpalookup__header_9e0e2706a9a3",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL11getpalookupii",
+            "original_type": "int32_t (int32_t, int32_t)",
+            "source_name": "getpalookup",
+            "source_offset": 6884,
+            "body_sha256": "fcc5828b2613775d23266c42bcbca60d809d8f120423455ad3c798a86ef65428",
+            "original_definition": {
+              "source_header": "source/build/src/engine_priv.h",
+              "source_offset": 6884,
+              "source_line": 239,
+              "header_sha256": "509a62480fb74e69f0cb8f1ffd5d53c39653d9bab854caf8980cce63c13eb445"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "klabs__header_eea20f2d4b3b",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL5klabsi",
+            "original_type": "int32_t (const int32_t)",
+            "source_name": "klabs",
+            "source_offset": 10206,
+            "body_sha256": "8cb737f355ae0b3163fb66cbb4657aae72e78d3bfaecdc48e17ba08f51dc5ffc",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 10206,
+              "source_line": 321,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "msetupspritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "mspritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "mulscale14__header_b233ab7c2031",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL10mulscale14ii",
+            "original_type": "int32_t (int32_t, int32_t)",
+            "source_name": "mulscale14",
+            "source_offset": 8063,
+            "body_sha256": "5e5877371d472eb3bbf4c13b6401ffb82ab3048baa95e469b33ab865b761f0a2",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 8063,
+              "source_line": 228,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+              "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+              "clang_spelling_location": {
+                "offset": 1307,
+                "file": "<scratch space>",
+                "line": 93,
+                "col": 1,
+                "tokLen": 10
+              },
+              "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+              "expanded_body_sha256": "e1abf31dfbef07a93cd4b9ec5cd26a2afd223a92cdd8e2dc8c99245106b92312"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "mulscale16__header_2ad7f18331e0",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL10mulscale16ii",
+            "original_type": "int32_t (int32_t, int32_t)",
+            "source_name": "mulscale16",
+            "source_offset": 8063,
+            "body_sha256": "7c86411193aff227818f7533df32ff22290161390f6df8e6a4bc8ed6957f5018",
+            "original_definition": {
+              "source_header": "source/build/include/pragmas.h",
+              "source_offset": 8063,
+              "source_line": 228,
+              "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec",
+              "expansion_token": "EDUKE32_GENERATE_PRAGMAS",
+              "clang_spelling_location": {
+                "offset": 1383,
+                "file": "<scratch space>",
+                "line": 99,
+                "col": 1,
+                "tokLen": 10
+              },
+              "physical_origin_proof": "clang-macro-expansion-at-verified-header-byte-offset",
+              "expanded_body_sha256": "5768914ff298188ebab3bb4e1e9b2966503224786e8f201cbc2ef5eafc6024d5"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "mvlineasm1",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "mvlineasm4",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "nrx1",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_1a44dd855d748a769c54b4ca",
+          "owner_source": "source/build/src/engine.cpp",
+          "original_type": "int32_t[8]",
+          "scalar_array": {
+            "array": "Int32Array",
+            "dims": [
+              8
+            ]
+          },
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "nry1",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_24fe196549dea24f2ab5b180",
+          "owner_source": "source/build/src/engine.cpp",
+          "original_type": "int32_t[8]",
+          "scalar_array": {
+            "array": "Int32Array",
+            "dims": [
+              8
+            ]
+          },
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "numalphatabs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_98d4df84d94f4e1b0e9e0c4b",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned char"
+        },
+        {
+          "name": "palookup",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-pointer-array/1",
+          "stride": 8,
+          "extent": 256,
+          "element_declaration": "char *[]",
+          "original_type": "char *[256]",
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "palookupoffse",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "picanm",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 5,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861",
+          "original_type": "picanm_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "09298c20acb0240414a60a77a6b06392b3cc6a5d1bcf64f1dbc6a72de7c9e861"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "pow2char",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_06afb7607c36925d71b82247",
+          "owner_source": "source/build/src/engine.cpp",
+          "original_type": "const const char[8]",
+          "scalar_array": {
+            "array": "Uint8Array",
+            "dims": [
+              8
+            ]
+          },
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "qinterpolatedown16short",
+          "from": "source/build/src/pragmas.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "r_rotatespriteinterp",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_839b6dd579d4126718a101c3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "rotatespritesmoothratio",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_08ed94ef856e4813ce5fe775",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "setgotpic__header_28317d6431de",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "cpp_function_identity": {
+            "abi": "source-clang-tu-function-identity/1",
+            "translation_unit": "source/build/src/engine.cpp",
+            "preprocessor_sha256": "19265929e217c08a567fa20484917225d3b12a7d214b0cf5bd778a78d6b9f597",
+            "mangled_name": "_ZL9setgotpici",
+            "original_type": "void (int32_t)",
+            "source_name": "setgotpic",
+            "source_offset": 9687,
+            "body_sha256": "192a535598070fcd6617843e6b576e4720724e6dab1bd7299d3afd8b6c9f92d6",
+            "original_definition": {
+              "source_header": "source/build/src/engine_priv.h",
+              "source_offset": 9687,
+              "source_line": 322,
+              "header_sha256": "509a62480fb74e69f0cb8f1ffd5d53c39653d9bab854caf8980cce63c13eb445"
+            }
+          },
+          "consumer_source": "source/build/src/engine.cpp",
+          "implementation_sha256": "7317576b8d08f6d282faad89bd7a7f399096eac25233a7883dcb4d9490dcd8c7"
+        },
+        {
+          "name": "setup_blend",
+          "from": "source/build/src/palette.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "setupmvlineasm",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "setupspritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "setupvlineasm",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sintable",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "spritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "startdmost",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_3be09651661a7974b1bb1434",
+          "abi": "source-global-cell/2",
+          "original_type": "int16_t *"
+        },
+        {
+          "name": "startumost",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_26d4b87c2e0d474be07ce565",
+          "abi": "source-global-cell/2",
+          "original_type": "int16_t *"
+        },
+        {
+          "name": "tileLoadScaled",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "tilesiz",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 4,
+          "dimensions": [
+            30720
+          ],
+          "schema_sha256": "cd7c290ef869a507884dabca20c6344a758a468e0af2f6292f6f7ae374008dcd",
+          "original_type": "vec2_16_t[30720]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "f4f12920f6f4737af8866144b0aeb616a892e97e7ac6d0cda4c0030af2002b4b"
+          },
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "consumer_source": "source/build/src/engine.cpp",
+          "record_array_method_view": "source-native-record-array-method-view/1"
+        },
+        {
+          "name": "totalclock",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_37d96f0d18da4d1ab96cf9c5",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "tsetupspritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "tspritevline",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "uplc",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_80245ff0670b238fddf41674",
+          "owner_source": "source/build/src/engine.cpp",
+          "original_type": "int16_t *",
+          "consumer_source": "source/build/src/engine.cpp"
+        },
+        {
+          "name": "vince",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "vlineasm1",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "vlineasm4",
+          "from": "source/build/src/a-c.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "vplce",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "xdim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_22f848239c12c0d9f2b6f9e3",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ydim",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ce636929c03d679219ea2982",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "ylookup",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_6ef139bca6611fb821515c5d",
+          "abi": "source-global-cell/2",
+          "original_type": "intptr_t *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "5fdceee39390db2f9badf633202c614128b85deef3fdc3a6def0face23f2bef1"
     }
   ],
   "superseded_module_fragments": [

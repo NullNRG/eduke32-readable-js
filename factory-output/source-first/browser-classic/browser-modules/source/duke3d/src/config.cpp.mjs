@@ -20,3 +20,6 @@ export { VM_HaveEvent__header_ba688cb33ca2 } from "./_source_legacy_config_cpp_b
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { CONFIG_WriteSetup } from "./_source_legacy_config_cpp_27535da73011.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { __cxx_record_vec2_2150e186aab2ebda } from "./_source_legacy_config_cpp_4701194901f3.mjs";

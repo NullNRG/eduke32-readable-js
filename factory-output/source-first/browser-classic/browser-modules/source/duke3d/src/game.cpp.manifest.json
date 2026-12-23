@@ -55,8 +55,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\game.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 1025,
-  "emitted": 1025,
+  "found": 1026,
+  "emitted": 1026,
   "blocked": 0,
   "definitions": [
     {
@@ -32207,6 +32207,79 @@
         "handleevents"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "G_GetCameraPosition",
+      "source_name": "G_GetCameraPosition",
+      "kind": "FunctionDecl",
+      "line": 159,
+      "original_type": "vec3_t (const int32_t, const int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/game.cpp",
+        "preprocessor_sha256": "2c5ce5ca38fda424249be488ccf72399c190d4f49a78ac7411361e545da02568",
+        "mangled_name": "_ZL19G_GetCameraPositionii",
+        "original_type": "vec3_t (const int32_t, const int32_t)",
+        "source_name": "G_GetCameraPosition",
+        "source_offset": 5467,
+        "body_sha256": "fc521cc63f43c5d7959569bf84f7e443a9571c74e8eec6b135c5d9ee9a511c7b",
+        "original_definition": {
+          "source_header": "source/duke3d/src/sector.h",
+          "source_offset": 5467,
+          "source_line": 159,
+          "header_sha256": "d6530ad00e59bdc08881a61e3572aa36336bf881b21c8de32559815f5a3a57ce"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/duke3d/src/sector.h",
+        "source_offset": 5467,
+        "source_line": 159,
+        "header_sha256": "d6530ad00e59bdc08881a61e3572aa36336bf881b21c8de32559815f5a3a57ce"
+      },
+      "physical_source": "source/duke3d/src/sector.h",
+      "source_references": [
+        "actor",
+        "mulscale16__header_f97b38ea5f11",
+        "sprite"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "sprite",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        },
+        {
+          "name": "actor",
+          "abi": "source-byte-record-array/1",
+          "stride": 96,
+          "dimensions": [
+            16384
+          ],
+          "schema_sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2",
+          "original_type": "actor_t[16384]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/game.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "actor",
+        "sprite"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -45232,6 +45305,53 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "75f03c9a6283a8f368b30f6e7881d5179f389dd7b11a048ef64b5b1f911054b3"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_game_cpp_41ab51e81839.mjs",
+      "sha256": "41ab51e818396b4281d345521407fe2bd1e4dfc9254aa5e8b6afc3b8a835a7d6",
+      "original_source": "source/duke3d/src/game.cpp",
+      "exports": [
+        "G_GetCameraPosition"
+      ],
+      "reexports": [
+        "G_GetCameraPosition"
+      ],
+      "imports": [
+        {
+          "name": "actor",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 96,
+          "dimensions": [
+            16384
+          ],
+          "schema_sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2",
+          "original_type": "actor_t[16384]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/game.cpp"
+        },
+        {
+          "name": "sprite",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "2f83929763e3bacd62804215866bb494e57d6b81aa0662fc31478f3ff2639d69"
     }
   ],
   "superseded_module_fragments": [

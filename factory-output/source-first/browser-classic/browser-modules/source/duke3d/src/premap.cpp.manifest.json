@@ -592,8 +592,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\premap.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 940,
-  "emitted": 888,
+  "found": 941,
+  "emitted": 889,
   "blocked": 52,
   "definitions": [
     {
@@ -29871,6 +29871,109 @@
         "MV_VoicePlaying"
       ],
       "unresolved_references": []
+    },
+    {
+      "name": "G_ResetTimers",
+      "source_name": "G_ResetTimers",
+      "kind": "FunctionDecl",
+      "line": 1695,
+      "original_type": "void (bool)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/premap.cpp",
+      "source_references": [
+        "ClockTicks",
+        "g_cloudClock",
+        "g_lastInputTicks",
+        "g_levelTextTime",
+        "g_moveThingsCount",
+        "lockclock",
+        "ototalclock",
+        "ready2send",
+        "totalclock"
+      ],
+      "external_reference_imports": [
+        {
+          "name": "ClockTicks",
+          "header_record_proof": {
+            "source_header": "source/build/include/clockticks.hpp",
+            "source_offset": 573,
+            "enclosing_record": "ClockTicks",
+            "type": "ClockTicks",
+            "semantic_sha256": "de8913d6a1d35fb59b02152d43d4905df13b8762f523c78ba320d82e6269cb17",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        }
+      ],
+      "emitted_constructor_providers": [
+        "ClockTicks"
+      ],
+      "external_storage_imports": [
+        {
+          "name": "g_cloudClock",
+          "binding": "__cxx_global_cell_134f8f7a37f9a3d5a15b9519",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "g_lastInputTicks",
+          "binding": "__cxx_global_cell_579cbee071346f2d65498ce0",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned long"
+        },
+        {
+          "name": "g_levelTextTime",
+          "binding": "__cxx_global_cell_34a7b68257676ec1276613a0",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_moveThingsCount",
+          "binding": "__cxx_global_cell_8c6782a4c9205a0e62d08d6b",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned int"
+        },
+        {
+          "name": "lockclock",
+          "binding": "__cxx_global_cell_0f5d76246695f95afb26af0f",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "ototalclock",
+          "binding": "__cxx_global_cell_25ebc483826d436da41b0007",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "ready2send",
+          "binding": "__cxx_global_cell_fcb79810a6ad9af2e41fcedd",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "totalclock",
+          "binding": "__cxx_global_cell_37d96f0d18da4d1ab96cf9c5",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "ClockTicks",
+        "g_cloudClock",
+        "g_lastInputTicks",
+        "g_levelTextTime",
+        "g_moveThingsCount",
+        "lockclock",
+        "ototalclock",
+        "ready2send",
+        "totalclock"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [
@@ -37399,6 +37502,102 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "3b516db422fe6dad754ef3e084c4722316c1841a910b251512ab59082eb0f1b3"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_premap_cpp_a608ef276caa.mjs",
+      "sha256": "a608ef276caa1b8a43d82a297a113ea59489d86d7914fdb2a500f929f83aa654",
+      "original_source": "source/duke3d/src/premap.cpp",
+      "exports": [
+        "G_ResetTimers"
+      ],
+      "reexports": [
+        "G_ResetTimers"
+      ],
+      "imports": [
+        {
+          "name": "ClockTicks",
+          "from": "source/build/src/osd.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "header_record_proof": {
+            "source_header": "source/build/include/clockticks.hpp",
+            "source_offset": 573,
+            "enclosing_record": "ClockTicks",
+            "type": "ClockTicks",
+            "semantic_sha256": "de8913d6a1d35fb59b02152d43d4905df13b8762f523c78ba320d82e6269cb17",
+            "prototype_factory_abi": "source-header-record-factory/1"
+          }
+        },
+        {
+          "name": "g_cloudClock",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_134f8f7a37f9a3d5a15b9519",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "g_lastInputTicks",
+          "from": "source/duke3d/src/player.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_579cbee071346f2d65498ce0",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned long"
+        },
+        {
+          "name": "g_levelTextTime",
+          "from": "source/duke3d/src/game.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_34a7b68257676ec1276613a0",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_moveThingsCount",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_8c6782a4c9205a0e62d08d6b",
+          "abi": "source-global-cell/2",
+          "original_type": "unsigned int"
+        },
+        {
+          "name": "lockclock",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_0f5d76246695f95afb26af0f",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "ototalclock",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_25ebc483826d436da41b0007",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        },
+        {
+          "name": "ready2send",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_fcb79810a6ad9af2e41fcedd",
+          "abi": "source-global-cell/2",
+          "original_type": "char"
+        },
+        {
+          "name": "totalclock",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_37d96f0d18da4d1ab96cf9c5",
+          "abi": "source-global-cell/2",
+          "original_type": "ClockTicks",
+          "record_layout_sha256": "2de22bf10149fb2c9397c8a9345539b598a0f828a96017d44708a26e7df32df9"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "33629ddd795cafdce6e6920876a5d69a226ec2c18a42422433cd38815d315e7a"
     }
   ]
 }

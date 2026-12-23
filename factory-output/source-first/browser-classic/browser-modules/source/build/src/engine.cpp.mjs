@@ -1094,3 +1094,6 @@ export { __source_byte_ctor_3134190d4cfdf8cc0eaa, __source_byte_ctor_8f2976896be
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { dorotatesprite, rotatesprite_ } from "./_source_legacy_engine_cpp_8a514cdf3860.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { __cxx_record_vec2_2150e186aab2ebda } from "./_source_legacy_engine_cpp_40b936722290.mjs";

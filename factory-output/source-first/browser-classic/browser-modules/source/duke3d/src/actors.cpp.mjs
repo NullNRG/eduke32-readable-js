@@ -8,3 +8,6 @@ export { SpriteTracerData, VM_HaveEvent__header_59649c4ec63c, block_deletesprite
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { G_DoInterpolations, G_InterpolateLights, mulscale16__header_a321ce264d3a } from "./_source_legacy_actors_cpp_cccae009802e.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { A_MoveCyclers, G_ClearCameraView, __cxx_record_vec2_2150e186aab2ebda, __cxx_record_vec3_82cfac1168cb3a1b, clamp__header_121770548bd0, dmulscale14__header_098947984b15, rotatevec__header_462cfc72e9f5 } from "./_source_legacy_actors_cpp_64e2112fe90b.mjs";

@@ -38,3 +38,6 @@ export { Menu_HaveUserMap } from "./_source_legacy_gameexec_cpp_7a0259590aed.mjs
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { G_CheckForSpaceCeiling, G_CheckForSpaceFloor, G_GetTimeDate } from "./_source_legacy_gameexec_cpp_40809d890c1c.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { __cxx_record_vec2_2150e186aab2ebda, __cxx_record_vec3_82cfac1168cb3a1b, dummy_actor, dummy_sprite, __cxx_private_cell_879d6d6a5bc25dd24dd22c4c } from "./_source_legacy_gameexec_cpp_ca69064665f2.mjs";

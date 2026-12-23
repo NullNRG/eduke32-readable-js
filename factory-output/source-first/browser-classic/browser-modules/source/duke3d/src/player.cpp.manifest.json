@@ -70,8 +70,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\player.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 21,
-  "emitted": 21,
+  "found": 23,
+  "emitted": 23,
   "blocked": 0,
   "definitions": [
     {
@@ -641,6 +641,78 @@
         "FLOORSLIME",
         "g_restorePalette",
         "sector"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "P_FindOtherPlayer",
+      "source_name": "P_FindOtherPlayer",
+      "kind": "FunctionDecl",
+      "line": 4047,
+      "original_type": "int (int, int32_t *)",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/player.cpp",
+      "source_references": [
+        "connectpoint2",
+        "g_player",
+        "klabs__header_2bfa84cb4841",
+        "sprite"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "name": "sprite",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "connectpoint2",
+        "g_player",
+        "sprite"
+      ],
+      "unresolved_references": []
+    },
+    {
+      "name": "klabs__header_2bfa84cb4841",
+      "source_name": "klabs",
+      "kind": "FunctionDecl",
+      "line": 321,
+      "original_type": "int32_t (const int32_t)",
+      "linkage": "internal",
+      "cpp_function_identity": {
+        "abi": "source-clang-tu-function-identity/1",
+        "translation_unit": "source/duke3d/src/player.cpp",
+        "preprocessor_sha256": "13b2e4754e536ea1330b30cd8bf460ec952abd39c99e09745d17d02e2e863c4b",
+        "mangled_name": "_ZL5klabsi",
+        "original_type": "int32_t (const int32_t)",
+        "source_name": "klabs",
+        "source_offset": 10206,
+        "body_sha256": "8cb737f355ae0b3163fb66cbb4657aae72e78d3bfaecdc48e17ba08f51dc5ffc",
+        "original_definition": {
+          "source_header": "source/build/include/pragmas.h",
+          "source_offset": 10206,
+          "source_line": 321,
+          "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec"
+        }
+      },
+      "original_header_function": {
+        "source_header": "source/build/include/pragmas.h",
+        "source_offset": 10206,
+        "source_line": 321,
+        "header_sha256": "5f834c5a6c6aa3248a8dcc824a0e108ffca88a5ffabffab52cdb963692d967ec"
+      },
+      "physical_source": "source/build/include/pragmas.h",
+      "source_references": [
+        "abs"
+      ],
+      "external_reference_imports": [],
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [
+        "abs"
       ],
       "unresolved_references": []
     }
@@ -1267,6 +1339,46 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "128102faf78963ab687f9959d226148c90d2faad3af4fc97c11faaa651f1ed03"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_player_cpp_41a580fabf4f.mjs",
+      "sha256": "41a580fabf4f44c6813e874582620c8a50dbf88e3e2488e33a53bb2860ad8ced",
+      "original_source": "source/duke3d/src/player.cpp",
+      "exports": [
+        "P_FindOtherPlayer",
+        "klabs__header_2bfa84cb4841"
+      ],
+      "reexports": [
+        "P_FindOtherPlayer",
+        "klabs__header_2bfa84cb4841"
+      ],
+      "imports": [
+        {
+          "name": "abs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "connectpoint2",
+          "from": "source/build/src/mmulti.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "g_player",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sprite",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "356ab9b2d5724b3119b031d0213b3b730d56070fd9fe188d1443086e452b20fb"
     }
   ]
 }
