@@ -13,3 +13,6 @@ export { CONTROL_ProcessBinds, CONTROL_Startup, KB_Startup__header_2b3cccba17f3,
 export { Blrintf__header_58aa0dedf1d1, CONTROL_Shutdown, joydist } from "./_source_legacy_control_cpp_dbf5c75eafa5.mjs";
 
 export { __cxx_private_cell_aad7432c993395237bdcba8f } from "./_source_legacy_control_cpp_b212d6f1c9fa.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { CONTROL_ClearUserInput, CONTROL_GetUserInput, MOUSE_GetButtons__header_44c92e2c7630 } from "./_source_legacy_control_cpp_ce4fabe9d95b.mjs";

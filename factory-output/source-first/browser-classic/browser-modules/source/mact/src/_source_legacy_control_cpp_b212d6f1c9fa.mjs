@@ -1,3 +1,5 @@
+import { userInput as __original_zero_record_2fa6a0e4f02b2fe2f4b2 } from "./_source_zero_record_storage_852d16f8fa6029a9.mjs";
+import { joyAxes as __original_zero_record_a7d319982ebe06e03b97 } from "./_source_zero_record_storage_852d16f8fa6029a9.mjs";
 // Source-first C/C++ -> JavaScript (original identifiers/structured statements).
 // Original translation unit: source/mact/src/control.cpp
 // Status: partial STRICT semantic conversion, not a full engine module.
@@ -1262,7 +1264,7 @@ function __cxx_static_address_466b291efa571fbab04c7ccc() {
 }
 
 // C/C++ source: source/mact/src/control.cpp:54
-export let joyAxes = Array.from({length:9}, () => cZeroAggregate({"record": {"axis": {"byteRecord": {"align": 4, "arrayAlign": 1, "fields": {"analog": {"native": "Int32Array", "offset": 0, "size": 4}, "digital": {"native": "Int8Array", "offset": 4, "size": 1}, "digitalCleared": {"native": "Int8Array", "offset": 5, "size": 1}}, "overlaps": false, "size": 8, "union": false}}, "deadzone": {"scalar": "unsigned short"}, "invert": {"scalar": "bool"}, "last": {"byteRecord": {"align": 4, "arrayAlign": 1, "fields": {"analog": {"native": "Int32Array", "offset": 0, "size": 4}, "digital": {"native": "Int8Array", "offset": 4, "size": 1}, "digitalCleared": {"native": "Int8Array", "offset": 5, "size": 1}}, "overlaps": false, "size": 8, "union": false}}, "mapping": {"byteRecord": {"align": 1, "arrayAlign": 1, "fields": {"analogmap": {"native": "Uint8Array", "offset": 0, "size": 1}, "maxmap": {"native": "Uint8Array", "offset": 2, "size": 1}, "minmap": {"native": "Uint8Array", "offset": 1, "size": 1}}, "overlaps": false, "size": 3, "union": false}}, "saturation": {"scalar": "unsigned short"}, "sensitivity": {"scalar": "float"}}}));
+export let joyAxes = __original_zero_record_a7d319982ebe06e03b97;
 function __cxx_static_address_278c276a827b54c2192a2ad4() {
   return __cxx_static_address_278c276a827b54c2192a2ad4.reference || (__cxx_static_address_278c276a827b54c2192a2ad4.reference = {
     __cReference: true,
@@ -1292,7 +1294,7 @@ function __cxx_static_address_39174322afa70bb3a007d85b() {
 }
 
 // C/C++ source: source/mact/src/control.cpp:59
-export let userInput = new (UserInputState())();
+export let userInput = __original_zero_record_2fa6a0e4f02b2fe2f4b2;
 function __cxx_static_address_aad7432c993395237bdcba8f() {
   return __cxx_static_address_aad7432c993395237bdcba8f.reference || (__cxx_static_address_aad7432c993395237bdcba8f.reference = {
     __cReference: true,
@@ -1920,3 +1922,5 @@ export function min__template_774131ccff66371d(__a, __b) {
 export function SILENCE_UNUSED__header_2ebdc4f6e1ec(arg0) {
 
 }
+
+export function __cxx_private_cell_aad7432c993395237bdcba8f() { return __cxx_static_address_aad7432c993395237bdcba8f(); }
