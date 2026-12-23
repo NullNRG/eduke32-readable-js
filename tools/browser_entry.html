@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>EDuke32 · Original startup test</title>
+<title>EDuke32 Â· Original startup test</title>
 <style>
 body{color:#eee;background:#181819;font:16px system-ui;max-width:800px;margin:4vh auto;padding:0 16px}
 canvas{display:block;width:100%;background:black;margin:1rem 0;image-rendering:pixelated}
 button,input::file-selector-button{background:#fac661;color:#161516;border:0;padding:.65rem 1rem;font-weight:bold;cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
-<h1>EDuke32 · Original startup test</h1>
+<h1>EDuke32 Â· Original startup test</h1>
 <label>Game archive <input type="file" id="archive" accept=".grp"></label>
 <button id="start" disabled>Run app_main</button>
 <pre id="log" role="status">Select your DUKE3D.GRP to start.</pre>
@@ -40,6 +40,13 @@ start.onclick = async () => {
         const bytes = new Uint8Array(await archive.files[0].arrayBuffer());
         runtime.fs.mountBytes('DUKE3D.GRP', bytes);
         state.archiveBytes = bytes.length;
+        const base = await import(names.base);
+        base.engineSetupAllocator();
+        // The browser has no native startup window. Logging needs the original OSD.
+        (await import(names.osd)).OSD_Init();
+        const platform = await import(names.platform);
+        platform.sdlayer_sethints();
+        platform.buildkeytranslationtable__header_0624c58d148e();
         const game = await import(names.entry);
         if (typeof game.app_main !== 'function') throw Error('Original app_main missing from entry module');
         const addresses = globalThis[Symbol.for('source-lp64-addresses/2')];

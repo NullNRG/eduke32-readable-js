@@ -18,18 +18,21 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-def compile_entry():
+CALLABLES = {'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
+
+
+def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     with component_lock():
         subprocess.run([
             sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
-            '--compile-commands', COMMANDS, '--source', SOURCE, '--filter', 'app_main',
+            '--compile-commands', COMMANDS, '--source', source, '--filter', name,
             '--exact-filter', '--dependency-closure', '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', '1',
             '--project-symbols', MODULES / 'browser-combined-symbol-owners.json',
             '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
-            '--diagnostic-entry', 'app_main'
+            '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
 
 
@@ -56,9 +59,27 @@ def package():
             modules[key] = imports.sub(relocate, path.read_text(encoding='utf-8'))
         return key
 
-    names = {'entry': include(ENTRY), 'runtime': include(ROOT / 'runtime/index.mjs'),
+    names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
+             'osd': include(MODULES / 'source/build/src/osd.cpp.mjs'),
+             'platform': include(MODULES / 'source/build/src/sdlayer.cpp.mjs'),
+             'entry': include(ENTRY), 'runtime': include(ROOT / 'runtime/index.mjs'),
              'libc': include(MODULES / 'browser-abi/libc_provider.mjs'),
              'sdl': include(MODULES / 'browser-abi/sdl_provider.mjs')}
+    # Include only real source bodies. Downstream missing calls still throw.
+    entry_row = next(row for row in manifest['definitions'] if row['name'] == 'app_main')
+    for name, source in CALLABLES.items():
+        if name not in entry_row.get('unresolved_references', []):
+            continue
+        provider = BUILD / (source + '.entry.mjs')
+        proof = json.loads(provider.with_suffix('.manifest.json').read_bytes())
+        if (proof['source'] != source or proof['diagnostic_entry'] != name
+                or proof['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
+                or proof['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
+            raise ValueError('Stale entry provider ' + name)
+        row, = [r for r in proof['definitions'] if r['name'] == name]
+        if row['kind'] != 'FunctionDecl' or row['linkage'] != 'external' or row['physical_source'] != source:
+            raise ValueError('Unexpected entry provider ' + name)
+        modules[names['entry']] = f'import {{ {name} }} from "{include(provider)}";\n' + modules[names['entry']]
     template = (ROOT / 'tools/browser_entry.html').read_text(encoding='utf-8')
     data = json.dumps([names, modules], ensure_ascii=True).replace('<', r'\u003c')
     temporary = PAGE.with_suffix('.tmp')
@@ -86,7 +107,8 @@ def verify(grp):
             page.screenshot(path=BUILD / 'entry.png')
         finally:
             browser.close()
-            REPORT.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+            text = json.dumps(result, indent=2).replace(PAGE.as_uri(), 'index.html')
+            REPORT.write_bytes((text+'\n').encode())
     print(json.dumps(result, indent=2))
     return 0 if result.get('returned') and result.get('code') == 0 else 1
 
@@ -97,6 +119,8 @@ if __name__ == '__main__':
     parser.add_argument('--grp', type=Path, default=ROOT / 'input-data/DUKE3D.GRP')
     args = parser.parse_args()
     if not args.reuse_entry:
-        compile_entry()
+        compile_entry(SOURCE, "app_main")
+        for name, source in CALLABLES.items():
+            compile_entry(source, name)
     package()
     sys.exit(verify(args.grp))
