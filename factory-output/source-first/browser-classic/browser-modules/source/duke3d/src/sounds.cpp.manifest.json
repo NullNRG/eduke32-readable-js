@@ -58,8 +58,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sounds.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 850,
-  "emitted": 850,
+  "found": 851,
+  "emitted": 851,
   "blocked": 0,
   "definitions": [
     {
@@ -26531,6 +26531,153 @@
       "status": "source-first",
       "external_imports": [],
       "unresolved_references": []
+    },
+    {
+      "name": "S_Cleanup",
+      "source_name": "S_Cleanup",
+      "kind": "FunctionDecl",
+      "line": 449,
+      "original_type": "void ()",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sounds.cpp",
+      "source_references": [
+        "SILENCE_UNUSED__header_e02c84b14583",
+        "S_FillVoiceInfo",
+        "S_IsAmbientSFX__header_8fa208ecd37f",
+        "actor",
+        "bitmap_clear__header_a663e7aa9621",
+        "current_verbosity_cutoff",
+        "freeSlotQueue",
+        "freeSlotReadIndex",
+        "g_dukeTalk",
+        "g_sounds",
+        "klabs__header_17af9e61342c",
+        "localQueueIndex",
+        "loguru_log",
+        "rts_lumplockbyte",
+        "sector",
+        "sprite"
+      ],
+      "standard_library_adapters": [
+        {
+          "abi": "source-std-atomic-i32/1",
+          "source_header": "atomic",
+          "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+          "original_type": "std::atomic<unsigned int>",
+          "native_scalar": "unsigned int",
+          "size": 4,
+          "align": 4,
+          "scalar_offset": 0
+        }
+      ],
+      "storage_constructor_count": 0,
+      "storage_assignment_count": 0,
+      "external_reference_imports": [],
+      "external_storage_imports": [
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b444be3849d00ab4eeb864c2",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "uint32_t[128]",
+          "scalar_array": {
+            "array": "Uint32Array",
+            "dims": [
+              128
+            ]
+          },
+          "name": "freeSlotQueue",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_95bb6379dea608a71f06615b",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "std::atomic<unsigned int>",
+          "atomic_scalar": {
+            "abi": "source-std-atomic-i32/1",
+            "source_header": "atomic",
+            "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+            "original_type": "std::atomic<unsigned int>",
+            "native_scalar": "unsigned int",
+            "size": 4,
+            "align": 4,
+            "scalar_offset": 0
+          },
+          "name": "freeSlotReadIndex",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_882d2c4ab236fb5389d0a4a5",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "bool",
+          "name": "g_dukeTalk",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "g_sounds",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        },
+        {
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_fa690700816e83dd84b78dc6",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "unsigned int",
+          "name": "localQueueIndex",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "sector",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        },
+        {
+          "name": "sprite",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        },
+        {
+          "name": "actor",
+          "abi": "source-byte-record-array/1",
+          "stride": 96,
+          "dimensions": [
+            16384
+          ],
+          "schema_sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2",
+          "original_type": "actor_t[16384]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        }
+      ],
+      "status": "source-first",
+      "external_imports": [
+        "actor",
+        "current_verbosity_cutoff",
+        "freeSlotQueue",
+        "freeSlotReadIndex",
+        "g_dukeTalk",
+        "g_sounds",
+        "localQueueIndex",
+        "loguru_log",
+        "rts_lumplockbyte",
+        "sector",
+        "sprite"
+      ],
+      "unresolved_references": []
     }
   ],
   "imports": [],
@@ -29507,6 +29654,190 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "4e96c2bc1105ab69eb940d28acef18f2f50537443e8be055b3221fb667556a61"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sounds_cpp_7b048aee9d94.mjs",
+      "sha256": "7b048aee9d94e056a207f5e4286d87d34f45122e0ece779e358d064c1faae5a1",
+      "original_source": "source/duke3d/src/sounds.cpp",
+      "exports": [
+        "S_Cleanup"
+      ],
+      "reexports": [
+        "S_Cleanup"
+      ],
+      "imports": [
+        {
+          "name": "MUSICANDSFX",
+          "from": "source/duke3d/src/dnames.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_fc83519ec427aacbbf91b1d2",
+          "abi": "source-global-cell/2",
+          "original_type": "short"
+        },
+        {
+          "name": "abs",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "actor",
+          "from": "source/duke3d/src/global.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-byte-record-array/1",
+          "stride": 96,
+          "dimensions": [
+            16384
+          ],
+          "schema_sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2",
+          "original_type": "actor_t[16384]",
+          "native_element_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "native_nested_layout": {
+            "abi": "source-native-record-array-layout/2",
+            "sha256": "e1c6865cd4da1c9697f55da1bafd8ae7f018ff05b1754cf4fe7229eb4ce3f6d2"
+          },
+          "record_array_nested_data_view": "source-native-record-array-data-view/2",
+          "record_array_method_view_storage": "source-native-record-array-method-view/1",
+          "record_array_data_view": "source-native-record-array-data-view/1",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "current_verbosity_cutoff",
+          "from": "source/build/src/loguru.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "freeSlotQueue",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_b444be3849d00ab4eeb864c2",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "uint32_t[128]",
+          "scalar_array": {
+            "array": "Uint32Array",
+            "dims": [
+              128
+            ]
+          },
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "freeSlotReadIndex",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_95bb6379dea608a71f06615b",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "std::atomic<unsigned int>",
+          "atomic_scalar": {
+            "abi": "source-std-atomic-i32/1",
+            "source_header": "atomic",
+            "source_header_sha256": "09bde2e47c59ef6cac6ac898a21f3a6d95017d266ee3091d52204dfa315b2f38",
+            "original_type": "std::atomic<unsigned int>",
+            "native_scalar": "unsigned int",
+            "size": 4,
+            "align": 4,
+            "scalar_offset": 0
+          },
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "g_dukeTalk",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_882d2c4ab236fb5389d0a4a5",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "bool",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "g_highestSoundIdx",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_ee31083067930f45ce0bf187",
+          "abi": "source-global-cell/2",
+          "original_type": "int"
+        },
+        {
+          "name": "g_sounds",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_967815c905458390bb332151",
+          "abi": "source-global-cell/2",
+          "original_type": "sound_t **"
+        },
+        {
+          "name": "localQueueIndex",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_fa690700816e83dd84b78dc6",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "unsigned int",
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "loguru_log",
+          "from": "browser-abi/loguru_provider",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "nullsound",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_f513886a13ac5b6ce90c04ec",
+          "abi": "source-global-cell/2",
+          "original_type": "struct sound_t",
+          "byte_record_schema_sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf",
+          "byte_record_native_layout": {
+            "abi": "source-record-field-storage/1",
+            "sha256": "9f8bd457f43430b7db2b354f9c1561cd7deebb29d8ea52095cea9f798389eabf"
+          }
+        },
+        {
+          "name": "pow2char__header_global_3413e2ea088e597f",
+          "from": "source/duke3d/src/sounds.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "abi": "source-private-cell/1",
+          "binding": "__cxx_private_cell_fd8e939698c1a3dfa47b3ebc",
+          "owner_source": "source/duke3d/src/sounds.cpp",
+          "original_type": "const const char[8]",
+          "scalar_array": {
+            "array": "Uint8Array",
+            "dims": [
+              8
+            ]
+          },
+          "consumer_source": "source/duke3d/src/sounds.cpp"
+        },
+        {
+          "name": "rts_lumplockbyte",
+          "from": "source/duke3d/src/rts.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2"
+        },
+        {
+          "name": "sector",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_9d5d7fcf3aa35a4809f92551",
+          "abi": "source-global-cell/2",
+          "original_type": "sectortype *"
+        },
+        {
+          "name": "sprite",
+          "from": "source/build/src/engine.cpp",
+          "native_pointer_abi": "source-lp64-addresses/2",
+          "binding": "__cxx_global_cell_4a046e33ecf7aced9bfd0007",
+          "abi": "source-global-cell/2",
+          "original_type": "spritetype *"
+        }
+      ],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "582af0e420caedfb96c84ab1ea44cf09670bf3a4d8fba35f8814412078c8af6c"
     }
   ]
 }

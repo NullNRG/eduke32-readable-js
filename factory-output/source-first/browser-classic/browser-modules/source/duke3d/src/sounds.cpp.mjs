@@ -17,3 +17,6 @@ export { cacheAllSounds, gameHandleEvents__header_a05b3cd7caba } from "./_source
 
 // Original Clang-generated fragment; imports existing owner storage.
 export { S_Callback, freeSlotReadIndex, freeSlotWriteIndex, __cxx_private_cell_95bb6379dea608a71f06615b, __cxx_private_cell_3eb76904e51c36c67af184f3 } from "./_source_legacy_sounds_cpp_e7ca29ab4908.mjs";
+
+// Original Clang-generated fragment; imports existing owner storage.
+export { S_Cleanup } from "./_source_legacy_sounds_cpp_7b048aee9d94.mjs";
