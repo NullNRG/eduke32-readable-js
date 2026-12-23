@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
-from source_private_record_schema import private_record_schema_compatible
+from source_private_record_schema import private_record_schema_compatible, private_record_projection_matches
 from source_first_global_link import storage_import_error
 from source_ast_to_js import private_address_binding
 from expose_verified_private_storage import expose
@@ -73,6 +73,19 @@ extern "C" int fragment_step(int x){
     negatives.append({'size':1,'align':1,'arrayAlign':1,'union':False,'overlaps':False,
                       'fields':{'value':{'offset':0,'size':True,'native':'Uint8Array'}}})
     for bad in negatives:assert not private_record_schema_compatible(bad),bad
+    # A borrowed scalar projection must match every original owner field.
+    def project(record):
+        result=copy.deepcopy(record);result['projection']=True
+        for field in result['fields'].values():
+            if 'byteRecord' in field:field['byteRecord']=project(field['byteRecord'])
+        return result
+    scalar_schema={'size':4,'align':4,'arrayAlign':1,'union':False,'overlaps':False,
+                   'fields':{'value':{'offset':0,'size':4,'native':'Int32Array'}}}
+    view=project(scalar_schema)
+    assert private_record_projection_matches(view,scalar_schema)
+    assert not private_record_projection_matches({**view,'fields':{}},scalar_schema)
+    assert not private_record_projection_matches({**view,'size':8},scalar_schema)
+    assert not private_record_projection_matches({**view,'projection':False},scalar_schema)
     # Simulate the saved owner without private exports; retain all its bytes.
     legacy=temp/'legacy';legacy.mkdir();old=copy.deepcopy(manifest);code=(owner/'owner.cpp.mjs').read_text()
     for name,cell in cells.items():code=code.replace('export function '+cell['binding']+'() { return '+private_address_binding('owner.cpp',name)+'(); }','')

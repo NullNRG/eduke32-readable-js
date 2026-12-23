@@ -95,3 +95,38 @@ def private_record_schema_compatible(schema):
         for other_start,other_end,other_pointer in leaves[index+1:]:
             if (pointer or other_pointer) and start<other_end and other_start<end:return False
     return True
+
+
+def private_record_projection_matches(projection, owner):
+    """Validate a borrowed view against the complete source-owned storage ABI.
+
+    The projection supplies no construction, lifetime or method semantics.
+    Remove only Clang's projection marker from each nested record, then demand
+    all fields, native widths, offsets and other schema data match the owner.
+    Incomplete views and views of authored prototypes cannot match.
+    """
+    if not private_record_schema_compatible(owner):
+        return False
+
+    def normalize(record):
+        if not isinstance(record, dict) or record.get('projection') is not True:
+            return None
+        fields = record.get('fields')
+        if not isinstance(fields, dict):
+            return None
+        result = {key: value for key, value in record.items() if key != 'projection'}
+        normalized = {}
+        for name, field in fields.items():
+            if not isinstance(field, dict):
+                return None
+            field = dict(field)
+            if 'byteRecord' in field:
+                child = normalize(field['byteRecord'])
+                if child is None:
+                    return None
+                field['byteRecord'] = child
+            normalized[name] = field
+        result['fields'] = normalized
+        return result
+
+    return normalize(projection) == owner

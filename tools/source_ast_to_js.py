@@ -41,7 +41,7 @@ from source_first_toolchain import frontend_config, target_attestation, fingerpr
 from source_ast_stream import run_clang_ast
 from source_ast_cache_paths import source_ast_input_fingerprint
 from source_scalar_types import scalar_info, is_integer
-from source_private_record_schema import private_record_schema_compatible
+from source_private_record_schema import private_record_schema_compatible, private_record_projection_matches
 from source_empty_asm import prove_empty_asm
 from source_anonymous_records import blocked_anonymous_global_arrays
 from source_template_destructors import complete as complete_template_destructors
@@ -6583,7 +6583,10 @@ def produce(ast,source,source_rel,filters=None,include_header_inlines=False,proj
                             if opaque and opaque['kind']=='map' and not scalar and not array and not record else None)
                     atomic=std_atomic.contract(em,std_atomic.scalar_for(qual(decl)))
                     if private.get('byte_record') and not record:
-                        raise Unsupported('sizeof/alignof record layout: '+qual(decl))
+                        projection=record_storage_views.get(normalized_record_name(qual(decl),aliases),{}).get('byte_schema')
+                        if not private_record_projection_matches(projection,private['byte_record']):
+                            raise Unsupported('sizeof/alignof record layout: '+qual(decl))
+                        record=private['byte_record']
                     if (private.get('abi')!=PRIVATE_STORAGE_ABI or private.get('owner_source')!=source_rel or
                             private.get('binding')!=private_storage_binding(source_rel,refname) or
                             private.get('original_type')!=qual(decl) or not (scalar or array or record or opaque or atomic) or
