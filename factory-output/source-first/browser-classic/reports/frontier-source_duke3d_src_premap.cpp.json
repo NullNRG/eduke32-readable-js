@@ -1,51 +1,22 @@
 {
   "source": "source/duke3d/src/premap.cpp",
   "requested": [
-    "P_ResetWeapons",
-    "P_ResetInventory"
+    "G_UpdateScreenArea"
   ],
   "requested_resolved": {
-    "P_ResetWeapons": false,
-    "P_ResetInventory": false
+    "G_UpdateScreenArea": false
   },
-  "requested_export_bindings": {
-    "P_ResetWeapons": [],
-    "P_ResetInventory": []
+  "requested_lowered": {
+    "G_UpdateScreenArea": true
+  },
+  "requested_compiled": {
+    "G_UpdateScreenArea": false
   },
   "requested_still_unlinked": [
-    "P_ResetWeapons",
-    "P_ResetInventory"
+    "G_UpdateScreenArea"
   ],
-  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_premap.cpp/reachable-4a411eae1109373c/source/duke3d/src/premap.cpp.manifest.json",
+  "manifest": "factory-output/source-first/browser-classic/boot-probes/source_duke3d_src_premap.cpp/reachable-cf45f2d87cfeb78c/source/duke3d/src/premap.cpp.manifest.json",
   "blocked": [
-    {
-      "name": "G_DemoLoadScreen",
-      "reason": "unlinked identifiers: gametext_, menutext_, videoNextPage",
-      "dependencies": [
-        "gametext_",
-        "menutext_",
-        "videoNextPage"
-      ]
-    },
-    {
-      "name": "G_DoLoadScreen",
-      "reason": "unlinked identifiers: G_DemoLoadScreen, gametext_, menutext_, videoNextPage",
-      "dependencies": [
-        "G_DemoLoadScreen",
-        "gametext_",
-        "menutext_",
-        "videoNextPage"
-      ]
-    },
-    {
-      "name": "G_CacheMapData",
-      "reason": "unlinked identifiers: G_DoLoadScreen, S_TryPlaySpecialMusic, cacheAllSounds",
-      "dependencies": [
-        "G_DoLoadScreen",
-        "S_TryPlaySpecialMusic",
-        "cacheAllSounds"
-      ]
-    },
     {
       "name": "G_UpdateScreenArea",
       "reason": "unlinked identifiers: VM_OnEventWithReturn__header_a0a4e3b050b8",
@@ -54,216 +25,18 @@
       ]
     },
     {
-      "name": "P_ResetMultiPlayer",
-      "reason": "unlinked identifiers: VM_OnEvent__header_3f38cdcba119",
-      "dependencies": [
-        "VM_OnEvent__header_3f38cdcba119"
-      ]
-    },
-    {
-      "name": "P_ResetPlayer",
-      "reason": "unlinked identifiers: P_UpdateScreenPal",
-      "dependencies": [
-        "P_UpdateScreenPal"
-      ]
-    },
-    {
-      "name": "P_ResetWeapons",
-      "reason": "unlinked identifiers: VM_OnEvent__header_3f38cdcba119",
-      "dependencies": [
-        "VM_OnEvent__header_3f38cdcba119"
-      ]
-    },
-    {
-      "name": "P_ResetInventory",
-      "reason": "unlinked identifiers: VM_OnEvent__header_3f38cdcba119",
-      "dependencies": [
-        "VM_OnEvent__header_3f38cdcba119"
-      ]
-    },
-    {
-      "name": "P_PrepForNewLevel",
-      "reason": "unlinked identifiers: P_ResetInventory, P_ResetWeapons",
-      "dependencies": [
-        "P_ResetInventory",
-        "P_ResetWeapons"
-      ]
-    },
-    {
-      "name": "G_SetupSpecialWalls",
-      "reason": "unlinked identifiers: G_GameExit",
-      "dependencies": [
-        "G_GameExit"
-      ]
-    },
-    {
-      "name": "A_MaybeProcessEffector",
-      "reason": "unlinked identifiers: G_GameExit",
-      "dependencies": [
-        "G_GameExit"
-      ]
-    },
-    {
-      "name": "G_SpawnAllSprites",
-      "reason": "unlinked identifiers: A_Spawn",
-      "dependencies": [
-        "A_Spawn"
-      ]
-    },
-    {
-      "name": "G_DeleteTempEffectors",
-      "reason": "unlinked identifiers: A_DeleteSprite",
-      "dependencies": [
-        "A_DeleteSprite"
-      ]
-    },
-    {
-      "name": "prelevel",
-      "reason": "unlinked identifiers: A_LoadActor, A_MaybeProcessEffector, G_DeleteTempEffectors, G_SetupSpecialWalls, G_SpawnAllSprites",
-      "dependencies": [
-        "A_LoadActor",
-        "A_MaybeProcessEffector",
-        "G_DeleteTempEffectors",
-        "G_SetupSpecialWalls",
-        "G_SpawnAllSprites"
-      ]
-    },
-    {
-      "name": "G_PlayE4Cutscene",
-      "reason": "unlinked identifiers: Anim_Play, S_PlaySpecialMusicOrNothing, videoNextPage",
-      "dependencies": [
-        "Anim_Play",
-        "S_PlaySpecialMusicOrNothing",
-        "videoNextPage"
-      ]
-    },
-    {
-      "name": "G_NewGame",
-      "reason": "unlinked identifiers: G_BonusScreen, G_PlayE4Cutscene, Gv_InitWeaponPointers, Menu_Close, S_Cleanup, S_PauseSounds, S_StopAllSounds",
-      "dependencies": [
-        "G_BonusScreen",
-        "G_PlayE4Cutscene",
-        "Gv_InitWeaponPointers",
-        "Menu_Close",
-        "S_Cleanup",
-        "S_PauseSounds",
-        "S_StopAllSounds"
-      ]
-    },
-    {
-      "name": "G_CollectSpawnPoints",
-      "reason": "unlinked identifiers: A_DeleteSprite, G_GameExit",
-      "dependencies": [
-        "A_DeleteSprite",
-        "G_GameExit"
-      ]
-    },
-    {
-      "name": "G_ResetAllPlayers",
-      "reason": "constructor requires Clang-identified record type: DukeStatus_t[16]",
-      "dependencies": []
-    },
-    {
-      "name": "G_ResetTimers",
-      "reason": "unlinked identifiers: g_lastInputTicks",
-      "dependencies": [
-        "g_lastInputTicks"
-      ]
-    },
-    {
-      "name": "G_ClearFIFO",
-      "reason": "external object address requires a verified owner identity ABI: inputfifo input_t[2][16]",
-      "dependencies": []
-    },
-    {
-      "name": "G_TryMapHack",
-      "reason": "unlinked identifiers: engineLoadMHK",
-      "dependencies": [
-        "engineLoadMHK"
-      ]
-    },
-    {
-      "name": "G_LoadMapHack",
-      "reason": "unlinked identifiers: G_TryMapHack",
-      "dependencies": [
-        "G_TryMapHack"
-      ]
-    },
-    {
-      "name": "G_EnterLevel",
-      "reason": "unlinked identifiers: G_AlignWarpElevators, G_CacheMapData, G_ClearFIFO, G_CollectSpawnPoints, G_DoLoadScreen, G_DrawBackground, G_DrawRooms, G_LoadMapHack, G_OpenDemoWrite, G_ResetAllPlayers, G_ResetTimers, Menu_Close",
-      "dependencies": [
-        "G_AlignWarpElevators",
-        "G_CacheMapData",
-        "G_ClearFIFO",
-        "G_CollectSpawnPoints",
-        "G_DoLoadScreen",
-        "G_DrawBackground",
-        "G_DrawRooms",
-        "G_LoadMapHack",
-        "G_OpenDemoWrite",
-        "G_ResetAllPlayers",
-        "G_ResetTimers",
-        "Menu_Close",
-        "P_UpdateScreenPal",
-        "S_ClearSoundLocks",
-        "S_ContinueLevelMusic",
-        "S_PauseSounds",
-        "S_PlayLevelMusicOrNothing",
-        "S_StopAllSounds",
-        "prelevel"
-      ]
-    },
-    {
-      "name": "rotatesprite_fs__header_94f133c5c3ef",
-      "reason": "unlinked identifiers: rotatesprite_",
-      "dependencies": [
-        "rotatesprite_"
-      ]
-    },
-    {
       "name": "VM_OnEventWithReturn__header_a0a4e3b050b8",
       "reason": "unlinked identifiers: VM_ExecuteEventWithValue",
       "dependencies": [
         "VM_ExecuteEventWithValue"
       ]
-    },
-    {
-      "name": "rotatesprite__header_4e13669fad52",
-      "reason": "unlinked identifiers: rotatesprite_",
-      "dependencies": [
-        "rotatesprite_"
-      ]
-    },
-    {
-      "name": "gameHandleEvents__header_9f1920da1156",
-      "reason": "unlinked identifiers: handleevents",
-      "dependencies": [
-        "handleevents"
-      ]
-    },
-    {
-      "name": "VM_OnEvent__header_3f38cdcba119",
-      "reason": "unlinked identifiers: VM_ExecuteEvent",
-      "dependencies": [
-        "VM_ExecuteEvent"
-      ]
-    },
-    {
-      "name": "FX_StopAllSounds__header_268091ea6083",
-      "reason": "unlinked identifiers: MV_KillAllVoices",
-      "dependencies": [
-        "MV_KillAllVoices"
-      ]
-    },
-    {
-      "name": "FX_SetReverb__header_6a1d71eb1a60",
-      "reason": "unlinked identifiers: MV_SetReverb",
-      "dependencies": [
-        "MV_SetReverb"
-      ]
     }
   ],
-  "installed_closed_definitions": 3,
-  "original_gameplay_verified": false
+  "original_gameplay_verified": false,
+  "compiler_runtime_input_sha256": "6fc16613e04cd3fe3c6a4f05613d7d849ac4364170f0b1236f44e918cb47f618",
+  "provider_index_sha256": "fb675e7716019faa9cbf0c085e40b7a50751c9537217c06b3132c6af450c2e97",
+  "query_limit": 14,
+  "dependency_budget_exhausted": false,
+  "unqueried_references": [],
+  "probe_only": false
 }

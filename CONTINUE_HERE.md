@@ -2,6 +2,25 @@
 
 Work in the existing repository. Read [CURRENT_PORT_STATUS.md](CURRENT_PORT_STATUS.md) for the active link evidence and HANDOFF_SNAPSHOT.json for the history of the supplied handoff. The latest E1L1 capture comes from a direct invocation of the original Build renderer at the map start.
 
+## December 22 controller and renderer checkpoint
+
+The original menu input functions pass all 27 native and Chromium scenarios. The direct room test loads 456 GRP entries, verifies 83,928 bytes of E1L1 geometry and captures a 640 × 480 frame. Keep the screenshot and the player-supplied archive local.
+
+```powershell
+. ./work/session-env.ps1
+python tests/source_factory/verify_sourcefirst_enum_record_clones.py
+python work/verify_original_menu_user_input.py
+python work/verify_original_sound_cleanup.py
+python work/verify_original_rooms_frame.py --map-name E1L1.MAP --report reports/dec22-original-rooms-frame.json --screenshot reports/evidence/dec22-original-js-e1l1.png
+npm run test:browser-game
+```
+
+The gameplay gate requires original startup through `app_main`. Use the [source recovery queue](work/dec22-high-fanout-recovery.json) for exact commands and check each current source frontier before repeating a batch. The queue records historical evidence. Each strict recovery command installs only closed definitions. Keep Clang jobs serial.
+
+The current G_UpdateScreenArea compile reaches VM_OnEventWithReturn and requires VM_ExecuteEventWithValue. [Screen update dependencies](factory-output/source-first/browser-classic/reports/frontier-source_duke3d_src_premap.cpp.json)
+
+The [VM dependency list](work/dec22-vm-direct-dependency-commands.json) includes the event/deletion cycle. Run `python tests/source_factory/verify_sourcefirst_scc_quarantine.py` before staging recursive source units. The mixer needs source-owned VoicePool, XA cleanup and async task methods for MV_Kill. [Mixer dependencies](factory-output/source-first/browser-classic/reports/frontier-source_audiolib_src_multivoc.cpp.json)
+
 ## December 13 menu and save checkpoints
 
 On the configured Windows host:
