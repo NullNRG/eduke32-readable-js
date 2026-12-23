@@ -1,6 +1,6 @@
 # Current EDuke32 JavaScript port status â€” December 23, 2026
 
-Offline Chromium entered the translated original `game.cpp::app_main` with a local GRP and ran command-line processing through `-usecwd`. The current test stops at `CONFIG_ReadSetup`. Run `npm run test:browser-entry` to compile and exercise `work/browser-entry/index.html`. The compiler retains missing references in this isolated test. The strict release still requires linked startup, menus, simulation and a playable `dist/index.html`. [Browser run](reports/browser-entry-run.json)
+Offline Chromium ran the translated original `app_main` through configuration, `enginePreInit`, GRP scanning and loading, `G_Startup` and `G_CompileScripts`. The engine selected the local archive after 677 CRC calls. Its checksum matched zlib. The run stopped at missing `C_Compile`. Run `npm run test:browser-entry` to rebuild and exercise `work/browser-entry/index.html`, or use the launcher’s original startup test. The page accepts a local GRP. V8 call counts include calls that throw. Menu, gameplay and release `dist/index.html` remain unverified. [Browser run](reports/browser-entry-run.json)
 
 The December 17 entry probe lowers `app_main` and reports 22 direct unresolved references, down from 26 on December 13. The configuration writer and three console callbacks have gained original JavaScript providers. The bounded 18-query probe still leaves transitive dependencies unresolved. [Current application link probe](reports/dec17-app-main-link.json)
 

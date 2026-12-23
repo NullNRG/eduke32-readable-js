@@ -26,13 +26,14 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
+    filters = {'Gv_Init': ['Gv_InitWeaponPointers'],
+               'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
                              'C_GetManyVarsType', 'C_GetStructureIndexes', 'C_CountCaseStatements',
                              'C_Include', 'C_SetCfgName', 'C_ParseCommand'],
                'CONFIG_ReadSetup': ['CONFIG_SetDefaults'],
                'app_main': ['G_Startup', 'G_CompileScripts', 'gameTimerHandler']}
     selected = ','.join([name, *filters.get(name, [])])
-    queries = {'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
+    queries = {'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
     with component_lock():
         subprocess.run([
             sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
@@ -112,6 +113,14 @@ def package():
              'libc': include(MODULES / 'browser-abi/libc_provider.mjs'),
              'sdl': include(MODULES / 'browser-abi/sdl_provider.mjs')}
     # Include only real source bodies. Downstream missing calls still throw.
+    # BGetTime is a TU-local inline from build.h. Import only the unique
+    # game.cpp facade binding, never a namesake from another translation unit.
+    app = next(row for row in manifest['definitions'] if row['name'] == 'app_main')
+    if 'BGetTime' in app.get('unresolved_references', []):
+        owner = include(MODULES / (SOURCE + '.mjs'))
+        binding, = set(re.findall(r'\bBGetTime__header_[0-9a-f]+\b', modules[owner]))
+        modules[names['entry']] = (f'import {{ {binding} as BGetTime }} from "{owner}";\n'
+                                   + modules[names['entry']])
     pending = [(names['entry'], manifest)]
     visited = set()
     while pending:
@@ -150,7 +159,7 @@ def package():
 # counts include calls that threw and do not attest successful returns.
 WATCH = {'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
-         'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile',
+         'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
          'G_DrawRooms', 'G_DoMoveThings', 'drawframe_do'}
 
