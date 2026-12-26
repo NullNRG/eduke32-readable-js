@@ -27,11 +27,27 @@ CALLABLES = {'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
              'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
 
 
+def provider_root(name):
+    return BUILD / 'osd-expanded' if name == 'registerosdcommands' else BUILD
+
+
+def missing_console_callbacks(source):
+    # Check the generated registration arguments before spending minutes on startup.
+    # This detects absent bindings only. A handler may still have unresolved callees.
+    handlers = set(re.findall(r'\bOSD_Register(?:Function|Cvar)\([^;]*?,\s*(osdcmd_\w+)\s*\);', source))
+    defined = set(re.findall(r'\bfunction\s+(osdcmd_\w+)\s*\(', source))
+    for bindings in re.findall(r'import\s*\{([^{}]*)\}\s*from', source):
+        defined.update(item.strip().split()[-1] for item in bindings.split(',') if item.strip())
+    return sorted(handlers - defined)
+
+
 def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'FX_InitCvars': ['osdcmd_cvar_set_audiolib'],
+    filters = {'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
+                                     'r_ambientlight', 'r_ambientlightrecip', 'r_pr_defaultlights'],
+               'FX_InitCvars': ['osdcmd_cvar_set_audiolib'],
                'loaddefinitionsfile': ['faketilebuffersiz', 'xfree'],
                'Gv_Init': ['Gv_InitWeaponPointers'],
                'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
@@ -40,7 +56,7 @@ def compile_entry(source, name):
                'CONFIG_ReadSetup': ['CONFIG_SetDefaults'],
                'app_main': ['G_Startup', 'G_CompileScripts', 'gameTimerHandler']}
     selected = ','.join([name, *filters.get(name, [])])
-    queries = {'registerosdcommands': 32, 'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
+    queries = {'registerosdcommands': 56, 'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
     # The optional DEF parser still needs scoped static storage. Keep its
     # calls explicit while compiling the loader and its private storage.
     closure = [] if name == 'loaddefinitionsfile' else ['--dependency-closure']
@@ -51,7 +67,7 @@ def compile_entry(source, name):
             '--exact-filter', *closure, '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
             '--project-symbols', MODULES / 'browser-combined-symbol-owners.json',
-            '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
+            '--import-root', MODULES, '--out-dir', provider_root(name), '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
 
@@ -346,9 +362,14 @@ def package():
             if path.name == 'fx_man.cpp.entry.mjs':
                 source = audio_settings(source)
             if path.name == 'osdcmds.cpp.entry.mjs':
-                settings = settings_storage(['r_ambientlight','r_pr_defaultlights'],
-                                            'source/duke3d/src/osdcmds.cpp')
-                source += '\n' + '\n'.join(settings) + '\n'
+                absent = missing_console_callbacks(source)
+                if absent:
+                    print('Unbound console handlers:', ', '.join(absent), flush=True)
+                settings = [name for name in ('r_ambientlight', 'r_pr_defaultlights')
+                            if not re.search(r'\b(?:let|var|const)\s+' + name + r'\b', source)]
+                if settings:
+                    declarations = settings_storage(settings, 'source/duke3d/src/osdcmds.cpp')
+                    source += '\n' + '\n'.join(declarations) + '\n'
                 hud = MODULES / 'source/duke3d/src/sbar.cpp.mjs'
                 for name, cell in [('flashing','ff2575bcc3976eb7e2a1ffa3'), ('numberpal','a32595c9de8cd1b1b91a9683'),
                                    ('numbertile','9a80e973e807bcb445a7b517'), ('shadows','1486ab6cb51e1f95d5795a47')]:
@@ -391,7 +412,7 @@ def package():
         for name, source in providers.items():
             if name not in missing or proof['source'] == source:
                 continue
-            provider = BUILD / (source + '.entry.mjs')
+            provider = provider_root(name) / (source + '.entry.mjs')
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
             if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if source == SOURCE else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
@@ -498,10 +519,16 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--quick', action='store_true',
                         help='Leave JIT optimization enabled. V8 may omit calls from this trace.')
-    parser.add_argument('--reuse-entry', action='store_true')
+    reuse = parser.add_mutually_exclusive_group()
+    reuse.add_argument('--reuse-entry', action='store_true')
+    reuse.add_argument('--rebuild-provider', choices=CALLABLES, action='append',
+                       help='Recompile only these providers, reusing the other entry modules.')
     parser.add_argument('--grp', type=Path, default=ROOT / 'input-data/DUKE3D.GRP')
     args = parser.parse_args()
-    if not args.reuse_entry:
+    if args.rebuild_provider:
+        for name in dict.fromkeys(args.rebuild_provider):
+            compile_entry(CALLABLES[name], name)
+    elif not args.reuse_entry:
         compile_entry(SOURCE, "app_main")
         for name, source in CALLABLES.items():
             compile_entry(source, name)
