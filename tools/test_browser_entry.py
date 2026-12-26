@@ -240,17 +240,31 @@ def fold_offset_chains(source):
 
 
 def complete_grow_array(source):
-    """Restore collections.h clear on the shared LP64 GrowArray owner."""
+    """Restore collections.h accessors and clear on the shared LP64 GrowArray owner."""
     if 'class __cxx_record_GrowArray_' not in source:
         return source
     start = source.index('class __cxx_record_GrowArray_')
     end = source.index('\n});', start)
     body = source[start:end]
-    if '  clear()' in body:
+    if '  clear()' in body and '  size()' in body and '  __cxx_operator_9b870cb68c30a1d7(' in body:
         return source
     if not all(field in body for field in ('this.data_ = null;', 'this.size_ = u64(0n);',
                                            'this.capacity_ = u64(0n);', '  reallocate(newcapacity)')):
         raise ValueError('Unexpected GrowArray layout')
+    if '  size()' not in body:
+        source = source[:end] + """
+  // source/build/include/collections.h, GrowArray<T>::size
+  size() { return this.size_; }""" + source[end:]
+    if '  __cxx_operator_9b870cb68c30a1d7(' not in body:
+        if 'cPointerElementRef(this.data_,' not in body or 'BigInt(8)' not in body:
+            raise ValueError('Expected LP64 pointer elements')
+        source = source[:end] + """
+  // GrowArray<char *>::operator[] returns a reference to the original slot.
+  __cxx_operator_9b870cb68c30a1d7(index) {
+    return cPointerElementRef(this.data_, u64(index));
+  }""" + source[end:]
+    if '  clear()' in body:
+        return source
     free, = re.findall(r'export function (xfree__header_\w+)\(ptr\)', source)
     return source[:end] + """
   // source/build/include/collections.h, GrowArray<T>::clear

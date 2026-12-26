@@ -12,6 +12,7 @@ def test_services():
     fragment, = [f for f in directory.glob('*common*.mjs')
                  if 'class __cxx_record_GrowArray_' in f.read_text(encoding='utf8')]
     text = complete_grow_array(fragment.read_text(encoding='utf8'))
+    assert complete_grow_array(text) == text
     factory, = re.findall(r'export function (__cxx_record_GrowArray_\w+)\(\)', text)
     text = re.sub(r'from "(\.[^"]+)"', lambda m: 'from '+json.dumps((directory/m[1]).resolve().as_uri()), text)
     program = f"""
@@ -32,14 +33,19 @@ const list = new ({factory}())();
 const before = rt.heap.allocations.size;
 list.clear();
 list.append(null);
-assert.equal(list.size_, 1n);
+assert.equal(list.size(), 1n);
+const slot = list.__cxx_operator_9b870cb68c30a1d7(0n);
+assert.equal(slot.value, null);
+slot.value = list.data_;
+assert.equal(list.__cxx_operator_9b870cb68c30a1d7(0).value, list.data_);
+slot.value = null;
 assert.equal(list.capacity_, 1n);
 assert.ok(list.data_);
 assert.equal(rt.heap.allocations.size, before + 1);
 list.clear();
 list.clear();
 assert.equal(list.data_, null);
-assert.equal(list.size_, 0n);
+assert.equal(list.size(), 0n);
 assert.equal(list.capacity_, 0n);
 assert.equal(rt.heap.allocations.size, before);
 release();
