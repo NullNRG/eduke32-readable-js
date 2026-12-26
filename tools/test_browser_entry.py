@@ -64,8 +64,6 @@ def preserve_scalar_outputs(source):
 
 def audio_settings(source):
     """Lower constant or zero-initialized driver storage from the selected Clang definitions."""
-    import sqlite3
-    from recover_browser_component import BASE, SOURCE as prepared
     # Browser builds exclude the ALSA driver. Omit its two desktop controls
     # from the Linux-hosted compiler's table, preserving order and extent.
     line, = [l for l in source.splitlines() if l.startswith('let __static_FX_InitCvars_cvars_audiolib =')]
@@ -79,6 +77,14 @@ def audio_settings(source):
     source = source.replace('__cxx_range_index_0 < 10;', '__cxx_range_index_0 < 8;')
     names = ['ASS_EMIDICard','AL_Stereo','AL_PostAmp','AL_AdditiveMode',
              'SF2_EffectSampleBlockSize','SDLAudioDriverName','SF2_BankFile']
+    declarations = settings_storage(names, 'source/audiolib/src/')
+    return source.replace('let __static_FX_InitCvars_cvars_audiolib =',
+                          '\n'.join(declarations)+'\nlet __static_FX_InitCvars_cvars_audiolib =')
+
+
+def settings_storage(names, owner):
+    import sqlite3
+    from recover_browser_component import BASE, SOURCE as prepared
     index = BASE/'reports/semantic-index.sqlite'
     db = sqlite3.connect(index.as_uri()+'?mode=ro',uri=True)
     try:
@@ -90,7 +96,7 @@ def audio_settings(source):
     declarations = []
     for name in names:
         row, = [r for r in rows if r['name']==name]
-        if row['kind']!='VAR_DECL' or not row['file'].startswith('source/audiolib/src/'):
+        if row['kind']!='VAR_DECL' or not row['file'].startswith(owner):
             raise ValueError(name)
         a,b = row['definition_extent']
         original = (prepared/row['file']).read_bytes()[a:b].decode().strip()
@@ -100,14 +106,13 @@ def audio_settings(source):
                 raise ValueError(original)
             declarations.append(f"const {name} = new Uint8Array({row['size_bytes']});")
         else:
-            match = re.fullmatch(r'(int|float)\s+' + name + r'(?:\s*=\s*(TRUE|-?\d+(?:\.\d*f)?))?', original)
+            match = re.fullmatch(r'(int32_t|int|float)\s+' + name + r'(?:\s*=\s*(TRUE|-?\d+(?:\.\d*f?)?))?', original)
             if not match or row['size_bytes'] != 4:
                 raise ValueError(original)
             value = (match[2] or '0').replace('TRUE','1').rstrip('f')
             cast = 'Math.fround' if match[1]=='float' else 'i32'
             declarations.append(f"let {name} = {cast}({value});")
-    return source.replace('let __static_FX_InitCvars_cvars_audiolib =',
-                          '\n'.join(declarations)+'\nlet __static_FX_InitCvars_cvars_audiolib =')
+    return declarations
 
 
 def cache_scalar_dispatch(source):
@@ -341,6 +346,9 @@ def package():
             if path.name == 'fx_man.cpp.entry.mjs':
                 source = audio_settings(source)
             if path.name == 'osdcmds.cpp.entry.mjs':
+                settings = settings_storage(['r_ambientlight','r_pr_defaultlights'],
+                                            'source/duke3d/src/osdcmds.cpp')
+                source += '\n' + '\n'.join(settings) + '\n'
                 hud = MODULES / 'source/duke3d/src/sbar.cpp.mjs'
                 for name, cell in [('flashing','ff2575bcc3976eb7e2a1ffa3'), ('numberpal','a32595c9de8cd1b1b91a9683'),
                                    ('numbertile','9a80e973e807bcb445a7b517'), ('shadows','1486ab6cb51e1f95d5795a47')]:
