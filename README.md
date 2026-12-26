@@ -1,6 +1,6 @@
 # EDuke32 readable JavaScript port
 
-[December 23 startup handoff](HANDOFF_2026-12-23.md) and [latest offline Chromium trace](reports/browser-entry-run.json).
+[December 26 startup handoff](HANDOFF_2026-12-26.md) and [latest offline Chromium trace](reports/browser-entry-run.json).
 
 This project translates original EDuke32 game/Build C/C++ source into readable JavaScript and connects it to browser services. The first target is classic single-player gameplay. Original game/Build code stays JavaScript; approved low-level platform/audio utilities may use WASM.
 

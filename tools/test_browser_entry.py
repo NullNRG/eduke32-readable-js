@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'loaddefinitionsfile': 'source/build/src/defs.cpp',
+CALLABLES = {'registerosdcommands': 'source/duke3d/src/osdcmds.cpp',
+             'loaddefinitionsfile': 'source/build/src/defs.cpp',
              'Gv_Init': 'source/duke3d/src/gamevars.cpp',
              'C_Compile': 'source/duke3d/src/gamedef.cpp',
              'CONFIG_ReadSetup': 'source/duke3d/src/config.cpp',
@@ -29,7 +30,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'loaddefinitionsfile': ['faketilebuffersiz', 'xfree'],
+    filters = {'FX_InitCvars': ['osdcmd_cvar_set_audiolib'],
+               'loaddefinitionsfile': ['faketilebuffersiz', 'xfree'],
                'Gv_Init': ['Gv_InitWeaponPointers'],
                'C_Compile': ['C_GetNextLabelName', 'C_GetNextGameArrayName', 'C_GetNextVarType',
                              'C_GetManyVarsType', 'C_GetStructureIndexes', 'C_CountCaseStatements',
@@ -51,6 +53,25 @@ def compile_entry(source, name):
             '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
+
+
+def direct_palette_reads(source):
+    """Lower checked loads on Build's fixed unsigned color cache to indexed JS."""
+    if 'export let colmatchresults = new Uint32Array(4096);' not in source:
+        return source
+    # Only rvalues. Keep the original cache rotation, lookup order and writes.
+    pattern = (r'\(cDeref\(cPointerOffset\(colmatchresults, ([^,;\n]+), '
+               r'Uint32Array\.BYTES_PER_ELEMENT\), Uint32Array\)\.value\)(?= (?:&|>>>))')
+    source, count = re.subn(pattern, r'readColorCache(\1)', source)
+    if count != 8:
+        raise ValueError('Unexpected original palette cache reads')
+    return source + """
+function readColorCache(i) {
+  if (!Number.isInteger(i) || i < 0 || i >= colmatchresults.length)
+    throw new RangeError('Color lookup outside Build cache');
+  return colmatchresults[i];
+}
+"""
 
 
 def index_tile_labels(source):
@@ -239,6 +260,7 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
+            source = direct_palette_reads(source)
             source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
