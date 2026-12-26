@@ -28,7 +28,7 @@ CALLABLES = {'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
 
 
 def provider_root(name):
-    return BUILD / 'osd-expanded' if name == 'registerosdcommands' else BUILD
+    return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
 
 def missing_console_callbacks(source):
@@ -55,8 +55,14 @@ def compile_entry(source, name):
                              'C_Include', 'C_SetCfgName', 'C_ParseCommand'],
                'CONFIG_ReadSetup': ['CONFIG_SetDefaults'],
                'app_main': ['G_Startup', 'G_CompileScripts', 'gameTimerHandler']}
+    if name == 'registerosdcommands':
+        # Select all registration targets before following their callees.
+        # Alphabetical dependency queries otherwise drop late handlers.
+        original = (prepared / source).read_text(encoding='utf8')
+        handlers = set(re.findall(r'\bOSD_Register(?:Function|Cvar)\([^;]*?,\s*(osdcmd_\w+)\s*\);', original))
+        filters[name].extend(sorted(handlers - set(filters[name]) - {'osdcmd_cvar_set'}))
     selected = ','.join([name, *filters.get(name, [])])
-    queries = {'registerosdcommands': 56, 'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
+    queries = {'registerosdcommands': 8, 'Gv_Init': 8, 'C_Compile': 16, 'CONFIG_ReadSetup': 16, 'app_main': 6}.get(name, 1)
     # The optional DEF parser still needs scoped static storage. Keep its
     # calls explicit while compiling the loader and its private storage.
     closure = [] if name == 'loaddefinitionsfile' else ['--dependency-closure']
