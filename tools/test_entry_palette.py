@@ -2,7 +2,7 @@
 import base64
 import re
 import subprocess
-from test_browser_entry import MODULES, direct_palette_reads
+from test_browser_entry import MODULES, direct_palette_reads, cache_scalar_dispatch
 
 
 def test_cache():
@@ -10,6 +10,8 @@ def test_cache():
     source = module.read_text(encoding='utf8')
     optimized = direct_palette_reads(source)
     assert optimized != source
+    optimized = cache_scalar_dispatch(optimized)
+    assert "cDeref.scalarAccess" in optimized
     optimized = re.sub(r"""from (['"])(\.[^'"]+)\1""",
                        lambda m: 'from "' + (module.parent / m[2]).resolve().as_uri() + '"', optimized)
     program = f"""

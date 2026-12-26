@@ -55,6 +55,20 @@ def compile_entry(source, name):
         ], cwd=ROOT, check=True)
 
 
+def cache_scalar_dispatch(source):
+    """Share only the immutable type-to-DataView method table across dereferences."""
+    if 'const access=new Map([' not in source:
+        return source
+    # Keep object-specific allocation checks and DataView creation on each access.
+    pattern = r'const access=(new Map\(\[\n\s*\[Uint8Array,\[.*?\]\n\s*\]\))\.get\(Type\);'
+    def cache(match):
+        table = match[1]
+        if 'BigUint64Array' not in table or len(table) > 900:
+            return match[0]
+        return 'const access=(cDeref.scalarAccess ??= ' + table + ').get(Type);'
+    return re.sub(pattern, cache, source, flags=re.S)
+
+
 def direct_palette_reads(source):
     """Lower checked loads on Build's fixed unsigned color cache to indexed JS."""
     if 'export let colmatchresults = new Uint32Array(4096);' not in source:
@@ -260,7 +274,7 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
-            source = direct_palette_reads(source)
+            source = cache_scalar_dispatch(direct_palette_reads(source))
             source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
@@ -325,8 +339,8 @@ WATCH = {'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'engin
          'G_DrawRooms', 'G_DoMoveThings', 'drawframe_do'}
 
 
-def entered_functions(session):
-    scripts = session.send('Profiler.takePreciseCoverage')['result']
+def entered_functions(session, precise=True):
+    scripts = session.send('Profiler.takePreciseCoverage' if precise else 'Profiler.getBestEffortCoverage')['result']
     return [{'module': script['url'], 'function': fn['functionName'],
              'calls': fn['ranges'][0]['count']}
             for script in scripts if script['url'].startswith('source/')
@@ -334,11 +348,11 @@ def entered_functions(session):
             if fn['functionName'].split('__header_')[0] in WATCH and fn['ranges'][0]['count']]
 
 
-def verify(grp):
+def verify(grp, precise=True):
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     events = []
     result = {'gameplay_verified': False, 'html_sha256': hashlib.sha256(PAGE.read_bytes()).hexdigest(),
-              'events': events, 'offline': True}
+              'events': events, 'offline': True, 'coverage': 'precise' if precise else 'best-effort'}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('EDUKE_CHROMIUM_EXECUTABLE'))
         try:
@@ -353,7 +367,8 @@ def verify(grp):
             page.locator('#archive').set_input_files(grp)
             session = page.context.new_cdp_session(page)
             session.send('Profiler.enable')
-            session.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
+            if precise:
+                session.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
             # V8 coverage already captures invocation counts. CPU sampling
             # is optional because collecting profiles slows script startup.
             sampling = os.getenv('EDUKE_ENTRY_CPU_PROFILE') == '1'
@@ -381,8 +396,9 @@ def verify(grp):
             if sampling:
                 session.send('Profiler.stop')
             result.update(page.evaluate('window.entryRun'))
-            result['v8_entries'] = entered_functions(session)
-            session.send('Profiler.stopPreciseCoverage')
+            result['v8_entries'] = entered_functions(session, precise)
+            if precise:
+                session.send('Profiler.stopPreciseCoverage')
             page.screenshot(path=BUILD / 'entry.png', full_page=True)
             result['screenshot_sha256'] = hashlib.sha256((BUILD / 'entry.png').read_bytes()).hexdigest()
         finally:
@@ -397,6 +413,8 @@ def verify(grp):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--quick', action='store_true',
+                        help='Leave JIT optimization enabled. V8 may omit calls from this trace.')
     parser.add_argument('--reuse-entry', action='store_true')
     parser.add_argument('--grp', type=Path, default=ROOT / 'input-data/DUKE3D.GRP')
     args = parser.parse_args()
@@ -405,4 +423,4 @@ if __name__ == '__main__':
         for name, source in CALLABLES.items():
             compile_entry(source, name)
     package()
-    sys.exit(verify(args.grp))
+    sys.exit(verify(args.grp, precise=not args.quick))
