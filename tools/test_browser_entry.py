@@ -62,6 +62,54 @@ def preserve_scalar_outputs(source):
                   r'\1', source)
 
 
+def audio_settings(source):
+    """Lower constant or zero-initialized driver storage from the selected Clang definitions."""
+    import sqlite3
+    from recover_browser_component import BASE, SOURCE as prepared
+    # Browser builds exclude the ALSA driver. Omit its two desktop controls
+    # from the Linux-hosted compiler's table, preserving order and extent.
+    line, = [l for l in source.splitlines() if l.startswith('let __static_FX_InitCvars_cvars_audiolib =')]
+    prefix, records = line.split(', [10], {}, [', 1)
+    entries = records[:-3].split('), cInitByteRecord({"align": 8, "arrayAlign": 1, "fields": {"__cxx_anonymous_2":')
+    separator = '), cInitByteRecord({"align": 8, "arrayAlign": 1, "fields": {"__cxx_anonymous_2":'
+    if len(entries) != 10 or 'ALSA_ClientID' not in entries[1] or 'ALSA_PortID' not in entries[2]:
+        raise ValueError('Unrecognized Linux-only audio settings')
+    source = source.replace(line, prefix + ', [8], {}, [' + separator.join(entries[:1]+entries[3:]) + ']);')
+    source = source.replace('__cxx_range_array_0.length !== 10', '__cxx_range_array_0.length !== 8')
+    source = source.replace('__cxx_range_index_0 < 10;', '__cxx_range_index_0 < 8;')
+    names = ['ASS_EMIDICard','AL_Stereo','AL_PostAmp','AL_AdditiveMode',
+             'SF2_EffectSampleBlockSize','SDLAudioDriverName','SF2_BankFile']
+    index = BASE/'reports/semantic-index.sqlite'
+    db = sqlite3.connect(index.as_uri()+'?mode=ro',uri=True)
+    try:
+        rows = [json.loads(r[0]) for r in db.execute(
+            "SELECT record FROM declarations WHERE definition=1 AND linkage='EXTERNAL' AND name IN ("
+            + ','.join('?' for _ in names) + ')', names)]
+    finally:
+        db.close()
+    declarations = []
+    for name in names:
+        row, = [r for r in rows if r['name']==name]
+        if row['kind']!='VAR_DECL' or not row['file'].startswith('source/audiolib/src/'):
+            raise ValueError(name)
+        a,b = row['definition_extent']
+        original = (prepared/row['file']).read_bytes()[a:b].decode().strip()
+        declarations.append(f"// {row['file']}:{row['line']}")
+        if re.fullmatch(r'char\s+' + name + r'\[\w+\]', original):
+            if row['array_count'] != row['size_bytes'] or row['size_bytes'] <= 0:
+                raise ValueError(original)
+            declarations.append(f"const {name} = new Uint8Array({row['size_bytes']});")
+        else:
+            match = re.fullmatch(r'(int|float)\s+' + name + r'(?:\s*=\s*(TRUE|-?\d+(?:\.\d*f)?))?', original)
+            if not match or row['size_bytes'] != 4:
+                raise ValueError(original)
+            value = (match[2] or '0').replace('TRUE','1').rstrip('f')
+            cast = 'Math.fround' if match[1]=='float' else 'i32'
+            declarations.append(f"let {name} = {cast}({value});")
+    return source.replace('let __static_FX_InitCvars_cvars_audiolib =',
+                          '\n'.join(declarations)+'\nlet __static_FX_InitCvars_cvars_audiolib =')
+
+
 def cache_scalar_dispatch(source):
     """Share only the immutable type-to-DataView method table across dereferences."""
     if 'const access=new Map([' not in source:
@@ -290,6 +338,17 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
+            if path.name == 'fx_man.cpp.entry.mjs':
+                source = audio_settings(source)
+            if path.name == 'osdcmds.cpp.entry.mjs':
+                hud = MODULES / 'source/duke3d/src/sbar.cpp.mjs'
+                for name, cell in [('flashing','ff2575bcc3976eb7e2a1ffa3'), ('numberpal','a32595c9de8cd1b1b91a9683'),
+                                   ('numbertile','9a80e973e807bcb445a7b517'), ('shadows','1486ab6cb51e1f95d5795a47')]:
+                    binding = '__cxx_global_cell_' + cell
+                    pattern = r'cRef\(\(\) => althud_' + name + r', (\w+) => \{ althud_' + name + r' = \1; \}\)'
+                    source, n = re.subn(pattern, binding+'()', source)
+                    if n:
+                        source = f'import {{ {binding} }} from "{include(hud)}";\n' + source
             source = preserve_scalar_outputs(cache_scalar_dispatch(direct_palette_reads(source)))
             source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))

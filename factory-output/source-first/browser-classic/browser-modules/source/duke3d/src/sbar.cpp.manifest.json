@@ -382,8 +382,8 @@
   },
   "output": "C:\\Users\\andre\\Documents\\Codex\\work\\EDuke32_SourceFactory_Oct13\\factory-output\\source-first\\browser-classic\\browser-modules\\source\\duke3d\\src\\sbar.cpp.mjs",
   "ast_frontend": "Clang pre-optimization JSON AST",
-  "found": 5,
-  "emitted": 5,
+  "found": 9,
+  "emitted": 9,
   "blocked": 0,
   "definitions": [
     {
@@ -655,6 +655,86 @@
         "libdivide_s64_do",
         "libdivide_s64_gen"
       ],
+      "unresolved_references": []
+    },
+    {
+      "name": "althud_flashing",
+      "source_name": "althud_flashing",
+      "kind": "VarDecl",
+      "line": 27,
+      "original_type": "int",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sbar.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_ff2575bcc3976eb7e2a1ffa3",
+        "abi": "source-global-cell/2",
+        "original_type": "int"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "althud_numberpal",
+      "source_name": "althud_numberpal",
+      "kind": "VarDecl",
+      "line": 29,
+      "original_type": "int",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sbar.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_a32595c9de8cd1b1b91a9683",
+        "abi": "source-global-cell/2",
+        "original_type": "int"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "althud_numbertile",
+      "source_name": "althud_numbertile",
+      "kind": "VarDecl",
+      "line": 28,
+      "original_type": "int",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sbar.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_9a80e973e807bcb445a7b517",
+        "abi": "source-global-cell/2",
+        "original_type": "int"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
+      "unresolved_references": []
+    },
+    {
+      "name": "althud_shadows",
+      "source_name": "althud_shadows",
+      "kind": "VarDecl",
+      "line": 34,
+      "original_type": "int",
+      "linkage": "external",
+      "physical_source": "source/duke3d/src/sbar.cpp",
+      "source_references": [],
+      "external_reference_imports": [],
+      "global_storage": {
+        "binding": "__cxx_global_cell_1486ab6cb51e1f95d5795a47",
+        "abi": "source-global-cell/2",
+        "original_type": "int"
+      },
+      "external_storage_imports": [],
+      "status": "source-first",
+      "external_imports": [],
       "unresolved_references": []
     }
   ],
@@ -1211,7 +1291,32 @@
     }
   ],
   "header_inline_filter": null,
-  "storage_exports": [],
+  "storage_exports": [
+    {
+      "name": "althud_flashing",
+      "binding": "__cxx_global_cell_ff2575bcc3976eb7e2a1ffa3",
+      "abi": "source-global-cell/2",
+      "original_type": "int"
+    },
+    {
+      "name": "althud_numbertile",
+      "binding": "__cxx_global_cell_9a80e973e807bcb445a7b517",
+      "abi": "source-global-cell/2",
+      "original_type": "int"
+    },
+    {
+      "name": "althud_numberpal",
+      "binding": "__cxx_global_cell_a32595c9de8cd1b1b91a9683",
+      "abi": "source-global-cell/2",
+      "original_type": "int"
+    },
+    {
+      "name": "althud_shadows",
+      "binding": "__cxx_global_cell_1486ab6cb51e1f95d5795a47",
+      "abi": "source-global-cell/2",
+      "original_type": "int"
+    }
+  ],
   "private_storage_exports": [],
   "module_fragments": [
     {
@@ -1304,6 +1409,30 @@
       ],
       "native_pointer_abi": "source-lp64-addresses/2",
       "source_manifest_sha256": "6140566eedd85bde5a6c275c209f1d29d171a892a7ea1143decb6ae85ed8ef37"
+    },
+    {
+      "module": "source/duke3d/src/_source_legacy_sbar_cpp_5f41e1a403e9.mjs",
+      "sha256": "5f41e1a403e970eb6b19b58923e5215b6a3fd271cc7d6fb97d75d9ada5d85520",
+      "original_source": "source/duke3d/src/sbar.cpp",
+      "exports": [
+        "althud_flashing",
+        "althud_numberpal",
+        "althud_numbertile",
+        "althud_shadows"
+      ],
+      "reexports": [
+        "althud_flashing",
+        "althud_numberpal",
+        "althud_numbertile",
+        "althud_shadows",
+        "__cxx_global_cell_ff2575bcc3976eb7e2a1ffa3",
+        "__cxx_global_cell_a32595c9de8cd1b1b91a9683",
+        "__cxx_global_cell_9a80e973e807bcb445a7b517",
+        "__cxx_global_cell_1486ab6cb51e1f95d5795a47"
+      ],
+      "imports": [],
+      "native_pointer_abi": "source-lp64-addresses/2",
+      "source_manifest_sha256": "7949a0e214d2f79f47f368748f195b05d049a28a38da64b8ccc48db0d2a5ac38"
     }
   ]
 }
