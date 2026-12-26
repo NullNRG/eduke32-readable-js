@@ -15,6 +15,8 @@ def test_services():
     assert complete_grow_array(text) == text
     factory, = re.findall(r'export function (__cxx_record_GrowArray_\w+)\(\)', text)
     text = re.sub(r'from "(\.[^"]+)"', lambda m: 'from '+json.dumps((directory/m[1]).resolve().as_uri()), text)
+    entry = complete_grow_array((ROOT/'tools/source_pointer_span_runtime.mjs').read_text(encoding='utf8'))
+    span = entry.split('const cxxPointerSpan = ', 1)[1].split('\n};', 1)[0] + '\n};'
     program = f"""
 import assert from 'node:assert/strict';
 import {{NativeRuntime}} from '{(ROOT/'runtime/index.mjs').as_uri()}';
@@ -34,9 +36,18 @@ const before = rt.heap.allocations.size;
 list.clear();
 list.append(null);
 assert.equal(list.size(), 1n);
+const spanFor = {span}
+const range = spanFor(list, 'data_', 'size_', 8);
+assert.equal(range.length, 1);
+assert.throws(() => range.get(1), RangeError);
+assert.throws(() => range.get(-1), RangeError);
 const slot = list.__cxx_operator_9b870cb68c30a1d7(0n);
 assert.equal(slot.value, null);
 slot.value = list.data_;
+assert.equal(range.get(0), list.data_);
+list.size_ = 2n;
+assert.throws(() => spanFor(list, 'data_', 'size_', 8), RangeError);
+list.size_ = 1n;
 assert.equal(list.__cxx_operator_9b870cb68c30a1d7(0).value, list.data_);
 slot.value = null;
 assert.equal(list.capacity_, 1n);

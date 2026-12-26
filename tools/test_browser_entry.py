@@ -241,6 +241,22 @@ def fold_offset_chains(source):
 
 def complete_grow_array(source):
     """Restore collections.h accessors and clear on the shared LP64 GrowArray owner."""
+    marker = '  const storage = owner[dataName];'
+    if 'const cxxPointerSpan =' in source and 'const readGrowSlot =' not in source:
+        source = source.replace(marker, marker + """
+  const readGrowSlot = owner.__cxx_operator_9b870cb68c30a1d7;
+  if (stride === 8 && dataName === 'data_' && sizeName === 'size_' &&
+      typeof readGrowSlot === 'function' && typeof owner.capacity_ === 'bigint') {
+    if (BigInt(length) > owner.capacity_) throw new RangeError('GrowArray exceeds capacity');
+    // Validate the backing allocation before iteration. Read through the same
+    // ABI-aware slot accessor as operator[] so freeing a pointee preserves identity.
+    if (length) readGrowSlot.call(owner, length - 1);
+    return {length, get(index) {
+      if (!Number.isSafeInteger(index) || index < 0 || index >= length)
+        throw new RangeError('GrowArray range out of bounds');
+      return readGrowSlot.call(owner, index).value;
+    }};
+  }""", 1)
     if 'class __cxx_record_GrowArray_' not in source:
         return source
     start = source.index('class __cxx_record_GrowArray_')

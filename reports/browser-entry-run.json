@@ -1,9 +1,9 @@
 {
   "gameplay_verified": false,
-  "html_sha256": "21cbc65c435384f1065b02d6fdc00cba55c79c19465905971f8e38acca24138a",
+  "html_sha256": "d292a1f6c9d6a279a7882b98c66e8395dd348812bc480886556c9fe101bd0f26",
   "events": [
     "Entering game.cpp app_main",
-    "source/build/src/loguru.cpp:901 Started at 2026-12-26 13:29:33.448",
+    "source/build/src/loguru.cpp:901 Started at 2026-12-26 13:34:35.757",
     "source/duke3d/src/game.cpp:6639 EDuke32 r(?)",
     "source/build/include/print.h:196 Built Dec  3 2026 21:57:31, clang 23.1.3, 64-bit",
     "source/duke3d/src/cmdline.cpp:195 Application parameters: -usecwd",
@@ -23,11 +23,11 @@
     "source/duke3d/src/gamedef.cpp:6920 GAME.CON: In state 'pigshootenemystate':",
     "source/duke3d/src/gamedef.cpp:3473 GAME.CON:5890: found 'else' with no 'if'",
     "source/duke3d/src/gamedef.cpp:6756 Found 4 warning(s), 0 error(s).",
-    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 43483ms",
+    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 42227ms",
     "source/build/src/cache1d.cpp:98 Initialized 96.0M cache",
     "source/duke3d/src/game.cpp:6878 Initializing console...",
     "source/build/src/sdlayer.cpp:909 No game controllers found.",
-    "TypeError: __cxx_global_cell_d0bf40931b0c2bbed6177e3e(...).value.size is not a function\n    at engineLoadClipMaps (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_clip_cpp_be792875104b.mjs:1521:82)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1792:22)\n    at start.onclick (index.html:69:33)"
+    "TypeError: C++ span requires proven bounded pointer-slot storage\n    at cxxPointerSpan (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:704:11)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1797:26)\n    at start.onclick (index.html:69:33)"
   ],
   "offline": true,
   "coverage": "best-effort",
@@ -35,16 +35,11 @@
   "returned": false,
   "invoked": true,
   "archiveBytes": 44356548,
-  "error": "TypeError: __cxx_global_cell_d0bf40931b0c2bbed6177e3e(...).value.size is not a function\n    at engineLoadClipMaps (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_clip_cpp_be792875104b.mjs:1521:82)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1792:22)\n    at start.onclick (index.html:69:33)",
+  "error": "TypeError: C++ span requires proven bounded pointer-slot storage\n    at cxxPointerSpan (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:704:11)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1797:26)\n    at start.onclick (index.html:69:33)",
   "v8_entries": [
     {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/baselayer.cpp.mjs",
       "function": "engineSetupAllocator",
-      "calls": 1
-    },
-    {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
-      "function": "OSD_Init",
       "calls": 1
     },
     {
@@ -63,13 +58,13 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_crc32_cpp_ed944f00483a.mjs",
-      "function": "Bcrc32",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
+      "function": "OSD_Init",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_65976b584746.mjs",
-      "function": "G_PostLoadPalette",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_crc32_cpp_ed944f00483a.mjs",
+      "function": "Bcrc32",
       "calls": 1
     },
     {
@@ -78,18 +73,23 @@
       "calls": 1
     },
     {
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_65976b584746.mjs",
+      "function": "G_PostLoadPalette",
+      "calls": 1
+    },
+    {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_tiles_cpp_b73f760628e9.mjs",
       "function": "artLoadFiles",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_570cd68e40bb.mjs",
-      "function": "G_ScanGroups",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_d57ac5187664.mjs",
+      "function": "G_LoadGroups",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_d57ac5187664.mjs",
-      "function": "G_LoadGroups",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_570cd68e40bb.mjs",
+      "function": "G_ScanGroups",
       "calls": 1
     },
     {
@@ -158,6 +158,11 @@
       "calls": 1
     },
     {
+      "module": "source/work/browser-entry/source/build/src/defs.cpp.entry.mjs",
+      "function": "loaddefinitionsfile",
+      "calls": 1
+    },
+    {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "CONFIG_SetDefaults",
       "calls": 1
@@ -170,11 +175,6 @@
     {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "VM_OnEvent__header_113b22de5320",
-      "calls": 1
-    },
-    {
-      "module": "source/work/browser-entry/source/build/src/defs.cpp.entry.mjs",
-      "function": "loaddefinitionsfile",
       "calls": 1
     },
     {
@@ -208,5 +208,5 @@
       "calls": 1
     }
   ],
-  "screenshot_sha256": "cf51c3cbec94e9e3a4a7eaf1e028c320a09bb8c8c5e99ed22e341198cc0dd9e7"
+  "screenshot_sha256": "8893269ecee4c82cce7fe67108ec12a7ffc2c98c3582a95cb07d7ad759fc1e8a"
 }
