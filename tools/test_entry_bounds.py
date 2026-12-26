@@ -35,6 +35,16 @@ heap.allocations.set(32, 64);
 probe();
 heap.allocations.set(16, 16);
 probe();
+heap.allocations.set(300, 1024);
+const refs = Array.from({length:512}, (_,i) => new Uint8Array(heap.buffer, 300+i, 1));
+for (const ref of refs) cSourceAddresses.encode(ref);
+cSourceAddresses.forgetHeap(366, 24);
+for (let i=0;i<refs.length;i++) {
+  const address = i+300;
+  const retained = cSourceAddresses.decode(BigInt(address)) === refs[i];
+  if (retained !== (address < 366 || address > 390)) throw Error('invalid lifetime at '+address);
+  outcomes.push(+retained);
+}
 console.log(outcomes.join(''));
 """
     def check(code):

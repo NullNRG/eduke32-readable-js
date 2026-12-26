@@ -193,6 +193,15 @@ def narrow_compound_bits(source):
 
 def specialize_bounds(source):
     """Cache an allocation base hint per 64 bytes, always rechecking live size."""
+    # Small allocations (especially file names) are freed thousands of
+    # times while sounds are cached. Delete precisely the same closed
+    # interval, including one-past, without sweeping all LP64 addresses.
+    sweep = 'for(const bits of byBits.keys())if(bits>=start&&bits<=end)byBits.delete(bits);'
+    source = source.replace(sweep, '''if (end >= start && end - start < 256n && byBits.size > 256) {
+        for (let bits = start; bits <= end; ++bits) byBits.delete(bits);
+      } else {
+        for (const bits of byBits.keys()) if (bits >= start && bits <= end) byBits.delete(bits);
+      }''')
     marker = '  const liveBounds=(buffer,offset,width=0)=>{'
     scan = """      for(const [base,size] of native.allocations){
         if(offset>=base&&offset+width<=base+size)return {lower:base,upper:base+size};
