@@ -396,6 +396,9 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
+            if path.name == 'sdl_provider.mjs':
+                from browser_target_abi import bridge_display_modes
+                source = bridge_display_modes(source)
             if path.name == 'fx_man.cpp.entry.mjs':
                 source = audio_settings(source)
             if path.name == 'osdcmds.cpp.entry.mjs':

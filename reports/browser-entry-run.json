@@ -1,9 +1,9 @@
 {
   "gameplay_verified": false,
-  "html_sha256": "d292a1f6c9d6a279a7882b98c66e8395dd348812bc480886556c9fe101bd0f26",
+  "html_sha256": "28ec59d9cfebdfd590a6027c0e0100d7f0db8526c54ee1fd5103a144a0dc4006",
   "events": [
     "Entering game.cpp app_main",
-    "source/build/src/loguru.cpp:901 Started at 2026-12-26 13:34:35.757",
+    "source/build/src/loguru.cpp:901 Started at 2026-12-26 13:39:29.235",
     "source/duke3d/src/game.cpp:6639 EDuke32 r(?)",
     "source/build/include/print.h:196 Built Dec  3 2026 21:57:31, clang 23.1.3, 64-bit",
     "source/duke3d/src/cmdline.cpp:195 Application parameters: -usecwd",
@@ -23,11 +23,12 @@
     "source/duke3d/src/gamedef.cpp:6920 GAME.CON: In state 'pigshootenemystate':",
     "source/duke3d/src/gamedef.cpp:3473 GAME.CON:5890: found 'else' with no 'if'",
     "source/duke3d/src/gamedef.cpp:6756 Found 4 warning(s), 0 error(s).",
-    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 42227ms",
+    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 43914ms",
     "source/build/src/cache1d.cpp:98 Initialized 96.0M cache",
     "source/duke3d/src/game.cpp:6878 Initializing console...",
     "source/build/src/sdlayer.cpp:909 No game controllers found.",
-    "TypeError: C++ span requires proven bounded pointer-slot storage\n    at cxxPointerSpan (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:704:11)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1797:26)\n    at start.onclick (index.html:69:33)"
+    "source/build/src/sdlayer.cpp:1827 Setting video mode 640x480 (8-bpp fullscreen).",
+    "RangeError: Invalid memory access: address=[object Object] size=24 top=115758208 capacity=134217728\n    at ABIHeap.check (source/runtime/abi.mjs:87:161)\n    at Object.SDL_GetClosestDisplayMode (source/runtime/sdl_browser.mjs:668:12)\n    at SDL_GetClosestDisplayMode (source/factory-output/source-first/browser-classic/browser-modules/browser-abi/sdl_provider.mjs:144:59)\n    at setvideomode_sdlcommonpost (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/sdlayer.cpp.mjs:2546:25)\n    at videoSetMode (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/sdlayer.cpp.mjs:2637:3)\n    at videoSetGameMode (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_fac278f79cb6.mjs:4718:8)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1824:10)\n    at start.onclick (index.html:69:33)"
   ],
   "offline": true,
   "coverage": "best-effort",
@@ -35,11 +36,16 @@
   "returned": false,
   "invoked": true,
   "archiveBytes": 44356548,
-  "error": "TypeError: C++ span requires proven bounded pointer-slot storage\n    at cxxPointerSpan (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:704:11)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1797:26)\n    at start.onclick (index.html:69:33)",
+  "error": "RangeError: Invalid memory access: address=[object Object] size=24 top=115758208 capacity=134217728\n    at ABIHeap.check (source/runtime/abi.mjs:87:161)\n    at Object.SDL_GetClosestDisplayMode (source/runtime/sdl_browser.mjs:668:12)\n    at SDL_GetClosestDisplayMode (source/factory-output/source-first/browser-classic/browser-modules/browser-abi/sdl_provider.mjs:144:59)\n    at setvideomode_sdlcommonpost (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/sdlayer.cpp.mjs:2546:25)\n    at videoSetMode (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/sdlayer.cpp.mjs:2637:3)\n    at videoSetGameMode (source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_fac278f79cb6.mjs:4718:8)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1824:10)\n    at start.onclick (index.html:69:33)",
   "v8_entries": [
     {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/baselayer.cpp.mjs",
       "function": "engineSetupAllocator",
+      "calls": 1
+    },
+    {
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
+      "function": "OSD_Init",
       "calls": 1
     },
     {
@@ -48,18 +54,13 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_413986d623dd.mjs",
-      "function": "enginePostInit",
-      "calls": 1
-    },
-    {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_fb53c9308327.mjs",
       "function": "engineInit",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/osd.cpp.mjs",
-      "function": "OSD_Init",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/build/src/_source_legacy_engine_cpp_413986d623dd.mjs",
+      "function": "enginePostInit",
       "calls": 1
     },
     {
@@ -83,18 +84,18 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_d57ac5187664.mjs",
-      "function": "G_LoadGroups",
-      "calls": 1
-    },
-    {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_570cd68e40bb.mjs",
       "function": "G_ScanGroups",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_sounds_cpp_bb88c344d6df.mjs",
-      "function": "cacheAllSounds",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_common_cpp_d57ac5187664.mjs",
+      "function": "G_LoadGroups",
+      "calls": 1
+    },
+    {
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_dnames_cpp_ef970c79fbbf.mjs",
+      "function": "G_InitDynamicNames",
       "calls": 1
     },
     {
@@ -108,8 +109,8 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_dnames_cpp_ef970c79fbbf.mjs",
-      "function": "G_InitDynamicNames",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_sounds_cpp_bb88c344d6df.mjs",
+      "function": "cacheAllSounds",
       "calls": 1
     },
     {
@@ -163,6 +164,16 @@
       "calls": 1
     },
     {
+      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
+      "function": "C_ParseCommand",
+      "calls": 1
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
+      "function": "C_Compile",
+      "calls": 1
+    },
+    {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "CONFIG_SetDefaults",
       "calls": 1
@@ -175,16 +186,6 @@
     {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "VM_OnEvent__header_113b22de5320",
-      "calls": 1
-    },
-    {
-      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
-      "function": "C_ParseCommand",
-      "calls": 1
-    },
-    {
-      "module": "source/work/browser-entry/source/duke3d/src/gamedef.cpp.entry.mjs",
-      "function": "C_Compile",
       "calls": 1
     },
     {
@@ -208,5 +209,5 @@
       "calls": 1
     }
   ],
-  "screenshot_sha256": "8893269ecee4c82cce7fe67108ec12a7ffc2c98c3582a95cb07d7ad759fc1e8a"
+  "screenshot_sha256": "c55c49668dbf3a8d05ecc2bfcd61f1cdfb7e03ada78126dbca1ad6f57bf626e8"
 }

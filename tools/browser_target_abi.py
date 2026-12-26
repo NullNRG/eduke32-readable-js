@@ -39,6 +39,39 @@ def source_symbols(path: Path) -> list[str]:
         raise ValueError('SDL ABI source symbols missing or duplicated')
     return sorted(names)
 
+def bridge_display_modes(contents):
+    """Marshal LP64 source records to SDL's heap interface for fullscreen selection."""
+    if 'function withDisplayMode(' in contents:
+        return contents
+    helper = """
+function withDisplayMode(record, output, call) {
+  const value = record?.__cReference === true ? record.value : record;
+  const bytes = value?.[Symbol.for('source-first.original-byte-record-storage/1')]?.bytes;
+  if (!bytes) return call(record);
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 24 ||
+      !['format','w','h','refresh_rate','driverdata'].every(key => Object.hasOwn(value,key)))
+    throw new TypeError('Expected LP64 SDL_DisplayMode');
+  const address = heap.malloc(24);
+  if (!address) throw new RangeError('SDL_DisplayMode allocation failed');
+  try {
+    heap.u8.set(bytes,address);
+    const result = call(address);
+    if (output && result === address) {
+      bytes.set(heap.u8.subarray(address,address+24));
+      return record;
+    }
+    return result;
+  } finally { heap.free(address); }
+}
+"""
+    for name, expression in {
+        'SDL_GetClosestDisplayMode': 'withDisplayMode(args[1], false, want => withDisplayMode(args[2], true, dst => active.SDL_GetClosestDisplayMode(args[0], want, dst)))',
+        'SDL_SetWindowDisplayMode': 'withDisplayMode(args[1], false, mode => active.SDL_SetWindowDisplayMode(args[0], mode))'
+    }.items():
+        contents = contents.replace('active.' + name + '(...args)', expression)
+    return contents + helper
+
+
 def build(output: Path, report: Path) -> dict:
     source = ROOT / 'runtime/sdl_browser.mjs'
     names = source_symbols(source)
@@ -71,6 +104,7 @@ export const BROWSER_SDL_SYMBOLS = Object.freeze(SYMBOL_LIST);
         contents += (f'export function {name}(...args) {{\n'
                      f'  if (!active) throw new Error("Browser SDL ABI is not bound: {name}");\n'
                      f'  return sourceReturn({json.dumps(name)}, active.{name}(...args));\n}}\n')
+    contents = bridge_display_modes(contents)
     module.write_text(contents, encoding='utf-8')
     owner_map = {name: OWNER for name in names}
     index_path = output / 'browser-sdl-symbol-owners.json'
