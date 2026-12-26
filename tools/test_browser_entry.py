@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'registerosdcommands': 'source/duke3d/src/osdcmds.cpp',
+CALLABLES = {'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
+             'registerosdcommands': 'source/duke3d/src/osdcmds.cpp',
              'loaddefinitionsfile': 'source/build/src/defs.cpp',
              'Gv_Init': 'source/duke3d/src/gamevars.cpp',
              'C_Compile': 'source/duke3d/src/gamedef.cpp',
@@ -53,6 +54,12 @@ def compile_entry(source, name):
             '--import-root', MODULES, '--out-dir', BUILD, '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
+
+
+def preserve_scalar_outputs(source):
+    """An identity pointer cast must preserve the original writable scalar cell."""
+    return re.sub(r'\bcTypedPointer\((cScalarLValueIO\(\w+\(\), ((?:U?Int|Uint|Float|BigInt|BigUint)\d+Array)\)), \2\)',
+                  r'\1', source)
 
 
 def cache_scalar_dispatch(source):
@@ -283,7 +290,7 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
-            source = cache_scalar_dispatch(direct_palette_reads(source))
+            source = preserve_scalar_outputs(cache_scalar_dispatch(direct_palette_reads(source)))
             source = narrow_compound_bits(specialize_bounds(specialize_crc(source)))
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
@@ -341,7 +348,7 @@ def package():
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',

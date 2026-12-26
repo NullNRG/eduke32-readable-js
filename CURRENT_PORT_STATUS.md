@@ -1,6 +1,6 @@
 # EDuke32 JavaScript port | December 26, 2026
 
-The previous Chromium sample reached sound caching and fog palette generation from app_main. This revision adds checked direct palette reads and the original console registration body to the test page. All 55 color cache comparisons matched. The updated full startup test is in progress. [Dated handoff](HANDOFF_2026-12-26.md)
+Offline Chromium ran app_main through original GRP selection, CON compilation, G_Startup, DEF loading, cacheAllSounds, enginePostInit and G_PostLoadPalette. The JIT run uses best-effort coverage and can omit calls. All 55 palette comparisons and 7,262 allocation checks passed. The [recorded page run](reports/browser-entry-run.json) stopped on the post-palette CONFIG_ReadSetup scalar cast. [Dated handoff](HANDOFF_2026-12-26.md)
 
 The December 17 entry probe lowers `app_main` and reports 22 direct unresolved references, down from 26 on December 13. The configuration writer and three console callbacks have gained original JavaScript providers. The bounded 18-query probe still leaves transitive dependencies unresolved. [Current application link probe](reports/dec17-app-main-link.json)
 
