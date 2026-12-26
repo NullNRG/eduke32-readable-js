@@ -46,7 +46,8 @@ def compile_entry(source, name):
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
     filters = {'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
-                                     'r_ambientlight', 'r_ambientlightrecip', 'r_pr_defaultlights'],
+                                     'r_ambientlight', 'r_ambientlightrecip', 'r_pr_defaultlights',
+                                     'cl_cheatmask', 'osdcmd_cheatsinfo_stat', 'osdcmd_cheatsinfo'],
                'FX_InitCvars': ['osdcmd_cvar_set_audiolib'],
                'loaddefinitionsfile': ['faketilebuffersiz', 'xfree'],
                'Gv_Init': ['Gv_InitWeaponPointers'],
@@ -368,6 +369,29 @@ def package():
             if path.name == 'fx_man.cpp.entry.mjs':
                 source = audio_settings(source)
             if path.name == 'osdcmds.cpp.entry.mjs':
+                # Migrate the earlier filtered module's zero-initialized storage only
+                # when the current compiler has not emitted those declarations.
+                for symbol in ('cl_cheatmask', 'osdcmd_cheatsinfo_stat'):
+                    prefix = 'export let ' + symbol + ' = '
+                    if prefix in source:
+                        continue
+                    previous = BUILD / 'osd-expanded' / path.relative_to(provider_root('registerosdcommands'))
+                    proof = json.loads(previous.with_suffix('.manifest.json').read_bytes())
+                    if (proof['source'] != CALLABLES['registerosdcommands']
+                            or proof['native_pointer_abi'] != manifest['native_pointer_abi']
+                            or proof['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
+                            or proof['emitted_module_sha256'] != hashlib.sha256(previous.read_bytes()).hexdigest()):
+                        raise ValueError('Rebuild registerosdcommands for ' + symbol)
+                    row, = [r for r in proof['definitions'] if r['name'] == symbol]
+                    if (row['kind'] != 'VarDecl' or row['status'] != 'source-first'
+                            or row['physical_source'] != proof['source']):
+                        raise ValueError(symbol)
+                    declaration, = [line for line in previous.read_text(encoding='utf8').splitlines()
+                                    if line.startswith(prefix)]
+                    initializer = declaration[len(prefix):]
+                    if initializer != '0;' and not re.fullmatch(r'cZeroAggregate\(\{.*\}, \{\}\);', initializer):
+                        raise ValueError('Expected zero initialization for ' + symbol)
+                    source += '\n' + declaration + '\n'
                 absent = missing_console_callbacks(source)
                 if absent:
                     print('Unbound console handlers:', ', '.join(absent), flush=True)
