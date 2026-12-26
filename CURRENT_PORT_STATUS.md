@@ -1,6 +1,6 @@
 # EDuke32 JavaScript port | December 26, 2026
 
-Offline Chromium ran app_main through original GRP selection, CON compilation, G_Startup, DEF loading, cacheAllSounds, enginePostInit and G_PostLoadPalette. The JIT run uses best-effort coverage and can omit calls. All 55 palette comparisons and 7,262 allocation checks passed. The [tested HTML trace](reports/browser-entry-run.json) now reaches game.cpp line 6878, initializes audio settings and enters registerosdcommands. It stops while registering r_ambientlight. [Dated handoff](HANDOFF_2026-12-26.md)
+Offline Chromium ran app_main through original GRP selection, CON compilation, G_Startup, DEF loading, cacheAllSounds, enginePostInit and G_PostLoadPalette. The JIT run uses best-effort coverage and can omit calls. All 55 palette comparisons and 7,262 allocation checks passed. The lighting settings now resolve. [Offline app_main trace](reports/browser-entry-run.json) reaches console command registration and stops at the missing osdcmd_cvar_set_game callback. [Dated handoff](HANDOFF_2026-12-26.md)
 
 The December 17 entry probe lowers `app_main` and reports 22 direct unresolved references, down from 26 on December 13. The configuration writer and three console callbacks have gained original JavaScript providers. The bounded 18-query probe still leaves transitive dependencies unresolved. [Current application link probe](reports/dec17-app-main-link.json)
 
