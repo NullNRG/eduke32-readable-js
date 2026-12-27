@@ -510,9 +510,18 @@ def package():
                 layout = include(ROOT / 'tools/browser_menu_layout.mjs')
                 modules[consumer] += f"""
 import {{ adjustSelection }} from "{layout}";
-import {{ g_currentMenu as focusedMenu }} from "{menu}";
+import * as menuStorage from "{menu}";
 function Menu_AdjustForCurrentEntryAssignmentBlind(menu) {{
-  return adjustSelection(menu,(a,i)=>cPointerElementRef(a,i).value,cRecordObject,7,focusedMenu);
+  function readRecord(ptr,type) {{
+    if (!ptr?.__cPointer || ptr.array || ptr.__cRecordPointer) return cRecordObject(ptr);
+    const owner = type === 'ME_SKILL' ? menuStorage.ME_SKILL[0] : menuStorage[type];
+    const layout = cByteRecordStorage.get(owner);
+    if (!layout) throw TypeError('No native menu layout for '+type);
+    const schema = JSON.parse(layout.schema);
+    const prototypes = schema.prototype ? {{[schema.prototype]:()=>Object.getPrototypeOf(owner)}} : {{}};
+    return cRecordObject(cRecordPointer(ptr,schema,prototypes));
+  }}
+  return adjustSelection(menu,(a,i)=>cPointerElementRef(a,i).value,readRecord,7,menuStorage.g_currentMenu);
 }}
 """
             if 'Menu_PopulateJoystick' in missing:

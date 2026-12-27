@@ -4,19 +4,19 @@ function scale(a,b) {
   return Number(BigInt.asIntN(32,(BigInt(a|0)*BigInt(b|0))>>16n));
 }
 export function adjustSelection(menu, entryAt, record, spacer, currentMenu) {
-  const format = record(menu.format);
+  const format = record(menu.format,'MMF_Top_Skill');
   const top = format.pos.y, bottom = Math.abs(format.bottomcutoff);
   const layout = [];
   let sum = 0;
   for (let i=0;i<menu.numEntries;++i) {
     const ptr=entryAt(menu.entrylist,i);
     if (!ptr) continue;
-    const entry=record(ptr);
+    const entry=record(ptr,'ME_SKILL');
     if (entry.flags&4) continue;
-    const font=record(entry.font);
-    const height=entry.type===spacer ? scale(record(entry.entry).height,font.zoom) :
+    const font=record(entry.font,'MF_Redfont');
+    const height=entry.type===spacer ? scale(record(entry.entry,'MEO_Space2').height,font.zoom) :
       scale(font.emptychar.y+font.ypadding,font.zoom);
-    const margin=scale(record(entry.format).marginBottom,font.zoom);
+    const margin=scale(record(entry.format,'MEF_CenterMenu').marginBottom,font.zoom);
     layout.push({entry,height,margin});
     sum=(sum+height)|0;
   }
@@ -29,7 +29,7 @@ export function adjustSelection(menu, entryAt, record, spacer, currentMenu) {
   }
   const ptr=entryAt(menu.entrylist,menu.currentEntry);
   if (!ptr) throw RangeError('Menu selection is not bound');
-  const selected=record(ptr);
+  const selected=record(ptr,'ME_SKILL');
   // The original focus hook also loads save headers on these two screens.
   if (currentMenu===300 || currentMenu===350)
     throw Error('Menu_EntryFocus requires save header provider');
