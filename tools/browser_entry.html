@@ -37,6 +37,7 @@ start.onclick = async () => {
         const audio = new AudioContext({latencyHint:'interactive'});
         await audio.resume();
         (await import(names.pcm)).bindPCM(audio);
+        (await import(names.music)).bindMusic(audio);
         state.audio = {state:audio.state, rate:audio.sampleRate};
         const {NativeRuntime} = await import(names.runtime);
         const runtime = new NativeRuntime({canvas:document.querySelector('canvas'), renderer:'canvas2d', memoryBytes:16<<20});

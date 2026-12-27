@@ -459,7 +459,8 @@ def package():
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
 
-    names = {'pcm': include(ROOT / 'tools/browser_pcm.mjs'),
+    names = {'music': include(ROOT / 'tools/browser_midi.mjs'),
+             'pcm': include(ROOT / 'tools/browser_pcm.mjs'),
              'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
              'osd': include(MODULES / 'source/build/src/osd.cpp.mjs'),
              'platform': include(MODULES / 'source/build/src/sdlayer.cpp.mjs'),
@@ -491,6 +492,12 @@ def package():
                 binding, = set(re.findall(r'\b' + helper + r'__header_[0-9a-f]+\b', modules[facade]))
                 modules[consumer] = (f'import {{ {binding} as {helper} }} from "{facade}";\n'
                                      + modules[consumer])
+        music = missing.intersection({'AL_RegisterTimbreBank','MIDI_GetDevice','MUSIC_Init',
+                                      'MUSIC_SetVolume','MUSIC_GetVolume','MUSIC_Shutdown',
+                                      'MUSIC_StopSong','MUSIC_PlaySong'})
+        if music:
+            modules[consumer] = ('import { ' + ', '.join(sorted(music)) + ' } from "'
+                                 + names['music'] + '";\n' + modules[consumer])
         pcm = missing.intersection({'FX_Init','FX_ErrorString','FX_SetVolume','FX_SetCallBack',
                                     'FX_StopAllSounds','FX_PlayRaw','FX_Shutdown','MV_SetVolume',
                                     'MV_SetCallBack','MV_KillAllVoices'})
@@ -530,7 +537,7 @@ def package():
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
