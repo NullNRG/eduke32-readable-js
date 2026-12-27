@@ -33,6 +33,29 @@ def test_pcm():
             }""", [(ROOT/path).read_text(encoding='utf8') for path in
                    ('runtime/source_bytes.mjs','tools/browser_pcm.mjs')])
             assert abs(result[0] - .5) < .0001 and result[1:] == [0,0,[1,4]], result
+            music = page.evaluate("""async ([storage,driver]) => {
+                const url = text => URL.createObjectURL(new Blob([text], {type:'text/javascript'}));
+                const midi = await import(url(driver.replace('../runtime/source_bytes.mjs',url(storage))));
+                const ctx = new OfflineAudioContext(1,48000,48000);
+                midi.bindMusic(ctx);
+                if (midi.MUSIC_Init(-2) || midi.MIDI_GetDevice() !== 2) throw Error('MIDI init');
+                midi.MUSIC_SetVolume(180);
+                const bank = new Uint8Array(3328);
+                bank[1] = 1;
+                midi.AL_RegisterTimbreBank(bank);
+                // One isolated note with a running-status release at half a second.
+                const file = Uint8Array.of(77,84,104,100,0,0,0,6,0,0,0,1,0,96,
+                    77,84,114,107,0,0,0,11,0,144,69,100,96,69,0,0,255,47,0);
+                if (midi.MUSIC_PlaySong(file,file.length-1,0) !== -1) throw Error('truncated track');
+                if (midi.MUSIC_PlaySong(file,file.length,0)) throw Error('playback');
+                const samples = (await ctx.startRendering()).getChannelData(0);
+                midi.MUSIC_Shutdown();
+                return [samples.slice(2400,22000).some(x => Math.abs(x)>.001),
+                        samples.slice(28000).every(x => x===0),midi.MIDI_GetDevice()];
+            }""", [(ROOT/path).read_text(encoding='utf8') for path in
+                   ('runtime/source_bytes.mjs','tools/browser_midi.mjs')])
+            assert music == [True, True, -2], music
+            print('Offline MIDI startup, bank, timing, truncation and shutdown passed')
             print('Offline browser PCM, stereo separation, priority and callbacks passed', result)
         finally:
             browser.close()
