@@ -1,0 +1,72 @@
+// Browser bindings for screens.cpp. All frame and sound accesses use
+// the same compiled storage as enginePreInit and S_SoundStartup.
+const VM_HaveEvent = logo_screen.VM_HaveEvent__header_5fd7f46a2a49;
+const videoGetRenderMode = logo_screen.videoGetRenderMode__header_0d776a793682;
+const yieldFrame = () => new Promise(resolve=>requestAnimationFrame(resolve));
+async function gameHandleEvents() {
+  await yieldFrame();
+  return logo_game.gameHandleEvents();
+}
+async function videoNextPage() {
+  logo_pageDriver.nextPage(logo_engine,logo_surface,logo_osd.OSD_Draw,
+    logo_network.faketimerhandler,()=>logo_cache.ageBlocks__cxx_instance_be1e22cc822ed06bb0bc.call(logo_cache.g_cache),
+    {head:logoCells.permhead(),tail:logoCells.permtail(),frames:logoCells.numframes(),beforeRooms:logoCells.beforedrawrooms()});
+  window.entryRun.pagesPresented=logoCells.numframes().value;
+  await yieldFrame();
+}
+function S_StopMusic() {
+  logoCells.MusicPaused().value=0;
+  if (logoCells.MusicIsWaveform().value && logoCells.MusicVoice().value>=0) {
+    logo_pcm.FX_StopSound(logoCells.MusicVoice().value);
+    logoCells.MusicVoice().value=-1;
+    logoCells.MusicIsWaveform().value=0;
+  }
+  logo_music.MUSIC_StopSong();
+  const owner=logoCells.MusicPtr();
+  logo_sounds.xaligned_free__header_30d651c9afbb(owner.value);
+  owner.value=null;
+  logoCells.g_musicSize().value=0;
+}
+function readIntroFile(path) {
+  const file=logo_vfs.kopen4load(path,0);
+  if (file<0) return null;
+  try {
+    const length=Number(logo_vfs.kfilelength(file));
+    if (!Number.isSafeInteger(length) || length<=0) throw RangeError('Invalid intro file size');
+    const bytes=new Uint8Array(length);
+    if (Number(logo_vfs.kread(file,bytes,length))!==length) throw Error('Short intro file read');
+    return bytes;
+  } finally { logo_vfs.kclose(file); }
+}
+function S_PlaySpecialMusicOrNothing(index) {
+  const name=logo_globalData.g_mapInfo[index].musicfn;
+  const bytes=name && readIntroFile(name);
+  if (!bytes || logo_music.MUSIC_PlaySong(bytes,bytes.length,1)!==0) S_StopMusic();
+  else window.entryRun.introMusic=index;
+  logoCells.g_musicIndex().value=index;
+}
+function I_GeneralTrigger() {
+  return logo_input.I_CheckAllInput();
+}
+function S_PlaySound(id) {
+  const config=logoCells.ud().value.config;
+  if (!config.SoundToggle || id<0 || id>logo_sounds.g_highestSoundIdx) return -1;
+  const ptr=cPointerElementRef(logo_sounds.g_sounds,id).value;
+  if (!ptr) return -1;
+  const snd=cRecordObject(cRecordPointer(ptr,logoSoundSchema));
+  const bytes=snd.ptr ? logo_storage.sourceByteView(snd.ptr) : snd.filename && readIntroFile(snd.filename);
+  if (!bytes) return -1;
+  // Cutscene voices are copied to Web Audio buffers, outside the actor voice queue.
+  const voice=logo_pcm.playIntroCue(bytes,snd.len||bytes.length,snd.minpitch,snd.priority,
+    Math.round(snd.volume*config.FXVolume/255));
+  if (voice>0) (window.entryRun.introSounds??=[]).push(id);
+  return voice;
+}
+async function Anim_Play(path) {
+  const bytes=readIntroFile(path);
+  if (!bytes) return 0;
+  const filename=new TextDecoder().decode(logo_storage.sourceByteView(path)).split('\0')[0];
+  window.entryRun.animation=filename;
+  return logo_intro.playIntro(bytes,document.querySelector('canvas'),logo_game.gameHandleEvents,
+    I_ClearAllInput,S_PlaySound,window.entryRun);
+}

@@ -27,5 +27,5 @@ export function nextPage(engine, surface, consoleDraw, timer, ageCache, globals)
   timer();
   ageCache();
   beforeRooms.value=1;
-  frames.value=(frames.value+1)>>>0;
+  frames.value=(frames.value+1)|0;
 }

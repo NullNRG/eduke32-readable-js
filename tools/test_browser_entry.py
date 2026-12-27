@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'S_SoundStartup': 'source/duke3d/src/sounds.cpp',
+CALLABLES = {'G_DisplayLogo': 'source/duke3d/src/screens.cpp',
+             'S_SoundStartup': 'source/duke3d/src/sounds.cpp',
              'S_MusicStartup': 'source/duke3d/src/sounds.cpp',
              'Menu_Init': 'source/duke3d/src/menus.cpp',
              'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
@@ -50,7 +51,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'S_SoundStartup': ['S_Callback', 'freeSlotReadIndex', 'freeSlotWriteIndex', 'localQueueIndex',
+    filters = {'G_DisplayLogo': ['gameDisplayTitleScreen','gameDisplay3DRScreen','G_GetLogoFlags','VM_OnEventWithReturn','G_FadePalette','fadepal'],
+               'S_SoundStartup': ['S_Callback', 'freeSlotReadIndex', 'freeSlotWriteIndex', 'localQueueIndex',
                                   'freeSlotPendingCnt', 'nullvoice', 'nullsound'],
                'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
                                      'r_ambientlight', 'r_ambientlightrecip', 'r_pr_defaultlights',
@@ -489,6 +491,9 @@ def package():
         visited.add(consumer)
         missing = {ref for row in proof['definitions'] if row.get('diagnostic_only')
                    for ref in row.get('unresolved_references', [])}
+        if proof['source'] == CALLABLES['G_DisplayLogo']:
+            from browser_logo_link import install as install_logo
+            install_logo(modules, names, consumer, include, MODULES, BUILD)
         if proof['source'] == CALLABLES['Menu_Init']:
             menu = include(MODULES / (proof['source'] + '.mjs'))
             from browser_menu_table import install
@@ -593,7 +598,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
@@ -637,7 +642,12 @@ def verify(grp, precise=True):
                 session.send('Profiler.start')
             try:
                 page.locator('#start').click(timeout=240000)
-                page.wait_for_function('window.entryRun.finished', timeout=240000)
+                page.wait_for_function('window.entryRun.finished || window.entryRun.introFrame >= 24', timeout=420000)
+                if page.evaluate('!window.entryRun.finished && window.entryRun.introFrame >= 24'):
+                    capture = BUILD / 'intro.png'
+                    page.locator('canvas').screenshot(path=capture)
+                    result['intro_screenshot_sha256'] = hashlib.sha256(capture.read_bytes()).hexdigest()
+                page.wait_for_function('window.entryRun.finished', timeout=120000)
             except PlaywrightTimeout:
                 result['timeout'] = True
                 if not sampling:

@@ -42,7 +42,7 @@ function release(handle, stop, notify) {
   voice.node.onended = null;
   if (stop) voice.node.stop();
   voice.node.disconnect();
-  if (notify && callback) callback(voice.token);
+  if (notify && callback && voice.token !== undefined) callback(voice.token);
 }
 export function FX_StopAllSounds(notify = true) {
   if (!master) return -1;
@@ -167,4 +167,13 @@ export function FX_Play3D(ptr,length,loop,pitch,angle,distance,priority,volume,t
   if (distance<0) { distance=-distance; angle+=64; }
   const [left,right]=pan[Math.min(distance,255)>>1][angle&127];
   return FX_Play(ptr,length,loop,-1,pitch,Math.max(0,255-distance),left,right,priority,volume,token);
+}
+
+export function FX_StopSound(handle) {
+  if (!voices.has(handle)) return -1;
+  release(handle,true,true);
+  return 0;
+}
+export function playIntroCue(bytes,length,pitch,priority,volume) {
+  return FX_Play3D(bytes,length,-1,pitch,0,255-111,priority,volume,undefined);
 }
