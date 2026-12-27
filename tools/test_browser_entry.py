@@ -495,6 +495,17 @@ def package():
             if conditions:
                 modules[consumer] = ('import { ' + ', '.join(sorted(conditions)) + ' } from "'
                                      + menu + '";\n' + modules[consumer])
+            if 'min' in missing:
+                # menus.cpp:2234 compares MAXSKILLS - 1 with int32_t default_skill.
+                calls = [line for line in modules[consumer].splitlines() if re.search(r'\bmin\(',line)]
+                if len(calls) != 1 or '"default_skill"' not in calls[0]:
+                    raise ValueError('Unexpected menu minimum overload')
+                menu_proof = json.loads((MODULES / (proof['source'] + '.manifest.json')).read_bytes())
+                binding, = [r['name'] for r in menu_proof['definitions']
+                            if r['name'].startswith('min__template_') and r['status']=='source-first'
+                            and r['original_type']=='const int &(const int &, const int &)'
+                            and r.get('cpp_reference_contract',{}).get('result')=='int']
+                modules[consumer] = f'import {{ {binding} as min }} from "{menu}";\n' + modules[consumer]
             if 'Menu_PopulateJoystick' in missing:
                 controls = include(ROOT / 'tools/browser_menu_joystick.mjs')
                 data = include(ROOT / 'runtime/source_bytes.mjs')
