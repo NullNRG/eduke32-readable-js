@@ -4,7 +4,7 @@
 
 This project translates original EDuke32 game/Build C/C++ source into readable JavaScript and connects it to browser services. The first target is classic single-player gameplay. Original game/Build code stays JavaScript; approved low-level platform/audio utilities may use WASM.
 
-**Offline Chromium has run the original `app_main` through the animated intro and the 3D Realms screen. Menu navigation and gameplay remain unverified. There is no verified playable `dist/index.html`.**
+**Offline Chromium has run the original `app_main` through the intro, 3D Realms screen and Duke title sequence. G_DisplayLogo returned and startup stopped at the missing G_PlaybackDemo call. Menu navigation and gameplay remain unverified. There is no verified playable `dist/index.html`.**
 
 To reproduce locally, follow the [startup instructions](HANDOFF_2026-12-27.md#reproduce). The generated test page at `work/browser-entry/index.html` takes a privately supplied GRP. Its startup trace is separate from the engine preview below.
 
