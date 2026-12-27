@@ -588,6 +588,8 @@ function Menu_PopulateJoystick() {{
             key = include(provider)
             modules[consumer] = f'import {{ {name} }} from "{key}";\n' + modules[consumer]
             pending.append((key, info))
+    from browser_clock_link import unify_clock_ticks
+    unify_clock_ticks(modules)
     template = (ROOT / 'tools/browser_entry.html').read_text(encoding='utf-8')
     data = json.dumps([names, modules], ensure_ascii=True).replace('<', r'\u003c')
     temporary = PAGE.with_suffix('.tmp')
