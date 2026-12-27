@@ -8,12 +8,13 @@ async function gameHandleEvents() {
   return logo_game.gameHandleEvents();
 }
 async function videoNextPage() {
+  const started=performance.now();
   logo_pageDriver.nextPage(logo_engine,logo_surface,logo_osd.OSD_Draw,
     logo_network.faketimerhandler,()=>logo_cache.ageBlocks__cxx_instance_be1e22cc822ed06bb0bc.call(logo_cache.g_cache),
     {head:logoCells.permhead(),tail:logoCells.permtail(),frames:logoCells.numframes(),beforeRooms:logoCells.beforedrawrooms()});
   window.entryRun.pagesPresented=logoCells.numframes().value;
   const page=window.entryRun.pagesPresented;
-  if (page<=16 || (page & (page-1))===0) console.info('videoNextPage completed',page);
+  if (page<=16 || (page & (page-1))===0) console.info('videoNextPage completed',page,'ms',Math.round(performance.now()-started));
   await yieldFrame();
 }
 function S_StopMusic() {
@@ -82,12 +83,13 @@ const calc_smoothratio = logo_screen.calc_smoothratio__header_feb3dd756c37;
 const tracedTiles=new Set();
 function rotatesprite_fs(sx,sy,z,a,pic,shade,pal,flags) {
   const first=!tracedTiles.has(pic);
+  const started=first ? performance.now() : 0;
   if (first) console.info('rotatesprite_ begin',pic);
   logo_engine.rotatesprite_(sx,sy,z,a,pic,shade,pal,flags,0,0,
     0,0,logo_engine.xdim-1,logo_engine.ydim-1);
   if (first) {
     tracedTiles.add(pic);
-    console.info('rotatesprite_ returned',pic);
+    console.info('rotatesprite_ returned',pic,'ms',Math.round(performance.now()-started));
   }
 }
 function rotatesprite_fs_id(sx,sy,z,a,pic,shade,pal,flags,id) {

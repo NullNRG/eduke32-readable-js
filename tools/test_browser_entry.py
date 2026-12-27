@@ -664,7 +664,10 @@ def verify(grp, precise=True):
                         return {animation,introFrame,pagesPresented};
                     }''')
                     print('Canvas captured', result['intro_checkpoint'], flush=True)
-                page.wait_for_function('window.entryRun.finished', timeout=300000)
+                # Poll through the internal fade sequence with a deadline that
+                # can be extended on machines with slow software rendering.
+                page.wait_for_function('window.entryRun.finished',
+                                       timeout=int(os.getenv('EDUKE_ENTRY_POST_INTRO_MS', '300000')))
             except PlaywrightTimeout:
                 result['timeout'] = True
                 if not sampling:

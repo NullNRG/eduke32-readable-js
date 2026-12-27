@@ -6,7 +6,7 @@ const calls=[];
 const id={value:7};
 const user={screenfade:1,bgstretch:1};
 let trigger=false;
-const env={window:{},
+const env={window:{},performance,
   logoCells:{guniqhudid:()=>id,ud:()=>({value:user})},
   logo_screen:{},logo_entry:{},
   logo_engine:{xdim:640,ydim:480,rotatesprite_:(...args)=>calls.push([id.value,...args])},
