@@ -18,7 +18,10 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
+CALLABLES = {'S_SoundStartup': 'source/duke3d/src/sounds.cpp',
+             'S_MusicStartup': 'source/duke3d/src/sounds.cpp',
+             'Menu_Init': 'source/duke3d/src/menus.cpp',
+             'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
              'registerosdcommands': 'source/duke3d/src/osdcmds.cpp',
              'loaddefinitionsfile': 'source/build/src/defs.cpp',
              'Gv_Init': 'source/duke3d/src/gamevars.cpp',
@@ -28,6 +31,8 @@ CALLABLES = {'FX_InitCvars': 'source/audiolib/src/fx_man.cpp',
 
 
 def provider_root(name):
+    if name == 'S_MusicStartup':
+        return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
 
@@ -45,7 +50,9 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
+    filters = {'S_SoundStartup': ['S_Callback', 'freeSlotReadIndex', 'freeSlotWriteIndex', 'localQueueIndex',
+                                  'freeSlotPendingCnt', 'nullvoice', 'nullsound'],
+               'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
                                      'r_ambientlight', 'r_ambientlightrecip', 'r_pr_defaultlights',
                                      'cl_cheatmask', 'osdcmd_cheatsinfo_stat', 'osdcmd_cheatsinfo'],
                'FX_InitCvars': ['osdcmd_cvar_set_audiolib'],
@@ -396,6 +403,12 @@ def package():
                 return match[1] + json.dumps(include(path.parent / match[3]))
 
             source = complete_grow_array(path.read_text(encoding='utf-8'))
+            if path.name == 'sounds.cpp.entry.mjs':
+                # A filtered rebuild can emit S_Callback while importing the same
+                # callback from its canonical TU. Retain the shared function identity.
+                if re.search(r'^import \{ S_Callback \} from .*?/sounds\.cpp\.mjs";$', source, re.M):
+                    source = re.sub(r'^export function S_Callback\(num\) \{\n.*?^\}\n',
+                                    '', source, flags=re.S | re.M)
             if path.name == 'sdl_provider.mjs':
                 from browser_target_abi import bridge_display_modes
                 source = bridge_display_modes(source)
@@ -446,7 +459,8 @@ def package():
             modules[key] = imports.sub(relocate, index_tile_labels(fold_offset_chains(source)))
         return key
 
-    names = {'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
+    names = {'pcm': include(ROOT / 'tools/browser_pcm.mjs'),
+             'base': include(MODULES / 'source/build/src/baselayer.cpp.mjs'),
              'osd': include(MODULES / 'source/build/src/osd.cpp.mjs'),
              'platform': include(MODULES / 'source/build/src/sdlayer.cpp.mjs'),
              'entry': include(ENTRY), 'runtime': include(ROOT / 'runtime/index.mjs'),
@@ -471,11 +485,28 @@ def package():
         visited.add(consumer)
         missing = {ref for row in proof['definitions'] if row.get('diagnostic_only')
                    for ref in row.get('unresolved_references', [])}
+        if proof['source'].endswith('/sounds.cpp') or proof['source'].endswith('/menus.cpp'):
+            for helper in sorted(missing.intersection({'xmalloc','xfree'})):
+                facade = include(MODULES / (proof['source'] + '.mjs'))
+                binding, = set(re.findall(r'\b' + helper + r'__header_[0-9a-f]+\b', modules[facade]))
+                modules[consumer] = (f'import {{ {binding} as {helper} }} from "{facade}";\n'
+                                     + modules[consumer])
+        pcm = missing.intersection({'FX_Init','FX_ErrorString','FX_SetVolume','FX_SetCallBack',
+                                    'FX_StopAllSounds','FX_PlayRaw','FX_Shutdown','MV_SetVolume',
+                                    'MV_SetCallBack','MV_KillAllVoices'})
+        if pcm:
+            modules[consumer] = ('import { ' + ', '.join(sorted(pcm)) + ' } from "'
+                                 + names['pcm'] + '";\n' + modules[consumer])
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
             if name not in missing or proof['source'] == source:
                 continue
             provider = provider_root(name) / (source + '.entry.mjs')
+            if name in {'S_MusicStartup','Menu_Init'} and not provider.with_suffix('.manifest.json').exists():
+                # Allow the offline probe to exercise earlier providers during
+                # a serial incremental build. Calls remain unbound and throw.
+                print('Not compiled yet:', name, flush=True)
+                continue
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
             if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if source == SOURCE else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
