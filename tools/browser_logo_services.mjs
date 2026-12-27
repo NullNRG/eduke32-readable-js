@@ -12,6 +12,8 @@ async function videoNextPage() {
     logo_network.faketimerhandler,()=>logo_cache.ageBlocks__cxx_instance_be1e22cc822ed06bb0bc.call(logo_cache.g_cache),
     {head:logoCells.permhead(),tail:logoCells.permtail(),frames:logoCells.numframes(),beforeRooms:logoCells.beforedrawrooms()});
   window.entryRun.pagesPresented=logoCells.numframes().value;
+  const page=window.entryRun.pagesPresented;
+  if (page<=16 || (page & (page-1))===0) console.info('videoNextPage completed',page);
   await yieldFrame();
 }
 function S_StopMusic() {
@@ -67,17 +69,26 @@ async function Anim_Play(path) {
   if (!bytes) return 0;
   const filename=new TextDecoder().decode(logo_storage.sourceByteView(path)).split('\0')[0];
   window.entryRun.animation=filename;
-  return logo_intro.playIntro(bytes,document.querySelector('canvas'),logo_game.gameHandleEvents,
+  const result=await logo_intro.playIntro(bytes,document.querySelector('canvas'),logo_game.gameHandleEvents,
     I_ClearAllInput,S_PlaySound,window.entryRun);
+  console.info('Anim_Play returned',filename,window.entryRun.introFrame,result);
+  return result;
 }
 
 const VM_OnEvent = logo_entry.VM_OnEvent__header_507d9c6bed4d;
 const calc_smoothratio = logo_screen.calc_smoothratio__header_feb3dd756c37;
 
 // Full viewport wrappers in build.h. Keep the HUD ID scoped to one draw.
+const tracedTiles=new Set();
 function rotatesprite_fs(sx,sy,z,a,pic,shade,pal,flags) {
+  const first=!tracedTiles.has(pic);
+  if (first) console.info('rotatesprite_ begin',pic);
   logo_engine.rotatesprite_(sx,sy,z,a,pic,shade,pal,flags,0,0,
     0,0,logo_engine.xdim-1,logo_engine.ydim-1);
+  if (first) {
+    tracedTiles.add(pic);
+    console.info('rotatesprite_ returned',pic);
+  }
 }
 function rotatesprite_fs_id(sx,sy,z,a,pic,shade,pal,flags,id) {
   const cell=logoCells.guniqhudid(), saved=cell.value;
