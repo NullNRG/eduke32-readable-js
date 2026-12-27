@@ -1,9 +1,9 @@
 {
   "gameplay_verified": false,
-  "html_sha256": "a69007673feaee3661e6779a3ab2fc5233601e369d803d645729a78d5bc428bb",
+  "html_sha256": "eb0adfa1bcbd7089a0b6cc12d17895904157a62b85608d0a4290bc6668b4ef68",
   "events": [
     "Entering game.cpp app_main",
-    "source/build/src/loguru.cpp:901 Started at 2026-12-26 19:45:45.254",
+    "source/build/src/loguru.cpp:901 Started at 2026-12-26 19:50:48.538",
     "source/duke3d/src/game.cpp:6639 EDuke32 r(?)",
     "source/build/include/print.h:196 Built Dec  3 2026 21:57:31, clang 23.1.3, 64-bit",
     "source/duke3d/src/cmdline.cpp:195 Application parameters: -usecwd",
@@ -23,13 +23,13 @@
     "source/duke3d/src/gamedef.cpp:6920 GAME.CON: In state 'pigshootenemystate':",
     "source/duke3d/src/gamedef.cpp:3473 GAME.CON:5890: found 'else' with no 'if'",
     "source/duke3d/src/gamedef.cpp:6756 Found 4 warning(s), 0 error(s).",
-    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 45260ms",
+    "source/duke3d/src/gamedef.cpp:6849 Compiled 145216 bytes in 44427ms",
     "source/build/src/cache1d.cpp:98 Initialized 96.0M cache",
     "source/duke3d/src/game.cpp:6878 Initializing console...",
     "source/build/src/sdlayer.cpp:909 No game controllers found.",
     "source/build/src/sdlayer.cpp:1827 Setting video mode 640x480 (8-bpp fullscreen).",
     "source/build/src/sdlayer.cpp:1775 Unable to set window fullscreen: Exclusive fullscreen cannot be requested in the browser.",
-    "TypeError: C record pointer requires source-backed object slots\n    at cRecordObject (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:575:30)\n    at adjustSelection (source/tools/browser_menu_layout.mjs:14:17)\n    at Menu_AdjustForCurrentEntryAssignmentBlind (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:1644:10)\n    at Menu_Init (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:1528:5)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1859:5)\n    at start.onclick (index.html:75:33)"
+    "ReferenceError: Menu_Change is not defined\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1877:5)\n    at start.onclick (index.html:75:33)"
   ],
   "offline": true,
   "coverage": "best-effort",
@@ -41,7 +41,7 @@
     "rate": 48000
   },
   "archiveBytes": 44356548,
-  "error": "TypeError: C record pointer requires source-backed object slots\n    at cRecordObject (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:575:30)\n    at adjustSelection (source/tools/browser_menu_layout.mjs:14:17)\n    at Menu_AdjustForCurrentEntryAssignmentBlind (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:1644:10)\n    at Menu_Init (source/work/browser-entry/source/duke3d/src/menus.cpp.entry.mjs:1528:5)\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1859:5)\n    at start.onclick (index.html:75:33)",
+  "error": "ReferenceError: Menu_Change is not defined\n    at Module.app_main (source/work/browser-entry/source/duke3d/src/game.cpp.entry.mjs:1877:5)\n    at start.onclick (index.html:75:33)",
   "v8_entries": [
     {
       "module": "source/tools/browser_pcm.mjs",
@@ -99,13 +99,13 @@
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_78d1b5cedfe1.mjs",
-      "function": "loaddefinitions_game",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_65976b584746.mjs",
+      "function": "G_PostLoadPalette",
       "calls": 1
     },
     {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_65976b584746.mjs",
-      "function": "G_PostLoadPalette",
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_game_cpp_78d1b5cedfe1.mjs",
+      "function": "loaddefinitions_game",
       "calls": 1
     },
     {
@@ -129,6 +129,11 @@
       "calls": 1
     },
     {
+      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_dnames_cpp_ef970c79fbbf.mjs",
+      "function": "G_InitDynamicNames",
+      "calls": 1
+    },
+    {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_config_cpp_2d871da0029f.mjs",
       "function": "CONFIG_SetDefaultKeys",
       "calls": 1
@@ -136,11 +141,6 @@
     {
       "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_config_cpp_27535da73011.mjs",
       "function": "CONFIG_WriteSetup",
-      "calls": 1
-    },
-    {
-      "module": "source/factory-output/source-first/browser-classic/browser-modules/source/duke3d/src/_source_legacy_dnames_cpp_ef970c79fbbf.mjs",
-      "function": "G_InitDynamicNames",
       "calls": 1
     },
     {
@@ -199,11 +199,6 @@
       "calls": 1
     },
     {
-      "module": "source/work/browser-entry/source/duke3d/src/sounds.cpp.entry.mjs",
-      "function": "S_SoundStartup",
-      "calls": 1
-    },
-    {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "CONFIG_SetDefaults",
       "calls": 1
@@ -216,6 +211,11 @@
     {
       "module": "source/work/browser-entry/source/duke3d/src/config.cpp.entry.mjs",
       "function": "VM_OnEvent__header_113b22de5320",
+      "calls": 1
+    },
+    {
+      "module": "source/work/browser-entry/source/duke3d/src/sounds.cpp.entry.mjs",
+      "function": "S_SoundStartup",
       "calls": 1
     },
     {
@@ -234,11 +234,6 @@
       "calls": 1
     },
     {
-      "module": "source/work/browser-entry/osd-handlers/source/duke3d/src/osdcmds.cpp.entry.mjs",
-      "function": "registerosdcommands",
-      "calls": 1
-    },
-    {
       "module": "source/work/browser-entry/source/duke3d/src/gamevars.cpp.entry.mjs",
       "function": "Gv_Init",
       "calls": 1
@@ -249,10 +244,15 @@
       "calls": 1
     },
     {
+      "module": "source/work/browser-entry/osd-handlers/source/duke3d/src/osdcmds.cpp.entry.mjs",
+      "function": "registerosdcommands",
+      "calls": 1
+    },
+    {
       "module": "source/work/browser-entry/source/audiolib/src/fx_man.cpp.entry.mjs",
       "function": "FX_InitCvars",
       "calls": 1
     }
   ],
-  "screenshot_sha256": "1337f159ff8f98aa04d1fc2b27f0277196ce35044bc5fae8a6b0463b832bb29d"
+  "screenshot_sha256": "fea039679f6119d17a059588928bd24b2ec01ff472d6257114fd863f48b41a9a"
 }
