@@ -628,6 +628,17 @@ def verify(grp, precise=True):
                 events.append(msg.text[:1500])
                 print(msg.text[:300], flush=True)
 
+            def capture_fade(tile, url):
+                import base64
+                if not isinstance(tile, int) or not url.startswith('data:image/png;base64,'):
+                    raise ValueError('Invalid fade capture')
+                data = base64.b64decode(url.split(',', 1)[1], validate=True)
+                filename = f'fade-{tile}.png'
+                (BUILD / filename).write_bytes(data)
+                result.setdefault('fade_frames_sha256', {})[filename] = hashlib.sha256(data).hexdigest()
+                print('Captured original fade', filename, flush=True)
+
+            page.expose_function('captureFadeFrame', capture_fade)
             page.on('console', record_console)
             page.goto(PAGE.as_uri(), timeout=120000)
             page.locator('#archive').set_input_files(grp)

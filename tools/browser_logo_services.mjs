@@ -111,6 +111,8 @@ async function fadepaltile(r,g,b,start,end,step,tile) {
     }
     rotatesprite_fs(160<<16,100<<16,65536,0,tile,0,0,2+8+64+(user.bgstretch?1024:0));
     await G_FadePalette(r,g,b,start);
+    if (start===0 && step<0 && typeof window.captureFadeFrame==='function')
+      await window.captureFadeFrame(tile,document.querySelector('canvas').toDataURL());
     start+=step;
   } while (start!==end+step);
 }
