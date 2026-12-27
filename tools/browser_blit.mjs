@@ -17,3 +17,30 @@ export function blit32(dest,src,scan,palette,res,out,scale) {
   }
   return true;
 }
+
+// a-c.cpp vlineasm4. Keep the compiled zero-shift path and final vplce
+// writeback. Borrow the same bounded memory once per column group.
+export function drawFour(count,p,step,shift,positions,increments,pal,buf) {
+  const rows=Number(count);
+  if (!Number.isSafeInteger(rows) || rows<1 || step<4 || shift<1 || shift>31) return false;
+  const dst=sourceByteView(p);
+  if (!dst || dst.length<(rows-1)*step+4) return false;
+  const colors=pal.map(sourceByteView), textures=buf.map(sourceByteView);
+  for (let c=0;c<4;c++) {
+    if (!colors[c] || colors[c].length<256 || !textures[c]) return false;
+    if (textures[c].length < 2**(32-shift)) {
+      let pos=positions[c];
+      for (let y=0;y<rows;y++) {
+        if ((pos>>>shift)>=textures[c].length) return false;
+        pos=(pos+increments[c])>>>0;
+      }
+    }
+  }
+  for (let y=0,offset=0;y<rows;y++,offset+=step) {
+    for (let c=0;c<4;c++) {
+      dst[offset+c]=colors[c][textures[c][positions[c]>>>shift]];
+      positions[c]+=increments[c];
+    }
+  }
+  return true;
+}

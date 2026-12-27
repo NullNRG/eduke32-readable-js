@@ -53,3 +53,19 @@ def install(modules, names, key, include, root, build):
     modules[owner]=(f'import {{blit32 as browserBlit32}} from "{fast}";\n'
         +modules[owner].replace(marker,marker+
         '\n  if (destBuffer && buffer && (destBpp===24 || destBpp===32) && browserBlit32(destBuffer,buffer,scanPosLookupTable,pPal,bufferRes,destBufferRes,yScale16)) return;'))
+
+    start='export function vlineasm4(cnt, p) {'
+    owners=[name for name,body in modules.items() if start in body]
+    if len(owners)==1:
+        owner=owners[0]
+        body=modules[owner]
+        a=body.index(start)
+        b=body.index('\n}',a)
+        fragment=body[a:b]
+        loop='  for (; (cnt >= i64(4));'
+        if loop in fragment and 'let ourbpl =' in fragment and 'memcpy(cPointerOffset(vplce,' in fragment:
+            prefix="""  const refs = array => [0,1,2,3].map(i=>cPointerElementRef(array,i).value);
+  if (browserDrawFour(cnt,p,ourbpl,logy,vplc,vinc,refs(pal),refs(buf))) cnt=0n;
+"""
+            modules[owner]=(f'import {{drawFour as browserDrawFour}} from "{fast}";\n'
+                +body[:a]+fragment.replace(loop,prefix+loop,1)+body[b:])
