@@ -506,6 +506,15 @@ def package():
                             and r['original_type']=='const int &(const int &, const int &)'
                             and r.get('cpp_reference_contract',{}).get('result')=='int']
                 modules[consumer] = f'import {{ {binding} as min }} from "{menu}";\n' + modules[consumer]
+            if 'Menu_AdjustForCurrentEntryAssignmentBlind' in missing:
+                layout = include(ROOT / 'tools/browser_menu_layout.mjs')
+                modules[consumer] += f"""
+import {{ adjustSelection }} from "{layout}";
+import {{ g_currentMenu as focusedMenu }} from "{menu}";
+function Menu_AdjustForCurrentEntryAssignmentBlind(menu) {{
+  return adjustSelection(menu,(a,i)=>cPointerElementRef(a,i).value,cRecordObject,7,focusedMenu);
+}}
+"""
             if 'Menu_PopulateJoystick' in missing:
                 controls = include(ROOT / 'tools/browser_menu_joystick.mjs')
                 data = include(ROOT / 'runtime/source_bytes.mjs')
