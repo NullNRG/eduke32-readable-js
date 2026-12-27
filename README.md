@@ -1,10 +1,12 @@
 # EDuke32 readable JavaScript port
 
-[December 26 startup handoff](HANDOFF_2026-12-26.md) and [latest offline Chromium trace](reports/browser-entry-run.json).
+[December 27 startup handoff](HANDOFF_2026-12-27.md) and [latest offline Chromium trace](reports/browser-entry-run.json).
 
 This project translates original EDuke32 game/Build C/C++ source into readable JavaScript and connects it to browser services. The first target is classic single-player gameplay. Original game/Build code stays JavaScript; approved low-level platform/audio utilities may use WASM.
 
-**Current status: original engine rendering works; original game boot and playable gameplay are not verified. No verified playable dist/index.html exists.**
+**Offline Chromium has run the original `app_main` through the animated intro and the 3D Realms screen. Menu navigation and gameplay remain unverified. There is no verified playable `dist/index.html`.**
+
+To reproduce locally, follow the [startup instructions](HANDOFF_2026-12-27.md#reproduce). The generated test page at `work/browser-entry/index.html` takes a privately supplied GRP. Its startup trace is separate from the engine preview below.
 
 - Original E1L1 GRP/ART/MAP loading, palettes, room/mask rendering, font initialization and presentation execute in Chromium with zero page exceptions.
 - Chromium has executed the original keyboard and resize handler, CON date and space-sector helpers, and the player inventory and palette routines. The original CON arithmetic and division helpers pass native comparison tests.
