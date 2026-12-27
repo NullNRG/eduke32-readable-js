@@ -17,19 +17,19 @@ def install(modules, names, key, include, root, build):
             raise ValueError('Missing screens.cpp definition '+fn)
         src=src.replace('export function '+fn+'(', 'export async function '+fn+'(')
     # Yield at original video and event boundaries, never inside a draw pass.
-    src=re.sub(r'(?m)^( +)(G_FadePalette|fadepal|gameDisplay3DRScreen|gameDisplayTitleScreen|Anim_Play|gameHandleEvents|videoNextPage)\(',
+    src=re.sub(r'(?m)^( +)(G_FadePalette|fadepal|fadepaltile|gameDisplay3DRScreen|gameDisplayTitleScreen|Anim_Play|gameHandleEvents|videoNextPage)\(',
                r'\1await \2(',src)
     files={'engine':'build/src/engine', 'sounds':'duke3d/src/sounds','game':'duke3d/src/game',
            'globalData':'duke3d/src/global','cache':'build/src/cache1d','network':'duke3d/src/network',
            'input':'duke3d/src/input','vfs':'build/src/vfs','screen':'duke3d/src/screens'}
     bindings={alias:include(root/('source/'+unit+'.cpp.mjs')) for alias,unit in files.items()}
-    bindings.update(surface=names['platform'],osd=names['osd'],music=names['music'],pcm=names['pcm'],
+    bindings.update(entry=names['entry'],surface=names['platform'],osd=names['osd'],music=names['music'],pcm=names['pcm'],
                     intro=include(Path(__file__).with_name('browser_intro.mjs')),
                     pageDriver=include(Path(__file__).with_name('browser_next_page.mjs')),
                     storage=include(root.parents[3]/'runtime/source_bytes.mjs'))
     imports=''.join(f'import * as logo_{alias} from "{spec}";\n' for alias,spec in bindings.items())
     cells={}
-    for alias,fields in [('engine','permhead permtail beforedrawrooms numframes'),
+    for alias,fields in [('engine','guniqhudid permhead permtail beforedrawrooms numframes'),
                          ('sounds','MusicPaused MusicIsWaveform MusicVoice MusicPtr'),
                          ('globalData','g_musicSize g_musicIndex ud')]:
         for field in fields.split():

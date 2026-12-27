@@ -70,3 +70,36 @@ async function Anim_Play(path) {
   return logo_intro.playIntro(bytes,document.querySelector('canvas'),logo_game.gameHandleEvents,
     I_ClearAllInput,S_PlaySound,window.entryRun);
 }
+
+const VM_OnEvent = logo_entry.VM_OnEvent__header_507d9c6bed4d;
+const calc_smoothratio = logo_screen.calc_smoothratio__header_feb3dd756c37;
+
+// Full viewport wrappers in build.h. Keep the HUD ID scoped to one draw.
+function rotatesprite_fs(sx,sy,z,a,pic,shade,pal,flags) {
+  logo_engine.rotatesprite_(sx,sy,z,a,pic,shade,pal,flags,0,0,
+    0,0,logo_engine.xdim-1,logo_engine.ydim-1);
+}
+function rotatesprite_fs_id(sx,sy,z,a,pic,shade,pal,flags,id) {
+  const cell=logoCells.guniqhudid(), saved=cell.value;
+  if (id) cell.value=id;
+  try { rotatesprite_fs(sx,sy,z,a,pic,shade,pal,flags); }
+  finally { cell.value=saved; }
+}
+
+// screens.cpp fadepaltile includes both palette endpoints.
+async function fadepaltile(r,g,b,start,end,step,tile) {
+  const user=logoCells.ud().value;
+  if (!user.screenfade) return;
+  if (!step || (end-start)%step || (end-start)/step<0) throw RangeError('Invalid fade step');
+  videoClearScreen(0);
+  do {
+    if (I_GeneralTrigger()) {
+      I_ClearAllInput();
+      videoFadePalette(r,g,b,end);
+      return;
+    }
+    rotatesprite_fs(160<<16,100<<16,65536,0,tile,0,0,2+8+64+(user.bgstretch?1024:0));
+    await G_FadePalette(r,g,b,start);
+    start+=step;
+  } while (start!==end+step);
+}
