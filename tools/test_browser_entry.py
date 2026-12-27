@@ -489,6 +489,28 @@ def package():
         visited.add(consumer)
         missing = {ref for row in proof['definitions'] if row.get('diagnostic_only')
                    for ref in row.get('unresolved_references', [])}
+        if proof['source'] == CALLABLES['Menu_Init']:
+            menu = include(MODULES / (proof['source'] + '.mjs'))
+            conditions = missing.intersection({'MenuEntry_DisableOnCondition','MenuEntry_HideOnCondition'})
+            if conditions:
+                modules[consumer] = ('import { ' + ', '.join(sorted(conditions)) + ' } from "'
+                                     + menu + '";\n' + modules[consumer])
+            if 'Menu_PopulateJoystick' in missing:
+                controls = include(ROOT / 'tools/browser_menu_joystick.mjs')
+                data = include(ROOT / 'runtime/source_bytes.mjs')
+                globals_key = include(MODULES / 'source/duke3d/src/global.cpp.mjs')
+                modules[consumer] += f"""
+import * as originalMenus from "{menu}";
+import * as originalBase from "{names['base']}";
+import * as originalInput from "{names['platform']}";
+import {{ __cxx_global_cell_f0a85e81a4cdc5b0ffa6b6ba as originalUserDefs }} from "{globals_key}";
+import {{ sourceByteView as originalControlBytes }} from "{data}";
+import {{ populateJoystick }} from "{controls}";
+function Menu_PopulateJoystick() {{
+  populateJoystick(originalMenus, originalBase.joystick, originalUserDefs().value.config,
+    originalBase.joyHasButton, originalInput.joyGetName, cPointerOffset, originalControlBytes);
+}}
+"""
         if proof['source'].endswith('/sounds.cpp') or proof['source'].endswith('/menus.cpp'):
             for helper in sorted(missing.intersection({'xmalloc','xfree'})):
                 facade = include(MODULES / (proof['source'] + '.mjs'))
