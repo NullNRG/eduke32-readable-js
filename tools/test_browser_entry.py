@@ -502,7 +502,7 @@ def package():
             modules[consumer] = ('import { ' + ', '.join(sorted(music)) + ' } from "'
                                  + names['music'] + '";\n' + modules[consumer])
         pcm = missing.intersection({'FX_Init','FX_ErrorString','FX_SetVolume','FX_SetCallBack',
-                                    'FX_StopAllSounds','FX_PlayRaw','FX_Shutdown','MV_SetVolume',
+                                    'FX_StopAllSounds','FX_Play','FX_Play3D','FX_PlayRaw','FX_Shutdown','MV_SetVolume',
                                     'MV_SetCallBack','MV_KillAllVoices'})
         if pcm:
             modules[consumer] = ('import { ' + ', '.join(sorted(pcm)) + ' } from "'
