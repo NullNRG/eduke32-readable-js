@@ -75,6 +75,9 @@ def compile_entry(source, name):
     # calls explicit while compiling the loader and its private storage.
     closure = [] if name == 'loaddefinitionsfile' else ['--dependency-closure']
     with component_lock():
+        if name == 'Menu_Init':
+            from browser_menu_storage import upgrade
+            upgrade(MODULES)
         subprocess.run([
             sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
             '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
