@@ -47,9 +47,9 @@ def install(modules, names, key, include, root, build):
     modules[key]=imports+getters+src+'\n'+service
 
     # Keep the original generic blit for other formats and scaling modes.
-    marker='export function softsurface_blitBufferInternal__cxx_20afa4774575(destBuffer) {'
+    marker='export function softsurface_blitBuffer(destBuffer, destBpp) {'
     owner,=[name for name,body in modules.items() if marker in body]
     fast=include(Path(__file__).with_name('browser_blit.mjs'))
     modules[owner]=(f'import {{blit32 as browserBlit32}} from "{fast}";\n'
         +modules[owner].replace(marker,marker+
-        '\n  if (browserBlit32(destBuffer,buffer,scanPosLookupTable,pPal,bufferRes,destBufferRes,yScale16)) return;'))
+        '\n  if (destBuffer && buffer && (destBpp===24 || destBpp===32) && browserBlit32(destBuffer,buffer,scanPosLookupTable,pPal,bufferRes,destBufferRes,yScale16)) return;'))
