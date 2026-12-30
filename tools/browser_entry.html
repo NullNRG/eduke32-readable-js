@@ -11,6 +11,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <h1>EDuke32 &middot; Original startup test</h1>
 <label>Game archive <input type="file" id="archive" accept=".grp"></label>
+<label><input type="checkbox" id="nologo"> Skip intro</label>
 <button id="start" disabled>Run app_main</button>
 <p id="progress" role="status">Select your DUKE3D.GRP to start.</p>
 <canvas width="640" height="480" tabindex="0" aria-label="EDuke32 game display"></canvas>
@@ -32,7 +33,7 @@ const log = document.querySelector('#log');
 const progressText = document.querySelector('#progress');
 archive.onchange = () => { start.disabled = !archive.files.length; };
 start.onclick = async () => {
-    start.disabled = archive.disabled = true;
+    start.disabled = archive.disabled = document.querySelector('#nologo').disabled = true;
     log.textContent = '';
     progressText.textContent = 'Opening local archive…';
     try {
@@ -68,16 +69,19 @@ start.onclick = async () => {
         const game = await import(names.entry);
         if (typeof game.app_main !== 'function') throw Error('Original app_main missing from entry module');
         const addresses = globalThis[Symbol.for('source-lp64-addresses/2')];
-        const argv = new Uint8Array(24);
+        const args = ['eduke32','-usecwd'];
+        if (document.querySelector('#nologo').checked) args.push('-nologo');
+        state.arguments = args;
+        const argv = new Uint8Array((args.length+1)*8);
         const view = new DataView(argv.buffer);
-        for (const [index, arg] of ['eduke32','-usecwd'].entries()) {
+        for (const [index, arg] of args.entries()) {
             view.setBigUint64(index*8, addresses.encode(new TextEncoder().encode(arg+'\0')), true);
         }
         progressText.textContent = 'Running app_main. Startup can take several minutes.';
         document.querySelector('canvas').focus({preventScroll:true});
         state.invoked = true;
         console.info('Entering game.cpp app_main');
-        state.code = await game.app_main(2, argv);
+        state.code = await game.app_main(args.length, argv);
         state.returned = true;
         progressText.textContent = 'app_main returned ' + state.code;
         log.textContent += 'app_main returned ' + state.code;
