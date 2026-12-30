@@ -169,6 +169,9 @@ export function FX_Play3D(ptr,length,loop,pitch,angle,distance,priority,volume,t
   return FX_Play(ptr,length,loop,-1,pitch,Math.max(0,255-distance),left,right,priority,volume,token);
 }
 
+export function MV_VoicePlaying(handle) {
+  return Number(voices.has(handle));
+}
 export function FX_StopSound(handle) {
   if (!voices.has(handle)) return -1;
   release(handle,true,true);

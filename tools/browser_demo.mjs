@@ -25,7 +25,7 @@ export async function G_PlaybackDemo(api) {
     await screen.fadepal(0,0,0,0,252,28);
     screen.P_SetGamePalette(ps,0,1);
     background.G_DrawBackground();
-    menu.M_DisplayMenus();
+    await menu.M_DisplayMenus();
     await screen.videoNextPage();
     await screen.fadepal(0,0,0,252,0,-28);
     ud.reccnt=0;
@@ -38,7 +38,7 @@ export async function G_PlaybackDemo(api) {
       if (screen.engineFPSLimit(!!(ps.gm&modeMenu))) {
         menu.handleLocalMenuKeys();
         background.G_DrawBackground();
-        if (ps.gm&modeMenu) menu.M_DisplayMenus();
+        if (ps.gm&modeMenu) await menu.M_DisplayMenus();
         if (ps.fta) throw Error('G_PrintGameQuotes requires the message renderer');
         if (ud.last_camsprite!==ud.camerasprite) ud.last_camsprite=ud.camerasprite;
         await screen.videoNextPage();

@@ -30,7 +30,7 @@ def install(modules, names, key, include, root, build):
     imports=''.join(f'import * as logo_{alias} from "{spec}";\n' for alias,spec in bindings.items())
     cells={}
     for alias,fields in [('engine','guniqhudid permhead permtail beforedrawrooms numframes'),
-                         ('sounds','MusicPaused MusicIsWaveform MusicVoice MusicPtr'),
+                         ('sounds','SoundPaused g_dukeTalk MusicPaused MusicIsWaveform MusicVoice MusicPtr'),
                          ('globalData','g_musicSize g_musicIndex ud')]:
         for field in fields.split():
             owner='source/'+files[alias]+'.cpp'

@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
+CALLABLES = {'G_NewGame': 'source/duke3d/src/premap.cpp',
+             'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
              'G_DrawBackground': 'source/duke3d/src/sbar.cpp',
              'G_DisplayLogo': 'source/duke3d/src/screens.cpp',
              'S_SoundStartup': 'source/duke3d/src/sounds.cpp',
@@ -34,7 +35,7 @@ CALLABLES = {'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
 
 
 def provider_root(name):
-    if name == 'S_MusicStartup':
+    if name in {'S_MusicStartup','G_EnterLevel'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -570,7 +571,7 @@ function Menu_PopulateJoystick() {{
                                  + names['pcm'] + '";\n' + modules[consumer])
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
-            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground'}
+            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame'}
             if demo_provider:
                 if consumer != names['entry']: continue
             elif name not in missing or proof['source'] == source:
@@ -597,6 +598,8 @@ function Menu_PopulateJoystick() {{
             pending.append((key, info))
     from browser_demo_link import install as install_demo
     install_demo(modules,names,include,MODULES,BUILD)
+    from browser_newgame_link import install as install_newgame
+    install_newgame(modules,names,include,MODULES,BUILD)
     from browser_clock_link import unify_clock_ticks
     unify_clock_ticks(modules)
     template = (ROOT / 'tools/browser_entry.html').read_text(encoding='utf-8')

@@ -118,3 +118,26 @@ async function fadepaltile(r,g,b,start,end,step,tile) {
     start+=step;
   } while (start!==end+step);
 }
+
+// sounds.cpp S_PauseSounds and S_StopAllSounds at the initial level transition.
+function S_PauseSounds(paused) {
+  if (logoCells.SoundPaused().value===paused) return;
+  throw Error('Pausing active actor voices requires FX_PauseVoice');
+}
+function S_StopAllSounds() {
+  FX_StopAllSounds(true);
+  logo_sounds.S_Cleanup();
+  const nullVoice=logo_storage.sourceByteView(logo_sounds.nullvoice);
+  for (let i=0;i<=logo_sounds.g_highestSoundIdx;i++) {
+    const ptr=cPointerElementRef(logo_sounds.g_sounds,i).value;
+    if (!ptr || cPointerCompare(ptr,logo_sounds.nullsound,'==')) continue;
+    const snd=cRecordObject(cRecordPointer(ptr,logoSoundSchema));
+    snd.playing=0;
+    if (snd.voices && !cPointerCompare(snd.voices,logo_sounds.nullvoice,'==')) {
+      const bytes=logo_storage.sourceByteView(snd.voices);
+      for (let j=0;j<8;j++) bytes.set(nullVoice,j*nullVoice.length);
+    }
+    if (snd.lock!==255) snd.lock=199;
+  }
+  logoCells.g_dukeTalk().value=false;
+}
