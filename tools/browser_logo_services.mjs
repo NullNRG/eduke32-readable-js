@@ -68,7 +68,7 @@ function S_PlaySound(id) {
 async function Anim_Play(path) {
   const bytes=readIntroFile(path);
   if (!bytes) return 0;
-  const filename=new TextDecoder().decode(logo_storage.sourceByteView(path)).split('\0')[0];
+  const filename=new TextDecoder().decode(logo_storage.sourceByteView(path).slice()).split('\0')[0];
   window.entryRun.animation=filename;
   const result=await logo_intro.playIntro(bytes,document.querySelector('canvas'),logo_game.gameHandleEvents,
     I_ClearAllInput,S_PlaySound,window.entryRun);

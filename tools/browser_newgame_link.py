@@ -15,8 +15,10 @@ def install(modules,names,include,root,build):
     modules[menu]+='\n'+Path(__file__).with_name('browser_loading.mjs').read_text(encoding='utf8')
     modules[level]=modules[level].replace('export function G_EnterLevel(', 'export async function G_EnterLevel(').replace(
         '  G_DoLoadScreen(', '  await G_DoLoadScreen(')
+    if modules[level].count('engineLoadBoard(')!=2: raise ValueError('Unexpected board load branches')
+    modules[level]=modules[level].replace('engineLoadBoard(', 'loadPlayerBoard(')
     modules[level]+=f'''
-import {{ G_DoLoadScreen, G_UpdateScreenArea, G_LoadMapHack }} from "{menu}";
+import {{ G_DoLoadScreen, G_UpdateScreenArea, G_LoadMapHack, loadPlayerBoard }} from "{menu}";
 import {{ G_DrawBackground }} from "{sbar}";
 import {{ S_PauseSounds, S_StopAllSounds, VM_OnEventWithReturn__header_584de31ad809 as VM_OnEventWithReturn }} from "{screens}";
 import {{ G_HaveUserMap, Menu_HaveUserMap }} from "{exec_key}";

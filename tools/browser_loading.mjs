@@ -56,3 +56,22 @@ export function G_LoadMapHack(out,filename) {
   }
   if (mapHacks.usermaphacks) throw Error('Custom map hack lookup requires find_usermaphack');
 }
+
+// The native loader writes one vec3_t and two int16_t outputs. The level
+// code passes C++ field references, including the local playerAngle.
+export function loadPlayerBoard(filename,flags,position,angle,sector) {
+  const xyz=menuBytes.sourceByteView(position.value);
+  if (xyz?.byteLength!==12) throw TypeError('Expected packed vec3_t output');
+  const a=new Int16Array([angle.value]),s=new Int16Array([sector.value]);
+  const removed=menuEngine.engineLoadBoard(filename,flags,xyz,a,s);
+  angle.value=a[0];
+  sector.value=s[0];
+  if (removed>=0) {
+    const v=new DataView(xyz.buffer,xyz.byteOffset,12);
+    window.entryRun.board={file:labelBytes(filename),position:[0,4,8].map(i=>v.getInt32(i,true)),
+      angle:angle.value,sector:sector.value,removed,sectors:menuEngine.numsectors,
+      walls:menuEngine.numwalls,sprites:menuEngine.Numsprites};
+    console.info('engineLoadBoard returned',JSON.stringify(window.entryRun.board));
+  }
+  return removed;
+}

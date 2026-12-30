@@ -13,7 +13,7 @@ function labelBytes(ptr) {
   const data=menuBytes.sourceByteView(ptr);
   if (!data) throw new TypeError('Expected a menu label in original memory');
   const end=data.indexOf(0);
-  return new TextDecoder().decode(data.subarray(0,end<0 ? data.length : end));
+  return new TextDecoder().decode(data.slice(0,end<0 ? data.length : end));
 }
 function drawRedText(text,font,x,y,shade,palette) {
   const glyphs=[];
