@@ -56,7 +56,8 @@ def declarations(text):
             if entries[key][-1] not in links: raise ValueError(key)
         menus[menu] = [fmt, keys]
     if len(menus)!=2: raise ValueError('Expected both main menu definitions')
-    return dict(table=table,links=links,entries=entries,menus=menus,event=ids['EVENT_CHANGEMENU'])
+    return dict(table=table,links=links,entries=entries,menus=menus,event=ids['EVENT_CHANGEMENU'],
+                loadEvents={k:ids[k] for k in ['EVENT_GETLOADTILE','EVENT_DISPLAYLOADINGSCREEN','EVENT_UPDATESCREENAREA']})
 
 
 def install(modules, names, menu_key, facade, include, root):

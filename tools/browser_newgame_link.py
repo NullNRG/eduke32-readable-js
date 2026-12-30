@@ -1,5 +1,6 @@
 """Resolve original game.h new-game dispatch against the compiled premap units."""
 import re
+from pathlib import Path
 
 
 def install(modules,names,include,root,build):
@@ -8,6 +9,28 @@ def install(modules,names,include,root,build):
     variables=include(build/'source/duke3d/src/gamevars.cpp.entry.mjs')
     exec_key=include(root/'source/duke3d/src/gameexec.cpp.mjs')
     entry=names['entry']
+    level=include(build/'G_EnterLevel/source/duke3d/src/premap.cpp.entry.mjs')
+    menu=include(build/'source/duke3d/src/menus.cpp.entry.mjs')
+    sbar=include(build/'source/duke3d/src/sbar.cpp.entry.mjs')
+    modules[menu]+='\n'+Path(__file__).with_name('browser_loading.mjs').read_text(encoding='utf8')
+    modules[level]=modules[level].replace('export function G_EnterLevel(', 'export async function G_EnterLevel(').replace(
+        '  G_DoLoadScreen(', '  await G_DoLoadScreen(')
+    modules[level]+=f'''
+import {{ G_DoLoadScreen, G_UpdateScreenArea, G_LoadMapHack }} from "{menu}";
+import {{ G_DrawBackground }} from "{sbar}";
+import {{ S_PauseSounds, S_StopAllSounds, VM_OnEventWithReturn__header_584de31ad809 as VM_OnEventWithReturn }} from "{screens}";
+import {{ G_HaveUserMap, Menu_HaveUserMap }} from "{exec_key}";
+import {{ FX_SetReverb }} from "{names['pcm']}";
+import {{ fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
+'''
+    modules[menu]+=f'''
+import * as loadScreen from "{include(root/'source/duke3d/src/screens.cpp.mjs')}";
+import * as mapScripts from "{include(root/'source/build/src/scriptfile.cpp.mjs')}";
+import * as mapHacks from "{include(root/'source/build/src/mhk.cpp.mjs')}";
+import * as mapFiles from "{include(root/'source/build/src/hash.cpp.mjs')}";
+import * as loadMap from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+'''
+
     modules[screens]+='\nexport { VM_OnEvent, S_PauseSounds, S_StopAllSounds };\n'
     source=modules[new].replace('export function G_NewGame(', 'export async function G_NewGame(')
     source,n=re.subn(r'import \{ MV_VoicePlaying \} from "[^"]+";',f'import {{ MV_VoicePlaying }} from "{names["pcm"]}";',source)
@@ -28,6 +51,7 @@ function min(a,b) {{ return b.value<a.value ? b : a; }}
 """
     modules[entry]=modules[entry].replace('        G_NewGame_EnterLevel();','        await G_NewGame_EnterLevel();')
     modules[entry]+=f"""
+import {{ G_EnterLevel }} from "{level}";
 import {{ G_NewGame }} from "{new}";
 import {{ ud as newGameSettings }} from "{include(root/'source/duke3d/src/global.cpp.mjs')}";
 export async function G_NewGame_EnterLevel() {{

@@ -8,7 +8,7 @@ def install(modules,names,include,root,build):
     def fragment(unit):
         return include(build/('source/duke3d/src/'+unit+'.cpp.entry.mjs'))
     screen,menu,demo,background=map(fragment,('screens','menus','demo','sbar'))
-    modules[screen]+='\nexport { S_PlaySound, renderFlushPerms, P_SetGamePalette, videoNextPage, FX_StopAllSounds, S_ClearSoundLocks, I_ClearAllInput, engineFPSLimit, gameHandleEvents, rotatesprite_fs };\n'
+    modules[screen]+='\nexport { videoClearScreen, VM_HaveEvent, S_PlaySound, renderFlushPerms, P_SetGamePalette, videoNextPage, FX_StopAllSounds, S_ClearSoundLocks, I_ClearAllInput, engineFPSLimit, gameHandleEvents, rotatesprite_fs };\n'
     if 'Boolean(G_PlaybackDemo())' not in modules[entry]:
         raise ValueError('Missing original demo dispatch')
     modules[entry]=modules[entry].replace('Boolean(G_PlaybackDemo())','Boolean(await G_PlaybackDemo(demoAPI))')
@@ -36,6 +36,7 @@ def install(modules,names,include,root,build):
             if (window.onMenuPresented) await window.onMenuPresented();
         }
     };
+export function invalidateGamePages() { demoAPI.cells.pub().value=demoAPI.cells.pus().value=1; }
 """
 
     libs={'menuScreen':screen,'menuGame':entry,'menuBytes':include(root.parents[3]/'runtime/source_bytes.mjs')}

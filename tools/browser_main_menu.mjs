@@ -18,7 +18,7 @@ function labelBytes(ptr) {
 function drawRedText(text,font,x,y,shade,palette) {
   const glyphs=[];
   let width=0;
-  for (const c of text.toUpperCase()) {
+  for (const c of (font===menuOwner.MF_Bluefont ? text : text.toUpperCase())) {
     if (c===' ') { width+=font.emptychar.x; continue; }
     const tile=menuText.G_GetStringTileASCII({opaque:null},font.tilenum,c.charCodeAt(0),font.textflags);
     const size=menuEngine.tilesiz[tile];

@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_NewGame': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'G_EnterLevel': 'source/duke3d/src/premap.cpp',
+             'G_NewGame': 'source/duke3d/src/premap.cpp',
              'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
              'G_DrawBackground': 'source/duke3d/src/sbar.cpp',
              'G_DisplayLogo': 'source/duke3d/src/screens.cpp',
@@ -571,7 +572,7 @@ function Menu_PopulateJoystick() {{
                                  + names['pcm'] + '";\n' + modules[consumer])
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
-            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame'}
+            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel'}
             if demo_provider:
                 if consumer != names['entry']: continue
             elif name not in missing or proof['source'] == source:
