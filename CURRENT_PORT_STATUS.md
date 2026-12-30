@@ -1,4 +1,8 @@
-# EDuke32 JavaScript port | December 27, 2026
+# EDuke32 JavaScript port | December 30, 2026
+
+Offline Chromium ran the JavaScript app_main with a private GRP and the original -nologo flag. The game entered the single-player menu loop, drew the main menu and responded to Arrow Down. The [run report](https://github.com/NullNRG/eduke32-readable-js/blob/08c6762/reports/browser-entry-run.json) records New Game at index 0 and Load Game at index 1 with different canvas hashes. A playable level has not passed acceptance. [Dated handoff](HANDOFF_2026-12-30.md)
+
+## December 27 history
 
 [Offline Chromium](reports/browser-entry-run.json) entered the compiled `app_main` using a local GRP. Startup compiled 145,216 bytes of CON with four warnings and zero errors, initialized 640×480 indexed video and passed initial menu selection. The original `G_DisplayLogo` called the browser ANM adapter and displayed all 64 frames of `logo.anm`. The [first capture](https://github.com/NullNRG/eduke32-readable-js/commit/727eecf) records the canvas SHA-256 and the subsequent missing fullscreen sprite wrapper. The adapter decodes original LPF frames and presents them directly on Canvas. It uses general input polling and a limited intro sound path. Native decoder comparisons matched all 707 frames from 11 animations. This evidence covers startup only.
 
