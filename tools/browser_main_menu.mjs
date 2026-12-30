@@ -37,29 +37,59 @@ export function M_DisplayMenus() {
     menuEngine.walock[30720-3]=1;
     return;
   }
-  if (currentScreen.menuID!==0) throw Error('Menu rendering required for '+currentScreen.menuID);
+  if (![0,100,110].includes(currentScreen.menuID)) throw Error('Menu rendering required for '+currentScreen.menuID);
   window.addEventListener('keydown',menuKey);
-  const menu=currentScreen.object;
-  const entryAt=i=>cRecordObject(cPointerElementRef(menu.entrylist,i).value);
+  let menu=currentScreen.object;
+  const entryAt=i=>{
+    const ptr=cPointerElementRef(menu.entrylist,i).value;
+    return ptr && menuEntryOf(ptr);
+  };
+  const ud=menuState.ud;
   while (menuKeyQueue.length) {
     const code=menuKeyQueue.shift();
     if (code==='ArrowUp' || code==='ArrowDown') {
       const delta=code==='ArrowUp' ? -1 : 1;
       for (let count=0;count<menu.numEntries;count++) {
         menu.currentEntry=(menu.currentEntry+delta+menu.numEntries)%menu.numEntries;
-        if (!(entryAt(menu.currentEntry).flags&4)) break;
+        const entry=entryAt(menu.currentEntry);
+        if (entry && entry.type!==7 && !(entry.flags&4)) break;
       }
-    } else if (code!=='Escape') {
+    } else if (code==='Escape') {
+      if (currentScreen.parentID>=0) changeOriginalMenu(currentScreen.parentID,menuGame.originalPlayerAt);
+    } else {
       const entry=entryAt(menu.currentEntry);
-      if (!(entry.flags&1)) changeOriginalMenu(cRecordObject(entry.entry).linkID,menuGame.originalPlayerAt);
+      if (entry.flags&1) continue;
+      if (currentScreen.menuID===110) {
+        const skill=menu.currentEntry;
+        ud.m_player_skill=skill+1;
+        ud.skill_voice=menuScreen.S_PlaySound([227,195,107,226][skill]??2);
+        ud.m_respawn_monsters=Number(skill===3);
+        ud.m_monsters_off=ud.monsters_off=0;
+        ud.m_respawn_items=ud.m_respawn_inventory=0;
+        ud.multimode=1;
+        return menuGame.G_NewGame_EnterLevel();
+      }
+      const target=menuLinkOf(entry.entry).linkID;
+      if (currentScreen.menuID===100 && target===110) {
+        ud.m_volume_number=menu.currentEntry;
+        ud.m_level_number=0;
+      }
+      changeOriginalMenu(target,menuGame.originalPlayerAt);
     }
+    menu=currentScreen.object;
   }
+  if (currentScreen.menuID===100) ud.m_volume_number=menu.currentEntry<menu.numEntries-2 ? menu.currentEntry : -1;
+  if (currentScreen.menuID===110) ud.m_player_skill=menu.currentEntry+1;
   ps.gm &= 0xef;
   Menu_AdjustForCurrentEntryAssignmentBlind(menu);
   const ticks=menuTimer.timer120()|0;
   const sine=menuEngine.sintable;
   const draw=menuScreen.rotatesprite_fs;
-  if (!(menuScreen.G_GetLogoFlags__header_8eb7b53543e9()&0x400000)) {
+  if (menu.title) {
+    if (!(menuScreen.G_GetLogoFlags__header_8eb7b53543e9()&0x800000))
+      draw(160<<16,19<<16,65536,0,menuTiles.MENUBAR,16,0,10);
+    drawRedText(labelBytes(menu.title).replace(/:$/,''),menuOwner.MF_Redfont,160<<16,19<<16,0,0);
+  } else if (!(menuScreen.G_GetLogoFlags__header_8eb7b53543e9()&0x400000)) {
     draw(160<<16,28<<16,65536,0,menuTiles.INGAMEDUKETHREEDEE,0,0,10);
     if (menuDefs.g_scriptVersion>=14)
       draw(260<<16,36<<16,65536,0,menuTiles.PLUTOPAKSPRITE+2,sine[(ticks<<4)&2047]>>11,0,10);
@@ -67,8 +97,8 @@ export function M_DisplayMenus() {
   const labels=[];
   for (let i=0;i<menu.numEntries;i++) {
     const entry=entryAt(i);
-    if (entry.flags&4) continue;
-    const font=cRecordObject(entry.font);
+    if (!entry || entry.type===7 || entry.flags&4) continue;
+    const font=menuRecord(entry.font,menuOwner.MF_Redfont);
     const y=entry.ytop+(((entry.ybottom-entry.ytop)>>17)<<16)-menu.scrollPos;
     const selected=i===menu.currentEntry;
     const label=labelBytes(entry.name);

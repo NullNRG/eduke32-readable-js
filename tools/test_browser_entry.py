@@ -625,7 +625,7 @@ def entered_functions(session, precise=True):
             if fn['functionName'].split('__header_')[0] in WATCH and fn['ranges'][0]['count']]
 
 
-def verify(grp, precise=True, no_logo=False):
+def verify(grp, precise=True, no_logo=False, new_game=False):
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     events = []
     result = {'gameplay_verified': False, 'html_sha256': hashlib.sha256(PAGE.read_bytes()).hexdigest(),
@@ -651,6 +651,9 @@ def verify(grp, precise=True, no_logo=False):
 
             page.expose_function('captureFadeFrame', capture_fade)
             page.on('console', record_console)
+            page.add_init_script('''window.onMenuPresented=()=>new Promise(resolve=>{
+                window.resumeMenuFrame=()=>{delete window.resumeMenuFrame;resolve();};
+            });''')
             page.goto(PAGE.as_uri(), timeout=120000)
             page.locator('#archive').set_input_files(grp)
             if no_logo:
@@ -682,11 +685,35 @@ def verify(grp, precise=True, no_logo=False):
                 page.wait_for_function('window.entryRun.finished || window.entryRun.menuFrames',
                                        timeout=int(os.getenv('EDUKE_ENTRY_POST_INTRO_MS', '300000')))
                 if page.evaluate('!!window.entryRun.menuFrames'):
-                    capture=BUILD/'main-menu.png'
-                    page.locator('canvas').screenshot(path=capture)
-                    result['menu_sha256']=hashlib.sha256(capture.read_bytes()).hexdigest()
-                    page.keyboard.press('ArrowDown')
-                    page.wait_for_function('window.entryRun.finished || window.entryRun.menu?.selected===1',timeout=90000)
+                    def menu_capture(name):
+                        page.wait_for_function('window.entryRun.finished || !!window.resumeMenuFrame',timeout=120000)
+                        if page.evaluate('window.entryRun.finished'): return False
+                        capture=BUILD/(name+'.png')
+                        page.locator('canvas').screenshot(path=capture)
+                        state=page.evaluate('window.entryRun.menu')
+                        state['sha256']=hashlib.sha256(capture.read_bytes()).hexdigest()
+                        result.setdefault('menu_captures',{})[name]=state
+                        print(name,state,flush=True)
+                        return True
+
+                    if menu_capture('main-menu'):
+                        page.keyboard.press('ArrowDown')
+                        page.evaluate('window.resumeMenuFrame()')
+                        if menu_capture('main-down'):
+                            frames=result['menu_captures']
+                            result['menu_down_verified']=(frames['main-menu']['selected']==0
+                                and frames['main-down']['selected']==1
+                                and frames['main-menu']['sha256']!=frames['main-down']['sha256'])
+                            if new_game and result['menu_down_verified']:
+                                for key,name,menu_id in [('ArrowUp','main-up',0),('Enter','episode',100),('Enter','skill',110)]:
+                                    page.keyboard.press(key)
+                                    page.evaluate('window.resumeMenuFrame()')
+                                    if not menu_capture(name) or frames[name]['id']!=menu_id: break
+                                else:
+                                    result['skill_screen_verified']=True
+                                    page.keyboard.press('Enter')
+                                    page.evaluate('window.resumeMenuFrame()')
+                                    page.wait_for_function('window.entryRun.finished || !!window.resumeMenuFrame',timeout=180000)
             except PlaywrightTimeout:
                 result['timeout'] = True
                 if not sampling:
@@ -723,6 +750,7 @@ def verify(grp, precise=True, no_logo=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--new-game', action='store_true', help='Drive the real New Game, episode and skill selections.')
     parser.add_argument('--no-logo', action='store_true', help='Pass the original -nologo switch through argv.')
     parser.add_argument('--quick', action='store_true',
                         help='Leave JIT optimization enabled. V8 may omit calls from this trace.')
@@ -740,4 +768,4 @@ if __name__ == '__main__':
         for name, source in CALLABLES.items():
             compile_entry(source, name)
     package()
-    sys.exit(verify(args.grp, precise=not args.quick, no_logo=args.no_logo))
+    sys.exit(verify(args.grp, precise=not args.quick, no_logo=args.no_logo, new_game=args.new_game))

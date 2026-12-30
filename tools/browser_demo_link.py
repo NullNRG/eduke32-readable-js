@@ -8,7 +8,7 @@ def install(modules,names,include,root,build):
     def fragment(unit):
         return include(build/('source/duke3d/src/'+unit+'.cpp.entry.mjs'))
     screen,menu,demo,background=map(fragment,('screens','menus','demo','sbar'))
-    modules[screen]+='\nexport { renderFlushPerms, P_SetGamePalette, videoNextPage, FX_StopAllSounds, S_ClearSoundLocks, I_ClearAllInput, engineFPSLimit, gameHandleEvents, rotatesprite_fs };\n'
+    modules[screen]+='\nexport { S_PlaySound, renderFlushPerms, P_SetGamePalette, videoNextPage, FX_StopAllSounds, S_ClearSoundLocks, I_ClearAllInput, engineFPSLimit, gameHandleEvents, rotatesprite_fs };\n'
     if 'Boolean(G_PlaybackDemo())' not in modules[entry]:
         raise ValueError('Missing original demo dispatch')
     modules[entry]=modules[entry].replace('Boolean(G_PlaybackDemo())','Boolean(await G_PlaybackDemo(demoAPI))')
@@ -33,12 +33,13 @@ def install(modules,names,include,root,build):
         controls:demo_controls,background:demo_background,exit:()=>G_GameExit(null),
         async presented() {
             window.entryRun.menuFrames=(window.entryRun.menuFrames||0)+1;
+            if (window.onMenuPresented) await window.onMenuPresented();
         }
     };
 """
 
     libs={'menuScreen':screen,'menuGame':entry,'menuBytes':include(root.parents[3]/'runtime/source_bytes.mjs')}
-    for name,unit in [('menuNet','duke3d/src/network'),('menuTiles','duke3d/src/dnames'),
+    for name,unit in [('menuState','duke3d/src/global'),('menuNet','duke3d/src/network'),('menuTiles','duke3d/src/dnames'),
                       ('menuText','duke3d/src/text'),('menuDefs','duke3d/src/gamedef'),
                       ('menuTimer','build/src/timer'),('menuEngine','build/src/engine')]:
         libs[name]=include(root/('source/'+unit+'.cpp.mjs'))

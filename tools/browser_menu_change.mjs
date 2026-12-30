@@ -45,29 +45,38 @@ function findMenu(id) {
   return null;
 }
 
+function menuRecord(ptr,example) {
+  if (!ptr?.__cPointer || ptr.array || ptr.__cRecordPointer) return cRecordObject(ptr);
+  const schema=JSON.parse(cByteRecordStorage.get(example).schema);
+  const prototypes=schema.prototype ? {[schema.prototype]:()=>Object.getPrototypeOf(example)} : {};
+  return cRecordObject(cRecordPointer(ptr,schema,prototypes));
+}
+const menuEntryOf=ptr=>menuRecord(ptr,menuOwner.ME_MAIN_HELP);
+const menuLinkOf=ptr=>menuRecord(ptr,menuOwner.MEO_NEWGAMECUSTOM_TEMPLATE);
+
 function prepareMenu(screen,oldId) {
   if (screen.type!==0 && screen.type!==6)
     throw Error('Menu_AboutToStartDisplaying needs original screen type '+screen.type);
   const menu=screen.object;
   const item=i=>cPointerElementRef(menu.entrylist,i).value;
-  const targets=(ptr,id)=>ptr && cRecordObject(ptr).type===1 &&
-    cRecordObject(cRecordObject(ptr).entry).linkID===id;
+  const targets=(ptr,id)=>ptr && menuEntryOf(ptr).type===1 &&
+    menuLinkOf(menuEntryOf(ptr).entry).linkID===id;
   if (menu.currentEntry>=menu.numEntries || !targets(item(menu.currentEntry),oldId)) {
     for (let i=0;i<menu.numEntries;i++) {
       const ptr=item(i);
-      if (ptr && !(cRecordObject(ptr).flags&4) && targets(ptr,oldId)) {
+      if (ptr && !(menuEntryOf(ptr).flags&4) && targets(ptr,oldId)) {
         menu.currentEntry=i;
         Menu_AdjustForCurrentEntryAssignmentBlind(menu);
         break;
       }
     }
   }
-  if (screen.menuID!==0 && screen.menuID!==50)
+  if (![0,50,100,110].includes(screen.menuID))
     throw Error('Menu_AboutToStartDisplaying needs original menu '+screen.menuID);
   if (menu.currentEntry>=menu.numEntries) menu.currentEntry=0;
   const active=i=>{
     const p=item(i);
-    return p && !(cRecordObject(p).flags&4) && cRecordObject(p).type!==7;
+    return p && !(menuEntryOf(p).flags&4) && menuEntryOf(p).type!==7;
   };
   for (let i=menu.currentEntry;i>=0;--i) if (active(i)) { menu.currentEntry=i; return; }
   for (let i=menu.currentEntry+1;i<menu.numEntries;++i) if (active(i)) { menu.currentEntry=i; return; }
