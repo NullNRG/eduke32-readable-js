@@ -69,8 +69,9 @@ def install(modules, names, menu_key, facade, include, root):
     player_at=expr.replace(index,'playerIndex')
     modules[names['entry']]+=f"""
 import {{ changeOriginalMenu }} from "{menu_key}";
+export function originalPlayerAt(playerIndex) {{ return {player_at}; }}
 function Menu_Change(id) {{
-  return changeOriginalMenu(id, playerIndex => {player_at});
+  return changeOriginalMenu(id, originalPlayerAt);
 }}
 """
     imports=[]

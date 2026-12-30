@@ -18,7 +18,9 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_DisplayLogo': 'source/duke3d/src/screens.cpp',
+CALLABLES = {'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
+             'G_DrawBackground': 'source/duke3d/src/sbar.cpp',
+             'G_DisplayLogo': 'source/duke3d/src/screens.cpp',
              'S_SoundStartup': 'source/duke3d/src/sounds.cpp',
              'S_MusicStartup': 'source/duke3d/src/sounds.cpp',
              'Menu_Init': 'source/duke3d/src/menus.cpp',
@@ -51,7 +53,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'G_DisplayLogo': ['gameDisplayTitleScreen','gameDisplay3DRScreen','G_GetLogoFlags','VM_OnEventWithReturn','G_FadePalette','fadepal'],
+    filters = {'G_OpenDemoRead': ['Demo_SetAllClocks'],
+               'G_DisplayLogo': ['gameDisplayTitleScreen','gameDisplay3DRScreen','G_GetLogoFlags','VM_OnEventWithReturn','G_FadePalette','fadepal'],
                'S_SoundStartup': ['S_Callback', 'freeSlotReadIndex', 'freeSlotWriteIndex', 'localQueueIndex',
                                   'freeSlotPendingCnt', 'nullvoice', 'nullsound'],
                'registerosdcommands': ['osdcmd_cvar_set_game', 'osdcmd_cvar_set_multi', 'min', 'max',
@@ -567,7 +570,10 @@ function Menu_PopulateJoystick() {{
                                  + names['pcm'] + '";\n' + modules[consumer])
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
-            if name not in missing or proof['source'] == source:
+            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground'}
+            if demo_provider:
+                if consumer != names['entry']: continue
+            elif name not in missing or proof['source'] == source:
                 continue
             provider = provider_root(name) / (source + '.entry.mjs')
             if name in {'S_MusicStartup','Menu_Init'} and not provider.with_suffix('.manifest.json').exists():
@@ -581,13 +587,16 @@ function Menu_PopulateJoystick() {{
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)
             row, = [r for r in info['definitions'] if r['name'] == name]
-            if (row['kind'] != 'FunctionDecl' or row['linkage'] != 'external'
+            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name=='G_OpenDemoRead' else 'external')
                     or row['physical_source'] != source
                     or not (row.get('diagnostic_only') or row['status'] == 'source-first')):
                 raise ValueError('Unexpected entry provider ' + name)
             key = include(provider)
-            modules[consumer] = f'import {{ {name} }} from "{key}";\n' + modules[consumer]
+            if not demo_provider:
+                modules[consumer] = f'import {{ {name} }} from "{key}";\n' + modules[consumer]
             pending.append((key, info))
+    from browser_demo_link import install as install_demo
+    install_demo(modules,names,include,MODULES,BUILD)
     from browser_clock_link import unify_clock_ticks
     unify_clock_ticks(modules)
     template = (ROOT / 'tools/browser_entry.html').read_text(encoding='utf-8')
@@ -600,7 +609,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
@@ -616,7 +625,7 @@ def entered_functions(session, precise=True):
             if fn['functionName'].split('__header_')[0] in WATCH and fn['ranges'][0]['count']]
 
 
-def verify(grp, precise=True):
+def verify(grp, precise=True, no_logo=False):
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     events = []
     result = {'gameplay_verified': False, 'html_sha256': hashlib.sha256(PAGE.read_bytes()).hexdigest(),
@@ -644,6 +653,8 @@ def verify(grp, precise=True):
             page.on('console', record_console)
             page.goto(PAGE.as_uri(), timeout=120000)
             page.locator('#archive').set_input_files(grp)
+            if no_logo:
+                page.locator('#nologo').check()
             session = page.context.new_cdp_session(page)
             session.send('Profiler.enable')
             if precise:
@@ -655,7 +666,7 @@ def verify(grp, precise=True):
                 session.send('Profiler.start')
             try:
                 page.locator('#start').click(timeout=240000)
-                page.wait_for_function('window.entryRun.finished || window.entryRun.introFrame >= 24', timeout=420000)
+                page.wait_for_function('window.entryRun.finished || window.entryRun.menuFrames || window.entryRun.introFrame >= 24', timeout=420000)
                 if page.evaluate('!window.entryRun.finished && window.entryRun.introFrame >= 24'):
                     capture = BUILD / 'intro.png'
                     page.locator('canvas').screenshot(path=capture)
@@ -668,8 +679,14 @@ def verify(grp, precise=True):
                     print('Canvas captured', result['intro_checkpoint'], flush=True)
                 # Poll through the internal fade sequence with a deadline that
                 # can be extended on machines with slow software rendering.
-                page.wait_for_function('window.entryRun.finished',
+                page.wait_for_function('window.entryRun.finished || window.entryRun.menuFrames',
                                        timeout=int(os.getenv('EDUKE_ENTRY_POST_INTRO_MS', '300000')))
+                if page.evaluate('!!window.entryRun.menuFrames'):
+                    capture=BUILD/'main-menu.png'
+                    page.locator('canvas').screenshot(path=capture)
+                    result['menu_sha256']=hashlib.sha256(capture.read_bytes()).hexdigest()
+                    page.keyboard.press('ArrowDown')
+                    page.wait_for_function('window.entryRun.finished || window.entryRun.menu?.selected===1',timeout=90000)
             except PlaywrightTimeout:
                 result['timeout'] = True
                 if not sampling:
@@ -706,6 +723,7 @@ def verify(grp, precise=True):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--no-logo', action='store_true', help='Pass the original -nologo switch through argv.')
     parser.add_argument('--quick', action='store_true',
                         help='Leave JIT optimization enabled. V8 may omit calls from this trace.')
     reuse = parser.add_mutually_exclusive_group()
@@ -722,4 +740,4 @@ if __name__ == '__main__':
         for name, source in CALLABLES.items():
             compile_entry(source, name)
     package()
-    sys.exit(verify(args.grp, precise=not args.quick))
+    sys.exit(verify(args.grp, precise=not args.quick, no_logo=args.no_logo))
