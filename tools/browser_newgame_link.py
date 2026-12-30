@@ -9,6 +9,12 @@ def install(modules,names,include,root,build):
     variables=include(build/'source/duke3d/src/gamevars.cpp.entry.mjs')
     exec_key=include(root/'source/duke3d/src/gameexec.cpp.mjs')
     entry=names['entry']
+    pre=include(build/'prelevel/source/duke3d/src/premap.cpp.entry.mjs')
+    modules[pre]+=f'''
+import {{ G_SetupLightSwitches, G_SetupRotfixedSprites }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+import {{ VM_OnEvent as dispatchEvent }} from "{screens}";
+function VM_OnEvent(event,sprite=-1,player=-1) {{return dispatchEvent(event,sprite,player);}}
+'''
     level=include(build/'G_EnterLevel/source/duke3d/src/premap.cpp.entry.mjs')
     menu=include(build/'source/duke3d/src/menus.cpp.entry.mjs')
     sbar=include(build/'source/duke3d/src/sbar.cpp.entry.mjs')
@@ -18,6 +24,7 @@ def install(modules,names,include,root,build):
     if modules[level].count('engineLoadBoard(')!=2: raise ValueError('Unexpected board load branches')
     modules[level]=modules[level].replace('engineLoadBoard(', 'loadPlayerBoard(')
     modules[level]+=f'''
+import {{ prelevel }} from "{pre}";
 import {{ G_DoLoadScreen, G_UpdateScreenArea, G_LoadMapHack, loadPlayerBoard }} from "{menu}";
 import {{ G_DrawBackground }} from "{sbar}";
 import {{ S_PauseSounds, S_StopAllSounds, VM_OnEventWithReturn__header_584de31ad809 as VM_OnEventWithReturn }} from "{screens}";

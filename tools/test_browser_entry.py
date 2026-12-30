@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_EnterLevel': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'prelevel': 'source/duke3d/src/premap.cpp',
+             'G_EnterLevel': 'source/duke3d/src/premap.cpp',
              'G_NewGame': 'source/duke3d/src/premap.cpp',
              'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
              'G_DrawBackground': 'source/duke3d/src/sbar.cpp',
@@ -36,7 +37,7 @@ CALLABLES = {'G_EnterLevel': 'source/duke3d/src/premap.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -572,7 +573,7 @@ function Menu_PopulateJoystick() {{
                                  + names['pcm'] + '";\n' + modules[consumer])
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
-            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel'}
+            demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel','prelevel'}
             if demo_provider:
                 if consumer != names['entry']: continue
             elif name not in missing or proof['source'] == source:
@@ -589,7 +590,7 @@ function Menu_PopulateJoystick() {{
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)
             row, = [r for r in info['definitions'] if r['name'] == name]
-            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name=='G_OpenDemoRead' else 'external')
+            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name in {'G_OpenDemoRead','prelevel'} else 'external')
                     or row['physical_source'] != source
                     or not (row.get('diagnostic_only') or row['status'] == 'source-first')):
                 raise ValueError('Unexpected entry provider ' + name)
@@ -613,7 +614,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
@@ -627,6 +628,33 @@ def entered_functions(session, precise=True):
             for script in scripts if script['url'].startswith('source/')
             for fn in script['functions']
             if fn['functionName'].split('__header_')[0] in WATCH and fn['ranges'][0]['count']]
+
+
+def verify_board(grp,board):
+    """Compare the actual engine outputs to the selected version-7 GRP entry."""
+    import struct
+    name=board['file'].lstrip('/').upper()
+    with grp.open('rb') as stream:
+        magic,count=struct.unpack('<12sI',stream.read(16))
+        if magic!=b'KenSilverman': raise ValueError('Expected Build GRP')
+        offset=16+count*16
+        for _ in range(count):
+            item,size=struct.unpack('<12sI',stream.read(16))
+            if item.rstrip(bytes(1)).decode('ascii').upper()==name:
+                stream.seek(offset)
+                data=stream.read(size)
+                break
+            offset+=size
+        else: raise ValueError('Map missing from local GRP')
+    version,x,y,z,angle,sector,sectors=struct.unpack_from('<iiiiHHH',data)
+    if version!=7: raise ValueError('Expected version 7 map')
+    walls_at=22+sectors*40
+    walls,=struct.unpack_from('<H',data,walls_at)
+    sprites_at=walls_at+2+walls*32
+    sprites,=struct.unpack_from('<H',data,sprites_at)
+    return (len(data)==sprites_at+2+sprites*44 and board['removed']==0 and
+            board['position']==[x,y,z] and board['angle']==angle and board['sector']==sector
+            and board['sectors']==sectors and board['walls']==walls and board['sprites']==sprites)
 
 
 def verify(grp, precise=True, no_logo=False, new_game=False):
@@ -737,6 +765,8 @@ def verify(grp, precise=True, no_logo=False, new_game=False):
             if sampling:
                 session.send('Profiler.stop')
             result.update(page.evaluate('window.entryRun'))
+            if result.get('board'):
+                result['board_verified']=verify_board(grp,result['board'])
             result['v8_entries'] = entered_functions(session, precise)
             if precise:
                 session.send('Profiler.stopPreciseCoverage')
