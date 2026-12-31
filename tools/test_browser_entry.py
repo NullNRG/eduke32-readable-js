@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'A_Fall': 'source/duke3d/src/gameexec.cpp',
+CALLABLES = {'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
+             'A_Fall': 'source/duke3d/src/gameexec.cpp',
              'getzrange': 'source/build/src/clip.cpp',
              'A_GetClipdist': 'source/duke3d/src/actors.cpp',
              'A_GetZLimits': 'source/duke3d/src/gameexec.cpp',
@@ -45,7 +46,7 @@ CALLABLES = {'A_Fall': 'source/duke3d/src/gameexec.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -64,7 +65,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'A_GetZLimits': ['VM_GetZRange','A_Fall'],
+    filters = {'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
+               'A_GetZLimits': ['VM_GetZRange','A_Fall'],
                'G_SetInterpolation': ['G_StopInterpolation','G_ToggleWallInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
                'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
                            'G_DeleteTempEffectors','G_SpawnAllSprites','G_SetupSpecialWalls','A_MaybeProcessEffector'],
@@ -589,6 +591,9 @@ function Menu_PopulateJoystick() {{
         if pcm:
             modules[consumer] = ('import { ' + ', '.join(sorted(pcm)) + ' } from "'
                                  + names['pcm'] + '";\n' + modules[consumer])
+        if proof.get('diagnostic_entry') == 'A_Spawn' and 'A_SetSprite' in missing:
+            # actors.h A_SetSprite calls both providers through A_MoveSprite.
+            missing.update(('A_MoveSpriteClipdist', 'A_GetClipdist'))
         providers = {**CALLABLES, 'G_GameExit': SOURCE}
         for name, source in providers.items():
             demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel','prelevel'}

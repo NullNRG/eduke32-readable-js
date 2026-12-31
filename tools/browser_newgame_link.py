@@ -149,3 +149,23 @@ import {{ Sect_ToggleInterpolation }} from "{interpolation}";
 // actors.h inline wrapper. All connected walls use the same interpolation table.
 function Sect_SetInterpolation(sectnum) {{ Sect_ToggleInterpolation(sectnum, 1); }}
 '''
+
+    movement=include(build/'A_MoveSpriteClipdist/source/duke3d/src/actors.cpp.entry.mjs')
+    modules[movement]+=f'''
+import {{ A_CheckEnemyTile__header_e16554ce55b9 as A_CheckEnemyTile }} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
+import {{ spriteheightofs__header_bcbc8b009ce9 as spriteheightofs,
+          yax_waltosecmask__header_2cb53f81dc3f as yax_waltosecmask }} from "{include(root/'source/build/src/clip.cpp.mjs')}";
+'''
+    modules[limits]+=f'import {{ A_SetSprite }} from "{spawn}";\n'
+    modules[spawn]+=f'''
+// actors.h A_SetSprite and A_MoveSprite. Keep the original signed 32-bit
+// products and the vec3_t anonymous union path used by the compiled callee.
+export function A_SetSprite(newSprite,cliptype) {{
+  const s={sprite};
+  const sin=i=>cDeref(cPointerOffset(sintable,i&2047,Int16Array.BYTES_PER_ELEMENT),Int16Array).value;
+  const x=Math.imul(s.xvel,sin(s.ang+512))>>14;
+  const y=Math.imul(s.xvel,sin(s.ang))>>14;
+  const change={{__cxx_anonymous_0:{{__cxx_anonymous_0:{{x,y,z:s.zvel}}}}}};
+  return Number(A_MoveSpriteClipdist(newSprite,change,cliptype>>>0,A_GetClipdist(newSprite))===0);
+}}
+'''
