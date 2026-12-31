@@ -134,3 +134,9 @@ function copySectors(src,count,dst) {{
         r'(cRecordObject\(cRecordPointer\(pActor, [^\n]+?\)\.bpos)\.(__cxx_operator_7522eb631b3dbf1c)\(',
         r'__cxx_record_vec3_82cfac1168cb3a1b().prototype.\2.call(\1, ',modules[limits])
     if count!=1: raise ValueError('Expected one actor position inequality')
+
+    fall=include(build/'A_Fall/source/duke3d/src/gameexec.cpp.entry.mjs')
+    modules[fall]+=f'''
+import {{ VM_GetZRange }} from "{limits}";
+import {{ min }} from "{new}";
+'''

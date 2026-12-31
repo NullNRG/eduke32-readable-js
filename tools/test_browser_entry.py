@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'getzrange': 'source/build/src/clip.cpp',
+CALLABLES = {'A_Fall': 'source/duke3d/src/gameexec.cpp',
+             'getzrange': 'source/build/src/clip.cpp',
              'A_GetClipdist': 'source/duke3d/src/actors.cpp',
              'A_GetZLimits': 'source/duke3d/src/gameexec.cpp',
              'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
@@ -44,7 +45,7 @@ CALLABLES = {'getzrange': 'source/build/src/clip.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
