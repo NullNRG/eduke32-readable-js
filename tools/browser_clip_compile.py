@@ -29,6 +29,10 @@ def normalize(body):
     retry=dict(jump,targetLabelDeclId=seq[index]['declId'])
     jump.clear()
     jump.update(kind='CompoundStmt',inner=[switch,assign,retry])
+    # Clang attaches documentation nodes to local declarations too.
+    for n in descendants(updated):
+        if 'inner' in n:
+            n['inner']=[c for c in n['inner'] if not c or kind(c)!='FullComment']
     return updated
 
 
