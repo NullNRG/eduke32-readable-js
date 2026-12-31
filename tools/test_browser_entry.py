@@ -587,7 +587,7 @@ function Menu_PopulateJoystick() {{
                 print('Not compiled yet:', name, flush=True)
                 continue
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
-            if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if source == SOURCE else name)
+            if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if name == 'G_GameExit' else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)
@@ -779,7 +779,7 @@ def verify(grp, precise=True, no_logo=False, new_game=False):
             text = json.dumps(result, indent=2).replace(PAGE.as_uri(), 'index.html')
             REPORT.write_bytes((text+'\n').encode())
     print(json.dumps(result, indent=2))
-    entered = any(row['function'] == 'app_main' and row['module'].endswith('/game.cpp.entry.mjs')
+    entered = any(row['function'] == 'app_main' and row['module'].endswith('/browser-entry/source/duke3d/src/game.cpp.entry.mjs')
                   for row in result['v8_entries'])
     return 0 if entered and result.get('returned') and result.get('code') == 0 else 1
 
