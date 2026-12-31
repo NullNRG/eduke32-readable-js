@@ -37,7 +37,7 @@ CALLABLES = {'prelevel': 'source/duke3d/src/premap.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -616,7 +616,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'P_ResetWeapons','P_ResetInventory','A_ResetVars','P_PrepForNewLevel','A_LoadActor','A_Spawn','A_DeleteSprite','G_SpawnAllSprites','engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',

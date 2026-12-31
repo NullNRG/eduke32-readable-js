@@ -11,8 +11,12 @@ def install(modules,names,include,root,build):
     entry=names['entry']
     pre=include(build/'prelevel/source/duke3d/src/premap.cpp.entry.mjs')
     modules[pre]+=f'''
-import {{ G_SetupLightSwitches, G_SetupRotfixedSprites }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+import {{ G_SetupLightSwitches, G_SetupRotfixedSprites, P_ResetTintFade, tloadtile,
+  A_ResetVars__header_6cd3fef1b3ca as A_ResetVars,
+  tileGetMapping__header_5c2e2e9336d3 as tileGetMapping,
+  G_GetForcefieldPicnum__header_8ae53199bfc4 as G_GetForcefieldPicnum }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 import {{ VM_OnEvent as dispatchEvent }} from "{screens}";
+import {{ min }} from "{new}";
 function VM_OnEvent(event,sprite=-1,player=-1) {{return dispatchEvent(event,sprite,player);}}
 '''
     level=include(build/'G_EnterLevel/source/duke3d/src/premap.cpp.entry.mjs')
@@ -56,7 +60,7 @@ import {{ originalPlayerAt }} from "{entry}";
 function Menu_Close(index) {{
   if (originalPlayerAt(index).gm & 6) throw Error('In-game Menu_Close requires gameplay state restoration');
 }}
-function min(a,b) {{ return b.value<a.value ? b : a; }}
+export function min(a,b) {{ return b.value<a.value ? b : a; }}
 """
     modules[entry]=modules[entry].replace('        G_NewGame_EnterLevel();','        await G_NewGame_EnterLevel();')
     modules[entry]+=f"""
