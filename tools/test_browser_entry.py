@@ -97,7 +97,7 @@ def compile_entry(source, name):
             from browser_menu_storage import upgrade
             upgrade(MODULES)
         subprocess.run([
-            sys.executable, 'tools/browser_spawn_compile.py' if name == 'A_Spawn' else 'tools/source_ast_to_js.py', '--root', prepared,
+            sys.executable, {'A_Spawn':'tools/browser_spawn_compile.py', 'getzrange':'tools/browser_clip_compile.py'}.get(name,'tools/source_ast_to_js.py'), '--root', prepared,
             '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
             '--exact-filter', *closure, '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
@@ -105,10 +105,11 @@ def compile_entry(source, name):
             '--import-root', MODULES, '--out-dir', provider_root(name), '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
-        if name == 'A_Spawn':
+        if name in ('A_Spawn','getzrange'):
             path = provider_root(name) / (source + '.entry.manifest.json')
             info = json.loads(path.read_bytes())
-            info['spawn_lowering'] = hashlib.sha256((ROOT/'tools/browser_spawn_compile.py').read_bytes()).hexdigest()
+            helper = 'spawn' if name == 'A_Spawn' else 'clip'
+            info[helper+'_lowering'] = hashlib.sha256((ROOT/f'tools/browser_{helper}_compile.py').read_bytes()).hexdigest()
             path.write_text(json.dumps(info, indent=2))
 
 
@@ -600,6 +601,8 @@ function Menu_PopulateJoystick() {{
                 print('Not compiled yet:', name, flush=True)
                 continue
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
+            if name == 'getzrange' and info.get('clip_lowering') != hashlib.sha256((ROOT/'tools/browser_clip_compile.py').read_bytes()).hexdigest():
+                raise ValueError('Rebuild getzrange after changing its control flow lowering')
             if name == 'A_Spawn' and info.get('spawn_lowering') != hashlib.sha256((ROOT/'tools/browser_spawn_compile.py').read_bytes()).hexdigest():
                 raise ValueError('Rebuild A_Spawn after changing its control flow lowering')
             if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if name == 'G_GameExit' else name)
