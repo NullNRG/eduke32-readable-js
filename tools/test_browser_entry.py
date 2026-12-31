@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
+CALLABLES = {'Yax_SetBunchInterpolation': SOURCE,
+             'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
              'A_Fall': 'source/duke3d/src/gameexec.cpp',
              'getzrange': 'source/build/src/clip.cpp',
              'A_GetClipdist': 'source/duke3d/src/actors.cpp',
@@ -46,7 +47,7 @@ CALLABLES = {'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -599,7 +600,9 @@ function Menu_PopulateJoystick() {{
             demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel','prelevel'}
             if demo_provider:
                 if consumer != names['entry']: continue
-            elif name not in missing or proof['source'] == source:
+            elif name == 'Yax_SetBunchInterpolation' and proof.get('diagnostic_entry') != 'A_Spawn':
+                continue
+            elif name not in missing or (proof['source'] == source and name != 'Yax_SetBunchInterpolation'):
                 continue
             provider = provider_root(name) / (source + '.entry.mjs')
             if name in {'S_MusicStartup','Menu_Init'} and not provider.with_suffix('.manifest.json').exists():
@@ -617,7 +620,7 @@ function Menu_PopulateJoystick() {{
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)
             row, = [r for r in info['definitions'] if r['name'] == name]
-            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name in {'G_OpenDemoRead','prelevel'} else 'external')
+            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name in {'G_OpenDemoRead','prelevel','Yax_SetBunchInterpolation'} else 'external')
                     or row['physical_source'] != source
                     or not (row.get('diagnostic_only') or row['status'] == 'source-first')):
                 raise ValueError('Unexpected entry provider ' + name)
