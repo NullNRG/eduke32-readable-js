@@ -73,3 +73,28 @@ export async function G_NewGame_EnterLevel() {{
   if (await G_EnterLevel(4)) G_BackToMenu();
 }}
 """
+
+    from browser_actor_switch import switch_table
+    spawn=include(build/'A_Spawn/source/duke3d/src/game.cpp.entry.mjs')
+    cases,_=switch_table(Path(__file__).resolve().parents[1]/'factory-output/source-tree/eduke32-master/source/duke3d/src')
+    # Use the exact generated sprite array reference and target ABI layout.
+    sprite,=re.findall(r'^      s = (\(cPointerElementRef\(cRecordPointer\(.*?, newSprite\)\.value\));$', modules[spawn],re.M)
+    modules[spawn]+=f'''
+import {{ G_GameExit }} from "{entry}";
+import {{ fix16_half, fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
+import {{ G_InitActor, G_TileHasActor__header_59d7d96c1b5d as G_TileHasActor,
+  A_CheckEnemySprite__header_3fe771f4aa7a as A_CheckEnemySprite,
+  P_Get__header_3382e5673ae1 as P_Get, bitmap_set__header_c55045fa1bbe as bitmap_set,
+  klabs__header_ba1b16eb9e0d as klabs, tileGetMapping__header_4ce924747fea as tileGetMapping,
+  getceilzofslope__header_47db7368a7f8 as getceilzofslope,
+  getflorzofslope__header_8f8433450d5e as getflorzofslope,
+  krand__header_47500e6c68b0 as krand, VM_HaveEvent__header_24d009939acc as VM_HaveEvent
+}} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
+import * as switchNames from "{include(root/'source/duke3d/src/dnames.cpp.mjs')}";
+import {{ g_gameType as switchGame }} from "{include(root/'source/duke3d/src/common.cpp.mjs')}";
+import {{ isSwitch }} from "{include(Path(__file__).with_name('browser_actor_switch.mjs'))}";
+const switchCases = new Set({cases});
+function A_CheckSwitchTile(newSprite) {{
+  return isSwitch({sprite}.picnum, switchGame & 128, switchNames, tileGetMapping, switchCases);
+}}
+'''
