@@ -98,3 +98,8 @@ function A_CheckSwitchTile(newSprite) {{
   return isSwitch({sprite}.picnum, switchGame & 128, switchNames, tileGetMapping, switchCases);
 }}
 '''
+
+    clip=include(build/'A_GetClipdist/source/duke3d/src/actors.cpp.entry.mjs')
+    modules[clip]+=f'''
+import {{ A_CheckEnemyTile__header_e16554ce55b9 as A_CheckEnemyTile }} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
+'''
