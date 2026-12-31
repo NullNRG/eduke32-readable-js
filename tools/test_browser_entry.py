@@ -56,7 +56,9 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'G_OpenDemoRead': ['Demo_SetAllClocks'],
+    filters = {'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
+                           'G_DeleteTempEffectors','G_SpawnAllSprites','G_SetupSpecialWalls','A_MaybeProcessEffector'],
+               'G_OpenDemoRead': ['Demo_SetAllClocks'],
                'G_DisplayLogo': ['gameDisplayTitleScreen','gameDisplay3DRScreen','G_GetLogoFlags','VM_OnEventWithReturn','G_FadePalette','fadepal'],
                'S_SoundStartup': ['S_Callback', 'freeSlotReadIndex', 'freeSlotWriteIndex', 'localQueueIndex',
                                   'freeSlotPendingCnt', 'nullvoice', 'nullsound'],

@@ -1,6 +1,6 @@
 # EDuke32 JavaScript port | December 30, 2026
 
-Offline Chromium ran the JavaScript app_main with a private GRP and the original -nologo flag. The game entered the single-player menu loop, drew the main menu and responded to Arrow Down. The [run report](https://github.com/NullNRG/eduke32-readable-js/blob/08c6762/reports/browser-entry-run.json) records New Game at index 0 and Load Game at index 1 with different canvas hashes. A playable level has not passed acceptance. [Dated handoff](HANDOFF_2026-12-30.md)
+**The JavaScript launcher now loads E1L1 from the menu in offline Chromium.** The [verified browser run](https://github.com/NullNRG/eduke32-readable-js/commit/0f24bbd) followed New Game, L.A. Meltdown and Let's Rock. All 325 sectors, 1,975 walls, 644 sprites and player start fields matched the GRP. Player preparation stopped inside prelevel. Gameplay and dist/index.html are still unverified.
 
 ## December 27 history
 
