@@ -4,7 +4,7 @@
 
 This project translates original EDuke32 game/Build C/C++ source into readable JavaScript and connects it to browser services. The first target is classic single-player gameplay. Original game/Build code stays JavaScript; approved low-level platform/audio utilities may use WASM.
 
-**The JavaScript launcher now loads E1L1 from the menu in offline Chromium.** The [verified browser run](https://github.com/NullNRG/eduke32-readable-js/commit/0f24bbd) followed New Game, L.A. Meltdown and Let's Rock. All 325 sectors, 1,975 walls, 644 sprites and player start fields matched the GRP. Player preparation now completes. The [latest offline run](reports/browser-entry-run.json) passed the height and gravity checks in A_Spawn and stopped at Sect_SetInterpolation. Gameplay and dist/index.html are still unverified.
+**The JavaScript launcher now loads E1L1 from the menu in offline Chromium.** The [verified browser run](https://github.com/NullNRG/eduke32-readable-js/commit/0f24bbd) followed New Game, L.A. Meltdown and Let's Rock. All 325 sectors, 1,975 walls, 644 sprites and player start fields matched the GRP. Player preparation now completes. The [latest offline run](reports/browser-entry-run.json) passed the height, gravity and sector interpolation calls in A_Spawn and stopped at A_SetSprite. Gameplay and dist/index.html are still unverified.
 
 To reproduce locally, follow the [startup instructions](HANDOFF_2026-12-30.md#reproduce). The generated test page at `work/browser-entry/index.html` takes a privately supplied GRP. Its startup trace is separate from the engine preview below.
 

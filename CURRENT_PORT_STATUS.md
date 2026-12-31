@@ -1,6 +1,6 @@
 # EDuke32 JavaScript port | December 30, 2026
 
-**The JavaScript launcher now loads E1L1 from the menu in offline Chromium.** The [verified browser run](https://github.com/NullNRG/eduke32-readable-js/commit/0f24bbd) followed New Game, L.A. Meltdown and Let's Rock. All 325 sectors, 1,975 walls, 644 sprites and player start fields matched the GRP. Player preparation now completes. The [latest offline run](reports/browser-entry-run.json) passed the height and gravity checks in A_Spawn and stopped at Sect_SetInterpolation. Gameplay and dist/index.html are still unverified.
+**The JavaScript launcher now loads E1L1 from the menu in offline Chromium.** The [verified browser run](https://github.com/NullNRG/eduke32-readable-js/commit/0f24bbd) followed New Game, L.A. Meltdown and Let's Rock. All 325 sectors, 1,975 walls, 644 sprites and player start fields matched the GRP. Player preparation now completes. The [latest offline run](reports/browser-entry-run.json) passed the height, gravity and sector interpolation calls in A_Spawn and stopped at A_SetSprite. Gameplay and dist/index.html are still unverified.
 
 ## December 27 history
 
