@@ -140,3 +140,12 @@ function copySectors(src,count,dst) {{
 import {{ VM_GetZRange }} from "{limits}";
 import {{ min }} from "{new}";
 '''
+
+    interpolation=include(build/'G_SetInterpolation/source/duke3d/src/actors.cpp.entry.mjs')
+    if 'export function Sect_ToggleInterpolation(' not in modules[interpolation]:
+        raise ValueError('Rebuild G_SetInterpolation with G_ToggleWallInterpolation')
+    modules[spawn]+=f'''
+import {{ Sect_ToggleInterpolation }} from "{interpolation}";
+// actors.h inline wrapper. All connected walls use the same interpolation table.
+function Sect_SetInterpolation(sectnum) {{ Sect_ToggleInterpolation(sectnum, 1); }}
+'''

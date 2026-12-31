@@ -65,7 +65,7 @@ def compile_entry(source, name):
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
     filters = {'A_GetZLimits': ['VM_GetZRange','A_Fall'],
-               'G_SetInterpolation': ['G_StopInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
+               'G_SetInterpolation': ['G_StopInterpolation','G_ToggleWallInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
                'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
                            'G_DeleteTempEffectors','G_SpawnAllSprites','G_SetupSpecialWalls','A_MaybeProcessEffector'],
                'G_OpenDemoRead': ['Demo_SetAllClocks'],
