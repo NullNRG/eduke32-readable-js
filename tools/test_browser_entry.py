@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'A_Spawn': SOURCE,
+CALLABLES = {'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
+             'A_Spawn': SOURCE,
              'A_DeleteSprite': 'source/duke3d/src/actors.cpp',
              'A_LoadActor': 'source/duke3d/src/gameexec.cpp',
              'prelevel': 'source/duke3d/src/premap.cpp',
@@ -40,7 +41,7 @@ CALLABLES = {'A_Spawn': SOURCE,
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -59,7 +60,9 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
+    filters = {'A_GetZLimits': ['VM_GetZRange','A_Fall'],
+               'G_SetInterpolation': ['G_StopInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
+               'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
                            'G_DeleteTempEffectors','G_SpawnAllSprites','G_SetupSpecialWalls','A_MaybeProcessEffector'],
                'G_OpenDemoRead': ['Demo_SetAllClocks'],
                'G_DisplayLogo': ['gameDisplayTitleScreen','gameDisplay3DRScreen','G_GetLogoFlags','VM_OnEventWithReturn','G_FadePalette','fadepal'],
