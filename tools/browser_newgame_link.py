@@ -126,3 +126,11 @@ function copySectors(src,count,dst) {{
     cDeref(cPointerOffset(dst,i,2),Int16Array).value=cDeref(cPointerOffset(src,i,2),Int16Array).value;
 }}
 '''
+
+    # Byte-backed nested views can originate in a different translation unit.
+    # Dispatch the actual emitted vec3 operator with that view as its receiver.
+    limits=include(build/'A_GetZLimits/source/duke3d/src/gameexec.cpp.entry.mjs')
+    modules[limits],count=re.subn(
+        r'(cRecordObject\(cRecordPointer\(pActor, [^\n]+?\)\.bpos)\.(__cxx_operator_7522eb631b3dbf1c)\(',
+        r'__cxx_record_vec3_82cfac1168cb3a1b().prototype.\2.call(\1, ',modules[limits])
+    if count!=1: raise ValueError('Expected one actor position inequality')
