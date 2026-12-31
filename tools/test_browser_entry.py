@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
+CALLABLES = {'A_GetZLimits': 'source/duke3d/src/gameexec.cpp',
+             'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
              'A_Spawn': SOURCE,
              'A_DeleteSprite': 'source/duke3d/src/actors.cpp',
              'A_LoadActor': 'source/duke3d/src/gameexec.cpp',
@@ -41,7 +42,7 @@ CALLABLES = {'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
