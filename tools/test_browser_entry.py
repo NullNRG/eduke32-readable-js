@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'A_GetClipdist': 'source/duke3d/src/actors.cpp',
+CALLABLES = {'getzrange': 'source/build/src/clip.cpp',
+             'A_GetClipdist': 'source/duke3d/src/actors.cpp',
              'A_GetZLimits': 'source/duke3d/src/gameexec.cpp',
              'G_SetInterpolation': 'source/duke3d/src/actors.cpp',
              'A_Spawn': SOURCE,

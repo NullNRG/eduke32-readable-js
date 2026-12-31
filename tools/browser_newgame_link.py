@@ -103,3 +103,26 @@ function A_CheckSwitchTile(newSprite) {{
     modules[clip]+=f'''
 import {{ A_CheckEnemyTile__header_e16554ce55b9 as A_CheckEnemyTile }} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
 '''
+
+    zrange=include(build/'source/build/src/clip.cpp.entry.mjs')
+    # Both YAX calls copy disjoint int16 sector arrays and discard the end iterator.
+    modules[zrange],count=re.subn(
+        r'copy\(([^,]+), cPointerOffset\(\1, ([^,]+), Int16Array.BYTES_PER_ELEMENT\), ([^;]+)\);',
+        r'copySectors(\1, \2, \3);',modules[zrange])
+    if count!=2: raise ValueError('Unexpected layer sector copies')
+    modules[zrange]+=f'''
+import {{ bitmap_set__header_47c0671af6f8 as bitmap_set, bitmap_test__header_8c83e0ebeb4f as bitmap_test,
+  clamp__header_a00d37dc5f9b as clamp, get_floorspr_clipyou,
+  get_floorspr_points__header_dd3353b808f8 as get_floorspr_points,
+  get_wallspr_points__header_e2b2948ff5d5 as get_wallspr_points,
+  getceilzofslope__header_c69ea6c1752f as getceilzofslope, getflorzofslope__header_0e7910a59130 as getflorzofslope,
+  getzsofslope__header_cd4276268ef7 as getzsofslope, klabs__header_ef019e3edcd4 as klabs,
+  mulscale14__header_ee2f0426cb99 as mulscale14, spriteGetSlope__header_29cb5a57c213 as spriteGetSlope,
+  spriteGetZOfSlope__header_5dbb825636d8 as spriteGetZOfSlope, spriteheightofs__header_bcbc8b009ce9 as spriteheightofs,
+  yax_getbunches__header_fe2571291cf6 as yax_getbunches, yax_waltosecmask__header_2cb53f81dc3f as yax_waltosecmask
+}} from "{include(root/'source/build/src/clip.cpp.mjs')}";
+function copySectors(src,count,dst) {{
+  for (let i=0;i<count;i++)
+    cDeref(cPointerOffset(dst,i,2),Int16Array).value=cDeref(cPointerOffset(src,i,2),Int16Array).value;
+}}
+'''
