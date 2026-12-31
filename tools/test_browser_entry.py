@@ -91,7 +91,7 @@ def compile_entry(source, name):
             from browser_menu_storage import upgrade
             upgrade(MODULES)
         subprocess.run([
-            sys.executable, 'tools/source_ast_to_js.py', '--root', prepared,
+            sys.executable, 'tools/browser_spawn_compile.py' if name == 'A_Spawn' else 'tools/source_ast_to_js.py', '--root', prepared,
             '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
             '--exact-filter', *closure, '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
@@ -99,6 +99,11 @@ def compile_entry(source, name):
             '--import-root', MODULES, '--out-dir', provider_root(name), '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
+        if name == 'A_Spawn':
+            path = provider_root(name) / (source + '.entry.manifest.json')
+            info = json.loads(path.read_bytes())
+            info['spawn_lowering'] = hashlib.sha256((ROOT/'tools/browser_spawn_compile.py').read_bytes()).hexdigest()
+            path.write_text(json.dumps(info, indent=2))
 
 
 def preserve_scalar_outputs(source):
@@ -589,6 +594,8 @@ function Menu_PopulateJoystick() {{
                 print('Not compiled yet:', name, flush=True)
                 continue
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
+            if name == 'A_Spawn' and info.get('spawn_lowering') != hashlib.sha256((ROOT/'tools/browser_spawn_compile.py').read_bytes()).hexdigest():
+                raise ValueError('Rebuild A_Spawn after changing its control flow lowering')
             if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if name == 'G_GameExit' else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
