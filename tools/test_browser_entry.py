@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'Yax_SetBunchInterpolation': SOURCE,
+CALLABLES = {'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
+             'Yax_SetBunchInterpolation': SOURCE,
              'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
              'A_Fall': 'source/duke3d/src/gameexec.cpp',
              'getzrange': 'source/build/src/clip.cpp',
