@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'prelevel': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'A_LoadActor': 'source/duke3d/src/gameexec.cpp',
+             'prelevel': 'source/duke3d/src/premap.cpp',
              'G_EnterLevel': 'source/duke3d/src/premap.cpp',
              'G_NewGame': 'source/duke3d/src/premap.cpp',
              'G_OpenDemoRead': 'source/duke3d/src/demo.cpp',
