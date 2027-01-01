@@ -96,7 +96,7 @@ def compile_entry(source, name):
     # Select same-file static callees explicitly, before the bounded search.
     filters = {'CONTROL_GetInput': ['controlPollDevices','controlUpdateGameFunctions','controlUpdateFlagsFromButtons',
                     'controlUpdateFlagsFromAxes','controlUpdateButtonStates','controlUpdateMouseState','controlUpdateAxisState',
-                    'controlSetFlag','controlKeyboardFunctionPressed'],
+                    'controlSetFlag','controlKeyboardFunctionPressed','controlHandleClickStates','controllerDigitizeAxis','joydist'],
                'S_PlayLevelMusicOrNothing': ['S_TryPlayLevelMusic','S_SetMusicIndex','S_ContinueLevelMusic'],
                'G_ResetAllPlayers': ['P_ResetPlayer'],
                'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
