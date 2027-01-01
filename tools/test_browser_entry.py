@@ -68,6 +68,7 @@ PRIVATE_CALLEES = {
     'G_ResetAllPlayers': {'G_EnterLevel'},
     'G_CollectSpawnPoints': {'G_EnterLevel'},
     'G_CheckIfStateless': {'G_EnterLevel'},
+    'G_SE40': {'G_DrawRooms'},
 }
 
 
@@ -76,7 +77,7 @@ def needs_provider(name, source, proof, missing):
         return False
     if name in PRIVATE_CALLEES:
         return proof['source'] == source and proof.get('diagnostic_entry') in PRIVATE_CALLEES[name]
-    return proof['source'] != source or name in {'A_InsertSprite', 'G_CacheMapData', 'G_ClearFIFO', 'P_ResetPlayer'}
+    return proof['source'] != source or name in {'A_InsertSprite', 'G_CacheMapData', 'G_ClearFIFO', 'P_ResetPlayer', 'G_HandleMirror', 'G_DoSpriteAnimations'}
 
 
 def provider_root(name):
@@ -681,7 +682,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'CONTROL_GetInput','G_ClearFIFO','Menu_Close','S_PlayLevelMusicOrNothing','G_CheckIfStateless','G_ResetAllPlayers','P_ResetPlayer','A_InsertSprite','G_CollectSpawnPoints','G_CacheMapData','G_AlignWarpElevators','G_DrawRooms','P_ResetWeapons','P_ResetInventory','A_ResetVars','P_PrepForNewLevel','A_LoadActor','A_Spawn','A_DeleteSprite','G_SpawnAllSprites','engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'G_AnimateCamSprite','G_DoConveyorInterp','G_HandleMirror','G_SE40','G_DoSpriteAnimations','renderDrawRoomsQ16','renderDrawMasks','G_ResetConveyorInterp','CONTROL_GetInput','G_ClearFIFO','Menu_Close','S_PlayLevelMusicOrNothing','G_CheckIfStateless','G_ResetAllPlayers','P_ResetPlayer','A_InsertSprite','G_CollectSpawnPoints','G_CacheMapData','G_AlignWarpElevators','G_DrawRooms','P_ResetWeapons','P_ResetInventory','A_ResetVars','P_PrepForNewLevel','A_LoadActor','A_Spawn','A_DeleteSprite','G_SpawnAllSprites','engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',
