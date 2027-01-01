@@ -20,7 +20,8 @@ REPORT = ROOT / 'reports/browser-entry-run.json'
 
 EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
 
-CALLABLES = {'S_PlayLevelMusicOrNothing': 'source/duke3d/src/sounds.cpp',
+CALLABLES = {'G_ClearFIFO': 'source/duke3d/src/premap.cpp',
+             'S_PlayLevelMusicOrNothing': 'source/duke3d/src/sounds.cpp',
              'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
              'G_CacheMapData': 'source/duke3d/src/premap.cpp',
              'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
@@ -70,7 +71,7 @@ def needs_provider(name, source, proof, missing):
         return False
     if name in PRIVATE_CALLEES:
         return proof['source'] == source and proof.get('diagnostic_entry') in PRIVATE_CALLEES[name]
-    return proof['source'] != source or name in {'A_InsertSprite', 'G_CacheMapData', 'P_ResetPlayer'}
+    return proof['source'] != source or name in {'A_InsertSprite', 'G_CacheMapData', 'G_ClearFIFO', 'P_ResetPlayer'}
 
 
 def provider_root(name):
