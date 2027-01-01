@@ -47,8 +47,25 @@ CALLABLES = {'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
              'dukeConsoleOnShowCallback': 'source/duke3d/src/osdfuncs.cpp'}
 
 
+# The entry builds split one translation unit into multiple generated modules.
+# Internal symbols are only visible to their original source-file consumers.
+PRIVATE_CALLEES = {
+    'Yax_SetBunchInterpolation': {'A_Spawn'},
+    'G_ResetAllPlayers': {'G_EnterLevel'},
+    'G_CollectSpawnPoints': {'G_EnterLevel'},
+}
+
+
+def needs_provider(name, source, proof, missing):
+    if name not in missing or name == proof.get('diagnostic_entry'):
+        return False
+    if name in PRIVATE_CALLEES:
+        return proof['source'] == source and proof.get('diagnostic_entry') in PRIVATE_CALLEES[name]
+    return proof['source'] != source or name in {'A_InsertSprite', 'G_CacheMapData', 'P_ResetPlayer'}
+
+
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation','G_ResetAllPlayers','G_CollectSpawnPoints','A_InsertSprite','G_CacheMapData','P_ResetPlayer'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -67,7 +84,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
+    filters = {'G_ResetAllPlayers': ['P_ResetPlayer'],
+               'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
                'A_GetZLimits': ['VM_GetZRange','A_Fall'],
                'G_SetInterpolation': ['G_StopInterpolation','G_ToggleWallInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
                'prelevel': ['P_PrepForNewLevel','P_ResetWeapons','P_ResetInventory',
@@ -601,9 +619,7 @@ function Menu_PopulateJoystick() {{
             demo_provider=name in {'G_OpenDemoRead','G_DrawBackground','G_NewGame','G_EnterLevel','prelevel'}
             if demo_provider:
                 if consumer != names['entry']: continue
-            elif name == 'Yax_SetBunchInterpolation' and proof.get('diagnostic_entry') != 'A_Spawn':
-                continue
-            elif name not in missing or (proof['source'] == source and name != 'Yax_SetBunchInterpolation'):
+            elif not needs_provider(name, source, proof, missing):
                 continue
             provider = provider_root(name) / (source + '.entry.mjs')
             if name in {'S_MusicStartup','Menu_Init'} and not provider.with_suffix('.manifest.json').exists():
@@ -621,7 +637,7 @@ function Menu_PopulateJoystick() {{
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
                 raise ValueError('Stale entry provider ' + name)
             row, = [r for r in info['definitions'] if r['name'] == name]
-            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name in {'G_OpenDemoRead','prelevel','Yax_SetBunchInterpolation'} else 'external')
+            if (row['kind'] != 'FunctionDecl' or row['linkage'] != ('internal' if name in PRIVATE_CALLEES or name in {'G_OpenDemoRead','prelevel'} else 'external')
                     or row['physical_source'] != source
                     or not (row.get('diagnostic_only') or row['status'] == 'source-first')):
                 raise ValueError('Unexpected entry provider ' + name)
