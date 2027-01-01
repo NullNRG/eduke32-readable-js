@@ -206,3 +206,19 @@ import {{ cacheFlaggedTiles, cacheTilesForSprite, tloadtile, logapproach__header
 }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 '''
     modules[level]=modules[level].replace('  G_CacheMapData();','  await G_CacheMapData();')
+
+    music=include(build/'S_PlayLevelMusicOrNothing/source/duke3d/src/sounds.cpp.entry.mjs')
+    modules[music]+=f'''
+import {{ S_PlayMusic, VM_OnEvent }} from "{screens}";
+import {{ FX_StopSound }} from "{names['pcm']}";
+import {{ xaligned_free__header_30d651c9afbb as xaligned_free }} from "{include(root/'source/duke3d/src/sounds.cpp.mjs')}";
+'''
+    modules[menu]+='''
+// sounds.cpp S_ContinueLevelMusic dispatches to the current player.
+export function S_ContinueLevelMusic() {
+  const who=menuCell_myconnectindex().value;
+  menuScreen.VM_OnEvent(menuDeclarations.loadEvents.EVENT_CONTINUELEVELMUSICSLOT,
+                        menuGame.originalPlayerAt(who).i,who);
+}
+'''
+    modules[level]+=f'import {{ S_ContinueLevelMusic }} from "{menu}";\n'

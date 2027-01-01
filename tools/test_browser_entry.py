@@ -20,7 +20,8 @@ REPORT = ROOT / 'reports/browser-entry-run.json'
 
 EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
 
-CALLABLES = {'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'S_PlayLevelMusicOrNothing': 'source/duke3d/src/sounds.cpp',
+             'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
              'G_CacheMapData': 'source/duke3d/src/premap.cpp',
              'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
              'A_InsertSprite': 'source/duke3d/src/game.cpp',
