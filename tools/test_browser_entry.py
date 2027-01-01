@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_CacheMapData': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
+             'G_CacheMapData': 'source/duke3d/src/premap.cpp',
              'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
              'A_InsertSprite': 'source/duke3d/src/game.cpp',
              'G_ResetAllPlayers': 'source/duke3d/src/premap.cpp',
@@ -57,6 +58,7 @@ PRIVATE_CALLEES = {
     'Yax_SetBunchInterpolation': {'A_Spawn'},
     'G_ResetAllPlayers': {'G_EnterLevel'},
     'G_CollectSpawnPoints': {'G_EnterLevel'},
+    'G_CheckIfStateless': {'G_EnterLevel'},
 }
 
 
