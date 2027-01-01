@@ -55,11 +55,6 @@ import {{ gameHandleEvents, S_PauseSounds, S_StopAllSounds, VM_OnEvent,
   G_GetLogoFlags__header_8eb7b53543e9 as G_GetLogoFlags }} from "{screens}";
 import {{ Gv_InitWeaponPointers }} from "{variables}";
 import {{ Menu_HaveUserMap }} from "{exec_key}";
-import {{ originalPlayerAt }} from "{entry}";
-// menus.cpp Menu_Close preserves the menu when neither in-game nor playing a demo.
-function Menu_Close(index) {{
-  if (originalPlayerAt(index).gm & 6) throw Error('In-game Menu_Close requires gameplay state restoration');
-}}
 export function min(a,b) {{ return b.value<a.value ? b : a; }}
 """
     modules[entry]=modules[entry].replace('        G_NewGame_EnterLevel();','        await G_NewGame_EnterLevel();')
@@ -222,3 +217,9 @@ export function S_ContinueLevelMusic() {
 }
 '''
     modules[level]+=f'import {{ S_ContinueLevelMusic }} from "{menu}";\n'
+
+    close=include(build/'Menu_Close/source/duke3d/src/menus.cpp.entry.mjs')
+    modules[close]+=f'''
+import {{ G_UpdateScreenArea }} from "{menu}";
+import {{ S_PauseSounds }} from "{screens}";
+'''

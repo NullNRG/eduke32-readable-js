@@ -20,7 +20,8 @@ REPORT = ROOT / 'reports/browser-entry-run.json'
 
 EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
 
-CALLABLES = {'G_ClearFIFO': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'Menu_Close': 'source/duke3d/src/menus.cpp',
+             'G_ClearFIFO': 'source/duke3d/src/premap.cpp',
              'S_PlayLevelMusicOrNothing': 'source/duke3d/src/sounds.cpp',
              'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
              'G_CacheMapData': 'source/duke3d/src/premap.cpp',
@@ -554,7 +555,7 @@ def package():
         if proof['source'] == CALLABLES['G_DisplayLogo']:
             from browser_logo_link import install as install_logo
             install_logo(modules, names, consumer, include, MODULES, BUILD)
-        if proof['source'] == CALLABLES['Menu_Init']:
+        if proof.get('diagnostic_entry') == 'Menu_Init':
             menu = include(MODULES / (proof['source'] + '.mjs'))
             from browser_menu_table import install
             install(modules, names, consumer, menu, include, MODULES)
