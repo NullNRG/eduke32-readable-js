@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
+CALLABLES = {'G_ResetAllPlayers': 'source/duke3d/src/premap.cpp',
+             'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
              'Yax_SetBunchInterpolation': SOURCE,
              'A_MoveSpriteClipdist': 'source/duke3d/src/actors.cpp',
              'A_Fall': 'source/duke3d/src/gameexec.cpp',
@@ -65,7 +66,7 @@ def needs_provider(name, source, proof, missing):
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation','G_ResetAllPlayers','G_CollectSpawnPoints','A_InsertSprite','G_CacheMapData','P_ResetPlayer'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation','G_ResetAllPlayers','G_CollectSpawnPoints','A_InsertSprite','G_CacheMapData','P_ResetPlayer','G_ClearFIFO','G_CheckIfStateless','G_DrawRooms','S_PlayLevelMusicOrNothing','Menu_Close'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -84,7 +85,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'G_ResetAllPlayers': ['P_ResetPlayer'],
+    filters = {'S_PlayLevelMusicOrNothing': ['S_TryPlayLevelMusic','S_SetMusicIndex','S_ContinueLevelMusic'],
+               'G_ResetAllPlayers': ['P_ResetPlayer'],
                'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
                'A_GetZLimits': ['VM_GetZRange','A_Fall'],
                'G_SetInterpolation': ['G_StopInterpolation','G_ToggleWallInterpolation','Sect_ToggleInterpolation','A_AddToDeleteQueue','A_PlayAlertSound'],
@@ -661,7 +663,7 @@ function Menu_PopulateJoystick() {{
 
 # V8 records calls independently of the page's own progress flags. These
 # counts include calls that threw and do not attest successful returns.
-WATCH = {'P_ResetWeapons','P_ResetInventory','A_ResetVars','P_PrepForNewLevel','A_LoadActor','A_Spawn','A_DeleteSprite','G_SpawnAllSprites','engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
+WATCH = {'G_ResetAllPlayers','P_ResetPlayer','A_InsertSprite','G_CollectSpawnPoints','G_CacheMapData','G_AlignWarpElevators','G_DrawRooms','P_ResetWeapons','P_ResetInventory','A_ResetVars','P_PrepForNewLevel','A_LoadActor','A_Spawn','A_DeleteSprite','G_SpawnAllSprites','engineLoadBoard','prelevel','G_DoLoadScreen','G_NewGame_EnterLevel','G_PlaybackDemo','G_OpenDemoRead','G_DrawBackground','M_DisplayMenus','Menu_Open','rotatesprite_fs', 'rotatesprite_', 'dorotatesprite', 'fadepaltile', 'G_DisplayLogo','videoNextPage','G_FadePalette','Anim_Play','playIntro','videoShowFrame','gameDisplay3DRScreen','gameDisplayTitleScreen', 'changeOriginalMenu', 'prepareMenu', 'S_SoundStartup', 'S_MusicStartup', 'Menu_Init', 'FX_Init', 'MUSIC_Init', 'AL_RegisterTimbreBank', 'videoSetGameMode', 'videoSetPalette', 'FX_InitCvars', 'CONFIG_WriteSetup', 'RTS_Init', 'loaddefinitionsfile', 'loaddefinitions_game', 'cacheAllSounds', 'enginePostInit', 'engineInit', 'G_InitDynamicNames', 'artLoadFiles', 'G_PostLoadPalette', 'registerosdcommands', 'Bcrc32', 'ScanGroups', 'ProcessGroups', 'app_main', 'engineSetupAllocator', 'OSD_Init', 'CONFIG_ReadSetup',
          'CONFIG_SetDefaults', 'CONFIG_SetDefaultKeys', 'VM_OnEvent',
          'enginePreInit', 'G_ScanGroups', 'G_LoadGroups', 'G_Startup', 'G_CompileScripts', 'C_Compile', 'Gv_Init', 'Gv_InitWeaponPointers', 'C_ParseCommand', 'C_SetScriptSize', 'G_Util_PtrToIdx2',
          'Menu_Init', 'Menu_Change', 'G_NewGame', 'G_EnterLevel',

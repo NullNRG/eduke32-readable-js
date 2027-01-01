@@ -169,3 +169,11 @@ export function A_SetSprite(newSprite,cliptype) {{
   return Number(A_MoveSpriteClipdist(newSprite,change,cliptype>>>0,A_GetClipdist(newSprite))===0);
 }}
 '''
+
+    reset=include(build/'G_ResetAllPlayers/source/duke3d/src/premap.cpp.entry.mjs')
+    modules[reset]+=f'''
+import {{ P_ResetWeapons, P_ResetInventory }} from "{pre}";
+import {{ VM_OnEvent }} from "{screens}";
+import {{ fix16_half, fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
+import {{ tileGetMapping__header_5c2e2e9336d3 as tileGetMapping }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+'''
