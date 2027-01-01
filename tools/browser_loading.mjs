@@ -1,8 +1,8 @@
 // premap.cpp loading screen for a stock campaign map.
 export async function G_DoLoadScreen(status,percent) {
   const ud=menuState.ud,who=menuState.screenpeek;
-  if (ud.recstat===2 || percent!==-1 || !status)
-    throw Error('Demo or incremental load screen requested');
+  if (ud.recstat===2 || !status)
+    throw Error('Demo or blank load screen requested');
   const event=menuDeclarations.loadEvents;
   const sprite=menuGame.originalPlayerAt(who).i;
   const dispatch=menuScreen.VM_OnEventWithReturn__header_584de31ad809;
@@ -15,10 +15,11 @@ export async function G_DoLoadScreen(status,percent) {
     drawRedText('Loading',menuOwner.MF_Redfont,160<<16,90<<16,0,0);
     if (name) drawRedText(labelBytes(name),menuOwner.MF_Redfont,160<<16,114<<16,0,0);
     drawRedText(labelBytes(status),menuOwner.MF_Bluefont,160<<16,180<<16,0,0);
+    if (percent!==-1) drawPrecacheProgress(menuEngine,percent);
     dispatch(event.EVENT_DISPLAYLOADINGSCREEN,sprite,who,percent);
   }
   await menuScreen.videoNextPage();
-  if (window.captureFadeFrame) await window.captureFadeFrame(tile,document.querySelector('canvas').toDataURL());
+  if (percent===-1 && window.captureFadeFrame) await window.captureFadeFrame(tile,document.querySelector('canvas').toDataURL());
 }
 
 export function G_UpdateScreenArea() {
@@ -74,4 +75,12 @@ export function loadPlayerBoard(filename,flags,position,angle,sector) {
     console.info('engineLoadBoard returned',JSON.stringify(window.entryRun.board));
   }
   return removed;
+}
+
+
+// G_DoLoadScreen uses two layers of tile 929 clipped to the cache percentage.
+export function drawPrecacheProgress(engine,percent) {
+  const width=Math.trunc(Math.trunc((engine.xdim-1)*288/320)*percent/100);
+  for (const [x,y,shade] of [[31,145,15],[159,145,15],[30,144,0],[158,144,0]])
+    engine.rotatesprite_(x<<16,y<<16,65536,0,929,shade,0,26,0,0,0,0,width,engine.ydim-1);
 }
