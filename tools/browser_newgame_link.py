@@ -258,3 +258,23 @@ function swap(left,right) {{
 
     camera=include(build/'G_AnimateCamSprite/source/duke3d/src/sector.cpp.entry.mjs')
     modules[camera]+=f'import {{ __cxx_operator_6d2a22ee5048dd1a }} from "{rooms}";\n'
+
+    # Present the level-entry draw without advancing the game's page counters.
+    # Do not capture a background-only early return or a failed mask pass.
+    for fn,flag in [('renderDrawRoomsQ16','geometry'),('renderDrawMasks','masks')]:
+        modules[rooms],count=re.subn(r'(?m)^      '+fn+r'\(.*\);$',
+            lambda m:m[0]+'\n      if (window.entryRun.firstDraw) window.entryRun.firstDraw.'+flag+' = true;',
+            modules[rooms])
+        if count!=2: raise ValueError('Unexpected render sites for '+fn)
+    modules[level]+=f'\nimport {{ videoShowFrame as presentWorld }} from "{names["platform"]}";\n'
+    modules[level],count=re.subn(r'(?m)^  G_DrawRooms\(.*?, 65536\);$',lambda m:'''
+  window.entryRun.firstDraw={geometry:false,masks:false,returned:false};
+'''+m[0]+'''
+  const firstDraw=window.entryRun.firstDraw;
+  firstDraw.returned=true;
+  if (firstDraw.geometry && firstDraw.masks) {
+    presentWorld(0);
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if (window.captureWorld) await window.captureWorld(document.querySelector('canvas').toDataURL());
+  }''',modules[level])
+    if count!=1: raise ValueError('Missing initial level draw')

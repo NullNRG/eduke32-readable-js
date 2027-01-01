@@ -757,6 +757,17 @@ def verify(grp, precise=True, no_logo=False, new_game=False, skip_precache=False
                 result['first_precache_capture']=dict(progress,sha256=hashlib.sha256(data).hexdigest())
                 print('Map cache frame',progress,flush=True)
 
+            def capture_world(url):
+                import base64
+                prefix='data:image/png;base64,'
+                if not url.startswith(prefix):
+                    raise ValueError('Expected a PNG from the world canvas')
+                data=base64.b64decode(url[len(prefix):],validate=True)
+                (BUILD/'first-world.png').write_bytes(data)
+                result['world_capture_sha256']=hashlib.sha256(data).hexdigest()
+                print('Captured initial Build draw',flush=True)
+
+            page.expose_function('captureWorld',capture_world)
             page.expose_function('capturePrecache',capture_precache)
             page.expose_function('captureFadeFrame', capture_fade)
             page.on('console', record_console)
