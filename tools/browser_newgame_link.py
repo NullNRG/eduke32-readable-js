@@ -177,3 +177,8 @@ import {{ VM_OnEvent }} from "{screens}";
 import {{ fix16_half, fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
 import {{ tileGetMapping__header_5c2e2e9336d3 as tileGetMapping }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 '''
+
+    insert=include(build/'A_InsertSprite/source/duke3d/src/game.cpp.entry.mjs')
+    modules[insert]+=f'''
+import {{ G_InitActor, VM_HaveEvent__header_24d009939acc as VM_HaveEvent }} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
+'''
