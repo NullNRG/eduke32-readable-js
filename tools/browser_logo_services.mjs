@@ -141,3 +141,41 @@ function S_StopAllSounds() {
   }
   logoCells.g_dukeTalk().value=false;
 }
+
+// sounds.cpp stock GRP MIDI path. Retain playback bytes in the same aligned
+// allocation owned by S_StopMusic, including when switching between levels.
+function S_PlayMusic(name) {
+  if (!logoCells.ud().value.config.MusicToggle) return 0;
+  if (!name) return 1;
+  const bytes=readIntroFile(name);
+  if (!bytes) return 2;
+  if (bytes.length<4) return 3;
+  if (new DataView(bytes.buffer,bytes.byteOffset).getUint32(0)!==0x4d546864)
+    throw Error('External waveform level music requires the FX music backend');
+  const ptr=logo_sounds.xaligned_alloc__header_8d839e787e8f(16n,BigInt(bytes.length));
+  if (!ptr) throw RangeError('Music allocation failed');
+  logo_storage.sourceByteView(ptr).set(bytes);
+  if (logo_music.MUSIC_PlaySong(bytes,bytes.length,1)!==0) {
+    logo_sounds.xaligned_free__header_30d651c9afbb(ptr);
+    return 5;
+  }
+  if (logoCells.MusicIsWaveform().value && logoCells.MusicVoice().value>=0) {
+    logo_pcm.FX_StopSound(logoCells.MusicVoice().value);
+    logoCells.MusicVoice().value=-1;
+  }
+  logoCells.MusicIsWaveform().value=0;
+  const owner=logoCells.MusicPtr();
+  logo_sounds.xaligned_free__header_30d651c9afbb(owner.value);
+  owner.value=ptr;
+  logoCells.g_musicSize().value=bytes.length;
+  return 0;
+}
+function S_TryPlaySpecialMusic(index) {
+  const name=logo_globalData.g_mapInfo[index].musicfn;
+  if (!name || S_PlayMusic(name)) return 1;
+  logoCells.g_musicIndex().value=index;
+  const ud=logoCells.ud().value;
+  ud.music_episode=index>>>6;
+  ud.music_level=index&63;
+  return 0;
+}

@@ -44,7 +44,7 @@ import * as mapFiles from "{include(root/'source/build/src/hash.cpp.mjs')}";
 import * as loadMap from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 '''
 
-    modules[screens]+='\nexport { VM_OnEvent, S_PauseSounds, S_StopAllSounds };\n'
+    modules[screens]+='\nexport { S_PlayMusic, S_StopMusic, S_TryPlaySpecialMusic, VM_OnEvent, S_PauseSounds, S_StopAllSounds };\n'
     source=modules[new].replace('export function G_NewGame(', 'export async function G_NewGame(')
     source,n=re.subn(r'import \{ MV_VoicePlaying \} from "[^"]+";',f'import {{ MV_VoicePlaying }} from "{names["pcm"]}";',source)
     if n!=1: raise ValueError('Expected compiled FX_SoundActive import')
@@ -188,3 +188,21 @@ import {{ G_InitActor, VM_HaveEvent__header_24d009939acc as VM_HaveEvent }} from
 import {{ G_GetTeamPalette__header_9032b7745b64 as G_GetTeamPalette }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 import {{ fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
 '''
+
+    cache=include(build/'G_CacheMapData/source/duke3d/src/premap.cpp.entry.mjs')
+    # Both load-screen calls must use the same browser presentation boundary.
+    src=modules[cache].replace('export function G_CacheMapData(', 'export async function G_CacheMapData(')
+    src=src.replace('      gameHandleEvents();','      await gameHandleEvents();').replace(
+        '      G_DoLoadScreen(tempbuf, pctDisplayed);','      await presentLoad(tempbuf, pctDisplayed);')
+    if 'await presentLoad(' not in src or 'await gameHandleEvents(' not in src:
+        raise ValueError('Unexpected map cache presentation sites')
+    modules[cache]=src.replace('bitmap_test(gotpic,','testGotPic(gotpic,')+f'''
+import {{ gameHandleEvents, S_TryPlaySpecialMusic }} from "{screens}";
+import {{ G_DoLoadScreen as presentLoad }} from "{menu}";
+import {{ min }} from "{new}";
+import {{ cacheFlaggedTiles, cacheTilesForSprite, tloadtile, logapproach__header_8521df926f00 as logapproach,
+  videoGetRenderMode__header_6000bd412bd0 as videoGetRenderMode,
+  bitmap_test__header_45b8709cd7a8 as bitmap_test, bitmap_test__header_d869bd17728c as testGotPic
+}} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+'''
+    modules[level]=modules[level].replace('  G_CacheMapData();','  await G_CacheMapData();')

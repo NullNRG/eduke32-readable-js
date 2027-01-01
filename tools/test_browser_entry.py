@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
+CALLABLES = {'G_CacheMapData': 'source/duke3d/src/premap.cpp',
+             'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
              'A_InsertSprite': 'source/duke3d/src/game.cpp',
              'G_ResetAllPlayers': 'source/duke3d/src/premap.cpp',
              'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
