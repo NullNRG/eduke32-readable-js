@@ -223,3 +223,10 @@ export function S_ContinueLevelMusic() {
 import {{ G_UpdateScreenArea }} from "{menu}";
 import {{ S_PauseSounds }} from "{screens}";
 '''
+
+    control=include(build/'source/mact/src/control.cpp.entry.mjs')
+    modules[control]+=f'''
+import {{ klabs__header_bbb008442228 as klabs, ksgn__header_47c00fdfb968 as ksgn }} from "{include(root/'source/mact/src/control.cpp.mjs')}";
+import {{ min }} from "{new}";
+import {{ clamp, _mm_load_ss, _mm_cvtss_si32 }} from "{include(Path(__file__).with_name('browser_control_scalar.mjs'))}";
+'''
