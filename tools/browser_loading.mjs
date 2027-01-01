@@ -14,7 +14,7 @@ export async function G_DoLoadScreen(status,percent) {
     const name=menuState.g_mapInfo[ud.volume_number*64+ud.level_number].name;
     drawRedText('Loading',menuOwner.MF_Redfont,160<<16,90<<16,0,0);
     if (name) drawRedText(labelBytes(name),menuOwner.MF_Redfont,160<<16,114<<16,0,0);
-    drawRedText(labelBytes(status),menuOwner.MF_Bluefont,160<<16,180<<16,0,0);
+    drawRedText(loadStatusLine(labelBytes(status)),menuOwner.MF_Bluefont,160<<16,180<<16,0,0);
     if (percent!==-1) drawPrecacheProgress(menuEngine,percent);
     dispatch(event.EVENT_DISPLAYLOADINGSCREEN,sprite,who,percent);
   }
@@ -83,4 +83,10 @@ export function drawPrecacheProgress(engine,percent) {
   const width=Math.trunc(Math.trunc((engine.xdim-1)*288/320)*percent/100);
   for (const [x,y,shade] of [[31,145,15],[159,145,15],[30,144,0],[158,144,0]])
     engine.rotatesprite_(x<<16,y<<16,65536,0,929,shade,0,26,0,0,0,0,width,engine.ydim-1);
+}
+
+// premap.cpp formats the progress counter with a final newline. Its empty
+// second line has no glyphs. Preserve all printable spacing in the first.
+export function loadStatusLine(text) {
+  return text.replace(/(?:\r\n|\n)$/, '');
 }
