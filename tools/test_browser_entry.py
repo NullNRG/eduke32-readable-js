@@ -20,7 +20,8 @@ REPORT = ROOT / 'reports/browser-entry-run.json'
 
 EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
 
-CALLABLES = {'G_AnimateCamSprite': 'source/duke3d/src/sector.cpp',
+CALLABLES = {'G_DoConveyorInterp': 'source/duke3d/src/actors.cpp',
+             'G_AnimateCamSprite': 'source/duke3d/src/sector.cpp',
              'G_DrawRooms': 'source/duke3d/src/game.cpp',
              'CONTROL_GetInput': 'source/mact/src/control.cpp',
              'Menu_Close': 'source/duke3d/src/menus.cpp',

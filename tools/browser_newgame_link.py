@@ -278,3 +278,6 @@ function swap(left,right) {{
     if (window.captureWorld) await window.captureWorld(document.querySelector('canvas').toDataURL());
   }''',modules[level])
     if count!=1: raise ValueError('Missing initial level draw')
+
+    conveyors=include(build/'G_DoConveyorInterp/source/duke3d/src/actors.cpp.entry.mjs')
+    modules[rooms]+=f'import {{ G_ResetConveyorInterp }} from "{conveyors}";\n'
