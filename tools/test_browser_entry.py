@@ -18,6 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
+EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
+
 CALLABLES = {'G_CheckIfStateless': 'source/duke3d/src/premap.cpp',
              'G_CacheMapData': 'source/duke3d/src/premap.cpp',
              'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
@@ -90,7 +92,10 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'S_PlayLevelMusicOrNothing': ['S_TryPlayLevelMusic','S_SetMusicIndex','S_ContinueLevelMusic'],
+    filters = {'CONTROL_GetInput': ['controlPollDevices','controlUpdateGameFunctions','controlUpdateFlagsFromButtons',
+                    'controlUpdateFlagsFromAxes','controlUpdateButtonStates','controlUpdateMouseState','controlUpdateAxisState',
+                    'controlSetFlag','controlKeyboardFunctionPressed'],
+               'S_PlayLevelMusicOrNothing': ['S_TryPlayLevelMusic','S_SetMusicIndex','S_ContinueLevelMusic'],
                'G_ResetAllPlayers': ['P_ResetPlayer'],
                'A_MoveSpriteClipdist': ['A_SetSprite','A_MoveSprite'],
                'A_GetZLimits': ['VM_GetZRange','A_Fall'],
@@ -128,7 +133,7 @@ def compile_entry(source, name):
             from browser_menu_storage import upgrade
             upgrade(MODULES)
         subprocess.run([
-            sys.executable, {'A_Spawn':'tools/browser_spawn_compile.py', 'getzrange':'tools/browser_clip_compile.py'}.get(name,'tools/source_ast_to_js.py'), '--root', prepared,
+            sys.executable, f'tools/browser_{EXTRA_PASSES[name]}_compile.py' if name in EXTRA_PASSES else 'tools/source_ast_to_js.py', '--root', prepared,
             '--compile-commands', COMMANDS, '--source', source, '--filter', selected,
             '--exact-filter', *closure, '--header-dependency-closure',
             '--enum-closure', '--require-record-layouts', '--dependency-query-limit', str(queries),
@@ -136,10 +141,10 @@ def compile_entry(source, name):
             '--import-root', MODULES, '--out-dir', provider_root(name), '--ast-cache-dir', CACHE,
             '--diagnostic-entry', name
         ], cwd=ROOT, check=True)
-        if name in ('A_Spawn','getzrange'):
+        if name in EXTRA_PASSES:
             path = provider_root(name) / (source + '.entry.manifest.json')
             info = json.loads(path.read_bytes())
-            helper = 'spawn' if name == 'A_Spawn' else 'clip'
+            helper = EXTRA_PASSES[name]
             info[helper+'_lowering'] = hashlib.sha256((ROOT/f'tools/browser_{helper}_compile.py').read_bytes()).hexdigest()
             path.write_text(json.dumps(info, indent=2))
 
@@ -635,10 +640,10 @@ function Menu_PopulateJoystick() {{
                 print('Not compiled yet:', name, flush=True)
                 continue
             info = json.loads(provider.with_suffix('.manifest.json').read_bytes())
-            if name == 'getzrange' and info.get('clip_lowering') != hashlib.sha256((ROOT/'tools/browser_clip_compile.py').read_bytes()).hexdigest():
-                raise ValueError('Rebuild getzrange after changing its control flow lowering')
-            if name == 'A_Spawn' and info.get('spawn_lowering') != hashlib.sha256((ROOT/'tools/browser_spawn_compile.py').read_bytes()).hexdigest():
-                raise ValueError('Rebuild A_Spawn after changing its control flow lowering')
+            if name in EXTRA_PASSES:
+                helper = EXTRA_PASSES[name]
+                if info.get(helper+'_lowering') != hashlib.sha256((ROOT/f'tools/browser_{helper}_compile.py').read_bytes()).hexdigest():
+                    raise ValueError(f'Rebuild {name} after changing its lowering')
             if (info['source'] != source or info['diagnostic_entry'] != ('app_main' if name == 'G_GameExit' else name)
                     or info['compiler_runtime_input_sha256'] != manifest['compiler_runtime_input_sha256']
                     or info['emitted_module_sha256'] != hashlib.sha256(provider.read_bytes()).hexdigest()):
