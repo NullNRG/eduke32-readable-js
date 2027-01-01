@@ -719,7 +719,7 @@ def verify_board(grp,board):
             and board['sectors']==sectors and board['walls']==walls and board['sprites']==sprites)
 
 
-def verify(grp, precise=True, no_logo=False, new_game=False):
+def verify(grp, precise=True, no_logo=False, new_game=False, skip_precache=False):
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     events = []
     result = {'gameplay_verified': False, 'html_sha256': hashlib.sha256(PAGE.read_bytes()).hexdigest(),
@@ -743,6 +743,17 @@ def verify(grp, precise=True, no_logo=False, new_game=False):
                 result.setdefault('fade_frames_sha256', {})[filename] = hashlib.sha256(data).hexdigest()
                 print('Captured original fade', filename, flush=True)
 
+            def capture_precache(progress,url):
+                import base64
+                prefix='data:image/png;base64,'
+                if not url.startswith(prefix):
+                    raise ValueError('Expected a PNG from the loading canvas')
+                data=base64.b64decode(url[len(prefix):],validate=True)
+                (BUILD/'precache.png').write_bytes(data)
+                result['first_precache_capture']=dict(progress,sha256=hashlib.sha256(data).hexdigest())
+                print('Map cache frame',progress,flush=True)
+
+            page.expose_function('capturePrecache',capture_precache)
             page.expose_function('captureFadeFrame', capture_fade)
             page.on('console', record_console)
             page.add_init_script('''window.onMenuPresented=()=>new Promise(resolve=>{
@@ -807,7 +818,17 @@ def verify(grp, precise=True, no_logo=False, new_game=False):
                                     result['skill_screen_verified']=True
                                     page.keyboard.press('Enter')
                                     page.evaluate('window.resumeMenuFrame()')
-                                    page.wait_for_function('window.entryRun.finished || !!window.resumeMenuFrame',timeout=180000)
+                                    if skip_precache:
+                                        page.wait_for_function('window.entryRun.finished || window.entryRun.precache || !!window.resumeMenuFrame',timeout=180000)
+                                        if page.evaluate('!!window.entryRun.precache && !window.entryRun.finished'):
+                                            # Use the actual sc_Space branch in premap.cpp after a rendered cache frame.
+                                            page.keyboard.down('Space')
+                                            result['precache_space_requested']=True
+                                            try:
+                                                page.wait_for_function('window.entryRun.finished || window.entryRun.cacheReturned',timeout=180000)
+                                            finally:
+                                                page.keyboard.up('Space')
+                                    page.wait_for_function('window.entryRun.finished || !!window.resumeMenuFrame',timeout=int(os.getenv('EDUKE_ENTRY_LEVEL_MS','180000')))
             except PlaywrightTimeout:
                 result['timeout'] = True
                 if not sampling:
@@ -846,6 +867,7 @@ def verify(grp, precise=True, no_logo=False, new_game=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--skip-precache',action='store_true',help='Hold Space during New Game after the first cache frame.')
     parser.add_argument('--new-game', action='store_true', help='Drive the real New Game, episode and skill selections.')
     parser.add_argument('--no-logo', action='store_true', help='Pass the original -nologo switch through argv.')
     parser.add_argument('--quick', action='store_true',
@@ -864,4 +886,4 @@ if __name__ == '__main__':
         for name, source in CALLABLES.items():
             compile_entry(source, name)
     package()
-    sys.exit(verify(args.grp, precise=not args.quick, no_logo=args.no_logo, new_game=args.new_game))
+    sys.exit(verify(args.grp, precise=not args.quick, no_logo=args.no_logo, new_game=args.new_game, skip_precache=args.skip_precache))

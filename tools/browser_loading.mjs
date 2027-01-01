@@ -19,6 +19,13 @@ export async function G_DoLoadScreen(status,percent) {
     dispatch(event.EVENT_DISPLAYLOADINGSCREEN,sprite,who,percent);
   }
   await menuScreen.videoNextPage();
+  if (percent>=0 && window.entryRun) {
+    const first=!window.entryRun.precache;
+    window.entryRun.precache={percent,status:loadStatusLine(labelBytes(status))};
+    if (first && window.capturePrecache) {
+      await window.capturePrecache(window.entryRun.precache,document.querySelector('canvas').toDataURL());
+    }
+  }
   if (percent===-1 && window.captureFadeFrame) await window.captureFadeFrame(tile,document.querySelector('canvas').toDataURL());
 }
 

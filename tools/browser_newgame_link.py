@@ -200,7 +200,7 @@ import {{ cacheFlaggedTiles, cacheTilesForSprite, tloadtile, logapproach__header
   bitmap_test__header_45b8709cd7a8 as bitmap_test, bitmap_test__header_d869bd17728c as testGotPic
 }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
 '''
-    modules[level]=modules[level].replace('  G_CacheMapData();','  await G_CacheMapData();')
+    modules[level]=modules[level].replace('  G_CacheMapData();','  await G_CacheMapData(); window.entryRun.cacheReturned = true;')
 
     music=include(build/'S_PlayLevelMusicOrNothing/source/duke3d/src/sounds.cpp.entry.mjs')
     modules[music]+=f'''
