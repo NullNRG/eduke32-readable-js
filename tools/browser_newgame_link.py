@@ -230,3 +230,28 @@ import {{ klabs__header_bbb008442228 as klabs, ksgn__header_47c00fdfb968 as ksgn
 import {{ min }} from "{new}";
 import {{ clamp, _mm_load_ss, _mm_cvtss_si32 }} from "{include(Path(__file__).with_name('browser_control_scalar.mjs'))}";
 '''
+
+    rooms=include(build/'G_DrawRooms/source/duke3d/src/game.cpp.entry.mjs')
+    modules[rooms]+=f'''
+import {{ VM_OnEvent, VM_OnEventWithReturn__header_584de31ad809 as VM_OnEventWithReturn }} from "{screens}";
+import {{ r_ambientlightrecip }} from "{include(build/'osd-handlers/source/duke3d/src/osdcmds.cpp.entry.mjs')}";
+import {{ fix16_one, fix16_half, rotatesprite_ as drawWindowTile, windowxy1, windowxy2 }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
+import {{ _mm_load_ss, _mm_cvtss_si32, clamp }} from "{include(Path(__file__).with_name('browser_control_scalar.mjs'))}";
+import {{ G_ClearGotMirror, G_OROR_DupeSprites, G_DoThirdPerson,
+  G_RestoreInterpolations__header_f9a18aa4c842 as G_RestoreInterpolations,
+  I_AddForceFeedback__header_848289a49b71 as I_AddForceFeedback,
+  divscale22__header_dfc973511742 as divscale22, fix16_clamp__header_15c51fe79beb as fix16_clamp,
+  getzsofslope__header_e263db5b96d4 as getzsofslope, klabs__header_ba1b16eb9e0d as klabs,
+  mulscale16__header_f97b38ea5f11 as mulscale16, swapbufreverse__header_4269a1f15261 as swapbufreverse,
+  videoGetRenderMode__header_0ef762c67d49 as videoGetRenderMode
+}} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
+import {{ G_DrawBackground }} from "{sbar}";
+function rotatesprite_win(sx,sy,z,a,pic,shade,pal,flags) {{
+  drawWindowTile(sx,sy,z,a,pic,shade,pal,flags,0,0,windowxy1.x,windowxy1.y,windowxy2.x,windowxy2.y);
+}}
+function swap(left,right) {{
+  const a=cDeref(left,Uint8Array),b=cDeref(right,Uint8Array),value=a.value;
+  a.value=b.value;
+  b.value=value;
+}}
+'''

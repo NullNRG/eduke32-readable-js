@@ -20,7 +20,8 @@ REPORT = ROOT / 'reports/browser-entry-run.json'
 
 EXTRA_PASSES = {'A_Spawn':'spawn', 'getzrange':'clip', 'G_ClearFIFO':'fifo'}
 
-CALLABLES = {'CONTROL_GetInput': 'source/mact/src/control.cpp',
+CALLABLES = {'G_DrawRooms': 'source/duke3d/src/game.cpp',
+             'CONTROL_GetInput': 'source/mact/src/control.cpp',
              'Menu_Close': 'source/duke3d/src/menus.cpp',
              'G_ClearFIFO': 'source/duke3d/src/premap.cpp',
              'S_PlayLevelMusicOrNothing': 'source/duke3d/src/sounds.cpp',
@@ -77,7 +78,7 @@ def needs_provider(name, source, proof, missing):
 
 
 def provider_root(name):
-    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation','G_ResetAllPlayers','G_CollectSpawnPoints','A_InsertSprite','G_CacheMapData','P_ResetPlayer','G_ClearFIFO','G_CheckIfStateless','G_DrawRooms','S_PlayLevelMusicOrNothing','Menu_Close'}:
+    if name in {'S_MusicStartup','G_EnterLevel','prelevel','A_LoadActor','A_DeleteSprite','A_Spawn','G_SetInterpolation','A_GetZLimits','A_GetClipdist','A_Fall','A_MoveSpriteClipdist','Yax_SetBunchInterpolation','G_ResetAllPlayers','G_CollectSpawnPoints','A_InsertSprite','G_CacheMapData','P_ResetPlayer','G_ClearFIFO','G_CheckIfStateless','G_DrawRooms','S_PlayLevelMusicOrNothing','Menu_Close','G_AnimateCamSprite','G_DoConveyorInterp','G_HandleMirror','G_SE40','G_DoSpriteAnimations'}:
         return BUILD / name
     return BUILD / 'osd-handlers' if name == 'registerosdcommands' else BUILD
 
@@ -96,7 +97,8 @@ def compile_entry(source, name):
     sys.path.insert(0, str(ROOT / 'tools'))
     from recover_browser_component import CACHE, COMMANDS, SOURCE as prepared, component_lock
     # Select same-file static callees explicitly, before the bounded search.
-    filters = {'CONTROL_GetInput': ['controlPollDevices','controlUpdateGameFunctions','controlUpdateFlagsFromButtons',
+    filters = {'G_DoConveyorInterp': ['G_ResetConveyorInterp'],
+               'CONTROL_GetInput': ['controlPollDevices','controlUpdateGameFunctions','controlUpdateFlagsFromButtons',
                     'controlUpdateFlagsFromAxes','controlUpdateButtonStates','controlUpdateMouseState','controlUpdateAxisState',
                     'controlSetFlag','controlKeyboardFunctionPressed','controlHandleClickStates','controllerDigitizeAxis','joydist'],
                'S_PlayLevelMusicOrNothing': ['S_TryPlayLevelMusic','S_SetMusicIndex','S_ContinueLevelMusic'],
