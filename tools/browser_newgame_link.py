@@ -255,3 +255,6 @@ function swap(left,right) {{
   b.value=value;
 }}
 '''
+
+    camera=include(build/'G_AnimateCamSprite/source/duke3d/src/sector.cpp.entry.mjs')
+    modules[camera]+=f'import {{ __cxx_operator_6d2a22ee5048dd1a }} from "{rooms}";\n'
