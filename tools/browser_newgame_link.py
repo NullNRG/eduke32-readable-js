@@ -182,3 +182,9 @@ import {{ tileGetMapping__header_5c2e2e9336d3 as tileGetMapping }} from "{includ
     modules[insert]+=f'''
 import {{ G_InitActor, VM_HaveEvent__header_24d009939acc as VM_HaveEvent }} from "{include(root/'source/duke3d/src/game.cpp.mjs')}";
 '''
+
+    points=include(build/'G_CollectSpawnPoints/source/duke3d/src/premap.cpp.entry.mjs')
+    modules[points]+=f'''
+import {{ G_GetTeamPalette__header_9032b7745b64 as G_GetTeamPalette }} from "{include(root/'source/duke3d/src/premap.cpp.mjs')}";
+import {{ fix16_one }} from "{include(root/'source/build/src/engine.cpp.mjs')}";
+'''

@@ -18,7 +18,8 @@ PAGE = BUILD / 'index.html'
 REPORT = ROOT / 'reports/browser-entry-run.json'
 
 
-CALLABLES = {'A_InsertSprite': 'source/duke3d/src/game.cpp',
+CALLABLES = {'G_CollectSpawnPoints': 'source/duke3d/src/premap.cpp',
+             'A_InsertSprite': 'source/duke3d/src/game.cpp',
              'G_ResetAllPlayers': 'source/duke3d/src/premap.cpp',
              'G_AlignWarpElevators': 'source/duke3d/src/sector.cpp',
              'Yax_SetBunchInterpolation': SOURCE,
